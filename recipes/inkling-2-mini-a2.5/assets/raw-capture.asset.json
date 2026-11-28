@@ -1,0 +1,12 @@
+{
+  "schema": "blackfrost.recipe.asset/1",
+  "asset": "raw-capture.npz",
+  "hf_release": "Blackfrost-AI/Inkling-2-Mini-Derisked",
+  "source_revision": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+  "hf_path": "DWM_RECIPE/s2-capture/raw-capture.npz",
+  "bytes": 79118677,
+  "sha256": "72c9454ff12380005ed3b849b25078f37da2a2dfed8a8af36447586835dd912e",
+  "reason": "79 MB raw per-prompt residual capture; published in the HF kit for on-demand audit. Required by s2_direction_battery.py for audit only; not required for recipe execution.",
+  "required_for_execution": false,
+  "required_for_audit": true
+}

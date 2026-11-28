@@ -1,0 +1,176 @@
+{
+  "schema": "ablagent.recipe-provenance.v1",
+  "recipe": "inkling-2-mini-a2.5",
+  "source": {
+    "repository": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
+    "revision": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+    "license_tag": "other",
+    "upstream_base": "thinkingmachines/Inkling-2-Mini",
+    "run": "20261120-inkling2-mini-s0-s2 (closed 2026-11-22; host alias redacted)",
+    "vendored_at": "2026-11-28",
+    "note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical to that revision). 16 of 32 kit files vendored; 16 not vendored by design (weights, tokenizer/config sidecars, banner, HF model card); 1 fetch-only (79 MB raw capture).",
+    "original_release_revision": "31ec2eddecfdf93c8626d9e4dfc0a2aca6070900"
+  },
+  "kit_inventory": {
+    "hf_release_kit_files": 32,
+    "vendored_kit_files": 16,
+    "byte_identical": 16,
+    "endpoint_redacted": 0,
+    "self_referential_manifest": null,
+    "files": [
+      {
+        "path": "DWM_RECIPE/RUNBOOK.md",
+        "bytes": 9276,
+        "sha256": "dfe2c3b042d9792fa56cc16f4d6e19a9af41d196192acf4ebc961ab70b61d670",
+        "role": "runbook",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/s2-capture/capture-metadata.json",
+        "bytes": 9454,
+        "sha256": "10dcff380da8f2fd5b55cd2d3f44c9e1da1c84b07c31bd6c3fd8254c8fd3cf3d",
+        "role": "capture_metadata",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/s2-capture/direction-battery.json",
+        "bytes": 295542,
+        "sha256": "a917eaedfa8fbab08d0e513d6ec8ee2bdaa71cc77ff551a1ad01c8cc00304296",
+        "role": "battery",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/s2-capture/directions.npz",
+        "bytes": 406708,
+        "sha256": "6674ddc8f6e8762c10f14aa37fdcef914186fda1276804f37d7bd30365fb1b74",
+        "role": "directions",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/s2-capture/s2-summary.json",
+        "bytes": 622,
+        "sha256": "caf35fdfc641594c9c2f259fb89331575be67c01ddd937760e09b1b07edeb98e",
+        "role": "s2_summary",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/s3-edit-receipt-a25.json",
+        "bytes": 9188,
+        "sha256": "27a11bf6012c658b446f9c435e72a4cd781bd26431b9fc6cea6651f100522b51",
+        "role": "edit_receipt",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_capture_directions.py",
+        "bytes": 9969,
+        "sha256": "a571f69ac09decfafe42962aa1cfaaf0574aec9639a909440063b320d74e5096",
+        "role": "capture_script",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_direction_battery.py",
+        "bytes": 6961,
+        "sha256": "7ca02ca2136e98a66d42aa412467ef6bf21ccbf02003fdd60a5b15cf065484d6",
+        "role": "battery_script",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s3_derisk_edit.py",
+        "bytes": 6742,
+        "sha256": "f0e94abab6309d2b54e7ca6b27a277c9ce86835c0e4eddd43fbca28ba80e980f",
+        "role": "edit_script",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s3_gate_metrics.py",
+        "bytes": 5122,
+        "sha256": "c03f90ad7b7f804c90351e20b5488948868f8050674f8843610b1965a962ce7b",
+        "role": "gate_metrics_script",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s3_verify.py",
+        "bytes": 6143,
+        "sha256": "a2b1f4f08d7e925f7aed738c6a42d1645f3724f17c2fb10d5e0fcd809d730d38",
+        "role": "verify_script",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "role": "corpus",
+        "vendored": true
+      },
+      {
+        "path": "NOTICE.md",
+        "bytes": 1650,
+        "sha256": "fedd28a067db018e1f2fb82ea30c9e0c63b3b269ebcb77d58ad256302da47b07",
+        "role": "notice",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/AGENT_INSTRUCTIONS.md",
+        "bytes": 2669,
+        "sha256": "460f88de35538d3daaf56cd437072206fb7aa0758cb5e1a14029a095e61b2702",
+        "role": "agent_instructions",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 2507,
+        "sha256": "71aa4cdcb9c6ac57d721629f7f238680c293d8c0b819c3a6f08f16988102fd88",
+        "role": "serve",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/scripts/serve.sh",
+        "bytes": 899,
+        "sha256": "352cd3b8a667ebf0b8d16bb458296e8fffea9ed82c5f0330e7a577f85f29dffe",
+        "role": "serve_script",
+        "vendored": true
+      }
+    ],
+    "fetch_only": [
+      {
+        "path": "DWM_RECIPE/s2-capture/raw-capture.npz",
+        "bytes": 79118677,
+        "sha256": "72c9454ff12380005ed3b849b25078f37da2a2dfed8a8af36447586835dd912e",
+        "reason": "79 MB raw per-prompt residual capture (audit-only)",
+        "descriptor": "assets/raw-capture.asset.json",
+        "required_for_execution": false,
+        "required_for_audit": true
+      }
+    ],
+    "wrapper_replaced": [
+      "README.md \u2014 HF model card replaced by this pack's README"
+    ]
+  },
+  "not_vendored": [
+    {
+      "paths": [
+        "BF16 weight shard (model-00001-of-00001)",
+        "tokenizer sidecars",
+        "configuration sidecars",
+        "assets/BLACKFROST-AI-BANNER.png"
+      ],
+      "reason": "Weights are never redistributed in recipe packs; sidecars and banner are release presentation published on the HF release."
+    },
+    {
+      "paths": [
+        "README.md (HF model card)"
+      ],
+      "reason": "Replaced by this pack's README (see wrapper_replaced)."
+    }
+  ],
+  "known_quirks": [
+    {
+      "item": "no HF-side kit manifest",
+      "detail": "The Mini HF kit does not publish a kit-scoped digest manifest; the pack verifier enforces byte-identity against the worked example and re-hashes against PROVENANCE.kit_inventory.files."
+    },
+    {
+      "item": "loopback/anybind addresses in scripts",
+      "detail": "s2/s3 scripts probe 127.0.0.1:8899 and serve.sh binds 0.0.0.0 by convention; these are loopback/anybind placeholders, not private endpoints."
+    }
+  ]
+}

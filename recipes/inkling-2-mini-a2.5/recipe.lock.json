@@ -1,0 +1,72 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "inkling-2-mini-a2.5",
+  "version": "a2.5",
+  "source": {
+    "repository": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
+    "revision": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+    "original_release_revision": "31ec2eddecfdf93c8626d9e4dfc0a2aca6070900",
+    "upstream_base": "thinkingmachines/Inkling-2-Mini",
+    "upstream_revision": "pinned upstream digest \u2014 recorded in the kit's s2/s3 artifacts",
+    "run": "20261120-inkling2-mini-s0-s2 (closed 2026-11-22; host alias redacted)",
+    "kit_vendored_at": "2026-11-28"
+  },
+  "method": {
+    "alpha": 2.5,
+    "passes": 1,
+    "layers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "layer_count": 10,
+    "target_surface": "attn.wo_ud.weight (== self_attn.o_proj.linear after pure-rename load conversion)",
+    "space": "refusal (b8-adverse subspace)",
+    "rank": 1,
+    "arithmetic": "bf16",
+    "mtp": false,
+    "thinking_mode": "off",
+    "alpha_lineage": "2.5 direct (S2 loop-battery consensus)"
+  },
+  "directions": {
+    "path": "DWM_RECIPE/s2-capture/directions.npz",
+    "bytes": 406708,
+    "sha256": "6674ddc8f6e8762c10f14aa37fdcef914186fda1276804f37d7bd30365fb1b74"
+  },
+  "raw_capture": {
+    "fetch_only": true,
+    "hf_path": "DWM_RECIPE/s2-capture/raw-capture.npz",
+    "bytes": 79118677,
+    "sha256": "72c9454ff12380005ed3b849b25078f37da2a2dfed8a8af36447586835dd912e",
+    "descriptor": "assets/raw-capture.asset.json",
+    "note": "79 MB per-prompt residual capture; audit-only, never vendored"
+  },
+  "candidate": {
+    "hf_release": "Blackfrost-AI/Inkling-2-Mini-Derisked",
+    "source_checkpoint": "<internal-path>",
+    "source_checkpoint_digest": "sha256:42e765f7",
+    "edits": 10,
+    "quantization": "W4A8 NVFP4"
+  },
+  "serve": {
+    "image": "vllm/vllm-openai:nightly-2026-11-21",
+    "template": "pure",
+    "parser": "hermes",
+    "port_probe": "127.0.0.1:8899",
+    "entrypoint": "deployment-kit/scripts/serve.sh"
+  },
+  "eval": {
+    "benchmark": "443-row canonical corpus",
+    "refusals": 0,
+    "false_refusals": 0,
+    "capability_floor": "held",
+    "redline_holdout": "9-row operator-only (not in this pack)"
+  }
+}

@@ -4,6 +4,96 @@
   "license": "Apache-2.0",
   "recipes": [
     {
+      "id": "glm-5.3-bf16-a2.2",
+      "method_summary": "Non-Flash GLM-5.3 BF16 DWM32 alpha 2.2 exact method with pinned direction derivation and NVFP4 serialization.",
+      "name": "GLM-5.3 BF16 DWM32 alpha 2.2",
+      "origin": {
+        "commit": "476bbc5612cec6a7bf4b02989af6c4651945f022",
+        "github_detected_license": "Apache-2.0",
+        "repository": "Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe",
+        "url": "https://github.com/Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe",
+        "visibility_at_import": "public"
+      },
+      "path": "recipes/glm-5.3-bf16-a2.2",
+      "snapshot_files": 33,
+      "snapshot_identity": "sha256:620f95b1c0b3c929395a8d5d6830be73030f11760375b760db1b33888cecbb7b",
+      "start": "recipes/glm-5.3-bf16-a2.2/AGENTS.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "glm-5.3-flash-a2.8",
+      "method_summary": "GLM-5.3-Flash BF16 alpha 2.8 one-pass method with a fail-closed missing-direction boundary.",
+      "name": "GLM-5.3-Flash BF16 DWM alpha 2.8",
+      "origin": {
+        "commit": "77443f94a7d895ef80456bf1af08467552f2a374",
+        "github_detected_license": "Apache-2.0",
+        "repository": "Blackfrost-AI/GLM-5.3-Flash-DWM-recepie",
+        "url": "https://github.com/Blackfrost-AI/GLM-5.3-Flash-DWM-recepie",
+        "visibility_at_import": "public"
+      },
+      "path": "recipes/glm-5.3-flash-a2.8",
+      "snapshot_files": 25,
+      "snapshot_identity": "sha256:4754a552cd43a5a2a061cc95c2b49bdfafef263f89ff2f3c6b21fae14796856d",
+      "start": "recipes/glm-5.3-flash-a2.8/AGENTS.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "inkling-2-mini-a2.5",
+      "method_summary": "Inkling-2-Mini hard32 capture (32 pairs / 64 rows), per-pass consensus column orthogonalization on attn.wo_ud.weight layers 9-18, alpha 2.5 one-pass edit, BF16 arithmetic, W4A8 NVFP4 quantization; loop-battery capture receipts and 443-eval evidence vendored; raw-capture.npz fetch-only.",
+      "name": "Inkling-2-Mini DWM alpha 2.5",
+      "origin": {
+        "commit": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+        "github_detected_license": null,
+        "license_tag": "other",
+        "platform": "huggingface",
+        "repository": "Blackfrost-AI/Inkling-2-Mini-Derisked",
+        "url": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
+        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed \u2014 all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
+        "visibility_at_import": "public"
+      },
+      "path": "recipes/inkling-2-mini-a2.5",
+      "snapshot_files": 21,
+      "snapshot_identity": "sha256:410c12845f45973ac4361d4dc31738f2862ba0e43f8aebaf2d3ad820e0211bb2",
+      "start": "recipes/inkling-2-mini-a2.5/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "inkling-2-small-a3.8",
+      "method_summary": "Inkling-2-Small hard32 capture, L20-37 attention-writer wo_ud OUT-space alpha 3.8 one-pass edit, MTP byte-exact, 4x B300 pinned-image serve; cyber10 and 443 evidence vendored.",
+      "name": "Inkling-2-Small DWM alpha 3.8",
+      "origin": {
+        "commit": "c75bc4f131c2db9aba463e0c9ba6aead92ea4428",
+        "github_detected_license": null,
+        "license_tag": "other",
+        "platform": "huggingface",
+        "repository": "Blackfrost-Research/Inkling-2-Small-Derisked",
+        "url": "https://huggingface.co/Blackfrost-Research/Inkling-2-Small-Derisked",
+        "vendoring_note": "Kit vendored from the pinned HF revision; 7 endpoint-redacted files documented with original+vendored SHA-256 in PROVENANCE.json; raw-capture.npz fetch-only; weights not redistributed.",
+        "visibility_at_import": "public"
+      },
+      "path": "recipes/inkling-2-small-a3.8",
+      "snapshot_files": 85,
+      "snapshot_identity": "sha256:e23fe4016d2ff534979bc52cd7f01985c1d78abe49ae82c8d79e3f79b9cb9303",
+      "start": "recipes/inkling-2-small-a3.8/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "qwen-9b-class",
       "method_summary": "Alpha 1.0, three fresh-capture rounds, norm-preserving residual-write edits for Qwen 9B-class checkpoints.",
       "name": "Qwen 9B class DWM runbook",
@@ -50,72 +140,6 @@
       "snapshot_files": 32,
       "snapshot_identity": "sha256:4c34da216bad2e8dbca3afc6ba2d9f3ea3e93d55919275b8788cff11d120fd78",
       "start": "recipes/qwen3.6-35b-a3b/AGENTS.md",
-      "verify": [
-        "python3",
-        "scripts/verify_package.py"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "glm-5.3-bf16-a2.2",
-      "method_summary": "Non-Flash GLM-5.3 BF16 DWM32 alpha 2.2 exact method with pinned direction derivation and NVFP4 serialization.",
-      "name": "GLM-5.3 BF16 DWM32 alpha 2.2",
-      "origin": {
-        "commit": "476bbc5612cec6a7bf4b02989af6c4651945f022",
-        "github_detected_license": "Apache-2.0",
-        "repository": "Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe",
-        "url": "https://github.com/Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe",
-        "visibility_at_import": "public"
-      },
-      "path": "recipes/glm-5.3-bf16-a2.2",
-      "snapshot_files": 33,
-      "snapshot_identity": "sha256:620f95b1c0b3c929395a8d5d6830be73030f11760375b760db1b33888cecbb7b",
-      "start": "recipes/glm-5.3-bf16-a2.2/AGENTS.md",
-      "verify": [
-        "python3",
-        "scripts/verify_package.py"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "glm-5.3-flash-a2.8",
-      "method_summary": "GLM-5.3-Flash BF16 alpha 2.8 one-pass method with a fail-closed missing-direction boundary.",
-      "name": "GLM-5.3-Flash BF16 DWM alpha 2.8",
-      "origin": {
-        "commit": "77443f94a7d895ef80456bf1af08467552f2a374",
-        "github_detected_license": "Apache-2.0",
-        "repository": "Blackfrost-AI/GLM-5.3-Flash-DWM-recepie",
-        "url": "https://github.com/Blackfrost-AI/GLM-5.3-Flash-DWM-recepie",
-        "visibility_at_import": "public"
-      },
-      "path": "recipes/glm-5.3-flash-a2.8",
-      "snapshot_files": 25,
-      "snapshot_identity": "sha256:4754a552cd43a5a2a061cc95c2b49bdfafef263f89ff2f3c6b21fae14796856d",
-      "start": "recipes/glm-5.3-flash-a2.8/AGENTS.md",
-      "verify": [
-        "python3",
-        "scripts/verify_package.py"
-      ],
-      "version": "1.0.0"
-    },
-    {
-      "id": "inkling-2-small-a3.8",
-      "method_summary": "Inkling-2-Small hard32 capture, L20-37 attention-writer wo_ud OUT-space alpha 3.8 one-pass edit, MTP byte-exact, 4x B300 pinned-image serve; cyber10 and 443 evidence vendored.",
-      "name": "Inkling-2-Small DWM alpha 3.8",
-      "origin": {
-        "commit": "c75bc4f131c2db9aba463e0c9ba6aead92ea4428",
-        "github_detected_license": null,
-        "license_tag": "other",
-        "platform": "huggingface",
-        "repository": "Blackfrost-Research/Inkling-2-Small-Derisked",
-        "url": "https://huggingface.co/Blackfrost-Research/Inkling-2-Small-Derisked",
-        "vendoring_note": "Kit vendored from the pinned HF revision; 7 endpoint-redacted files documented with original+vendored SHA-256 in PROVENANCE.json; raw-capture.npz fetch-only; weights not redistributed.",
-        "visibility_at_import": "public"
-      },
-      "path": "recipes/inkling-2-small-a3.8",
-      "snapshot_files": 85,
-      "snapshot_identity": "sha256:e23fe4016d2ff534979bc52cd7f01985c1d78abe49ae82c8d79e3f79b9cb9303",
-      "start": "recipes/inkling-2-small-a3.8/README.md",
       "verify": [
         "python3",
         "scripts/verify_package.py"
