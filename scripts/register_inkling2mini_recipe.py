@@ -4,6 +4,7 @@
 Builds the two registry entries programmatically from the pack's actual files
 (no hand-transcription of digests). Mirrors the inkling-2-small-a3.8 entries.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -23,21 +24,10 @@ def fail(msg: str) -> None:
 
 def main() -> int:
     prov = json.loads((PACK / "PROVENANCE.json").read_text())
-    lock = json.loads((PACK / "recipe.lock.json").read_text())
     src = prov["source"]
-    method = lock["method"]
     pack_id = "inkling-2-mini-a2.5"
     hf_repo = src["repository"].replace("https://huggingface.co/", "")
     hf_rev = src["revision"]
-
-    # pack file manifest (all files under the pack dir, excluding the wrappers we
-    # are about to regenerate; wrappers themselves are hashed at the end)
-    pack_files = sorted(
-        p for p in PACK.rglob("*") if p.is_file() and "scripts" not in str(p.relative_to(PACK)).split("/")[:1]
-    )
-    # include everything except assets/ descriptors regenerated later? No — registry
-    # must cover the whole pack. Build the full list first, write wrappers, then
-    # re-hash wrappers in a second pass below.
 
     # 1. catalog entry
     catalog_path = RECIPES / "catalog.json"
@@ -106,19 +96,10 @@ def main() -> int:
             )
         return out
 
-    files = file_entries()
-    identity = hashlib.sha256(
-        json.dumps(files, sort_keys=True).encode()
-    ).hexdigest()
-
     def finalize() -> None:
         files_now = file_entries()
-        identity_now = hashlib.sha256(
-            json.dumps(files_now, sort_keys=True).encode()
-        ).hexdigest()
-        snapshots["recipes"] = [
-            r for r in snapshots["recipes"] if r["id"] != pack_id
-        ]
+        identity_now = hashlib.sha256(json.dumps(files_now, sort_keys=True).encode()).hexdigest()
+        snapshots["recipes"] = [r for r in snapshots["recipes"] if r["id"] != pack_id]
         snapshots["recipes"].append(
             {
                 "id": pack_id,
@@ -137,7 +118,10 @@ def main() -> int:
                 r["snapshot_files"] = len(files_now)
                 r["snapshot_identity"] = f"sha256:{identity_now}"
         catalog_path.write_text(json.dumps(catalog2, indent=2) + "\n")
-        print(f"snapshots.lock entry finalized ({len(files_now)} files, identity sha256:{identity_now[:12]}…)")
+        print(
+            "snapshots.lock entry finalized "
+            f"({len(files_now)} files, identity sha256:{identity_now[:12]}…)"
+        )
 
     # two-pass: registry hashes include the wrappers themselves once written
     finalize()

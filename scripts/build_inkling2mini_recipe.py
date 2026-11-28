@@ -6,6 +6,7 @@ programmatically from the vendored kit files (no hand-transcription of digests).
 Mirrors the inkling-2-small-a3.8 wrapper schemas (recipe.lock.json sections and
 PROVENANCE kit_inventory file manifest).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -62,7 +63,7 @@ def main() -> int:
             print(f"FAIL: {rel} differs from the worked example")
             return 1
 
-    s2 = json.loads((PACK / "DWM_RECIPE/s2-capture/capture-metadata.json").read_text())
+    json.loads((PACK / "DWM_RECIPE/s2-capture/capture-metadata.json").read_text())
     s3 = json.loads((PACK / "DWM_RECIPE/s3-edit-receipt-a25.json").read_text())
     src = EX_PROV["source"]
 
@@ -162,9 +163,7 @@ def main() -> int:
                     "required_for_audit": True,
                 }
             ],
-            "wrapper_replaced": [
-                "README.md — HF model card replaced by this pack's README"
-            ],
+            "wrapper_replaced": ["README.md — HF model card replaced by this pack's README"],
         },
         "not_vendored": [
             {

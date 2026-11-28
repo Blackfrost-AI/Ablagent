@@ -13,6 +13,7 @@ Checks, in order:
 
 Exit 0 only if every check passes. Modeled on recipes/inkling-2-small-a3.8.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -118,10 +119,7 @@ def main() -> int:
                 hit = m.group(0).strip("'\"")
                 if ALLOWED_ADDRS.fullmatch(hit):
                     continue
-                fail(
-                    f"private pattern in {entry['path']}: {rx.pattern!r} "
-                    f"matched {m.group(0)!r}"
-                )
+                fail(f"private pattern in {entry['path']}: {rx.pattern!r} matched {m.group(0)!r}")
     print("[ok] no private patterns in vendored files")
 
     # 5. fetch-only descriptor consistency

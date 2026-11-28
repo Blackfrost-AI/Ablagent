@@ -309,7 +309,7 @@
     },
     {
       "id": "inkling-2-mini-a2.5",
-      "identity": "sha256:410c12845f45973ac4361d4dc31738f2862ba0e43f8aebaf2d3ad820e0211bb2",
+      "identity": "sha256:fd4769011840199183fca1a8e9a1200f9067e4ae3085145ba5df7d8d48ffb794",
       "origin_commit": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
       "path": "recipes/inkling-2-mini-a2.5",
       "files": [
@@ -415,8 +415,8 @@
         },
         {
           "path": "scripts/verify_package.py",
-          "bytes": 5936,
-          "sha256": "e2bfdf4fe3b222fdc5eafed220027158a783e1774d7f413b002dc5a6cf3f3783"
+          "bytes": 5876,
+          "sha256": "053e5f3bfbdbcbac2bfd15afc580281be6dfa50be7c2fce25fb35db2bbe2787a"
         }
       ]
     },
