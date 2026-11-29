@@ -24,11 +24,10 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
   the published small-model worked example lives in
   [`examples/inkling-2-mini-derisked/`](../examples/inkling-2-mini-derisked/),
   whose kit is now also preserved as the `inkling-2-mini-a2.5` recipe.
-  whose kit is now also preserved as the `inkling-2-mini-a2.5` recipe.
 
 ## Library
 
-| Recipe | Method | Origin (public at import) |
+| Recipe | Method | Origin (public at import, or pinned HF revision) |
 |---|---|---|
 | [`qwen-9b-class/`](qwen-9b-class/START-HERE.md) | α 1.0, three fresh-capture rounds, norm-preserving residual-write edits | `Blackfrost-AI/blackfrost-dwm-qwen9b-runbook` @ `1352ce4` |
 | [`qwen3.6-35b-a3b/`](qwen3.6-35b-a3b/AGENTS.md) | Stock BF16 α 1.0 ×3, fresh per-pass capture, 38 attention-output targets | `Blackfrost-AI/Qwen3.6-35B-A3B-DWM-recepie` @ `f23bbc8` |
@@ -36,6 +35,13 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 | [`glm-5.3-flash-a2.8/`](glm-5.3-flash-a2.8/README.md) | Flash-variant DWM α 2.8 with pinned directions | `Blackfrost-AI/GLM-5.3-Flash-DWM-recepie` @ `77443f9` |
 | [`inkling-2-mini-a2.5/`](inkling-2-mini-a2.5/README.md) | hard32 capture (32 pairs / 64 rows), L9–18 `wo_ud` OUT-space α 2.5 ×1, loop-battery receipts, W4A8 NVFP4 | `Blackfrost-AI/Inkling-2-Mini-Derisked` (HF) @ `c352150a` |
 | [`inkling-2-small-a3.8/`](inkling-2-small-a3.8/README.md) | hard32 capture, L20–37 `wo_ud` OUT-space α 3.8 ×1, MTP byte-exact, 4× B300 serve | `Blackfrost-Research/Inkling-2-Small-Derisked` (HF) @ `c75bc4f1` |
+| [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
+| [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
+| [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
+
+### Public-release-record packs (2026-11-28 operator-authorized policy amendment)
+
+The three `qwen3.8-*` entries above are **documentation-only records**, not byte-identical snapshots of public DWM recipe repositories. Operator authorized this scoped catalog-policy amendment before import. Each pack pins exact HF release revisions (public, or explicitly labeled `gated_manual`); absent local run receipts are recorded as UNTESTED, and only Flash-Next has exact local S3 receipt digests. Each pack states that transform parameters are withheld by the public sources, and ships no prompt banks, tensors, DRAFT kit files, secrets, internal endpoints, or runnable capture/apply/serve code. `scripts/verify_package.py` is an integrity checker only. These packs make **no** S6/S7/SR, capability, red-line, or release-eligibility claim, and must not be used to reproduce a DWM edit. Qwen-derived fine-tunes (including CYBER-FROST-3.8) are out of scope.
 
 ## Known limits at import
 
@@ -63,7 +69,7 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
   vendored digests in its `PROVENANCE.json` and resolved by its verifier. Only
   α3.8 results are release results (α3.0/3.3 lineage is process provenance).
   443 class shares are sample-based estimates.
-- All six package verifiers pass (qwen-9b-class via
+- All six legacy package verifiers pass, and all three new Qwen `verify_package.py` checks pass (qwen-9b-class via
   `run_dwm.py --self-test`; the two GLM verifiers exit 0 with the asset status
   reported honestly; inkling-2-small and inkling-2-mini exit 0 with the
   fetch-only status reported honestly).
@@ -79,9 +85,11 @@ public Hugging Face release `Blackfrost-Research/Inkling-2-Small-Derisked`
 @ `c75bc4f1` with documented endpoint redactions (see its `PROVENANCE.json`).
 
 - [`catalog.json`](catalog.json) — origins, commits, snapshot identities, and
-  per-recipe verify commands (copied unchanged from the source monorepo).
+  per-recipe verify commands (first six entries copied unchanged from the
+  source monorepo; the 2026-11-28 policy-amended entries were added here).
 - [`snapshots.lock.json`](snapshots.lock.json) — every imported file bound by
-  byte count and SHA-256. All 185 recipe files re-verified against this lock.
+  byte count and SHA-256. All 185 legacy recipe files re-verified; the 21
+  new 2026-11-28 Qwen record files are bound by their own pack verifiers.
 - Each recipe also carries its own `recipe.lock.json` / `SHA256SUMS` and a
   `scripts/verify_package.py` (or `run_dwm.py --self-test` for qwen-9b-class).
 

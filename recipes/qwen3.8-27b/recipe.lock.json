@@ -1,0 +1,24 @@
+{
+  "file_count": 7,
+  "integrity": {
+    "algorithm": "sha256",
+    "identity_rule": "sha256 over all pack files except recipe.lock.json, sorted by relative path, each as path + NUL + bytes",
+    "manifest": "PROVENANCE.json#file_inventory",
+    "self_referential_manifest": null
+  },
+  "method": {
+    "executable": false,
+    "reason": "Pinned public cards state that transform parameters, direction banks, and build workflows are not published; local DRAFT kits cannot be redistributed. No parameter is inferred or copied from another Qwen SKU.",
+    "status": "withheld_by_public_sources"
+  },
+  "pack_identity": "sha256:eac7465ea8e048825ba04fa3b7eb5aaaf6faf31e8a4f9d3849cb0e621ba17bf2",
+  "recipe_id": "qwen3.8-27b",
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "source": {
+    "local_run_receipt_count": 0,
+    "origin_kind": "public_release_record",
+    "pinned_at": "2026-11-28",
+    "public_release_count": 3
+  },
+  "version": "public-release-record-v1"
+}

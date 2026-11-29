@@ -17,6 +17,16 @@ Read it fully before acting.
   `recipes/snapshots.lock.json`). Recipes are immutable snapshots and
   run-record claims — never copy their hyperparameters onto another
   checkpoint, never edit them in place.
+  Exception (operator-authorized 2026-11-28 catalog-policy amendment):
+  `qwen3.8-27b/`, `qwen3.8-2.4t-a95b/`, and `qwen3.8-flash-next/` are
+  **documentation-only public-release-record packs**, not byte-identical
+  recipe-repository snapshots. They pin exact HF release revisions (public,
+  or explicitly labeled `gated_manual`) and, where available, exact local
+  run-receipt digests; absent receipts are recorded as UNTESTED. Only
+  `qwen3.8-flash-next` has local S3 receipts. They withhold all transform
+  parameters, ship no executable capture/apply/serve code, and make no
+  release claim. See the scoped note in `recipes/README.md` and each pack's
+  `PROVENANCE.json`.
 - `docs/serving-stacks.md` explains the capture/serve environment pattern:
   HF forward hooks inside pinned vLLM/SGLang engine images, one environment
   for capture/edit/serve, and when a from-source engine build is actually

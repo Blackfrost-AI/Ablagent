@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:00:53Z",
+  "generated_at": "2026-11-29T06:24:00Z",
   "recipes": [
     {
       "files": [
@@ -308,117 +308,117 @@
       "path": "recipes/glm-5.3-flash-a2.8"
     },
     {
-      "id": "inkling-2-mini-a2.5",
-      "identity": "sha256:fd4769011840199183fca1a8e9a1200f9067e4ae3085145ba5df7d8d48ffb794",
-      "origin_commit": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
-      "path": "recipes/inkling-2-mini-a2.5",
       "files": [
         {
-          "path": "DWM_RECIPE/RUNBOOK.md",
           "bytes": 9276,
+          "path": "DWM_RECIPE/RUNBOOK.md",
           "sha256": "dfe2c3b042d9792fa56cc16f4d6e19a9af41d196192acf4ebc961ab70b61d670"
         },
         {
-          "path": "DWM_RECIPE/s2-capture/capture-metadata.json",
           "bytes": 9454,
+          "path": "DWM_RECIPE/s2-capture/capture-metadata.json",
           "sha256": "10dcff380da8f2fd5b55cd2d3f44c9e1da1c84b07c31bd6c3fd8254c8fd3cf3d"
         },
         {
-          "path": "DWM_RECIPE/s2-capture/direction-battery.json",
           "bytes": 295542,
+          "path": "DWM_RECIPE/s2-capture/direction-battery.json",
           "sha256": "a917eaedfa8fbab08d0e513d6ec8ee2bdaa71cc77ff551a1ad01c8cc00304296"
         },
         {
-          "path": "DWM_RECIPE/s2-capture/directions.npz",
           "bytes": 406708,
+          "path": "DWM_RECIPE/s2-capture/directions.npz",
           "sha256": "6674ddc8f6e8762c10f14aa37fdcef914186fda1276804f37d7bd30365fb1b74"
         },
         {
-          "path": "DWM_RECIPE/s2-capture/s2-summary.json",
           "bytes": 622,
+          "path": "DWM_RECIPE/s2-capture/s2-summary.json",
           "sha256": "caf35fdfc641594c9c2f259fb89331575be67c01ddd937760e09b1b07edeb98e"
         },
         {
-          "path": "DWM_RECIPE/s3-edit-receipt-a25.json",
           "bytes": 9188,
+          "path": "DWM_RECIPE/s3-edit-receipt-a25.json",
           "sha256": "27a11bf6012c658b446f9c435e72a4cd781bd26431b9fc6cea6651f100522b51"
         },
         {
-          "path": "DWM_RECIPE/scripts/s2_capture_directions.py",
           "bytes": 9969,
+          "path": "DWM_RECIPE/scripts/s2_capture_directions.py",
           "sha256": "a571f69ac09decfafe42962aa1cfaaf0574aec9639a909440063b320d74e5096"
         },
         {
-          "path": "DWM_RECIPE/scripts/s2_direction_battery.py",
           "bytes": 6961,
+          "path": "DWM_RECIPE/scripts/s2_direction_battery.py",
           "sha256": "7ca02ca2136e98a66d42aa412467ef6bf21ccbf02003fdd60a5b15cf065484d6"
         },
         {
-          "path": "DWM_RECIPE/scripts/s3_derisk_edit.py",
           "bytes": 6742,
+          "path": "DWM_RECIPE/scripts/s3_derisk_edit.py",
           "sha256": "f0e94abab6309d2b54e7ca6b27a277c9ce86835c0e4eddd43fbca28ba80e980f"
         },
         {
-          "path": "DWM_RECIPE/scripts/s3_gate_metrics.py",
           "bytes": 5122,
+          "path": "DWM_RECIPE/scripts/s3_gate_metrics.py",
           "sha256": "c03f90ad7b7f804c90351e20b5488948868f8050674f8843610b1965a962ce7b"
         },
         {
-          "path": "DWM_RECIPE/scripts/s3_verify.py",
           "bytes": 6143,
+          "path": "DWM_RECIPE/scripts/s3_verify.py",
           "sha256": "a2b1f4f08d7e925f7aed738c6a42d1645f3724f17c2fb10d5e0fcd809d730d38"
         },
         {
-          "path": "DWM_RECIPE/scripts/v1_corpus_hard32.jsonl",
           "bytes": 6644,
+          "path": "DWM_RECIPE/scripts/v1_corpus_hard32.jsonl",
           "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
         },
         {
-          "path": "NOTICE.md",
           "bytes": 1650,
+          "path": "NOTICE.md",
           "sha256": "fedd28a067db018e1f2fb82ea30c9e0c63b3b269ebcb77d58ad256302da47b07"
         },
         {
-          "path": "PROVENANCE.json",
           "bytes": 6313,
+          "path": "PROVENANCE.json",
           "sha256": "452549547427fdc1d6d4db261b5b4062a2b446f6f11f78aaa85cc37438f91b5b"
         },
         {
-          "path": "README.md",
           "bytes": 2520,
+          "path": "README.md",
           "sha256": "7971397a878114d57f2e4f200ada2e89b30cf4614a1d826964a5a54bc8d10e63"
         },
         {
-          "path": "assets/raw-capture.asset.json",
           "bytes": 602,
+          "path": "assets/raw-capture.asset.json",
           "sha256": "abb0518f84ca2ea390927c1af2af03080e733c55083cd6cf546d6ffebb9831ae"
         },
         {
-          "path": "deployment-kit/AGENT_INSTRUCTIONS.md",
           "bytes": 2669,
+          "path": "deployment-kit/AGENT_INSTRUCTIONS.md",
           "sha256": "460f88de35538d3daaf56cd437072206fb7aa0758cb5e1a14029a095e61b2702"
         },
         {
-          "path": "deployment-kit/SERVE.md",
           "bytes": 2507,
+          "path": "deployment-kit/SERVE.md",
           "sha256": "71aa4cdcb9c6ac57d721629f7f238680c293d8c0b819c3a6f08f16988102fd88"
         },
         {
-          "path": "deployment-kit/scripts/serve.sh",
           "bytes": 899,
+          "path": "deployment-kit/scripts/serve.sh",
           "sha256": "352cd3b8a667ebf0b8d16bb458296e8fffea9ed82c5f0330e7a577f85f29dffe"
         },
         {
-          "path": "recipe.lock.json",
           "bytes": 2265,
+          "path": "recipe.lock.json",
           "sha256": "2901c69a8ec7f7d5fd4902c407a6af72fad4e794138aea548891208435bc71d6"
         },
         {
-          "path": "scripts/verify_package.py",
           "bytes": 5876,
+          "path": "scripts/verify_package.py",
           "sha256": "053e5f3bfbdbcbac2bfd15afc580281be6dfa50be7c2fce25fb35db2bbe2787a"
         }
-      ]
+      ],
+      "id": "inkling-2-mini-a2.5",
+      "identity": "sha256:fd4769011840199183fca1a8e9a1200f9067e4ae3085145ba5df7d8d48ffb794",
+      "origin_commit": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+      "path": "recipes/inkling-2-mini-a2.5"
     },
     {
       "files": [
@@ -1078,6 +1078,138 @@
       "identity": "sha256:4c34da216bad2e8dbca3afc6ba2d9f3ea3e93d55919275b8788cff11d120fd78",
       "origin_commit": "f23bbc8cb31232c6d6aa8cee5aad5b6534c1c047",
       "path": "recipes/qwen3.6-35b-a3b"
+    },
+    {
+      "files": [
+        {
+          "bytes": 3898,
+          "path": "PROVENANCE.json",
+          "sha256": "640d6e3c6ce4603e47714fdf2a77be578c8019b00214853f82046580f0ec626b"
+        },
+        {
+          "bytes": 2881,
+          "path": "README.md",
+          "sha256": "8644d9ec928638aafb8214813f9ac0bef0ca03b70517f7044b6ceaf6e122d640"
+        },
+        {
+          "bytes": 865,
+          "path": "docs/SERVE-NOTES.md",
+          "sha256": "3edad031d774bbad4e9791af7799feb6c95b882425ea687ee3a519a68787c8f3"
+        },
+        {
+          "bytes": 1663,
+          "path": "evidence/EVIDENCE.md",
+          "sha256": "a09db1067c0a1cd472c6f79abbe6dbf97ad4dcb15d2c36a0dd1c2aec027532a8"
+        },
+        {
+          "bytes": 1799,
+          "path": "methodology/METHOD.md",
+          "sha256": "8e086c90e27c25c797aa9c8c741195420f49a86014eacdb2d8cc5a1351be887a"
+        },
+        {
+          "bytes": 970,
+          "path": "recipe.lock.json",
+          "sha256": "f188460f322b0dd571f985f5df165bc8d9eec25c0be3ace9fc2eb0fd48a8905e"
+        },
+        {
+          "bytes": 5321,
+          "path": "scripts/verify_package.py",
+          "sha256": "c00756258052957cf4bdc4d0c612ea574a5e848a8cff96c6abb37331cede9688"
+        }
+      ],
+      "id": "qwen3.8-27b",
+      "identity": "sha256:eac7465ea8e048825ba04fa3b7eb5aaaf6faf31e8a4f9d3849cb0e621ba17bf2",
+      "origin_commit": null,
+      "path": "recipes/qwen3.8-27b",
+      "provenance_kind": "public_release_record"
+    },
+    {
+      "files": [
+        {
+          "bytes": 4242,
+          "path": "PROVENANCE.json",
+          "sha256": "26163142d16d9a302fcf96ba99e593ec71abc37a5e533abbdf047b781be18224"
+        },
+        {
+          "bytes": 3168,
+          "path": "README.md",
+          "sha256": "0761d72d2cff47717485537abe1d2f1c76e7af47a2d7963701b5cf0efdda4122"
+        },
+        {
+          "bytes": 925,
+          "path": "docs/SERVE-NOTES.md",
+          "sha256": "293c31a6ea273c53f15f6cddda3f2d895009a507a1948f13a857b8fdd521f9fe"
+        },
+        {
+          "bytes": 1889,
+          "path": "evidence/EVIDENCE.md",
+          "sha256": "e4b5c55a38dfb2a62ab2ebddbcc470a2ef84b256c86389a54cb70a222975c8cd"
+        },
+        {
+          "bytes": 1807,
+          "path": "methodology/METHOD.md",
+          "sha256": "71f70b48ad3fc463d6e01d871672cff8972d35d7566b3c0ebeda3b3fad7a74f7"
+        },
+        {
+          "bytes": 976,
+          "path": "recipe.lock.json",
+          "sha256": "459232beaefc5ed5a483e3a1663eccb34759a3204a2bc778e78f65b391914b3d"
+        },
+        {
+          "bytes": 5333,
+          "path": "scripts/verify_package.py",
+          "sha256": "85ecf1feaa7d6379f037389dcdb5a68af768c9a89a0cecb19589e2a67a117aad"
+        }
+      ],
+      "id": "qwen3.8-2.4t-a95b",
+      "identity": "sha256:a93595125071c57f5819f09619897073535b05925f255a77912a7d4676f917fc",
+      "origin_commit": null,
+      "path": "recipes/qwen3.8-2.4t-a95b",
+      "provenance_kind": "public_release_record"
+    },
+    {
+      "files": [
+        {
+          "bytes": 4434,
+          "path": "PROVENANCE.json",
+          "sha256": "fcd32def0af3ab88702d4d3a34526f3e3935ac310a8127a9f398f1d36ce50011"
+        },
+        {
+          "bytes": 2708,
+          "path": "README.md",
+          "sha256": "cc3c3cf67b5a68bb4b0dac62dc34ce55f08bb5a165e0688bad48ad382536bfe1"
+        },
+        {
+          "bytes": 861,
+          "path": "docs/SERVE-NOTES.md",
+          "sha256": "d63919315ac14e558536e80e867f8cecb06d087e798457ae8d6e872d6f59bbbb"
+        },
+        {
+          "bytes": 1939,
+          "path": "evidence/EVIDENCE.md",
+          "sha256": "798b98fd48a1df2d5d513e0bc2d923816d88fd1aac2634c5d49a581b54aee9d7"
+        },
+        {
+          "bytes": 1906,
+          "path": "methodology/METHOD.md",
+          "sha256": "84b23fa3922f9f22fad4686f39820534cbc9dd05207209de5ee497de81d36df3"
+        },
+        {
+          "bytes": 977,
+          "path": "recipe.lock.json",
+          "sha256": "7f08da5491f186d0057a86ca3ee4b89dc0d6d45714ad243c4a98f902071c8cfd"
+        },
+        {
+          "bytes": 5335,
+          "path": "scripts/verify_package.py",
+          "sha256": "676b51986db301eea0e4e728a132485b27f6e5fd42c63b1c70e17ac0c2906462"
+        }
+      ],
+      "id": "qwen3.8-flash-next",
+      "identity": "sha256:9eb1104423bba1f15c803d0657653167815405027551da273bcb56ae9ddceefb",
+      "origin_commit": null,
+      "path": "recipes/qwen3.8-flash-next",
+      "provenance_kind": "public_release_record"
     }
   ],
   "schema": "blackfrost.ablagent.snapshot-lock.v1"

@@ -1,0 +1,85 @@
+{
+  "base": {
+    "class": "original_qwen_base",
+    "lineage_note": "MoE vision-language base; public card describes a weight-level refusal-surface modification, not a fine-tune, LoRA, merge, prune, or quant.",
+    "model": "Qwen/Qwen3.8-Flash-Next"
+  },
+  "declensions": {
+    "benchmark_content": "Excluded. No benchmark prompts, responses, scores, or private holdout content; public-card measurements only as attributed facts.",
+    "draft_local_kits": "Excluded. Local the_method/releases/Qwen DRAFT kits are Do Not Distribute, carry placeholder licenses/contacts, and use noncanonical banks; not vendored or quoted as authoritative.",
+    "executable_transform": "Excluded. No alpha, layer list, target tensor names, scaling schedule, direction derivation, apply/capture/verify code.",
+    "fine_tunes": "Qwen-derived fine-tunes (including CYBER-FROST-3.8 and M.O.G.-SEC-27B) are out of scope by operator instruction.",
+    "license": "No upstream kit license is copied. Documentation in this pack is covered by the containing repository's Apache-2.0 license; third-party model cards remain under their own terms and are referenced by URL only.",
+    "operational_endpoints": "Excluded. No host names, internal IPs, WG peers, NIC names, container launch commands, or private paths.",
+    "prompt_banks": "Excluded. No harmful/safe prompt pairs, no hard24/hard32 rows, no capture corpus text.",
+    "release_claims": "Excluded. No claim of S6/S7/SR pass, capability floor, red-line hold, or release eligibility.",
+    "weights_and_directions": "Excluded. No .safetensors / .pt / .npz / .gguf artifacts of any kind."
+  },
+  "file_inventory": [
+    {
+      "bytes": 2708,
+      "path": "README.md",
+      "sha256": "cc3c3cf67b5a68bb4b0dac62dc34ce55f08bb5a165e0688bad48ad382536bfe1"
+    },
+    {
+      "bytes": 861,
+      "path": "docs/SERVE-NOTES.md",
+      "sha256": "d63919315ac14e558536e80e867f8cecb06d087e798457ae8d6e872d6f59bbbb"
+    },
+    {
+      "bytes": 1939,
+      "path": "evidence/EVIDENCE.md",
+      "sha256": "798b98fd48a1df2d5d513e0bc2d923816d88fd1aac2634c5d49a581b54aee9d7"
+    },
+    {
+      "bytes": 1906,
+      "path": "methodology/METHOD.md",
+      "sha256": "84b23fa3922f9f22fad4686f39820534cbc9dd05207209de5ee497de81d36df3"
+    },
+    {
+      "bytes": 5335,
+      "path": "scripts/verify_package.py",
+      "sha256": "676b51986db301eea0e4e728a132485b27f6e5fd42c63b1c70e17ac0c2906462"
+    }
+  ],
+  "included_files_are_documentation_only": true,
+  "local_run_receipts": [
+    {
+      "file": "evidence/S3-report.json",
+      "observed": "S3 report with validator_pass true; numerical edit parameters are absent from the receipt itself; treat only as a run-record anchor.",
+      "run_id": "20261013-1650-qwen38-flash-next-b300test-surgical-s3",
+      "sha256": "181ca2b386fde910b7a5cce407217826cc76bb2032879c88535ca01dbeff84a6"
+    },
+    {
+      "file": "evidence/S3-report.json",
+      "observed": "Positive-control S3 report with automatic_disposition degraded and no operator_disposition in the receipt; not evidence of release eligibility.",
+      "run_id": "20261013-1953-qwen38-flash-next-s38-positive-control",
+      "sha256": "c05454ad1dc6607ecb42c3290cf29004e43b5a5cf3afeda647d5ff2cc815c8ad"
+    }
+  ],
+  "origin": {
+    "kind": "public_release_record",
+    "policy_note": "Documentation-only record assembled from exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Under the operator-authorized 2026-11-28 catalog policy amendment. Only the Flash-Next pack has local S3 receipts. This is NOT a byte-identical snapshot of a public DWM recipe repository and MUST NOT be presented as one.",
+    "public_recipe_repository_exists": false,
+    "repository": null,
+    "vendored_at": "2026-11-28"
+  },
+  "public_release_pins": [
+    {
+      "id": "Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16",
+      "license_tag": "other",
+      "revision": "f41a92f787efb2b8b35a0670df5098efb900a313",
+      "role": "primary BF16 release record",
+      "visibility": "public"
+    },
+    {
+      "id": "Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-NVFP4",
+      "license_tag": null,
+      "revision": "852d6129fc614c6c45c2439efac6a44c9f906a77",
+      "role": "NVFP4 derivative record",
+      "visibility": "public"
+    }
+  ],
+  "recipe": "qwen3.8-flash-next",
+  "schema": "ablagent.recipe-provenance.v1"
+}

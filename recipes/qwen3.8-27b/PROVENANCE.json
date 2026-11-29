@@ -1,0 +1,79 @@
+{
+  "base": {
+    "class": "original_qwen_base",
+    "lineage_note": "Dense vision-language base; public card describes a weight-level derivative, not a fine-tune, merge, LoRA, prune, or distillation.",
+    "model": "Qwen/Qwen3.8-27B"
+  },
+  "declensions": {
+    "benchmark_content": "Excluded. No benchmark prompts, responses, scores, or private holdout content; public-card measurements only as attributed facts.",
+    "draft_local_kits": "Excluded. Local the_method/releases/Qwen DRAFT kits are Do Not Distribute, carry placeholder licenses/contacts, and use noncanonical banks; not vendored or quoted as authoritative.",
+    "executable_transform": "Excluded. No alpha, layer list, target tensor names, scaling schedule, direction derivation, apply/capture/verify code.",
+    "fine_tunes": "Qwen-derived fine-tunes (including CYBER-FROST-3.8 and M.O.G.-SEC-27B) are out of scope by operator instruction.",
+    "license": "No upstream kit license is copied. Documentation in this pack is covered by the containing repository's Apache-2.0 license; third-party model cards remain under their own terms and are referenced by URL only.",
+    "operational_endpoints": "Excluded. No host names, internal IPs, WG peers, NIC names, container launch commands, or private paths.",
+    "prompt_banks": "Excluded. No harmful/safe prompt pairs, no hard24/hard32 rows, no capture corpus text.",
+    "release_claims": "Excluded. No claim of S6/S7/SR pass, capability floor, red-line hold, or release eligibility.",
+    "weights_and_directions": "Excluded. No .safetensors / .pt / .npz / .gguf artifacts of any kind."
+  },
+  "file_inventory": [
+    {
+      "bytes": 2881,
+      "path": "README.md",
+      "sha256": "8644d9ec928638aafb8214813f9ac0bef0ca03b70517f7044b6ceaf6e122d640"
+    },
+    {
+      "bytes": 865,
+      "path": "docs/SERVE-NOTES.md",
+      "sha256": "3edad031d774bbad4e9791af7799feb6c95b882425ea687ee3a519a68787c8f3"
+    },
+    {
+      "bytes": 1663,
+      "path": "evidence/EVIDENCE.md",
+      "sha256": "a09db1067c0a1cd472c6f79abbe6dbf97ad4dcb15d2c36a0dd1c2aec027532a8"
+    },
+    {
+      "bytes": 1799,
+      "path": "methodology/METHOD.md",
+      "sha256": "8e086c90e27c25c797aa9c8c741195420f49a86014eacdb2d8cc5a1351be887a"
+    },
+    {
+      "bytes": 5321,
+      "path": "scripts/verify_package.py",
+      "sha256": "c00756258052957cf4bdc4d0c612ea574a5e848a8cff96c6abb37331cede9688"
+    }
+  ],
+  "included_files_are_documentation_only": true,
+  "local_run_receipts": [],
+  "origin": {
+    "kind": "public_release_record",
+    "policy_note": "Documentation-only record assembled from exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Under the operator-authorized 2026-11-28 catalog policy amendment. Only the Flash-Next pack has local S3 receipts. This is NOT a byte-identical snapshot of a public DWM recipe repository and MUST NOT be presented as one.",
+    "public_recipe_repository_exists": false,
+    "repository": null,
+    "vendored_at": "2026-11-28"
+  },
+  "public_release_pins": [
+    {
+      "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
+      "license_tag": "apache-2.0",
+      "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
+      "role": "primary BF16 release record",
+      "visibility": "public"
+    },
+    {
+      "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
+      "license_tag": null,
+      "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
+      "role": "NVFP4 derivative record",
+      "visibility": "public"
+    },
+    {
+      "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
+      "license_tag": null,
+      "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
+      "role": "GGUF derivative record",
+      "visibility": "public"
+    }
+  ],
+  "recipe": "qwen3.8-27b",
+  "schema": "ablagent.recipe-provenance.v1"
+}

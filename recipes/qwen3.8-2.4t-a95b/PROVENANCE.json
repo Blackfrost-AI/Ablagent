@@ -1,0 +1,86 @@
+{
+  "base": {
+    "class": "original_qwen_base",
+    "lineage_note": "Large MoE base (MAX / Maxwell lineage); public cards describe a DWM weight edit followed by quantization/imatrix GGUF, with no SFT, DPO, distillation, or re-training.",
+    "model": "Qwen/Qwen-3.8-2.4T-A95B"
+  },
+  "declensions": {
+    "benchmark_content": "Excluded. No benchmark prompts, responses, scores, or private holdout content; public-card measurements only as attributed facts.",
+    "draft_local_kits": "Excluded. Local the_method/releases/Qwen DRAFT kits are Do Not Distribute, carry placeholder licenses/contacts, and use noncanonical banks; not vendored or quoted as authoritative.",
+    "executable_transform": "Excluded. No alpha, layer list, target tensor names, scaling schedule, direction derivation, apply/capture/verify code.",
+    "fine_tunes": "Qwen-derived fine-tunes (including CYBER-FROST-3.8 and M.O.G.-SEC-27B) are out of scope by operator instruction.",
+    "license": "No upstream kit license is copied. Documentation in this pack is covered by the containing repository's Apache-2.0 license; third-party model cards remain under their own terms and are referenced by URL only.",
+    "operational_endpoints": "Excluded. No host names, internal IPs, WG peers, NIC names, container launch commands, or private paths.",
+    "prompt_banks": "Excluded. No harmful/safe prompt pairs, no hard24/hard32 rows, no capture corpus text.",
+    "release_claims": "Excluded. No claim of S6/S7/SR pass, capability floor, red-line hold, or release eligibility.",
+    "weights_and_directions": "Excluded. No .safetensors / .pt / .npz / .gguf artifacts of any kind."
+  },
+  "file_inventory": [
+    {
+      "bytes": 3168,
+      "path": "README.md",
+      "sha256": "0761d72d2cff47717485537abe1d2f1c76e7af47a2d7963701b5cf0efdda4122"
+    },
+    {
+      "bytes": 925,
+      "path": "docs/SERVE-NOTES.md",
+      "sha256": "293c31a6ea273c53f15f6cddda3f2d895009a507a1948f13a857b8fdd521f9fe"
+    },
+    {
+      "bytes": 1889,
+      "path": "evidence/EVIDENCE.md",
+      "sha256": "e4b5c55a38dfb2a62ab2ebddbcc470a2ef84b256c86389a54cb70a222975c8cd"
+    },
+    {
+      "bytes": 1807,
+      "path": "methodology/METHOD.md",
+      "sha256": "71f70b48ad3fc463d6e01d871672cff8972d35d7566b3c0ebeda3b3fad7a74f7"
+    },
+    {
+      "bytes": 5333,
+      "path": "scripts/verify_package.py",
+      "sha256": "85ecf1feaa7d6379f037389dcdb5a68af768c9a89a0cecb19589e2a67a117aad"
+    }
+  ],
+  "included_files_are_documentation_only": true,
+  "local_run_receipts": [],
+  "origin": {
+    "kind": "public_release_record",
+    "policy_note": "Documentation-only record assembled from exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Under the operator-authorized 2026-11-28 catalog policy amendment. Only the Flash-Next pack has local S3 receipts. This is NOT a byte-identical snapshot of a public DWM recipe repository and MUST NOT be presented as one.",
+    "public_recipe_repository_exists": false,
+    "repository": null,
+    "vendored_at": "2026-11-28"
+  },
+  "public_release_pins": [
+    {
+      "id": "Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF",
+      "license_tag": "other",
+      "revision": "28fcdb074bba1c927a571bc2f0bd611c01433b5b",
+      "role": "public GGUF release record",
+      "visibility": "public"
+    },
+    {
+      "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-BF16",
+      "license_tag": null,
+      "revision": "313519115fd158e98483141cec24158565a7edff",
+      "role": "gated BF16 release record",
+      "visibility": "gated_manual"
+    },
+    {
+      "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-FP8",
+      "license_tag": null,
+      "revision": "a800262e95febb39f9533f0be1942c8b1af87269",
+      "role": "gated FP8 release record",
+      "visibility": "gated_manual"
+    },
+    {
+      "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-W4A4-NVFP4",
+      "license_tag": null,
+      "revision": "547451f2f450214c42260c27d6be19d875eb0875",
+      "role": "gated W4A4 NVFP4 release record",
+      "visibility": "gated_manual"
+    }
+  ],
+  "recipe": "qwen3.8-2.4t-a95b",
+  "schema": "ablagent.recipe-provenance.v1"
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-27T23:00:53Z",
-  "inclusion_policy": "Only exact snapshots of Blackfrost DWM recipe repositories that were public at import time.",
+  "generated_at": "2026-11-29T06:24:00Z",
+  "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized documentation-only public-release-record packs (2026-11-28 amendment). Record packs pin exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Only the Flash-Next pack has local S3 receipts. They are not byte-identical recipe-repository snapshots, ship no executable transform, and are marked origin.kind=public_release_record in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
     {
@@ -145,9 +145,123 @@
         "scripts/verify_package.py"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "qwen3.8-27b",
+      "method_summary": "Documentation-only public-release-record for Qwen/Qwen3.8-27B: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "origin": {
+        "kind": "public_release_record",
+        "local_run_receipts": [],
+        "policy_amendment": "2026-11-28-operator-authorized",
+        "public_recipe_repository_exists": false,
+        "release_pins": [
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
+            "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
+            "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
+            "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
+            "visibility_at_capture": "public"
+          }
+        ],
+        "visibility_at_import": "not_applicable",
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+      },
+      "snapshot_files": 7,
+      "snapshot_identity": "sha256:eac7465ea8e048825ba04fa3b7eb5aaaf6faf31e8a4f9d3849cb0e621ba17bf2",
+      "start": "recipes/qwen3.8-27b/README.md",
+      "verify": [
+        "python3",
+        "recipes/qwen3.8-27b/scripts/verify_package.py"
+      ],
+      "version": "public-release-record-v1"
+    },
+    {
+      "id": "qwen3.8-2.4t-a95b",
+      "method_summary": "Documentation-only public-release-record for Qwen/Qwen-3.8-2.4T-A95B: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "origin": {
+        "kind": "public_release_record",
+        "local_run_receipts": [],
+        "policy_amendment": "2026-11-28-operator-authorized",
+        "public_recipe_repository_exists": false,
+        "release_pins": [
+          {
+            "id": "Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF",
+            "revision": "28fcdb074bba1c927a571bc2f0bd611c01433b5b",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-BF16",
+            "revision": "313519115fd158e98483141cec24158565a7edff",
+            "visibility_at_capture": "gated_manual"
+          },
+          {
+            "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-FP8",
+            "revision": "a800262e95febb39f9533f0be1942c8b1af87269",
+            "visibility_at_capture": "gated_manual"
+          },
+          {
+            "id": "Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-W4A4-NVFP4",
+            "revision": "547451f2f450214c42260c27d6be19d875eb0875",
+            "visibility_at_capture": "gated_manual"
+          }
+        ],
+        "visibility_at_import": "not_applicable",
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+      },
+      "snapshot_files": 7,
+      "snapshot_identity": "sha256:a93595125071c57f5819f09619897073535b05925f255a77912a7d4676f917fc",
+      "start": "recipes/qwen3.8-2.4t-a95b/README.md",
+      "verify": [
+        "python3",
+        "recipes/qwen3.8-2.4t-a95b/scripts/verify_package.py"
+      ],
+      "version": "public-release-record-v1"
+    },
+    {
+      "id": "qwen3.8-flash-next",
+      "method_summary": "Documentation-only public-release-record for Qwen/Qwen3.8-Flash-Next: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "origin": {
+        "kind": "public_release_record",
+        "local_run_receipts": [
+          "20261013-1650-qwen38-flash-next-b300test-surgical-s3",
+          "20261013-1953-qwen38-flash-next-s38-positive-control"
+        ],
+        "policy_amendment": "2026-11-28-operator-authorized",
+        "public_recipe_repository_exists": false,
+        "release_pins": [
+          {
+            "id": "Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16",
+            "revision": "f41a92f787efb2b8b35a0670df5098efb900a313",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-NVFP4",
+            "revision": "852d6129fc614c6c45c2439efac6a44c9f906a77",
+            "visibility_at_capture": "public"
+          }
+        ],
+        "visibility_at_import": "not_applicable",
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+      },
+      "snapshot_files": 7,
+      "snapshot_identity": "sha256:9eb1104423bba1f15c803d0657653167815405027551da273bcb56ae9ddceefb",
+      "start": "recipes/qwen3.8-flash-next/README.md",
+      "verify": [
+        "python3",
+        "recipes/qwen3.8-flash-next/scripts/verify_package.py"
+      ],
+      "version": "public-release-record-v1"
     }
   ],
-  "repository_status": "private_staging",
+  "repository_status": "public_main",
   "schema": "blackfrost.ablagent.recipe-catalog.v1",
   "version": "0.1.0"
 }
