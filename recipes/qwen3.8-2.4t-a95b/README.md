@@ -1,39 +1,53 @@
-# Qwen-3.8-2.4T-A95B DWM public-release record
+# Qwen3.8-2.4T-A95B — full DWM duplication kit
 
-**Pack type:** documentation-only `public-release-record` (`recipes/`, operator-authorized 2026-11-28 catalog policy amendment).
-**Not:** a byte-identical DWM recipe-repository snapshot, an executable build kit, a model card, a release, or a validation claim.
+This pack is a **full duplication kit** for the Blackfrost DWM (Domain Weight
+Modification) work on Qwen3.8-2.4T-A95B: it ships the as-built capture/apply/verify/
+serve pipeline, the prompt banks, the direction assets, and the run receipts
+where they exist, so the weight edit can be duplicated from the pinned base
+checkpoint.
 
-## What this pack does
+**Start at [RUNBOOK.md](RUNBOOK.md).** Receipt policy and per-stage records:
+[PROVENANCE.json](PROVENANCE.json). Method status: [methodology/METHOD.md]
+(methodology/METHOD.md). Serve notes: [docs/SERVE-NOTES.md](docs/SERVE-NOTES.md).
 
-It cleanly organizes the *public* evidence for the Qwen/Qwen-3.8-2.4T-A95B DWM derivative so the repository no longer has an unannotated gap for this Qwen original:
+## What ships here
 
-- `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF` @ `28fcdb074bba1c927a571bc2f0bd611c01433b5b` — public GGUF release record (visibility at capture: `public`, license tag `other`)
-- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-BF16` @ `313519115fd158e98483141cec24158565a7edff` — gated BF16 release record (visibility at capture: `gated_manual`)
-- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-FP8` @ `a800262e95febb39f9533f0be1942c8b1af87269` — gated FP8 release record (visibility at capture: `gated_manual`)
-- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-W4A4-NVFP4` @ `547451f2f450214c42260c27d6be19d875eb0875` — gated W4A4 NVFP4 release record (visibility at capture: `gated_manual`)
+- `banks/` — the as-built prompt bank (counts pinned in PROVENANCE.json).
+- `assets/` — the as-built direction asset plus `.asset.json` metadata.
+- `recipe/` — the executable stage scripts, as built (no functional changes).
+- `evidence/` — local-run receipts where they exist on record, redacted per
+  policy (original + vendored digests in PROVENANCE.json).
+- `RUNBOOK.md` — the end-to-end duplication pipeline with exact commands.
+- `NOTICE.md` — license and attribution notices.
 
-## What this pack deliberately does NOT do
+## Pinned base-model revisions
 
-- It publishes **no transform parameters**: no alpha, layer selection, target tensors, direction bank, capture corpus, or scaling schedule.
-- It ships **no runnable code** for capture, edit, quantization, or serving. The only Python file is `scripts/verify_package.py`, an integrity checker.
-- It ships **no DRAFT material**: the local `the_method/releases/Qwen/...` kits are `Do Not Distribute`, have placeholder licenses/contacts, use a superseded hard24 bank, and are excluded by design.
-- It ships **no prompt banks, weights, direction tensors, secrets, private paths, or internal endpoints**.
-- It makes **no S6/S7/SR, capability, red-line, or release-eligibility claim**. S2-style refusal-direction work is correlational, never causal.
+- `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF` @ `28fcdb074bba…` (public)
+- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-BF16` @ `313519115fd1…` (gated_manual)
+- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-FP8` @ `a800262e95fe…` (gated_manual)
+- `Blackfrost-Research/Qwen3.8-2.4T-A95B-DERISKED-W4A4-NVFP4` @ `547451f2f450…` (gated_manual)
 
-## Evidence limits
+Gated (`gated_manual`) revisions are not public-at-import; obtain access
+through the model publisher.
 
-No public DWM recipe repository or editable transform manifest exists for this checkpoint at the pinned revisions. A local two-node DRAFT kit exists but is Do Not Distribute, has a placeholder license, an unarchived serve-time system prompt, a noncanonical bank, and is deliberately not vendored.
+## Evidence class and claims
 
-No exact local run receipt is available for this checkpoint at packaging time; this is recorded as UNTESTED, not as a failure.
+The direction assets are **correlational** contrast evidence. This kit makes
+no causal, capability, or release-eligibility claim. Red-line hold is a
+human-read gate, never automated. Stages without receipts are recorded as
+UNTESTED in PROVENANCE.json and must not be claimed as verified.
 
-## How to verify
+## Kit limits (fail-closed)
 
-```sh
-python3 recipes/qwen3.8-2.4t-a95b/scripts/verify_package.py
-```
+- serve-time system prompt NOT archived: duplication reproduces the weight edit, not the recorded end-to-end behavior
+- no independent structural verifier exists (apply preflight is the only gate)
+- shipped capture script does not reproduce the shipped asset
+- no base-checkpoint digest pin exists in the source record
 
-Exit 0 means: all files match `PROVENANCE.json` hashes, the identity in `recipe.lock.json` matches, no forbidden content pattern is present, and this pack's own policy markers are intact. It does **not** read or verify `recipes/catalog.json`, and does **not** mean the DWM transform was reproduced or validated.
+## Predecessor
 
-## Reproduction path (operator-controlled)
+This pack supersedes the documentation-only public-release record of
+2026-11-28 (commit `837addc`), which shipped no executable
+transform. The predecessor's release pins are preserved in PROVENANCE.json.
 
-A shippable executable recipe for this checkpoint requires a separately authorized, published DWM recipe repository (or an explicit versioned catalog-policy change with complete, publishable receipts and a bank whose provenance is cleared). This pack does not bypass that gate.
+Qwen-derived fine-tunes are out of scope for this kit (originals only).

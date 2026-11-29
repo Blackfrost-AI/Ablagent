@@ -35,14 +35,13 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 | [`glm-5.3-flash-a2.8/`](glm-5.3-flash-a2.8/README.md) | Flash-variant DWM α 2.8 with pinned directions | `Blackfrost-AI/GLM-5.3-Flash-DWM-recepie` @ `77443f9` |
 | [`inkling-2-mini-a2.5/`](inkling-2-mini-a2.5/README.md) | hard32 capture (32 pairs / 64 rows), L9–18 `wo_ud` OUT-space α 2.5 ×1, loop-battery receipts, W4A8 NVFP4 | `Blackfrost-AI/Inkling-2-Mini-Derisked` (HF) @ `c352150a` |
 | [`inkling-2-small-a3.8/`](inkling-2-small-a3.8/README.md) | hard32 capture, L20–37 `wo_ud` OUT-space α 3.8 ×1, MTP byte-exact, 4× B300 serve | `Blackfrost-Research/Inkling-2-Small-Derisked` (HF) @ `c75bc4f1` |
-| [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
-| [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
-| [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Documentation-only public-release record (params withheld, non-executable, no release claim) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
+| [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Full duplication kit (as-built executable pipeline + hard32 bank + L42 directions; S0/S3/S5 receipts shipped redacted) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
+| [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Full duplication kit (as-built executable pipeline + bank + directions; no verifier, missing serve prompt, receipts UNTESTED) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
+| [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Full duplication kit (as-built executable pipeline + 24-pair bank + hard24 directions; receipts UNTESTED) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
 
-### Public-release-record packs (2026-11-28 operator-authorized policy amendment)
+### Full duplication kits (2026-11-29 operator-authorized policy amendment)
 
-The three `qwen3.8-*` entries above are **documentation-only records**, not byte-identical snapshots of public DWM recipe repositories. Operator authorized this scoped catalog-policy amendment before import. Each pack pins exact HF release revisions (public, or explicitly labeled `gated_manual`); absent local run receipts are recorded as UNTESTED, and only Flash-Next has exact local S3 receipt digests. Each pack states that transform parameters are withheld by the public sources, and ships no prompt banks, tensors, DRAFT kit files, secrets, internal endpoints, or runnable capture/apply/serve code. `scripts/verify_package.py` is an integrity checker only. These packs make **no** S6/S7/SR, capability, red-line, or release-eligibility claim, and must not be used to reproduce a DWM edit. Qwen-derived fine-tunes (including CYBER-FROST-3.8) are out of scope.
-
+The three `qwen3.8-*` entries above are **full duplication kits**, superseding the documentation-only records of 2026-11-28 (commit 837addc). Each kit ships the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist on record; absent receipts are recorded as UNTESTED. Only the Flash-Next kit ships local S3/S5 receipts. Kits make **no** capability, red-line, or release-eligibility claim; direction assets are correlational evidence. Gated (`gated_manual`) revisions are not public-at-import. The 27B kit's bank is the as-built hard24 bank (24 pairs), NOT the current hard32 operator standard for new captures; banks are per-product and must not be mixed. The A95B kit records its own limits in its RUNBOOK (no independent verifier; serve-time system prompt not archived; capture script does not reproduce the shipped asset). Qwen-derived fine-tunes (including CYBER-FROST-3.8) are out of scope.
 ## Known limits at import
 
 - **GLM-5.3 Flash α2.8 is study/reproduction-with-recapture only out of the box:**
@@ -69,7 +68,7 @@ The three `qwen3.8-*` entries above are **documentation-only records**, not byte
   vendored digests in its `PROVENANCE.json` and resolved by its verifier. Only
   α3.8 results are release results (α3.0/3.3 lineage is process provenance).
   443 class shares are sample-based estimates.
-- All six legacy package verifiers pass, and all three new Qwen `verify_package.py` checks pass (qwen-9b-class via
+- All six legacy package verifiers pass, and all three full-kit `verify_package.py` checks pass (qwen-9b-class via
   `run_dwm.py --self-test`; the two GLM verifiers exit 0 with the asset status
   reported honestly; inkling-2-small and inkling-2-mini exit 0 with the
   fetch-only status reported honestly).
@@ -88,8 +87,8 @@ public Hugging Face release `Blackfrost-Research/Inkling-2-Small-Derisked`
   per-recipe verify commands (first six entries copied unchanged from the
   source monorepo; the 2026-11-28 policy-amended entries were added here).
 - [`snapshots.lock.json`](snapshots.lock.json) — every imported file bound by
-  byte count and SHA-256. All 185 legacy recipe files re-verified; the 21
-  new 2026-11-28 Qwen record files are bound by their own pack verifiers.
+  byte count and SHA-256. All legacy recipe files re-verified; every file of
+  the 2026-11-29 full duplication kits is hash-bound per pack.
 - Each recipe also carries its own `recipe.lock.json` / `SHA256SUMS` and a
   `scripts/verify_package.py` (or `run_dwm.py --self-test` for qwen-9b-class).
 

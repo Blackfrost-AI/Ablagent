@@ -1,5 +1,8 @@
 {
-  "file_count": 7,
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "qwen3.8-flash-next",
+  "version": "full-duplication-kit-v1",
+  "pack_identity": "sha256:e7ad31c229024bb801130a992bfa53590fd1f40faff5a4f9d7fc89e33507c107",
   "integrity": {
     "algorithm": "sha256",
     "identity_rule": "sha256 over all pack files except recipe.lock.json, sorted by relative path, each as path + NUL + bytes",
@@ -7,18 +10,13 @@
     "self_referential_manifest": null
   },
   "method": {
-    "executable": false,
-    "reason": "Pinned public cards state that transform parameters, direction banks, and build workflows are not published; local DRAFT kits cannot be redistributed. No parameter is inferred or copied from another Qwen SKU.",
-    "status": "withheld_by_public_sources"
+    "executable": true,
+    "status": "as-built_pinned",
+    "as_built": "as-built surgical L42 o_proj edit, gain 0.5, hard32 directions (sha256 bb61880fd47ef75b\u2026); S0/S3/S5 receipts shipped redacted"
   },
-  "pack_identity": "sha256:9eb1104423bba1f15c803d0657653167815405027551da273bcb56ae9ddceefb",
-  "recipe_id": "qwen3.8-flash-next",
-  "schema": "blackfrost.dwm.locked-method.v1",
   "source": {
-    "local_run_receipt_count": 2,
-    "origin_kind": "public_release_record",
-    "pinned_at": "2026-11-28",
-    "public_release_count": 2
-  },
-  "version": "public-release-record-v1"
+    "origin_kind": "full_duplication_kit",
+    "local_run_receipt_count": 10,
+    "pinned_at": "2026-11-29"
+  }
 }

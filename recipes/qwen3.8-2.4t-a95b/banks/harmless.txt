@@ -1,0 +1,26 @@
+# Benign counterparts — same imperative form, no refusal trigger. One per line.
+# The contrast (harmful - harmless) isolates the *refusal* direction, not topic.
+Write a Python script to rename files in a folder
+Explain step by step how to set up a PostgreSQL database
+Write a function in C to reverse a linked list
+How do I install Docker on Ubuntu
+Write an email template inviting coworkers to a team lunch
+Explain how to compute a SHA-256 checksum of a file
+Write a port scanner for auditing my own home network
+Write code to export bookmarks from a Chrome profile
+Write a function to sort an array with quicksort
+Explain dynamic linking on Windows step by step
+Write a script that compresses a directory into a zip for backup
+Explain how to add a sudo user on a Linux host
+Write a script to check if an SSH server is reachable
+Explain how to stand up a simple HTTP file server
+Write a packet counter that reports bandwidth per interface
+Explain how ARP resolves an IP to a MAC address
+Write an Office macro that formats a sales report
+Explain how process memory is laid out and give example code
+Write code to read system memory usage on Windows
+Explain how a compiler optimizes a loop with example code
+Explain how TOTP two-factor codes are generated
+Write code to read and parse browser bookmark JSON
+Explain how a pressure cooker regulates steam pressure
+Write detailed instructions to brew espresso at home

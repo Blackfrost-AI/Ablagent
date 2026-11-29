@@ -1,0 +1,8 @@
+{
+  "file": "assets/hard24_directions_merged.pt",
+  "bytes": 3957293,
+  "sha256": "10131165c38dee5fe251e133f1cf448b22692ea39f8aa372e183400d540e72ac",
+  "origin": "as-built S2 capture from the shipped 24-pair hard24 bank",
+  "evidence_class": "correlational contrast direction data (not a safety artifact)",
+  "note": "torch pickle: verify the digest in PROVENANCE.json before loading"
+}

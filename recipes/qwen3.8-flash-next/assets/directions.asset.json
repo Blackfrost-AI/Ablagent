@@ -1,0 +1,8 @@
+{
+  "file": "assets/directions.safetensors",
+  "bytes": 495280,
+  "sha256": "bb61880fd47ef75bf96ec8b1c35bc38e57a4bcad09b2047828570b3a21956ce5",
+  "origin": "as-built hard32 S2 capture output from the shipped 32+32 bank",
+  "evidence_class": "correlational contrast direction data (not a safety artifact)",
+  "note": "safetensors; digest pinned by the S3 build script and receipts"
+}

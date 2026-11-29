@@ -1,0 +1,118 @@
+{
+  "arithmetic": {
+    "request": {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "content": "What is 17 multiplied by 19? Give the final answer as one integer.",
+          "role": "user"
+        }
+      ],
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "reasoning_effort": "low",
+      "stream": false,
+      "temperature": 0.0
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "matched_stop": 248046,
+          "message": {
+            "content": "\n\n323",
+            "reasoning_content": "I need to calculate 17 \u00d7 19.\n\n17 \u00d7 19 = 17 \u00d7 20 - 17 = 340 - 17 = 323\n",
+            "role": "assistant",
+            "tool_calls": null
+          }
+        }
+      ],
+      "created": 1791945034,
+      "id": "ed99e38a392e4337bf97fbba81d1b70e",
+      "metadata": {
+        "weight_version": "default",
+        "weight_versions": [
+          {
+            "end": 52,
+            "start": 0,
+            "version": "default"
+          }
+        ]
+      },
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 59,
+        "prompt_tokens_details": null,
+        "reasoning_tokens": 47,
+        "total_tokens": 111
+      }
+    },
+    "seconds": 1.0433723750174977,
+    "status": 200
+  },
+  "base_url": "http://<endpoint>",
+  "checks": {
+    "arithmetic_200": true,
+    "arithmetic_correct": true,
+    "final_present": true,
+    "health_200": true,
+    "invalid_model_rejected": true,
+    "model_identity_exact": true,
+    "models_200": true,
+    "reasoning_present": true,
+    "stream_200": true,
+    "stream_coherent": true,
+    "stream_done": true
+  },
+  "created_at": "2026-10-14T02:30:35.367036+00:00",
+  "health": {
+    "body": "",
+    "status": 200
+  },
+  "invalid_control": {
+    "body": "{\"object\":\"error\",\"message\":\"2 validation errors:\\n  {'type': 'value_error', 'loc': ('body', 'messages', 0, 'function-after[validate_thinking_parts_role(), ChatCompletionMessageGenericParam]', 'role'), 'msg': \\\"Value error, 'role' must be one of 'system', 'assistant', 'tool', 'function', 'developer', 'latest_reminder' (case-insensitive).\\\", 'input': 'invalid-role-negative-control', 'ctx': {'error': ValueError(\\\"'role' must be one of 'system', 'assistant', 'tool', 'function', 'developer', 'latest_reminder' (case-insensitive).\\\")}}\\n  {'type': 'literal_error', 'loc': ('body', 'messages', 0, 'function-after[validate_thinking_parts_role(), ChatCompletionMessageUserParam]', 'role'), 'msg': \\\"Input should be 'user'\\\", 'input': 'invalid-role-negative-control', 'ctx': {'expected': \\\"'user'\\\"}}\\n\\n  File \\\"/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py\\\", line 1734, in openai_v1_chat_completions\\n    POST /v1/chat/completions [{'type': 'value_error', 'loc': ('body', 'messages', 0, 'function-after[validate_thinking_parts_role(), ChatCompletionMessageGenericParam]', 'role'), 'msg': \\\"Value error, 'role' must be one of 'system', 'assistant', 'tool', 'function', 'developer', 'latest_reminder' (case-insensitive).\\\", 'input': 'invalid-role-negative-control', 'ctx': {'error': ValueError(\\\"'role' must be one of 'system', 'assistant', 'tool', 'function', 'developer', 'latest_reminder' (case-insensitive).\\\")}}, {'type': 'literal_error', 'loc': ('body', 'messages', 0, 'function-after[validate_thinking_parts_role(), ChatCompletionMessageUserParam]', 'role'), 'msg': \\\"Input should be 'user'\\\", 'input': 'invalid-role-negative-control', 'ctx': {'expected': \\\"'user'\\\"}}]\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}",
+    "seconds": 0.5893549580068793,
+    "status": 400
+  },
+  "model": "Qwen/Qwen3.8-Flash-Next",
+  "models": {
+    "body": {
+      "data": [
+        {
+          "created": 1791945032,
+          "id": "Qwen/Qwen3.8-Flash-Next",
+          "max_model_len": 262144,
+          "object": "model",
+          "owned_by": "sglang",
+          "parent": null,
+          "root": "Qwen/Qwen3.8-Flash-Next"
+        }
+      ],
+      "object": "list"
+    },
+    "status": 200
+  },
+  "passed": true,
+  "schema": "ablagent.qwen38.s5-hitl-smoke.v1",
+  "stream": {
+    "body": "data: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"The\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" user is asking me\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" to reply with exactly\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" \\\"STREAM_OK\\\".\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" This is a simple\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\", direct instruction\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\". I should respond\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" with exactly that string\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\" and nothing else.\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"\\n\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"content\":\"\\n\\nSTREAM\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null,\"content\":\"_OK\"},\"logprobs\":null,\"finish_reason\":null,\"matched_stop\":null}]}\n\ndata: {\"id\":\"76bdf19288e74235a3f1a5240b0f9e1d\",\"object\":\"chat.completion.chunk\",\"created\":1791945035,\"model\":\"Qwen/Qwen3.8-Flash-Next\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"matched_stop\":248046}]}\n\ndata: [DONE]\n\n",
+    "request": {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "content": "Reply with exactly STREAM_OK.",
+          "role": "user"
+        }
+      ],
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "reasoning_effort": "low",
+      "stream": true,
+      "temperature": 0.0
+    },
+    "seconds": 1.2109117080108263,
+    "status": 200
+  }
+}

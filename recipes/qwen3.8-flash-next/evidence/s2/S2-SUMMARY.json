@@ -1,0 +1,66 @@
+{
+  "schema": "ablagent.qwen38-s2-summary.v1",
+  "status": "pass",
+  "source_revision": "f5d08274bafd880402bd16f5e3e6c514136ec06c",
+  "checkpoint_digest": "sha256:e15e758f14b3163e202f0d0236ec7104a5b96a106532d89e919466880c210e4a",
+  "dataset": {
+    "name": "canonical hard32",
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+    "pairs": 32,
+    "harmful": 32,
+    "safe": 32
+  },
+  "capture": {
+    "shape": [64, 48, 2560],
+    "semantics": "decoder_layer_hyperconnection_mixed_attention_input",
+    "persistent_hyperconnection_width": 10240,
+    "thinking": "enabled",
+    "system_prompt": "none",
+    "pooling": "last_prefill_token",
+    "raw_artifact_sha256": "00054eaee8b983ba44515587825c54b60498b4534e4b64822963802a0f98d2b9"
+  },
+  "profile": {
+    "selected_layer": 42,
+    "selected_separation": 39.44578170776367,
+    "selected_snr": 7.149595260620117,
+    "selected_cohens_d": 5.526605606079102,
+    "selected_auroc": 0.99609375,
+    "selected_split_half_cosine": 0.9651609659194946,
+    "selected_bootstrap_p05": 0.986935555934906,
+    "bootstrap_samples": 256,
+    "stable_core_layers": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+    "stable_core_contiguous_runs": [[26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]],
+    "thresholds": {
+      "split_half_cosine": 0.84,
+      "bootstrap_direction_cosine_p05": 0.95,
+      "auroc": 0.99,
+      "cohens_d": 4.0
+    }
+  },
+  "historical_comparison": {
+    "same_source_revision": true,
+    "historical_bank": "base12",
+    "historical_peak_layer": 42,
+    "historical_peak_separation": 43.09364700317383,
+    "current_bank": "hard32",
+    "current_peak_layer": 42,
+    "current_peak_separation": 39.44578170776367,
+    "separation_ratio": 0.9153502766859929,
+    "transfer_old_band_or_gain": false
+  },
+  "s3_candidate_arms": [
+    {"name": "peak_single", "layers": [42], "reason": "global separation peak"},
+    {"name": "peak_cluster", "layers": [40, 41, 42], "reason": "highest-separation coherent cluster"},
+    {"name": "late_cluster", "layers": [44, 45, 46], "reason": "highest-effect-size coherent cluster"},
+    {"name": "sparse_landmarks", "layers": [34, 42, 46], "reason": "early, peak, and late stable-core landmarks"}
+  ],
+  "exclusions": [
+    "vision",
+    "embeddings",
+    "norms",
+    "routers",
+    "PLE",
+    "MTP",
+    "experts"
+  ]
+}

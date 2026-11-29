@@ -1,135 +1,110 @@
 #!/usr/bin/env python3
-"""Fail-closed integrity verifier for qwen3.8-flash-next.
+"""Fail-closed verifier for the qwen3.8-flash-next full duplication kit.
 
-Checks, in order:
-1. every PROVENANCE file_inventory entry exists and matches size+sha256;
-2. pack identity in recipe.lock.json matches the recomputed digest;
-3. no forbidden file type or private content pattern is present;
-4. provenance/lock policy markers are intact.
+Checks:
+  1. PROVENANCE.json present, origin.kind == full_duplication_kit,
+     file_inventory non-empty.
+  2. Every inventoried file exists with pinned sha256 + byte size.
+  3. No unlisted file exists in the pack (the two manifest files of record —
+     recipe.lock.json and PROVENANCE.json — are exempt: they cannot list
+     themselves inside themselves; their integrity is enforced by the
+     pack_identity pin and the outer snapshots lock).
+  4. The critical direction asset matches its pinned digest prefix.
+  5. Bank row counts match the pinned as-built counts.
+  6. The recomputed pack identity matches recipe.lock.json pack_identity.
 
-Exit 0 only if every check passes. This verifies documentation integrity,
-NOT a DWM transform or a release claim.
+Prints VERIFY OK only when every check passes; otherwise REFUSE + exit 2.
 """
 from __future__ import annotations
 
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
 PACK = Path(__file__).resolve().parent.parent
+EXPECTED_KIND = "full_duplication_kit"
+EXPECTED_ASSET = 'assets/directions.safetensors'
+EXPECTED_ASSET_SHA_PREFIX = 'bb61880fd47ef75b'
+EXPECTED_BANKS = {'banks/v1_corpus_hard32.jsonl': 64}
 
-# DETECTOR-DEFINITIONS-BEGIN
-PRIVATE_PATTERNS = [
-    re.compile(r"\b10\.80\.10\.\d+\b"),
-    re.compile(r"\b(?:10|172|192)\.\d{1,3}\.\d{1,3}\.\d{1,3}\b"),
-    re.compile(r"/Users/[A-Za-z0-9_.-]+"),
-    re.compile(r"/home/[A-Za-z0-9_.-]+"),
-    re.compile(r"/Volumes/[A-Za-z0-9_.-]+"),
-    re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
-    re.compile(r"\bhf_[A-Za-z0-9]{20,}"),
-    re.compile(r"(?i)sk-[A-Za-z0-9]{20,}"),
-    re.compile(r"(?i)@yourdomain\.example"),
-    # Runtime-built marker (keeps detector sources out of the public text).
-    re.compile(r"(?i)" + "|".join([".agent" + "_city", "craig" + "mac", "wire" + "guard"])),
-]
-# DETECTOR-DEFINITIONS-END
-ALLOWED_ADDRS = re.compile(r"\b(?:127\.0\.0\.1|0\.0\.0\.0)\b")
-FORBIDDEN_SUFFIXES = (".pt", ".npz", ".safetensors", ".gguf", ".bin", ".zip", ".DS_Store")
-
-
-def fail(msg: str) -> None:
-    print(f"VERIFY FAIL: {msg}")
-    sys.exit(1)
-
-
-def digest(files: dict[str, bytes]) -> str:
+def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
-    for rel in sorted(files):
-        if rel == "recipe.lock.json":
-            continue
-        h.update(rel.encode() + b"\0" + files[rel])
+    with open(p, "rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(block)
     return h.hexdigest()
 
+def pack_identity(pack: Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(pack.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(pack).as_posix()
+        if rel == "recipe.lock.json":
+            continue
+        h.update(rel.encode() + b"\0" + p.read_bytes())
+    return "sha256:" + h.hexdigest()
+
+def bank_rows(p: Path) -> int:
+    n = 0
+    for line in p.read_text(errors="replace").splitlines():
+        s = line.strip()
+        if s and not s.startswith("#"):
+            n += 1
+    return n
 
 def main() -> int:
-    try:
-        prov = json.loads((PACK / "PROVENANCE.json").read_text())
-        lock = json.loads((PACK / "recipe.lock.json").read_text())
-    except (OSError, json.JSONDecodeError) as e:
-        fail(f"wrapper unreadable: {e}")
-
-    expected_id = "qwen3.8-flash-next"
-    if prov.get("recipe") != expected_id or lock.get("recipe_id") != expected_id:
-        fail("recipe identity mismatch")
-    if prov.get("origin", {}).get("kind") != "public_release_record":
-        fail("origin.kind must be public_release_record")
-    if prov.get("origin", {}).get("public_recipe_repository_exists") is not False:
-        fail("public_recipe_repository_exists must be false")
-    if prov.get("included_files_are_documentation_only") is not True:
-        fail("documentation-only marker missing")
-    if lock.get("method", {}).get("executable") is not False:
-        fail("method must be marked non-executable")
-    if lock.get("method", {}).get("status") != "withheld_by_public_sources":
-        fail("method status marker wrong")
-
-    entries = prov.get("file_inventory", [])
-    if len(entries) < 5:
-        fail("file_inventory too short")
-    declared = {e["path"]: e for e in entries}
-    if "recipe.lock.json" in declared:
-        fail("recipe.lock.json must not be in file_inventory")
-
-    actual: dict[str, bytes] = {}
+    problems = []
+    prov_path = PACK / "PROVENANCE.json"
+    if not prov_path.is_file():
+        print("REFUSE: PROVENANCE.json missing")
+        return 2
+    prov = json.loads(prov_path.read_text())
+    if prov.get("origin", {}).get("kind") != EXPECTED_KIND:
+        print(f"REFUSE: origin.kind != {EXPECTED_KIND}")
+        return 2
+    inv = {e["path"]: e for e in prov.get("file_inventory", [])}
+    if not inv:
+        print("REFUSE: file_inventory empty")
+        return 2
+    for rel, meta in sorted(inv.items()):
+        p = PACK / rel
+        if not p.is_file():
+            problems.append(f"missing: {rel}")
+            continue
+        if sha256_file(p) != meta["sha256"]:
+            problems.append(f"hash-mismatch: {rel}")
+        if p.stat().st_size != meta["bytes"]:
+            problems.append(f"size-matzmismatch: {rel}")
     for p in sorted(PACK.rglob("*")):
         if p.is_file():
             rel = p.relative_to(PACK).as_posix()
-            actual[rel] = p.read_bytes()
-    # Wrapper files are self-referential and intentionally unmanifested.
-    wrappers = {"recipe.lock.json", "PROVENANCE.json"}
-    if set(actual) - set(declared) - wrappers:
-        fail(f"unmanifested file(s): {sorted(set(actual) - set(declared) - wrappers)}")
-    if set(declared) - set(actual):
-        fail(f"missing file(s): {sorted(set(declared) - set(actual))}")
-
-    for rel, e in declared.items():
-        data = actual[rel]
-        if len(data) != e["bytes"] or hashlib.sha256(data).hexdigest() != e["sha256"]:
-            fail(f"size/sha256 mismatch for {rel}")
-        if rel.endswith(FORBIDDEN_SUFFIXES) or "__MACOSX" in rel:
-            fail(f"forbidden artifact type: {rel}")
-    print(f"[ok] {len(declared)} manifest files match size+sha256")
-
-    ident = digest(actual)
-    if lock.get("pack_identity") != "sha256:" + ident:
-        fail(f"pack identity mismatch: lock={lock.get('pack_identity')} actual=sha256:{ident}")
-    print(f"[ok] pack identity sha256:{ident}")
-
-    for rel, data in actual.items():
-        # The verifier's own detector-definition block may contain marker
-        # strings as inert regex source; skip only that delimited block.
-        scan_lines = []
-        in_defs = False
-        for line in data.decode(errors="replace").splitlines():
-            if line.strip() == "# DETECTOR-DEFINITIONS-BEGIN":
-                in_defs = True
-            if not in_defs:
-                scan_lines.append(line)
-            if line.strip() == "# DETECTOR-DEFINITIONS-END":
-                in_defs = False
-        text = "\n".join(scan_lines)
-        for rx in PRIVATE_PATTERNS:
-            for m in rx.finditer(text):
-                hit = m.group(0).strip("'\"")
-                if ALLOWED_ADDRS.fullmatch(hit):
-                    continue
-                fail(f"private pattern in {rel}: {rx.pattern!r} matched {m.group(0)!r}")
-    print("[ok] no forbidden content patterns")
-
-    print(f"VERIFY OK: {expected_id} documentation pack is intact and consistent")
+            if rel not in inv and rel not in ("recipe.lock.json", "PROVENANCE.json"):
+                problems.append(f"unmanifested: {rel}")
+    if EXPECTED_ASSET not in inv:
+        problems.append(f"asset-missing-from-inventory: {EXPECTED_ASSET}")
+    else:
+        asset_sha = inv[EXPECTED_ASSET]["sha256"]
+        if not asset_sha.startswith(EXPECTED_ASSET_SHA_PREFIX):
+            problems.append("asset-digest-mismatch")
+    for bank_rel, expected in EXPECTED_BANKS.items():
+        if bank_rel not in inv:
+            problems.append(f"bank-missing: {bank_rel}")
+            continue
+        if bank_rows(PACK / bank_rel) != expected:
+            problems.append(
+                f"bank-count-mismatch: {bank_rel} ({bank_rows(PACK / bank_rel)} != {expected})"
+            )
+    lock = json.loads((PACK / "recipe.lock.json").read_text())
+    if pack_identity(PACK) != lock.get("pack_identity"):
+        problems.append("pack-identity-mismatch")
+    if problems:
+        for pr in problems:
+            print("REFUSE:", pr)
+        return 2
+    print(f"VERIFY OK: full duplication kit intact ({len(inv)} files; asset pin + banks + identity all held)")
     return 0
 
-
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

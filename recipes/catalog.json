@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-29T06:24:00Z",
-  "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized documentation-only public-release-record packs (2026-11-28 amendment). Record packs pin exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Only the Flash-Next pack has local S3 receipts. They are not byte-identical recipe-repository snapshots, ship no executable transform, and are marked origin.kind=public_release_record in their PROVENANCE.json.",
+  "generated_at": "2026-11-29T07:54:49Z",
+  "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized full duplication kits (2026-11-29 amendment; supersedes the 2026-11-28 documentation-only records). Full kits ship the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Kits are not byte-identical recipe-repository snapshots and are marked origin.kind=full_duplication_kit in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
     {
@@ -148,11 +148,11 @@
     },
     {
       "id": "qwen3.8-27b",
-      "method_summary": "Documentation-only public-release-record for Qwen/Qwen3.8-27B: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "method_summary": "Full duplication kit for Qwen/Qwen3.8-27B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
-        "kind": "public_release_record",
+        "kind": "full_duplication_kit",
         "local_run_receipts": [],
-        "policy_amendment": "2026-11-28-operator-authorized",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
         "public_recipe_repository_exists": false,
         "release_pins": [
           {
@@ -172,24 +172,25 @@
           }
         ],
         "visibility_at_import": "not_applicable",
-        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
       },
-      "snapshot_files": 7,
-      "snapshot_identity": "sha256:eac7465ea8e048825ba04fa3b7eb5aaaf6faf31e8a4f9d3849cb0e621ba17bf2",
+      "snapshot_files": 23,
+      "snapshot_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
       "start": "recipes/qwen3.8-27b/README.md",
       "verify": [
         "python3",
         "recipes/qwen3.8-27b/scripts/verify_package.py"
       ],
-      "version": "public-release-record-v1"
+      "verify_count": 9,
+      "version": "full-duplication-kit-v1"
     },
     {
       "id": "qwen3.8-2.4t-a95b",
-      "method_summary": "Documentation-only public-release-record for Qwen/Qwen-3.8-2.4T-A95B: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "method_summary": "Full duplication kit for Qwen/Qwen-3.8-2.4T-A95B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
-        "kind": "public_release_record",
+        "kind": "full_duplication_kit",
         "local_run_receipts": [],
-        "policy_amendment": "2026-11-28-operator-authorized",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
         "public_recipe_repository_exists": false,
         "release_pins": [
           {
@@ -214,27 +215,25 @@
           }
         ],
         "visibility_at_import": "not_applicable",
-        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
       },
-      "snapshot_files": 7,
-      "snapshot_identity": "sha256:a93595125071c57f5819f09619897073535b05925f255a77912a7d4676f917fc",
+      "snapshot_files": 18,
+      "snapshot_identity": "sha256:592f2f581086ff60b362c144a9698120540f75903ab1691eeff8450d86ebbfd8",
       "start": "recipes/qwen3.8-2.4t-a95b/README.md",
       "verify": [
         "python3",
         "recipes/qwen3.8-2.4t-a95b/scripts/verify_package.py"
       ],
-      "version": "public-release-record-v1"
+      "verify_count": 9,
+      "version": "full-duplication-kit-v1"
     },
     {
       "id": "qwen3.8-flash-next",
-      "method_summary": "Documentation-only public-release-record for Qwen/Qwen3.8-Flash-Next: exact HF release revisions (public, or labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Transform parameters withheld by public sources. NOT executable/reproducible.",
+      "method_summary": "Full duplication kit for Qwen/Qwen3.8-Flash-Next: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
-        "kind": "public_release_record",
-        "local_run_receipts": [
-          "20261013-1650-qwen38-flash-next-b300test-surgical-s3",
-          "20261013-1953-qwen38-flash-next-s38-positive-control"
-        ],
-        "policy_amendment": "2026-11-28-operator-authorized",
+        "kind": "full_duplication_kit",
+        "local_run_receipts": [],
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
         "public_recipe_repository_exists": false,
         "release_pins": [
           {
@@ -249,16 +248,17 @@
           }
         ],
         "visibility_at_import": "not_applicable",
-        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Record packs document releases, not recipe-repository imports."
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
       },
-      "snapshot_files": 7,
-      "snapshot_identity": "sha256:9eb1104423bba1f15c803d0657653167815405027551da273bcb56ae9ddceefb",
+      "snapshot_files": 37,
+      "snapshot_identity": "sha256:e7ad31c229024bb801130a992bfa53590fd1f40faff5a4f9d7fc89e33507c107",
       "start": "recipes/qwen3.8-flash-next/README.md",
       "verify": [
         "python3",
         "recipes/qwen3.8-flash-next/scripts/verify_package.py"
       ],
-      "version": "public-release-record-v1"
+      "verify_count": 9,
+      "version": "full-duplication-kit-v1"
     }
   ],
   "repository_status": "public_main",

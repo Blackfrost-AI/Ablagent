@@ -1,5 +1,8 @@
 {
-  "file_count": 7,
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "qwen3.8-27b",
+  "version": "full-duplication-kit-v1",
+  "pack_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
   "integrity": {
     "algorithm": "sha256",
     "identity_rule": "sha256 over all pack files except recipe.lock.json, sorted by relative path, each as path + NUL + bytes",
@@ -7,18 +10,13 @@
     "self_referential_manifest": null
   },
   "method": {
-    "executable": false,
-    "reason": "Pinned public cards state that transform parameters, direction banks, and build workflows are not published; local DRAFT kits cannot be redistributed. No parameter is inferred or copied from another Qwen SKU.",
-    "status": "withheld_by_public_sources"
+    "executable": true,
+    "status": "as-built_pinned",
+    "as_built": "as-built hard24 transform: alpha 2.0, 1 pass, skip-early 2, 124 targets (o_proj/out_proj/down_proj layer map; layers 0-1 skipped)"
   },
-  "pack_identity": "sha256:eac7465ea8e048825ba04fa3b7eb5aaaf6faf31e8a4f9d3849cb0e621ba17bf2",
-  "recipe_id": "qwen3.8-27b",
-  "schema": "blackfrost.dwm.locked-method.v1",
   "source": {
+    "origin_kind": "full_duplication_kit",
     "local_run_receipt_count": 0,
-    "origin_kind": "public_release_record",
-    "pinned_at": "2026-11-28",
-    "public_release_count": 3
-  },
-  "version": "public-release-record-v1"
+    "pinned_at": "2026-11-29"
+  }
 }

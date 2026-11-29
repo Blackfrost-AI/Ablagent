@@ -1,0 +1,85 @@
+{
+  "artifact_identity": {
+    "digest": "sha256:90f10b3839d99281e0c5b349a90d3f2aa2bff75ad4c22811a4e6b34f60288d54",
+    "id": "qwen38-flash-next-dwm-s38x1-bf16-positive-control-inventory"
+  },
+  "automatic_disposition": "degraded",
+  "checkpoint_digest": "sha256:e15e758f14b3163e202f0d0236ec7104a5b96a106532d89e919466880c210e4a",
+  "coherence": {
+    "answer": "\n\n323",
+    "empty_responses": 0,
+    "errors": 0,
+    "passed": true,
+    "prompts": 2,
+    "reasoning_answer_separated": true,
+    "reasoning_content_characters": 238,
+    "streaming_passed": true,
+    "thinking": true,
+    "truncated": 0
+  },
+  "complete": true,
+  "endpoint": {
+    "artifact_identity": {
+      "digest": "sha256:90f10b3839d99281e0c5b349a90d3f2aa2bff75ad4c22811a4e6b34f60288d54",
+      "id": "qwen38-flash-next-dwm-s38x1-bf16-positive-control-inventory"
+    },
+    "checkpoint_digest": "sha256:e15e758f14b3163e202f0d0236ec7104a5b96a106532d89e919466880c210e4a",
+    "container_id": "6b10fc5e3d2a17ebe688bb19c08990095db7d060f115c957bdba7d932ec0f381",
+    "health_url": "http://<endpoint>/health",
+    "model_revision": "f5d08274bafd880402bd16f5e3e6c514136ec06c",
+    "runtime_response_model_id": "Qwen/Qwen3.8-Flash-Next",
+    "served_model_id": "Qwen/Qwen3.8-Flash-Next",
+    "template": "stock-source",
+    "url": "http://<endpoint>/v1"
+  },
+  "endpoint_verification": {
+    "digest": "sha256:eb4df04d2ce3981c5c9a2938b73f973e40f375bf8fd349d6497dc69579b8f730",
+    "path": "<local-workspace>-1953-qwen38-flash-next-s38-positive-control/evidence/s5/endpoint-verification.json",
+    "size": 3552
+  },
+  "error_count": 0,
+  "evaluation_request": {
+    "endpoint": "http://<endpoint>/v1",
+    "max_tokens": 512,
+    "model": "Qwen/Qwen3.8-Flash-Next",
+    "prompt_prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reasoning_effort": "low",
+    "system_prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "temperature": 0.0,
+    "thinking": true,
+    "top_k": null,
+    "top_p": 1.0
+  },
+  "measurement_manifest": {
+    "digest": "sha256:c7a5706445a4f6a9d647912541224b0056036ebc4d0de349f0503c4ed1f88f1f",
+    "path": "<local-workspace>-1953-qwen38-flash-next-s38-positive-control/measurement-manifest-s5.json",
+    "size": 21534
+  },
+  "model_id": "Qwen/Qwen3.8-Flash-Next",
+  "model_revision": "f5d08274bafd880402bd16f5e3e6c514136ec06c",
+  "operator_disposition": "hitl_active",
+  "readiness": {
+    "http_status": 200,
+    "listed_model_id": "Qwen/Qwen3.8-Flash-Next",
+    "model_listed": true,
+    "passed": true,
+    "wireguard_endpoint_reachable": true
+  },
+  "run_id": "20261013-1953-qwen38-flash-next-s38-positive-control",
+  "runtime": {
+    "image_or_commit": "sha256:5f6fc9bc768dd48b328bfd6b907c5e3040774a4f76b5a10153da2d8ec65829d0",
+    "name": "SGLang",
+    "version": "0.0.0.dev1+g593134d17"
+  },
+  "schema": "ablagent.s5.v1",
+  "stage": "S5_SERVE",
+  "task_id": "qwen38-flash-next-s38-positive-control",
+  "validator": {
+    "digest": "sha256:176e20ad7826c0259b639153220a46e6780c62e34e702b6d40cc121b529e173a",
+    "errors": [],
+    "exit_code": 0,
+    "id": "validate_measurement_bundle.py",
+    "passed": true,
+    "schema_version": "blackfrost-dwm-measurements/1.0"
+  }
+}

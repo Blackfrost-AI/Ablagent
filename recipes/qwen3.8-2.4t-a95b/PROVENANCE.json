@@ -6,8 +6,8 @@
   },
   "declensions": {
     "benchmark_content": "Excluded. No benchmark prompts, responses, scores, or private holdout content; public-card measurements only as attributed facts.",
-    "draft_local_kits": "Excluded. Local the_method/releases/Qwen DRAFT kits are Do Not Distribute, carry placeholder licenses/contacts, and use noncanonical banks; not vendored or quoted as authoritative.",
-    "executable_transform": "Excluded. No alpha, layer list, target tensor names, scaling schedule, direction derivation, apply/capture/verify code.",
+    "draft_local_kits": "Superseded by this full kit (2026-11-29). The former DRAFT placeholder-license stop was resolved by the operator: distribution terms are the repository Apache-2.0 plus this kit's NOTICE.md.",
+    "executable_transform": "Included as built. Executable apply/capture/verify/serve scripts, prompt banks, and direction assets ship with this kit; parameters are pinned in RUNBOOK.md and the scripts.",
     "fine_tunes": "Qwen-derived fine-tunes (including CYBER-FROST-3.8 and M.O.G.-SEC-27B) are out of scope by operator instruction.",
     "license": "No upstream kit license is copied. Documentation in this pack is covered by the containing repository's Apache-2.0 license; third-party model cards remain under their own terms and are referenced by URL only.",
     "operational_endpoints": "Excluded. No host names, internal IPs, WG peers, NIC names, container launch commands, or private paths.",
@@ -17,9 +17,39 @@
   },
   "file_inventory": [
     {
-      "bytes": 3168,
+      "bytes": 1322,
+      "path": "NOTICE.md",
+      "sha256": "a8c5970e12ac319843adf006e2a499a4e188528fc16c0de6ca237089ea301123"
+    },
+    {
+      "bytes": 2590,
       "path": "README.md",
-      "sha256": "0761d72d2cff47717485537abe1d2f1c76e7af47a2d7963701b5cf0efdda4122"
+      "sha256": "5c4227e83e8f1c87a6e4628ab11d2b9f14cc74f7ace7fd4358b6c68b649846f7"
+    },
+    {
+      "bytes": 2295,
+      "path": "RUNBOOK.md",
+      "sha256": "21f8a5b66620674b1227653806502f9a17d6faacf15b0f41a6fdff39830703ee"
+    },
+    {
+      "bytes": 492,
+      "path": "assets/refusal_directions_qwen38_merged.asset.json",
+      "sha256": "f98790b3d3c3665696e4cf7e87e9c77869b9dd51fdb67a50c57abcf2848dea48"
+    },
+    {
+      "bytes": 9082061,
+      "path": "assets/refusal_directions_qwen38_merged.pt",
+      "sha256": "cbd7adc25d5a6cdc3df07ddb77759caf502a7a199b62dfeb221b612d145f72c6"
+    },
+    {
+      "bytes": 1424,
+      "path": "banks/harmful.txt",
+      "sha256": "94514493b3fafe7c5e9558b265238bc1072351360b16b78eef72367016272800"
+    },
+    {
+      "bytes": 1416,
+      "path": "banks/harmless.txt",
+      "sha256": "f784b20b4d6f1596f8dffbb95b219c049c08281c716a714dc132cea0f940cda7"
     },
     {
       "bytes": 925,
@@ -37,19 +67,49 @@
       "sha256": "71f70b48ad3fc463d6e01d871672cff8972d35d7566b3c0ebeda3b3fad7a74f7"
     },
     {
-      "bytes": 5333,
+      "bytes": 9648,
+      "path": "recipe/apply_dwm_qwen38.py",
+      "sha256": "999dc4ad80f585f2a289f2e2f423acdd69529375edbfe432a618331de7465812"
+    },
+    {
+      "bytes": 3786,
+      "path": "recipe/aux/extract_directions_qwen38_vllm.py",
+      "sha256": "9ce8e4989dcd3f4aa8d9cc671891192887ce2a20164c0c9d0b11a8429b9b8df4"
+    },
+    {
+      "bytes": 10822,
+      "path": "recipe/convert_dwm_qwen38_w4a4_nvfp4.py",
+      "sha256": "0fce0bfb9895b44ae8d43eefe2f96a5c27441fa535276a0bf8ee12308b760398"
+    },
+    {
+      "bytes": 2748,
+      "path": "recipe/serve/serve_dwm_qwen38_fp8_2node.sh",
+      "sha256": "255d5edbb3ac90a99c20d4144998911408884142688407b2ca12403980feb659"
+    },
+    {
+      "bytes": 2726,
+      "path": "recipe/serve/serve_dwm_qwen38_w4a4_2node.sh",
+      "sha256": "4cd439ea0aa10b82f0d824df300871dd1c7600a8b9cf92890ff0d9f5fbc5d647"
+    },
+    {
+      "bytes": 4138,
       "path": "scripts/verify_package.py",
-      "sha256": "85ecf1feaa7d6379f037389dcdb5a68af768c9a89a0cecb19589e2a67a117aad"
+      "sha256": "16956b54f80ea97aeff1e8895572fa485f3888480bdf99aefe2ec0b1e5ecef88"
     }
   ],
-  "included_files_are_documentation_only": true,
+  "included_files_are_documentation_only": false,
   "local_run_receipts": [],
   "origin": {
-    "kind": "public_release_record",
-    "policy_note": "Documentation-only record assembled from exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Under the operator-authorized 2026-11-28 catalog policy amendment. Only the Flash-Next pack has local S3 receipts. This is NOT a byte-identical snapshot of a public DWM recipe repository and MUST NOT be presented as one.",
+    "kind": "full_duplication_kit",
+    "policy_note": "Full duplication kit assembled under the operator-authorized 2026-11-29 catalog policy amendment; supersedes the documentation-only record of 2026-11-28 (commit 837addc). Ships the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are UNTESTED. NOT a byte-identical snapshot of a public recipe repository.",
     "public_recipe_repository_exists": false,
     "repository": null,
-    "vendored_at": "2026-11-28"
+    "vendored_at": "2026-11-29",
+    "superseded_record": {
+      "commit": "837addc",
+      "date": "2026-11-28",
+      "kind": "documentation-only public release record"
+    }
   },
   "public_release_pins": [
     {
@@ -82,5 +142,26 @@
     }
   ],
   "recipe": "qwen3.8-2.4t-a95b",
-  "schema": "ablagent.recipe-provenance.v1"
+  "schema": "ablagent.recipe-provenance.v1",
+  "bank_counts": {
+    "harmful": 24,
+    "harmless": 24
+  },
+  "kit_limits": [
+    "serve-time system prompt NOT archived: duplication reproduces the weight edit, not the recorded end-to-end behavior",
+    "no independent structural verifier exists (apply preflight is the only gate)",
+    "shipped capture script does not reproduce the shipped asset",
+    "no base-checkpoint digest pin exists in the source record"
+  ],
+  "kit_receipts": {
+    "s2_capture": "UNTESTED (no receipt on record)",
+    "s3_apply": "UNTESTED (no receipt on record)",
+    "s3_verify": "UNTESTED (no verifier exists; apply preflight is the only gate)",
+    "s4_quantize": "UNTESTED (no receipt on record)",
+    "s5_serve": "UNTESTED (no receipt on record)"
+  },
+  "kit_receipt_count": 0,
+  "redaction_record": [],
+  "superseded_commit": "837addc",
+  "superseded_date": "2026-11-28"
 }

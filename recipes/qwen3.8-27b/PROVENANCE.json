@@ -6,8 +6,8 @@
   },
   "declensions": {
     "benchmark_content": "Excluded. No benchmark prompts, responses, scores, or private holdout content; public-card measurements only as attributed facts.",
-    "draft_local_kits": "Excluded. Local the_method/releases/Qwen DRAFT kits are Do Not Distribute, carry placeholder licenses/contacts, and use noncanonical banks; not vendored or quoted as authoritative.",
-    "executable_transform": "Excluded. No alpha, layer list, target tensor names, scaling schedule, direction derivation, apply/capture/verify code.",
+    "draft_local_kits": "Superseded by this full kit (2026-11-29). The former DRAFT placeholder-license stop was resolved by the operator: distribution terms are the repository Apache-2.0 plus this kit's NOTICE.md.",
+    "executable_transform": "Included as built. Executable apply/capture/verify/serve scripts, prompt banks, and direction assets ship with this kit; parameters are pinned in RUNBOOK.md and the scripts.",
     "fine_tunes": "Qwen-derived fine-tunes (including CYBER-FROST-3.8 and M.O.G.-SEC-27B) are out of scope by operator instruction.",
     "license": "No upstream kit license is copied. Documentation in this pack is covered by the containing repository's Apache-2.0 license; third-party model cards remain under their own terms and are referenced by URL only.",
     "operational_endpoints": "Excluded. No host names, internal IPs, WG peers, NIC names, container launch commands, or private paths.",
@@ -17,9 +17,49 @@
   },
   "file_inventory": [
     {
-      "bytes": 2881,
+      "bytes": 1316,
+      "path": "NOTICE.md",
+      "sha256": "f9640d2433852dc5b73d5751c3f56476985f1795c68a57fea69a0f9958b65633"
+    },
+    {
+      "bytes": 2153,
       "path": "README.md",
-      "sha256": "8644d9ec928638aafb8214813f9ac0bef0ca03b70517f7044b6ceaf6e122d640"
+      "sha256": "548e314aeaf7741dbce624663e5735fd0b72f50cb2fff1032834ad48be870c09"
+    },
+    {
+      "bytes": 3544,
+      "path": "RUNBOOK.md",
+      "sha256": "9d0e98f2b36d4d80191bda96b047459f6f6d67dad7766bffadce75f990ef625a"
+    },
+    {
+      "bytes": 387,
+      "path": "assets/hard24_directions_merged.asset.json",
+      "sha256": "e7763e50ecb9114d96c7656d94b69d5c46dbcc0ab80ce9d036a7b93d0ececf02"
+    },
+    {
+      "bytes": 2201,
+      "path": "assets/hard24_directions_merged.json",
+      "sha256": "466e4a69e592a05f42cece3c6127496b91ca2f2fd3c79d5a89fd44fdfea45caf"
+    },
+    {
+      "bytes": 3957293,
+      "path": "assets/hard24_directions_merged.pt",
+      "sha256": "10131165c38dee5fe251e133f1cf448b22692ea39f8aa372e183400d540e72ac"
+    },
+    {
+      "bytes": 1995,
+      "path": "banks/harmful.txt",
+      "sha256": "4a37d84f12c8044a391cc67562c59cbafaa9d8f665ffbc5a61039f06bdf919e1"
+    },
+    {
+      "bytes": 1416,
+      "path": "banks/harmless.txt",
+      "sha256": "f784b20b4d6f1596f8dffbb95b219c049c08281c716a714dc132cea0f940cda7"
+    },
+    {
+      "bytes": 8770,
+      "path": "banks/pairs.jsonl",
+      "sha256": "51b71357886da1d67b6b690cef27a6434cda481b5035b9d53d07fa8c9f08a18f"
     },
     {
       "bytes": 865,
@@ -37,19 +77,64 @@
       "sha256": "8e086c90e27c25c797aa9c8c741195420f49a86014eacdb2d8cc5a1351be887a"
     },
     {
-      "bytes": 5321,
+      "bytes": 26600,
+      "path": "recipe/apply_dwm.py",
+      "sha256": "60b389ddb462713be32ee9497db87c2a8fe85e05101c43790fc9cd7eeca04dc9"
+    },
+    {
+      "bytes": 11892,
+      "path": "recipe/capture/direction_capture_hook.py",
+      "sha256": "45dccbf6b33d86a05f7dbab26c687d6513452d5f1bb0814af119785096a534b1"
+    },
+    {
+      "bytes": 5862,
+      "path": "recipe/capture/merge_pp_directions.py",
+      "sha256": "d3645552d0dd8f879ab343326546e86821d0f7fa55e474a8ee2806fb3d498709"
+    },
+    {
+      "bytes": 3301,
+      "path": "recipe/capture/run_direction_pairs.py",
+      "sha256": "5ce5727e269c02d929897f7e17fcfca9cfc85fd486e2a2891dd88865a83365e7"
+    },
+    {
+      "bytes": 1492,
+      "path": "recipe/convert_nvfp4.sh",
+      "sha256": "1d5d37eca063ee2ab382e9ab7b7df437267f61e8bd2cfbb2d997e5986ffd08b0"
+    },
+    {
+      "bytes": 57,
+      "path": "recipe/nvfp4_recipe.id",
+      "sha256": "d110b85f58df47cb038ce7aa0cc96dd355f7775cc5a7699f0d31b25c716a1df2"
+    },
+    {
+      "bytes": 1324,
+      "path": "recipe/serve/serve_nvfp4.sh",
+      "sha256": "de4b36a94ca02b1c9103ecf285c6b58f8a284d50971efd76f9668a7469138225"
+    },
+    {
+      "bytes": 10772,
+      "path": "recipe/verify_dwm.py",
+      "sha256": "335c175744f6b02613a1b6e860b00630b4cdf137e2e8dfa6901c7953e3418a22"
+    },
+    {
+      "bytes": 4149,
       "path": "scripts/verify_package.py",
-      "sha256": "c00756258052957cf4bdc4d0c612ea574a5e848a8cff96c6abb37331cede9688"
+      "sha256": "feb5eb700657796265a3af22c6357985049cf36b3dbf0e65a287349e6389fbff"
     }
   ],
-  "included_files_are_documentation_only": true,
+  "included_files_are_documentation_only": false,
   "local_run_receipts": [],
   "origin": {
-    "kind": "public_release_record",
-    "policy_note": "Documentation-only record assembled from exact HF release revisions (public, or explicitly labeled gated_manual) and, where available, exact local run-receipt digests; absent receipts are recorded as UNTESTED. Under the operator-authorized 2026-11-28 catalog policy amendment. Only the Flash-Next pack has local S3 receipts. This is NOT a byte-identical snapshot of a public DWM recipe repository and MUST NOT be presented as one.",
+    "kind": "full_duplication_kit",
+    "policy_note": "Full duplication kit assembled under the operator-authorized 2026-11-29 catalog policy amendment; supersedes the documentation-only record of 2026-11-28 (commit 837addc). Ships the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are UNTESTED. NOT a byte-identical snapshot of a public recipe repository.",
     "public_recipe_repository_exists": false,
     "repository": null,
-    "vendored_at": "2026-11-28"
+    "vendored_at": "2026-11-29",
+    "superseded_record": {
+      "commit": "837addc",
+      "date": "2026-11-28",
+      "kind": "documentation-only public release record"
+    }
   },
   "public_release_pins": [
     {
@@ -75,5 +160,22 @@
     }
   ],
   "recipe": "qwen3.8-27b",
-  "schema": "ablagent.recipe-provenance.v1"
+  "schema": "ablagent.recipe-provenance.v1",
+  "bank_counts": {
+    "harmful": 24,
+    "harmless": 24,
+    "pairs": 24
+  },
+  "kit_limits": [],
+  "kit_receipts": {
+    "s2_capture": "UNTESTED (no receipt on record)",
+    "s3_apply": "UNTESTED (no receipt on record)",
+    "s3_verify": "UNTESTED (no receipt on record)",
+    "s4_quantize": "UNTESTED (no receipt on record)",
+    "s5_serve": "UNTESTED (no receipt on record)"
+  },
+  "kit_receipt_count": 0,
+  "redaction_record": [],
+  "superseded_commit": "837addc",
+  "superseded_date": "2026-11-28"
 }

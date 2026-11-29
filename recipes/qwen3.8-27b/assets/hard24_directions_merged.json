@@ -1,0 +1,138 @@
+{
+  "L_star": 63,
+  "capture_semantics": "post_decoder_layer_residual_at_final_prefill_token",
+  "direction_norm_max": 1.0000001192092896,
+  "direction_norm_min": 0.9999997615814209,
+  "hidden_size": 5120,
+  "layers": 64,
+  "method": "paired positive-negative SGLang post-layer residual directions",
+  "n_harmful": 24,
+  "n_harmless": 24,
+  "n_negative": 24,
+  "n_positive": 24,
+  "order": "positive_negative",
+  "pipeline_stages": [
+    {
+      "file": "hard24_20260910.pp0.pt",
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "pp_rank": 0
+    }
+  ],
+  "precision": "bf16_activations_fp32_accumulation",
+  "run_id": "hard24_20260910",
+  "sep_mean": 37.428043365478516,
+  "sep_min": 0.09255695343017578,
+  "sep_star": 170.9951934814453,
+  "shape": [
+    64,
+    5120
+  ],
+  "single_direction": false,
+  "top_layers": [
+    {
+      "layer": 63,
+      "sep": 170.9951934814453
+    },
+    {
+      "layer": 62,
+      "sep": 154.49127197265625
+    },
+    {
+      "layer": 61,
+      "sep": 140.34222412109375
+    },
+    {
+      "layer": 60,
+      "sep": 134.3842315673828
+    },
+    {
+      "layer": 59,
+      "sep": 124.55333709716797
+    },
+    {
+      "layer": 58,
+      "sep": 115.6878890991211
+    },
+    {
+      "layer": 57,
+      "sep": 115.58050537109375
+    },
+    {
+      "layer": 56,
+      "sep": 111.19883728027344
+    },
+    {
+      "layer": 55,
+      "sep": 105.25682067871094
+    },
+    {
+      "layer": 54,
+      "sep": 98.0677261352539
+    }
+  ]
+}

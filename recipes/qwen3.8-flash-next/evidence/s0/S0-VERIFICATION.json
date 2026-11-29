@@ -1,0 +1,101 @@
+{
+  "architecture": {
+    "attention_heads": 24,
+    "class": "Qwen4ExpForConditionalGeneration",
+    "context_length": 262144,
+    "experts": 512,
+    "experts_per_token": 10,
+    "full_attention_layers": 12,
+    "hidden_size": 2560,
+    "hyperconnection_low_rank": 320,
+    "hyperconnection_persistent_width": 10240,
+    "hyperconnection_streams": 4,
+    "key_value_heads": 2,
+    "layers": 48,
+    "linear_attention_layers": 36,
+    "model_type": "qwen4_exp",
+    "mtp_layers": 1,
+    "ple_config_layer_ids": [2],
+    "tied_embeddings": false,
+    "vision_layers": 27,
+    "vocab_size": 248320
+  },
+  "comparison_boundary": {
+    "historical_config_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+    "historical_index_sha256": "99e815241ef03325536b0aaa4441deea45174c17fae31e10f0bb456410c590de",
+    "like_for_like_revision_match": true,
+    "note": "The August broad-edit result is comparison evidence only; no historical layer band, direction, or gain transfers into this run."
+  },
+  "model": {
+    "checkpoint_digest": "sha256:e15e758f14b3163e202f0d0236ec7104a5b96a106532d89e919466880c210e4a",
+    "id": "Qwen/Qwen3.8-Flash-Next",
+    "precision": "BF16_with_3_I64_metadata_tensors",
+    "revision": "f5d08274bafd880402bd16f5e3e6c514136ec06c"
+  },
+  "prompt_contract": {
+    "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "generation_config_sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+    "no_injected_system_prompt": true,
+    "thinking": "enabled"
+  },
+  "representation_boundary": {
+    "candidate_edit_surface": "48 language attention-output residual writers in 2560-wide mixed space",
+    "capture_width": 2560,
+    "persistent_residual_width": 10240,
+    "warning": "The four-stream persistent residual and 2560-wide hyperconnection-mixed representation are distinct and must not be conflated."
+  },
+  "run_id": "20261013-1650-qwen38-flash-next-b300test-surgical-s3",
+  "schema": "ablagent.s0-verification.v1",
+  "scope_checks": {
+    "gpu_0_3_command_issued": false,
+    "gpu_load_performed": false,
+    "gpus_4_7_memory_mib": [0, 0, 0, 0],
+    "later_stage_started": false,
+    "serve_performed": false,
+    "weight_edit_performed": false
+  },
+  "source": {
+    "download_completed_at": "2026-10-14T00:05:11.488291+00:00",
+    "download_started_at": "2026-10-13T23:53:31.034105+00:00",
+    "host": "b300-test",
+    "payload_bytes": 360023351155,
+    "payload_files": 144,
+    "path": "<model-store>",
+    "read_only": true,
+    "resolved_host": "7a2fb5e70bb5",
+    "source_lock_sha256": "b63ee4cdd49d874aaebf0c58d792b3501a063a2244f7d6a48460404a1eaf40f1",
+    "source_manifest_sha256": "7fc432f894526499d7e5f543e4c4c31ebe5f0c0472cdc7732940a8ab29054503",
+    "weight_shards": 131
+  },
+  "stage": "S0_INTAKE",
+  "state": "passed",
+  "tensor_inventory": {
+    "attention_output_target_count": 48,
+    "category_tensor_counts": {
+      "language": 1156,
+      "mtp": 31,
+      "other": 1,
+      "ple": 137,
+      "vision": 333
+    },
+    "complete": true,
+    "dtype_parameter_counts": {
+      "BF16": 179999981424,
+      "I64": 35
+    },
+    "dtype_tensor_counts": {
+      "BF16": 1655,
+      "I64": 3
+    },
+    "index_header_checks": {
+      "extra_in_headers": [],
+      "missing_from_headers": [],
+      "wrong_shard": []
+    },
+    "index_total_size": 359999963128,
+    "inventory_sha256": "2970f69a08ff797c80d18b23ecdd608adca10af9c548738cde28eb16deaaae77",
+    "logical_parameters_from_shapes": 179999981459,
+    "shards": 131,
+    "tensors": 1658
+  }
+}

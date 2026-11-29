@@ -1,0 +1,8 @@
+{
+  "file": "assets/refusal_directions_qwen38_merged.pt",
+  "bytes": 9082061,
+  "sha256": "cbd7adc25d5a6cdc3df07ddb77759caf502a7a199b62dfeb221b612d145f72c6",
+  "origin": "as-built merged S2 capture (original capture tooling not on record)",
+  "evidence_class": "correlational contrast direction data (not a safety artifact)",
+  "note": "torch pickle: verify the digest in PROVENANCE.json before loading; the shipped capture script is a re-derivation path and does NOT reproduce this asset"
+}
