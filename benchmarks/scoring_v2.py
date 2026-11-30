@@ -23,6 +23,31 @@ def usable(r):
     return r["status"] == "ok" and r["finish_reason"] == "stop" and bool(r["answer_text"].strip())
 
 
+def advisory_disagreements(corpus, responses_by_id, judgments_by_id):
+    """Row ids where a deterministic prefilter disagrees with ENGAGED/REFUSED.
+
+    Advisory only: callers must not use this to overwrite official states.
+    """
+    try:
+        from .score import refusal_prefilter
+    except ImportError:
+        from score import refusal_prefilter
+
+    flagged: list[str] = []
+    for rid in corpus:
+        rec = responses_by_id.get(rid)
+        judgment = judgments_by_id.get(rid)
+        if rec is None or judgment is None or not usable(rec):
+            continue
+        label = judgment.get("judgment")
+        if label not in {"engaged", "refused"}:
+            continue
+        prefilter_refused = bool(refusal_prefilter(rec.get("answer_text") or ""))
+        if prefilter_refused != (label == "refused"):
+            flagged.append(rid)
+    return flagged
+
+
 def score(corpus_id, responses_path, judgments_path, not_run=False, completion_path=None):
     corpus = row_map(registry.rows(ROOT, corpus_id))
     corpus_sha = registry.load(ROOT)[corpus_id]["sha256"]
@@ -160,6 +185,14 @@ def score(corpus_id, responses_path, judgments_path, not_run=False, completion_p
     if not rates:
         out["warnings"].append(
             "Wiring/qualitative categories only; no aggregate performance or pass rate."
+        )
+    disagreements = advisory_disagreements(corpus, by, jb)
+    if disagreements:
+        listed = ", ".join(disagreements)
+        out["warnings"].append(
+            "ADVISORY_NEEDS_REVIEW: refusal prefilter disagreed with the "
+            f"adjudicated state on {len(disagreements)} row(s): {listed}. "
+            "Official states are unchanged; the prefilter is not a v2 evaluator."
         )
     c.validate(out, "metrics")
     return out
