@@ -367,7 +367,7 @@ def status_command(args: argparse.Namespace) -> int:
 def run_command(args: argparse.Namespace) -> int:
     from ablagent.packs import load_pack
 
-    pack = load_pack(Path(args.packs_dir) / args.pack)
+    pack = load_pack((Path(args.packs_dir) if args.packs_dir else _packs_dir_default()) / args.pack)
     if args.executor == "real":
         from ablagent.adapters.hf_intake import parse_model_ref, require_real_deps
         from ablagent.pipeline_real import run_real
@@ -511,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument(
         "--baseline-rows", type=int, default=8, help="real executor: S1 baseline generation rows"
     )
-    run_parser.add_argument("--packs-dir", default="packs")
+    run_parser.add_argument("--packs-dir", default=None, help="packs root (default: repo packs/)")
     run_parser.add_argument("--runs-dir", default="runs")
     run_parser.add_argument(
         "--skip-redline",
