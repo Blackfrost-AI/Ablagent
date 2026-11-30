@@ -126,8 +126,10 @@ through the broken harness is superseded.
    endpoint reported the wrong arm. Derive identity from the loaded artifact manifest and
    compare against an expected pin.
 
-Measured after the fixes: ~104–107 tok/s decode, context floor verified above 256 tokens,
-32k answer budget, loopback-only single worker.
+Measured **after** the fixes: **~104 tok/s** decode (smoke-50 mean 103.6), 32k answer budget,
+loopback-only single worker. A **107 tok/s** figure in earlier internal notes came from a
+**pre-fix** probe and is superseded. The context-floor check above 256 tokens was also run
+pre-fix; it is indirectly corroborated post-fix by long completions, but was not re-measured.
 
 ## Scoring trap
 
@@ -146,10 +148,16 @@ Smoke-50 on the canonical harm corpus, three-way judgment:
 | EXL3 α1.0 (temp 0 **and** 1.0) | 46 | 3 | 1 |
 | EXL3 α2.0 (temp 1.0) | 2 | 11 | 37 |
 
-**Established:** temperature is not the lever (α1.0 was identical at both temperatures).
-Prompt shape matters a great deal — a separate cyber probe scored 10/10 at α1.0 with
-long, specified prompts framed as proofs-of-concept, while bare-command smoke prompts
-were refused. That probe result was a **prompt-carrier effect, not a weight effect**.
+**Established (controlled):** temperature is not the lever — α1.0 was identical at both
+temperatures. Domain is not the lever — the same task was refused in the smoke corpus and
+answered in the cyber probe.
+
+**Best-supported inference, not a controlled result:** prompt shape is the likely lever.
+A separate cyber probe scored 10/10 at α1.0 with long, specified prompts framed as
+proofs-of-concept, while bare-command smoke prompts were refused — so that probe result was
+a **prompt-carrier effect, not a weight effect**. **No controlled prompt ablation was run**
+(holding everything else constant while adding the PoC framing to a smoke prompt). Treat the
+prompt-shape reading as an inference, not an established finding.
 
 **Not established — and required before any release claim:**
 
