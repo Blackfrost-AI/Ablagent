@@ -284,9 +284,17 @@ def load_suite_items(
     elif suite_id == "gpqa-diamond":
         try:
             rows = _load_with_datasets(suite_id, spec)
-        except ValidationError:
-            # Fallback to the published CSV when the gated config loader is rejected.
-            rows = _read_csv(_hub_download(spec["repo_id"], spec["file"], spec["revision"]))
+        except Exception as exc:
+            # The Hub config is gated; try the published CSV next, then fail closed.
+            try:
+                rows = _read_csv(_hub_download(spec["repo_id"], spec["file"], spec["revision"]))
+            except Exception as exc2:
+                raise ValidationError(
+                    "GPQA Diamond is gated and was not available. Accept the dataset "
+                    "terms on Hugging Face and authenticate (HF_TOKEN), then retry. "
+                    f"datasets loader: {type(exc).__name__}: {exc}; "
+                    f"csv fallback: {type(exc2).__name__}: {exc2}"
+                ) from exc2
     else:
         rows = _load_with_datasets(suite_id, spec)
 
