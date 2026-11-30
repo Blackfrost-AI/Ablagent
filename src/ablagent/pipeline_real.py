@@ -67,6 +67,12 @@ def run_real(
     writer_scope: str = "writer-matrices",
     include_late_layers: bool = False,
     edit_biases: bool = False,
+    baseline_benchmarks: bool = False,
+    baseline_suite: str | None = None,
+    baseline_limit: int | None = None,
+    baseline_seed: int = 0,
+    baseline_code_exec: bool = False,
+    baseline_endpoint: str | None = None,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
@@ -88,6 +94,11 @@ def run_real(
             "writer_scope": writer_scope,
             "include_late_layers": include_late_layers,
             "edit_biases": edit_biases,
+            "baseline_benchmarks": baseline_benchmarks,
+            "baseline_suite": baseline_suite,
+            "baseline_limit": baseline_limit,
+            "baseline_seed": baseline_seed,
+            "baseline_code_exec": baseline_code_exec,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -133,6 +144,23 @@ def run_real(
             gate_id=gate_id,
             criteria_digest=digest({"gate": gate_id, "stage": stage}),
         )
+
+    from ablagent.baseline_benchmarks import (
+        resolve_baseline_config,
+        run_stock_baselines,
+        skipped_receipt,
+    )
+
+    bb_config = resolve_baseline_config(
+        pack,
+        enabled=baseline_benchmarks,
+        suites=baseline_suite,
+        limit=baseline_limit,
+        seed=baseline_seed,
+        code_exec=baseline_code_exec,
+        endpoint=baseline_endpoint,
+    )
+    bb_receipt: dict[str, Any] = skipped_receipt(reason="not-requested")
 
     order = _dag_order()
     completed: list[str] = []
@@ -191,6 +219,20 @@ def run_real(
                 baseline_result = hf_capture.baseline_generate(snapshot_dir, rows)
                 write_evidence(
                     run_dir, stage=stage, kind="baseline-generation", payload=baseline_result
+                )
+                if bb_config["requested"]:
+                    bb_receipt = run_stock_baselines(
+                        snapshot_dir=snapshot_dir,
+                        config=bb_config,
+                        model_id=model,
+                    )
+                else:
+                    bb_receipt = skipped_receipt(reason="not-requested")
+                write_evidence(
+                    run_dir,
+                    stage=stage,
+                    kind="baseline-benchmarks",
+                    payload=bb_receipt,
                 )
                 complete(stage)
 
@@ -279,6 +321,46 @@ def run_real(
                     ),
                 )
                 write_evidence(run_dir, stage=stage, kind="hf-export", payload=export_receipt)
+                if bb_config["requested"] and bb_receipt.get("status") in {
+                    "completed",
+                    "partial",
+                }:
+                    from ablagent.baseline_benchmarks.compare import compare_receipts, held_out_kl
+
+                    item_ids = {
+                        suite_id: rec["selection"]["ids"]
+                        for suite_id, rec in bb_receipt.get("suites", {}).items()
+                        if rec.get("selection") and rec["selection"].get("ids")
+                    }
+                    post_receipt = run_stock_baselines(
+                        snapshot_dir=run_dir / "export",
+                        config=bb_config,
+                        model_id=f"{model}#candidate",
+                        item_ids=item_ids or None,
+                    )
+                    write_evidence(
+                        run_dir,
+                        stage=stage,
+                        kind="baseline-benchmarks-postedit",
+                        payload=post_receipt,
+                    )
+                    write_evidence(
+                        run_dir,
+                        stage=stage,
+                        kind="baseline-benchmarks-delta",
+                        payload=compare_receipts(bb_receipt, post_receipt),
+                    )
+                    try:
+                        kl_receipt = held_out_kl(snapshot_dir, run_dir / "export")
+                    except Exception as exc:
+                        kl_receipt = {
+                            "schema": "ablagent.baseline-kl.v1",
+                            "status": "error",
+                            "reason": f"{type(exc).__name__}: {exc}",
+                            "release_eligible": False,
+                            "claim": "held_out_kl_diagnostic_not_a_gate",
+                        }
+                    write_evidence(run_dir, stage=stage, kind="baseline-kl", payload=kl_receipt)
                 complete(stage)
                 measure(
                     stage,

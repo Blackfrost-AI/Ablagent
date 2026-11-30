@@ -90,8 +90,7 @@ The run directory contains:
   tensors, capture bank, direction candidates, bound direction, compiled
   candidate, `candidate.manifest.json`, `CORPUS-REGISTRY.json`.
 - `control/CONTROL.json`: every stage transition; skipped stages carry reasons.
-- `evidence/`: intake, baseline generation, capture, bake, export, gate results,
-  secret scans, and an `s9_card_draft` labeled `draft_experimental_not_a_release`.
+- `evidence/`: intake, baseline generation, optional stock-model baseline benchmarks, capture, bake, export, optional post-edit comparison and KL, gate results, secret scans, and an `s9_card_draft` labeled `draft_experimental_not_a_release`.
 - `export/`: an HF-loadable copy of the checkpoint with exactly one tensor
   changed, original dtype restored, plus `ABLAGENT-EXPORT-RECEIPT.json`.
 

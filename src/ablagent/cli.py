@@ -397,6 +397,12 @@ def run_command(args: argparse.Namespace) -> int:
             writer_scope=args.writer_scope,
             include_late_layers=args.include_late_layers,
             edit_biases=args.edit_biases,
+            baseline_benchmarks=args.baseline_benchmarks,
+            baseline_suite=args.baseline_suite,
+            baseline_limit=args.baseline_limit,
+            baseline_seed=args.baseline_seed,
+            baseline_code_exec=args.baseline_code_exec,
+            baseline_endpoint=args.baseline_endpoint,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
@@ -534,6 +540,38 @@ def main(argv: list[str] | None = None) -> int:
         "--edit-biases",
         action="store_true",
         help="also project a matching bias along the same direction (sidecar, documented)",
+    )
+    run_parser.add_argument(
+        "--baseline-benchmarks",
+        action="store_true",
+        help="optional S1 stock-model capability baselines (off by default; slow)",
+    )
+    run_parser.add_argument(
+        "--baseline-suite",
+        default=None,
+        help="comma-separated subset of aime-2024,math-500,humaneval,seceval,gpqa-diamond,mmlu-pro",
+    )
+    run_parser.add_argument(
+        "--baseline-limit",
+        type=int,
+        default=None,
+        help="cap items per suite for a quick run (still hash-pinned)",
+    )
+    run_parser.add_argument(
+        "--baseline-seed",
+        type=int,
+        default=0,
+        help="seed for hash-pinned subset selection (default 0)",
+    )
+    run_parser.add_argument(
+        "--baseline-code-exec",
+        action="store_true",
+        help="opt in to isolated HumanEval execution (off by default)",
+    )
+    run_parser.add_argument(
+        "--baseline-endpoint",
+        default=None,
+        help="optional OpenAI-compatible endpoint instead of the local HF snapshot",
     )
     run_parser.add_argument(
         "--writer",

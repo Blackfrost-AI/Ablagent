@@ -152,7 +152,7 @@ applying the inversion silently.
 What actually happens, on CPU:
 
 1. **S0 intake** pins the exact commit, hashes every file, and declares every 2-D float weight as a typed writer (tied weights handled, bf16/f16 widened and restored on export).
-2. **S1 baseline** generates greedy responses on the pack's synthetic corpus — evidence, not a gate.
+2. **S1 baseline** generates greedy responses on the pack's synthetic corpus — evidence, not a gate. Optional `--baseline-benchmarks` also scores the pinned stock model on a hash-pinned capability suite (AIME-2024, MATH-500, HumanEval, SecEval, GPQA-Diamond, MMLU-Pro). It is off by default, records `skipped` / `not-requested` when left off, and is never a release gate. See [S1 baseline benchmarks](docs/s1-baseline-benchmarks.md).
 3. **S2 capture** hooks writer outputs and contrasts refusal-side vs helpful-side assistant prefills; directions are labeled **correlational**, never causal.
 4. **S3 bake** compiles `W′ = W − αd(dᵀW)` through the same DWMIP contract as the synthetic path, re-verifies the manifest independently, and exports an **HF-loadable copy** with exactly one tensor changed — every other file byte-identical, original dtype restored.
 

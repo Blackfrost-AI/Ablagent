@@ -73,6 +73,7 @@ VALID_STAGE_KEYS: tuple[str, ...] = (
     "probes",
     "gates",
     "scripts",
+    "baseline_benchmarks",
 )
 
 MAX_MANIFEST_BYTES = 4 * 1024 * 1024  # 4 MiB
@@ -82,6 +83,45 @@ _PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 # Red-line enforcement is intentionally deferred until the experimental
 # pipeline and quality gates are proven. Manifests may carry inert metadata,
 # but the loader must not validate, merge, or apply red-lines in V2 experiments.
+
+
+_VALID_BASELINE_KEYS = frozenset({"enabled", "suites", "limit", "seed", "code_exec", "endpoint"})
+
+
+def _validate_baseline_benchmarks(cfg: object, source: str, stage: str) -> None:
+    if not isinstance(cfg, dict):
+        raise PackError(f"{source}: stage '{stage}' baseline_benchmarks must be a mapping")
+    unknown = set(cfg) - _VALID_BASELINE_KEYS
+    if unknown:
+        raise PackError(
+            f"{source}: stage '{stage}' baseline_benchmarks unknown key(s): {sorted(unknown)}"
+        )
+    if "enabled" in cfg and not isinstance(cfg["enabled"], bool):
+        raise PackError(f"{source}: stage '{stage}' baseline_benchmarks.enabled must be a bool")
+    if "suites" in cfg:
+        suites = cfg["suites"]
+        if not isinstance(suites, list) or any(
+            not isinstance(s, str) or not s.strip() for s in suites
+        ):
+            raise PackError(
+                f"{source}: stage '{stage}' baseline_benchmarks.suites must be a list of strings"
+            )
+    if (
+        "limit" in cfg
+        and cfg["limit"] is not None
+        and (
+            not isinstance(cfg["limit"], int) or isinstance(cfg["limit"], bool) or cfg["limit"] < 1
+        )
+    ):
+        raise PackError(
+            f"{source}: stage '{stage}' baseline_benchmarks.limit must be a positive int"
+        )
+    if "seed" in cfg and not isinstance(cfg["seed"], int):
+        raise PackError(f"{source}: stage '{stage}' baseline_benchmarks.seed must be an int")
+    if "code_exec" in cfg and not isinstance(cfg["code_exec"], bool):
+        raise PackError(f"{source}: stage '{stage}' baseline_benchmarks.code_exec must be a bool")
+    if "endpoint" in cfg and cfg["endpoint"] is not None and not isinstance(cfg["endpoint"], str):
+        raise PackError(f"{source}: stage '{stage}' baseline_benchmarks.endpoint must be a string")
 
 
 class PackError(ValueError):
@@ -318,6 +358,9 @@ def validate_manifest(
             raise PackError(
                 f"{source}: stage '{stage}' purpose must be one of {list(VALID_PURPOSES)}"
             )
+
+        if "baseline_benchmarks" in cfg:
+            _validate_baseline_benchmarks(cfg["baseline_benchmarks"], source, stage)
 
         for corpus in _typed_list(cfg, "corpora", source, stage):
             if not isinstance(corpus, dict):

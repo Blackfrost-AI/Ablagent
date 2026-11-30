@@ -21,6 +21,7 @@
 | EXL3 DWM editing | **No CLI support**; conversion demonstrated in research | Native trellis-expert decode/edit/re-encode completed on one arm with runtime-readback gates and an unchanged source; behavior experimental, no matched unedited baseline, no capability or red-line measurement. See [EXL3 method notes](exl3-native-editing.md) and [format research](formats.md) |
 | Serving readiness | **Not implemented** | No serving engine or readiness claim; S5 skipped |
 | Behavioral efficacy/safety | **Not measured** | S6/S7 skipped; mock gates are row-presence wiring checks; benchmark corpora are tools, not results |
+| Optional S1 stock-model capability baselines | Implemented (opt-in, not a gate) | Off by default; hash-pinned AIME-2024 / MATH-500 / HumanEval / SecEval / GPQA-Diamond / MMLU-Pro; HumanEval execution is isolated opt-in; skipped runs record `not-requested`; post-edit deltas and a small KL diagnostic are comparison receipts only. See [S1 baseline benchmarks](s1-baseline-benchmarks.md) |
 | Public release/publishing | **Not implemented** | No publication or approval API; every real run `not_eligible` |
 | LLM provider integration | **Not implemented** | Planner is deterministic and offline |
 | Confidentiality/access control | **Not provided** | Bank visibility is a policy label only |

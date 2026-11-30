@@ -118,6 +118,7 @@ def test_secret_scan_still_flags_exact_40_char_runs():
     # heuristic. Fail loud; do not silently whitelist dotted path components.
     assert scan_text("checkpoint." + "Zz9" * 13 + "Y", path="fixture")
 
+
 def test_secret_scan_ignores_repeated_equals_bpe_token():
     """SmolLM2 vocab/merges contain a 40-character '=' BPE token."""
     import json
@@ -146,4 +147,3 @@ def test_scan_tree_skips_tokenizer_vocab_but_still_flags_env(tmp_path: Path):
     (tmp_path / "secrets.env").write_text(f"AWS_SECRET_ACCESS_KEY={AWS_SHAPED_KEY}\n")
     findings, _ = scan_tree_report(tmp_path)
     assert findings and all("secrets.env" in f.path for f in findings)
-
