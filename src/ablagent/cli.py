@@ -392,6 +392,7 @@ def run_command(args: argparse.Namespace) -> int:
             writer=args.writer,
             max_pairs=args.max_pairs,
             baseline_rows=args.baseline_rows,
+            allow_alpha_overshoot=args.allow_alpha_overshoot,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
@@ -497,7 +498,16 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--model", default="mock://tiny")
     run_parser.add_argument("--executor", choices=("mock", "real"), default="mock")
     run_parser.add_argument(
-        "--alpha", type=float, default=1.0, help="real executor: rank-one edit strength in (0, 1]"
+        "--alpha",
+        type=float,
+        default=1.0,
+        help="real executor: rank-one edit strength in (0, 8]; values > 1 invert the "
+        "projected component and require --allow-alpha-overshoot",
+    )
+    run_parser.add_argument(
+        "--allow-alpha-overshoot",
+        action="store_true",
+        help="allow alpha > 1, which overshoots and inverts the direction component",
     )
     run_parser.add_argument(
         "--writer",

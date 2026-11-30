@@ -143,6 +143,12 @@ real extra, then drop a link:
   --alpha 1.0
 ```
 
+`--alpha` may exceed 1 (the executor cap is 8) to match published recipes such as
+α 2.5 and 3.8, but values greater than 1 **overshoot and invert** the projected
+component: `dᵀW′ = (1 − α) dᵀW`. That is not a stronger version of the same
+edit. Pass `--allow-alpha-overshoot` or the run fails closed rather than
+applying the inversion silently.
+
 What actually happens, on CPU:
 
 1. **S0 intake** pins the exact commit, hashes every file, and declares every 2-D float weight as a typed writer (tied weights handled, bf16/f16 widened and restored on export).

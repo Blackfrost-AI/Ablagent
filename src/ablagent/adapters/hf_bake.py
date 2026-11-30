@@ -27,7 +27,7 @@ from typing import Any
 from ablagent.artifacts import ArtifactStore, _tensor_digest, load_tensors
 from ablagent.errors import ValidationError
 from ablagent.identity import GraphSpec
-from ablagent.interventions import ArtifactReference, InterventionSpec
+from ablagent.interventions import ArtifactReference, InterventionSpec, validate_rank_one_alpha
 
 
 def _sha256(path: Path) -> str:
@@ -43,10 +43,10 @@ def bake(
     writer_id: str,
     alpha: float,
     artifact_id: str = "candidate",
+    allow_alpha_overshoot: bool = False,
 ) -> dict[str, Any]:
     """Bind the selected candidate, compile the rank-one edit, verify the manifest."""
-    if not 0.0 < alpha <= 1.0:
-        raise ValidationError("alpha must be in (0, 1] for a real bake")
+    validate_rank_one_alpha(alpha, allow_overshoot=allow_alpha_overshoot)
     candidate = store.load_direction(candidate_path)
     tensors = load_tensors(store.path(baseline.path))
     bound = store.derive_candidate(candidate, graph, tensors, writer_id, f"{artifact_id}-bound")
@@ -86,6 +86,8 @@ def bake(
             "identity": "d^T W' == (1 - alpha) * d^T W",
         },
         "alpha": float(alpha),
+        "alpha_overshoot": bool(alpha > 1.0),
+        "allow_alpha_overshoot": bool(allow_alpha_overshoot),
         "writer_id": writer_id,
         "tensor_name": bound.tensor_name,
     }

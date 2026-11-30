@@ -22,6 +22,7 @@ from .control.codec import digest
 from .control.corpus import read_jsonl, registry
 from .control.files import atomic_write
 from .errors import ValidationError
+from .interventions import validate_rank_one_alpha
 from .packs import DomainPack
 from .run import create_run, write_evidence
 from .security.secret_scan import scan_tree_report
@@ -60,12 +61,12 @@ def run_real(
     writer: str | None = None,
     max_pairs: int = 16,
     baseline_rows: int = 8,
+    allow_alpha_overshoot: bool = False,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
-    if not 0.0 < alpha <= 1.0:
-        raise ValidationError("alpha must be in (0, 1]")
+    validate_rank_one_alpha(alpha, allow_overshoot=allow_alpha_overshoot)
 
     run = create_run(
         pack,
@@ -77,6 +78,7 @@ def run_real(
             "writer": writer,
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
+            "allow_alpha_overshoot": allow_alpha_overshoot,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -243,6 +245,7 @@ def run_real(
                     candidate_path=entry["path"],
                     writer_id=selected["writer_id"],
                     alpha=alpha,
+                    allow_alpha_overshoot=allow_alpha_overshoot,
                 )
                 write_evidence(run_dir, stage=stage, kind="bake", payload=bake_receipt)
                 export_receipt = hf_bake.export_hf(
