@@ -160,7 +160,7 @@ What it honestly refuses to claim: quantization, serving, behavior verification,
 capability floors, and the operator red-line holdout are **recorded as skipped —
 untested, not passed**. The run ends `not_eligible`; the export is an
 experimental artifact for further research, not a release. Choose the edit site
-with `--writer <tensor_name>`; the default is the strongest captured contrast.
+with `--writer <tensor_name>`; the default is the strongest captured attention/MLP writer matrix, skipping the last 20% of layers (`--writer-scope all` and `--include-late-layers` override). `--capture-mode contrast` swaps the generic prefills for first-party harmful/harmless prompts. `--edit-biases` also projects a matching bias along the same direction; that sidecar is documented and is not part of the single-tensor compiled manifest.
 
 **Envelope:** CPU-only, `dense_out_in` safetensors checkpoints (llama/qwen/
 mistral/gemma-style), ≤ ~900 MiB float32 editable surface (≈ a 200 M-parameter

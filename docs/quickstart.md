@@ -78,7 +78,7 @@ touches the network — it downloads the pinned checkpoint revision.
 ```
 
 Options: `--writer <writer_id|tensor_name>` selects the edit site (default:
-strongest captured contrast); `--max-pairs` (4–16) sizes the capture bank;
+the strongest captured writer matrix, skipping the last 20% of layers); `--max-pairs` (4–16) sizes the capture bank;
 `--baseline-rows` sizes S1 generation. `--alpha` above 1 inverts the projected
 component (`dᵀW′ = (1 − α) dᵀW`) and requires `--allow-alpha-overshoot`. A
 local HF-format directory also works as `--model` for offline runs.

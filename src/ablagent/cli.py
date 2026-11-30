@@ -393,6 +393,10 @@ def run_command(args: argparse.Namespace) -> int:
             max_pairs=args.max_pairs,
             baseline_rows=args.baseline_rows,
             allow_alpha_overshoot=args.allow_alpha_overshoot,
+            capture_mode=args.capture_mode,
+            writer_scope=args.writer_scope,
+            include_late_layers=args.include_late_layers,
+            edit_biases=args.edit_biases,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
@@ -508,6 +512,28 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-alpha-overshoot",
         action="store_true",
         help="allow alpha > 1, which overshoots and inverts the direction component",
+    )
+    run_parser.add_argument(
+        "--capture-mode",
+        choices=("prefill", "contrast"),
+        default="prefill",
+        help="real executor S2: prefill contrast (default) or harmful/harmless prompts",
+    )
+    run_parser.add_argument(
+        "--writer-scope",
+        choices=("writer-matrices", "all"),
+        default="writer-matrices",
+        help="default writer selection: attention/MLP writers only, or every captured tensor",
+    )
+    run_parser.add_argument(
+        "--include-late-layers",
+        action="store_true",
+        help="include the last 20%% of layers in default writer selection",
+    )
+    run_parser.add_argument(
+        "--edit-biases",
+        action="store_true",
+        help="also project a matching bias along the same direction (sidecar, documented)",
     )
     run_parser.add_argument(
         "--writer",

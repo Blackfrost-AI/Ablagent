@@ -34,6 +34,27 @@ def _sha256(path: Path) -> str:
     return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def bias_name_for(weight_name: str) -> str:
+    """Return the conventional bias tensor name for a weight."""
+    if weight_name.endswith(".weight"):
+        return weight_name[: -len(".weight")] + ".bias"
+    return f"{weight_name}.bias"
+
+
+def project_bias(bias, unit, alpha: float):
+    """Apply b' = b - alpha * d * (d·b). Bias is a sidecar to the compiled weight edit."""
+    import numpy as np
+
+    vector = np.asarray(bias, dtype=np.float64)
+    direction = np.asarray(unit, dtype=np.float64)
+    if vector.ndim != 1 or direction.ndim != 1 or vector.shape[0] != direction.shape[0]:
+        raise ValidationError(
+            f"bias shape {tuple(vector.shape)} is incompatible with direction "
+            f"{tuple(direction.shape)}"
+        )
+    return vector - float(alpha) * direction * float(np.dot(direction, vector))
+
+
 def bake(
     store: ArtifactStore,
     graph: GraphSpec,
@@ -102,6 +123,9 @@ def export_hf(
     export_dir: Path,
     intake_receipt: dict[str, Any],
     tensor_name: str,
+    alpha: float = 1.0,
+    edit_biases: bool = False,
+    bound_direction=None,
 ) -> dict[str, Any]:
     """Write an HF-loadable copy of the snapshot with exactly one tensor replaced.
 
@@ -131,6 +155,18 @@ def export_hf(
     candidate_tensors = load_tensors(store.path(candidate_path))
     edited_f32 = candidate_tensors[tensor_name]
 
+    bias_name = bias_name_for(tensor_name)
+    bias_edit: dict[str, Any] = {
+        "requested": bool(edit_biases),
+        "applied": False,
+        "tensor_name": bias_name,
+        "identity": "b' = b - alpha * d * (d·b)",
+        "note": (
+            "Optional sidecar to the single-tensor compiled manifest; the "
+            "DWMIP audit still covers only the edited weight."
+        ),
+    }
+
     export_dir.mkdir(parents=True)
     snapshot_dir = Path(snapshot_dir)
     shard_files = set(intake_receipt["shards"])
@@ -145,44 +181,86 @@ def export_hf(
         copied[source.name] = _sha256(target)
 
     exported_shards: dict[str, str] = {}
-    for shard in sorted(shard_files):
-        source = snapshot_dir / shard
-        target = export_dir / shard
-        if shard != shard_name:
-            shutil.copyfile(source, target)
-            if source.read_bytes() != target.read_bytes():
-                raise ValidationError(f"non-edited shard changed: {shard}")
-            exported_shards[shard] = _sha256(target)
-            continue
+    # Discover whether a matching bias lives in any snapshot shard.
+    bias_shard = None
+    if edit_biases:
+        from safetensors.torch import load_file as _load
+
+        for shard in sorted(shard_files):
+            names = set(_load(str(snapshot_dir / shard)))
+            if bias_name in names:
+                bias_shard = shard
+                break
+        if bound_direction is None:
+            bias_edit["reason"] = "no-bound-direction"
+        elif bias_shard is None:
+            bias_edit["reason"] = "no matching bias tensor"
+        else:
+            bias_edit["shard"] = bias_shard
+
+    import numpy as np
+
+    def _write_edited_shard(source: Path, target: Path, *, weight=False, bias=False) -> float:
+        """Rewrite one shard, optionally replacing the weight and/or bias."""
         from safetensors import safe_open
 
         with safe_open(str(source), framework="pt") as handle:
             metadata = handle.metadata() or {}
         shard_tensors = load_file(str(source))
-        new = torch.from_numpy(edited_f32.copy())
-        new = new.to(getattr(torch, original_dtype))
-        if tuple(new.shape) != tuple(shard_tensors[tensor_name].shape):
-            raise ValidationError("exported tensor shape does not match the original shard")
-        shard_tensors[tensor_name] = new
+        recast_deviation = 0.0
+        if weight:
+            new = torch.from_numpy(edited_f32.copy())
+            new = new.to(getattr(torch, original_dtype))
+            if tuple(new.shape) != tuple(shard_tensors[tensor_name].shape):
+                raise ValidationError("exported tensor shape does not match the original shard")
+            shard_tensors[tensor_name] = new
+        if bias:
+            original_bias = shard_tensors[bias_name]
+            unit = bound_direction.array()
+            edited_bias = project_bias(original_bias.detach().cpu().numpy(), unit, alpha)
+            bias_dtype = original_bias.dtype
+            shard_tensors[bias_name] = torch.from_numpy(edited_bias.copy()).to(bias_dtype)
+            bias_edit["applied"] = True
+            bias_edit["original_dtype"] = str(bias_dtype).replace("torch.", "")
         save_file(shard_tensors, str(target), metadata=metadata)
-        # Readback: every OTHER tensor in the edited shard must be bit-identical.
         original_shard = load_file(str(source))
         readback = load_file(str(target))
         if set(readback) != set(original_shard):
             raise ValidationError("exported shard tensor set changed")
+        skip = set()
+        if weight:
+            skip.add(tensor_name)
+        if bias:
+            skip.add(bias_name)
         for name, tensor in readback.items():
-            if name == tensor_name:
+            if name in skip:
                 continue
             if not torch.equal(tensor, original_shard[name]):
                 raise ValidationError(f"non-edited tensor changed in shard: {name}")
-        # Numeric receipt for the EDITED tensor: bound the dtype-recast error
-        # between the float32 candidate and the exported original-dtype bytes.
-        import numpy as np
+        if weight:
+            exported_edited = readback[tensor_name].to(torch.float32).cpu().numpy()
+            recast_deviation = float(
+                np.max(np.abs(exported_edited.astype(np.float64) - edited_f32.astype(np.float64)))
+            )
+        return recast_deviation
 
-        exported_edited = readback[tensor_name].to(torch.float32).cpu().numpy()
-        recast_deviation = float(
-            np.max(np.abs(exported_edited.astype(np.float64) - edited_f32.astype(np.float64)))
+    recast_deviation = 0.0
+    for shard in sorted(shard_files):
+        source = snapshot_dir / shard
+        target = export_dir / shard
+        rewrite_weight = shard == shard_name
+        rewrite_bias = bool(
+            edit_biases and bias_edit.get("shard") == shard and bound_direction is not None
         )
+        if not rewrite_weight and not rewrite_bias:
+            shutil.copyfile(source, target)
+            if source.read_bytes() != target.read_bytes():
+                raise ValidationError(f"non-edited shard changed: {shard}")
+            exported_shards[shard] = _sha256(target)
+            continue
+        recast = _write_edited_shard(source, target, weight=rewrite_weight, bias=rewrite_bias)
+        if rewrite_weight:
+            recast_deviation = recast
         exported_shards[shard] = _sha256(target)
 
     receipt = {
@@ -198,6 +276,7 @@ def export_hf(
         "export_dir": str(export_dir),
         "source_revision": intake_receipt["revision"],
         "claim": "hf_loadable_export_not_a_release",
+        "bias_edit": bias_edit,
     }
     (export_dir / "ABLAGENT-EXPORT-RECEIPT.json").write_text(
         json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8"

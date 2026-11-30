@@ -26,6 +26,7 @@ from .interventions import validate_rank_one_alpha
 from .packs import DomainPack
 from .run import create_run, write_evidence
 from .security.secret_scan import scan_tree_report
+from .writer_policy import select_ranked_writer
 
 _SKIP_REASONS: dict[str, str] = {
     "S4_QUANT": "v0 real adapter has no quantizer; quantization not executed this run",
@@ -62,6 +63,10 @@ def run_real(
     max_pairs: int = 16,
     baseline_rows: int = 8,
     allow_alpha_overshoot: bool = False,
+    capture_mode: str = "prefill",
+    writer_scope: str = "writer-matrices",
+    include_late_layers: bool = False,
+    edit_biases: bool = False,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
@@ -79,6 +84,10 @@ def run_real(
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
             "allow_alpha_overshoot": allow_alpha_overshoot,
+            "capture_mode": capture_mode,
+            "writer_scope": writer_scope,
+            "include_late_layers": include_late_layers,
+            "edit_biases": edit_biases,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -196,6 +205,7 @@ def run_real(
                     pack_id=pack.pack_id,
                     corpus_sha256=corpus_receipt["sha256"],
                     max_pairs=max_pairs,
+                    capture_mode=capture_mode,
                 )
                 artifact_store.write_bank(bank, "capture-bank")
                 graph = artifact_store.load_graph("baseline.graph.json")
@@ -232,7 +242,11 @@ def run_real(
                             f"captured writers: {[r['writer_id'] for r in rankings]}"
                         )
                 else:
-                    selected = rankings[0]  # strongest contrast norm
+                    selected = select_ranked_writer(
+                        rankings,
+                        scope=writer_scope,
+                        include_late_layers=include_late_layers,
+                    )
                 entry = next(
                     c
                     for c in capture_receipt["candidates"]
@@ -256,6 +270,13 @@ def run_real(
                     export_dir=run_dir / "export",
                     intake_receipt=intake_receipt,
                     tensor_name=bake_receipt["tensor_name"],
+                    alpha=alpha,
+                    edit_biases=edit_biases,
+                    bound_direction=(
+                        artifact_store.load_direction("candidate-bound.direction.json")
+                        if edit_biases
+                        else None
+                    ),
                 )
                 write_evidence(run_dir, stage=stage, kind="hf-export", payload=export_receipt)
                 complete(stage)
