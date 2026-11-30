@@ -64,7 +64,7 @@ Ablagent brings those questions into one inspectable workflow. Its **DWM Interch
 | **FP8 / MXFP8** | Scale reconstruction and requantization round-trips | Round-trip ≠ validated FP8 intervention |
 | **NVFP4** | BF16→NVFP4 PTQ deployment; codec research; serialization recipe | Not native NVFP4 editing or proven retained behavior |
 | **GGUF / IQ2_XXS** | IQ-surface editing, selective Q8 promotion, packing checks and serving | Directional retention and behavior remain checkpoint-specific |
-| **EXL3** | **Not yet proven for DWM editing** | Requires its own capture/write/readback/serve/behavior qualification |
+| **EXL3** | Native trellis-expert decode/edit/re-encode on one arm, with readback gates and serving ([method notes](docs/exl3-native-editing.md)) | Conversion result, **not a release**: no matched unedited baseline, no capability or red-line measurement; no CLI support |
 
 **The research goal is format-aware DWM; the current CLI is not a universal quantized-file editor.** It executes the small dense float `safetensors` envelope described below. FP8, NVFP4, GGUF and IQ codecs are not directly implemented; unsupported inputs fail closed. Prior results identify how to approach these paths, not a guarantee of efficacy, capability preservation or compatibility with every quant variant.
 

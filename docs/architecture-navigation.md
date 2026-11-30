@@ -51,7 +51,7 @@ Do not infer codec capabilities from a file extension. Inspect quantization sche
 
 Safe unquantized `safetensors` is the only v0 reference codec. Unsupported formats fail closed; no compressed-tensor patching is provided.
 
-For the distinction between current executable support and prior BF16, FP8/MXFP8, NVFP4, GGUF and IQ2_XXS research—including unproven EXL3—see **[DWM across precision and quantization formats](formats.md)**.
+For the distinction between current executable support and prior BF16, FP8/MXFP8, NVFP4, GGUF and IQ2_XXS research—plus EXL3, where native trellis-expert conversion is demonstrated but behavior remains experimental—see **[DWM across precision and quantization formats](formats.md)** and **[EXL3 method notes](exl3-native-editing.md)**.
 
 ## Negative results to retain
 

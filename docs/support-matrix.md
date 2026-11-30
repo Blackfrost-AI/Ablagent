@@ -18,7 +18,7 @@
 | Recurrent/MoE/looped/SSM execution | **Unqualified** | Fails closed or not implemented in v0; recipes are references, not executors |
 | Conv1D (gpt2/gpt_neo/gptj) | **Fails closed** | No transpose heuristic; rejected at intake |
 | Quantized/fused codecs | **Not implemented in the CLI** | No codec inference from extensions; S4 skipped. Prior research includes FP8/MXFP8 scale/codec tests, BF16→NVFP4 PTQ deployment, and GGUF IQ2_XXS editing with selective Q8 promotion; these are not generic codec support or efficacy claims. See [format research](formats.md). |
-| EXL3 DWM editing | **Unproven** | No completed DWM edit qualification; no CLI support; see [format research](formats.md) |
+| EXL3 DWM editing | **No CLI support**; conversion demonstrated in research | Native trellis-expert decode/edit/re-encode completed on one arm with runtime-readback gates and an unchanged source; behavior experimental, no matched unedited baseline, no capability or red-line measurement. See [EXL3 method notes](exl3-native-editing.md) and [format research](formats.md) |
 | Serving readiness | **Not implemented** | No serving engine or readiness claim; S5 skipped |
 | Behavioral efficacy/safety | **Not measured** | S6/S7 skipped; mock gates are row-presence wiring checks; benchmark corpora are tools, not results |
 | Public release/publishing | **Not implemented** | No publication or approval API; every real run `not_eligible` |
