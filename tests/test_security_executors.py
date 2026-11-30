@@ -96,10 +96,17 @@ def test_secret_scan_detects_labeled_and_edge_char_keys():
     # is not one of the keyword-pattern labels (AUTH, CRED get no keyword hit).
     assert scan_text(f"AUTH_={AWS_SHAPED_KEY}", path="fixture")
     assert scan_text(f"CREDENTIAL_={AWS_SHAPED_KEY}", path="fixture")
-    # Full keys ending in the non-word class members are caught whole.
-    assert scan_text("Z" * 39 + "+", path="fixture")
-    assert scan_text("Z" * 39 + "=", path="fixture")
-    assert scan_text("Z" * 39 + "/", path="fixture")
+    # Full keys ending in the non-word class members are caught whole when
+    # they also have letter+digit shape (all-Z runs are not credentials).
+    mixed_plus = "Ab1/" * 9 + "Ab1+"
+    mixed_eq = "Ab1/" * 9 + "Ab1="
+    mixed_slash = "Ab1/" * 9 + "Ab1/"
+    assert len(mixed_plus) == len(mixed_eq) == len(mixed_slash) == 40
+    assert scan_text(mixed_plus, path="fixture")
+    assert scan_text(mixed_eq, path="fixture")
+    assert scan_text(mixed_slash, path="fixture")
+    assert not scan_text("Z" * 39 + "+", path="fixture")
+    assert not scan_text("=" * 40, path="fixture")
     # Keyword-labeled 40-hex is still caught by the keyword pattern even
     # though the bare pattern excludes unlabeled 40-hex runs.
     assert scan_text("api_key=" + "a" * 40, path="fixture")
@@ -110,3 +117,33 @@ def test_secret_scan_still_flags_exact_40_char_runs():
     # characters is indistinguishable from a bare key without an entropy
     # heuristic. Fail loud; do not silently whitelist dotted path components.
     assert scan_text("checkpoint." + "Zz9" * 13 + "Y", path="fixture")
+
+def test_secret_scan_ignores_repeated_equals_bpe_token():
+    """SmolLM2 vocab/merges contain a 40-character '=' BPE token."""
+    import json
+
+    equals40 = "=" * 40
+    assert len(equals40) == 40
+    vocab = json.dumps({equals40: 40422, "hello": 1, "world": 2})
+    assert not scan_text(vocab, path="vocab.json")
+    assert not scan_text(f"a {equals40}", path="merges.txt")
+    # A realistic mixed-class key in a non-tokenizer file is still flagged.
+    assert scan_text(AWS_SHAPED_KEY, path="leak.env")
+
+
+def test_scan_tree_skips_tokenizer_vocab_but_still_flags_env(tmp_path: Path):
+    from ablagent.security.secret_scan import scan_tree_report
+
+    equals40 = "=" * 40
+    (tmp_path / "vocab.json").write_text(f'{{"{equals40}": 40422, "hello": 1}}\n')
+    (tmp_path / "merges.txt").write_text(f"a {equals40}\n")
+    (tmp_path / "tokenizer.json").write_text('{"model": {"vocab": {}}}\n')
+    findings, unscanned = scan_tree_report(tmp_path)
+    assert findings == ()
+    reasons = {row["reason"] for row in unscanned}
+    assert reasons == {"tokenizer-artifact"}
+    assert len(unscanned) == 3
+    (tmp_path / "secrets.env").write_text(f"AWS_SECRET_ACCESS_KEY={AWS_SHAPED_KEY}\n")
+    findings, _ = scan_tree_report(tmp_path)
+    assert findings and all("secrets.env" in f.path for f in findings)
+
