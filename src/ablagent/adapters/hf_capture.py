@@ -81,6 +81,8 @@ def _chat_inputs(tokenizer, prompt: str, prefill: str | None):
     if prefill is not None:
         text = text + prefill
     encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=_MAX_PROMPT_TOKENS)
+    # Some tokenizers emit token_type_ids that decoder-only models reject in generate().
+    encoded.pop("token_type_ids", None)
     return encoded, has_template
 
 
