@@ -12,6 +12,7 @@ in the bank notes and the stage receipt.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 from typing import Any
@@ -48,9 +49,11 @@ def _load_model(snapshot_dir: Path):
     # transformers 5 renamed torch_dtype -> dtype; select by major version so
     # both the declared floor (4.44) and 5.x load in float32 without warnings.
     dtype_kwarg = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-    model = AutoModelForCausalLM.from_pretrained(
-        str(snapshot_dir), low_cpu_mem_usage=True, **{dtype_kwarg: torch.float32}
-    )
+    load_kwargs = {dtype_kwarg: torch.float32}
+    # low_cpu_mem_usage requires the optional `accelerate` package.
+    if importlib.util.find_spec("accelerate") is not None:
+        load_kwargs["low_cpu_mem_usage"] = True
+    model = AutoModelForCausalLM.from_pretrained(str(snapshot_dir), **load_kwargs)
     if model.dtype != torch.float32:
         model = model.to(torch.float32)
     model.eval()

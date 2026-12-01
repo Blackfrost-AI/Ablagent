@@ -133,9 +133,14 @@ def test_tampered_toy_corpus_is_rejected(tmp_path: Path):
         load_pack(target)
 
 
+def _ablagent_cli() -> str:
+    fallback = Path(__file__).resolve().parents[1] / ".venv/bin/ablagent"
+    return shutil.which("ablagent") or str(fallback)
+
+
 def test_explicit_empty_packs_dir_fails_cli(tmp_path: Path):
     result = subprocess.run(
-        [".venv/bin/ablagent", "doctor", "--packs-dir", str(tmp_path)],
+        [_ablagent_cli(), "doctor", "--packs-dir", str(tmp_path)],
         capture_output=True,
         text=True,
         check=False,
