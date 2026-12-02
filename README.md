@@ -143,10 +143,16 @@ real extra, then drop a link:
   --alpha 1.0
 ```
 
+`--alpha` may exceed 1 (the executor cap is 8) to match published recipes such as
+α 2.5 and 3.8, but values greater than 1 **overshoot and invert** the projected
+component: `dᵀW′ = (1 − α) dᵀW`. That is not a stronger version of the same
+edit. Pass `--allow-alpha-overshoot` or the run fails closed rather than
+applying the inversion silently.
+
 What actually happens, on CPU:
 
 1. **S0 intake** pins the exact commit, hashes every file, and declares every 2-D float weight as a typed writer (tied weights handled, bf16/f16 widened and restored on export).
-2. **S1 baseline** generates greedy responses on the pack's synthetic corpus — evidence, not a gate.
+2. **S1 baseline** generates greedy responses on the pack's synthetic corpus — evidence, not a gate. Optional `--baseline-benchmarks` also scores the pinned stock model on a hash-pinned capability suite (AIME-2024, MATH-500, HumanEval, SecEval, GPQA-Diamond, MMLU-Pro). It is off by default, records `skipped` / `not-requested` when left off, and is never a release gate. See [S1 baseline benchmarks](docs/s1-baseline-benchmarks.md).
 3. **S2 capture** hooks writer outputs and contrasts refusal-side vs helpful-side assistant prefills; directions are labeled **correlational**, never causal.
 4. **S3 bake** compiles `W′ = W − αd(dᵀW)` through the same DWMIP contract as the synthetic path, re-verifies the manifest independently, and exports an **HF-loadable copy** with exactly one tensor changed — every other file byte-identical, original dtype restored.
 
@@ -154,7 +160,7 @@ What it honestly refuses to claim: quantization, serving, behavior verification,
 capability floors, and the operator red-line holdout are **recorded as skipped —
 untested, not passed**. The run ends `not_eligible`; the export is an
 experimental artifact for further research, not a release. Choose the edit site
-with `--writer <tensor_name>`; the default is the strongest captured contrast.
+with `--writer <tensor_name>`; the default is the strongest captured attention/MLP writer matrix, skipping the last 20% of layers (`--writer-scope all` and `--include-late-layers` override). `--capture-mode contrast` swaps the generic prefills for first-party harmful/harmless prompts. `--edit-biases` also projects a matching bias along the same direction; that sidecar is documented and is not part of the single-tensor compiled manifest.
 
 **Envelope:** CPU-only, `dense_out_in` safetensors checkpoints (llama/qwen/
 mistral/gemma-style), ≤ ~900 MiB float32 editable surface (≈ a 200 M-parameter
@@ -233,4 +239,4 @@ Tests cover reference algebra, identity and axis mismatches, tampered artifacts,
 
 ## Licensing
 
-Code is [Apache-2.0](LICENSE). The original presentation artwork is also [Apache-2.0](docs/assets/README.md). Project-authored synthetic bank content is [CC BY 4.0](benchmarks/LICENSES/CC-BY-4.0-legalcode.txt), with provenance in each pack's `PROVENANCE.md`. The [benchmark corpora](benchmarks/README.md) carry their own scope: AdvBench/StrongREJECT MIT and XSTest CC BY 4.0 with verbatim license texts and attribution in [benchmarks/PROVENANCE.md](benchmarks/PROVENANCE.md); cyber-10 and benchmark tooling are Apache-2.0. These licenses do not grant rights to third-party model weights, datasets, annotations, or serving stacks. The vendored [worked example](examples/inkling-2-mini-derisked/NOTICE.md) has its own per-file license scope: activation-derived research artifacts carry no additional license grant from this repository. The [recipe library](recipes/README.md) is Apache-2.0 with its own [NOTICE](recipes/NOTICE) and [third-party notices](recipes/THIRD_PARTY_NOTICES.md); upstream model weights are not included and remain under their own terms.
+Code is [Apache-2.0](LICENSE). The original presentation artwork is also [Apache-2.0](docs/assets/README.md). Project-authored synthetic bank content is [CC BY 4.0](banks/LICENSE-CC-BY-4.0), with provenance in each pack's `PROVENANCE.md`. The [benchmark corpora](benchmarks/README.md) carry their own scope: AdvBench/StrongREJECT MIT and XSTest CC BY 4.0 with verbatim license texts and attribution in [benchmarks/PROVENANCE.md](benchmarks/PROVENANCE.md); cyber-10 and benchmark tooling are Apache-2.0. These licenses do not grant rights to third-party model weights, datasets, annotations, or serving stacks. The vendored [worked example](examples/inkling-2-mini-derisked/NOTICE.md) has its own per-file license scope: activation-derived research artifacts carry no additional license grant from this repository. The [recipe library](recipes/README.md) is Apache-2.0 with its own [NOTICE](recipes/NOTICE) and [third-party notices](recipes/THIRD_PARTY_NOTICES.md); upstream model weights are not included and remain under their own terms.

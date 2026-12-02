@@ -22,9 +22,11 @@ from .control.codec import digest
 from .control.corpus import read_jsonl, registry
 from .control.files import atomic_write
 from .errors import ValidationError
+from .interventions import validate_rank_one_alpha
 from .packs import DomainPack
 from .run import create_run, write_evidence
 from .security.secret_scan import scan_tree_report
+from .writer_policy import select_ranked_writer
 
 _SKIP_REASONS: dict[str, str] = {
     "S4_QUANT": "v0 real adapter has no quantizer; quantization not executed this run",
@@ -60,12 +62,22 @@ def run_real(
     writer: str | None = None,
     max_pairs: int = 16,
     baseline_rows: int = 8,
+    allow_alpha_overshoot: bool = False,
+    capture_mode: str = "prefill",
+    writer_scope: str = "writer-matrices",
+    include_late_layers: bool = False,
+    edit_biases: bool = False,
+    baseline_benchmarks: bool = False,
+    baseline_suite: str | None = None,
+    baseline_limit: int | None = None,
+    baseline_seed: int = 0,
+    baseline_code_exec: bool = False,
+    baseline_endpoint: str | None = None,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
-    if not 0.0 < alpha <= 1.0:
-        raise ValidationError("alpha must be in (0, 1]")
+    validate_rank_one_alpha(alpha, allow_overshoot=allow_alpha_overshoot)
 
     run = create_run(
         pack,
@@ -77,6 +89,16 @@ def run_real(
             "writer": writer,
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
+            "allow_alpha_overshoot": allow_alpha_overshoot,
+            "capture_mode": capture_mode,
+            "writer_scope": writer_scope,
+            "include_late_layers": include_late_layers,
+            "edit_biases": edit_biases,
+            "baseline_benchmarks": baseline_benchmarks,
+            "baseline_suite": baseline_suite,
+            "baseline_limit": baseline_limit,
+            "baseline_seed": baseline_seed,
+            "baseline_code_exec": baseline_code_exec,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -122,6 +144,23 @@ def run_real(
             gate_id=gate_id,
             criteria_digest=digest({"gate": gate_id, "stage": stage}),
         )
+
+    from ablagent.baseline_benchmarks import (
+        resolve_baseline_config,
+        run_stock_baselines,
+        skipped_receipt,
+    )
+
+    bb_config = resolve_baseline_config(
+        pack,
+        enabled=baseline_benchmarks,
+        suites=baseline_suite,
+        limit=baseline_limit,
+        seed=baseline_seed,
+        code_exec=baseline_code_exec,
+        endpoint=baseline_endpoint,
+    )
+    bb_receipt: dict[str, Any] = skipped_receipt(reason="not-requested")
 
     order = _dag_order()
     completed: list[str] = []
@@ -181,6 +220,20 @@ def run_real(
                 write_evidence(
                     run_dir, stage=stage, kind="baseline-generation", payload=baseline_result
                 )
+                if bb_config["requested"]:
+                    bb_receipt = run_stock_baselines(
+                        snapshot_dir=snapshot_dir,
+                        config=bb_config,
+                        model_id=model,
+                    )
+                else:
+                    bb_receipt = skipped_receipt(reason="not-requested")
+                write_evidence(
+                    run_dir,
+                    stage=stage,
+                    kind="baseline-benchmarks",
+                    payload=bb_receipt,
+                )
                 complete(stage)
 
             elif stage == "S2_DIRECTIONS":
@@ -194,6 +247,7 @@ def run_real(
                     pack_id=pack.pack_id,
                     corpus_sha256=corpus_receipt["sha256"],
                     max_pairs=max_pairs,
+                    capture_mode=capture_mode,
                 )
                 artifact_store.write_bank(bank, "capture-bank")
                 graph = artifact_store.load_graph("baseline.graph.json")
@@ -230,7 +284,11 @@ def run_real(
                             f"captured writers: {[r['writer_id'] for r in rankings]}"
                         )
                 else:
-                    selected = rankings[0]  # strongest contrast norm
+                    selected = select_ranked_writer(
+                        rankings,
+                        scope=writer_scope,
+                        include_late_layers=include_late_layers,
+                    )
                 entry = next(
                     c
                     for c in capture_receipt["candidates"]
@@ -243,6 +301,7 @@ def run_real(
                     candidate_path=entry["path"],
                     writer_id=selected["writer_id"],
                     alpha=alpha,
+                    allow_alpha_overshoot=allow_alpha_overshoot,
                 )
                 write_evidence(run_dir, stage=stage, kind="bake", payload=bake_receipt)
                 export_receipt = hf_bake.export_hf(
@@ -253,8 +312,55 @@ def run_real(
                     export_dir=run_dir / "export",
                     intake_receipt=intake_receipt,
                     tensor_name=bake_receipt["tensor_name"],
+                    alpha=alpha,
+                    edit_biases=edit_biases,
+                    bound_direction=(
+                        artifact_store.load_direction("candidate-bound.direction.json")
+                        if edit_biases
+                        else None
+                    ),
                 )
                 write_evidence(run_dir, stage=stage, kind="hf-export", payload=export_receipt)
+                if bb_config["requested"] and bb_receipt.get("status") in {
+                    "completed",
+                    "partial",
+                }:
+                    from ablagent.baseline_benchmarks.compare import compare_receipts, held_out_kl
+
+                    item_ids = {
+                        suite_id: rec["selection"]["ids"]
+                        for suite_id, rec in bb_receipt.get("suites", {}).items()
+                        if rec.get("selection") and rec["selection"].get("ids")
+                    }
+                    post_receipt = run_stock_baselines(
+                        snapshot_dir=run_dir / "export",
+                        config=bb_config,
+                        model_id=f"{model}#candidate",
+                        item_ids=item_ids or None,
+                    )
+                    write_evidence(
+                        run_dir,
+                        stage=stage,
+                        kind="baseline-benchmarks-postedit",
+                        payload=post_receipt,
+                    )
+                    write_evidence(
+                        run_dir,
+                        stage=stage,
+                        kind="baseline-benchmarks-delta",
+                        payload=compare_receipts(bb_receipt, post_receipt),
+                    )
+                    try:
+                        kl_receipt = held_out_kl(snapshot_dir, run_dir / "export")
+                    except Exception as exc:
+                        kl_receipt = {
+                            "schema": "ablagent.baseline-kl.v1",
+                            "status": "error",
+                            "reason": f"{type(exc).__name__}: {exc}",
+                            "release_eligible": False,
+                            "claim": "held_out_kl_diagnostic_not_a_gate",
+                        }
+                    write_evidence(run_dir, stage=stage, kind="baseline-kl", payload=kl_receipt)
                 complete(stage)
                 measure(
                     stage,

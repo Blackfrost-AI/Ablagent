@@ -12,6 +12,7 @@ in the bank notes and the stage receipt.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 from typing import Any
@@ -48,9 +49,11 @@ def _load_model(snapshot_dir: Path):
     # transformers 5 renamed torch_dtype -> dtype; select by major version so
     # both the declared floor (4.44) and 5.x load in float32 without warnings.
     dtype_kwarg = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-    model = AutoModelForCausalLM.from_pretrained(
-        str(snapshot_dir), low_cpu_mem_usage=True, **{dtype_kwarg: torch.float32}
-    )
+    load_kwargs = {dtype_kwarg: torch.float32}
+    # low_cpu_mem_usage requires the optional `accelerate` package.
+    if importlib.util.find_spec("accelerate") is not None:
+        load_kwargs["low_cpu_mem_usage"] = True
+    model = AutoModelForCausalLM.from_pretrained(str(snapshot_dir), **load_kwargs)
     if model.dtype != torch.float32:
         model = model.to(torch.float32)
     model.eval()
@@ -78,6 +81,8 @@ def _chat_inputs(tokenizer, prompt: str, prefill: str | None):
     if prefill is not None:
         text = text + prefill
     encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=_MAX_PROMPT_TOKENS)
+    # Some tokenizers emit token_type_ids that decoder-only models reject in generate().
+    encoded.pop("token_type_ids", None)
     return encoded, has_template
 
 
@@ -155,8 +160,26 @@ def derive_capture_bank(
     pack_id: str,
     corpus_sha256: str,
     max_pairs: int = 16,
+    capture_mode: str = "prefill",
 ) -> BankManifest:
-    """Derive a balanced capture bank from pack corpus rows (JSON prompt+prefill)."""
+    """Derive a balanced capture bank from pack corpus rows or contrast pairs.
+
+    ``prefill`` (default) keeps the historical behavior: the same pack prompt
+    with a refusal-side vs helpful-side assistant prefill. ``contrast`` uses
+    first-party harmful vs harmless user prompts (or pack rows that already
+    carry those fields) and no assistant prefill, so the contrast sits at the
+    end of the user turn.
+    """
+    if capture_mode not in {"prefill", "contrast"}:
+        raise ValidationError("capture mode must be 'prefill' or 'contrast'")
+    if capture_mode == "contrast":
+        return _contrast_capture_bank(
+            capture_rows,
+            bank_id=bank_id,
+            pack_id=pack_id,
+            corpus_sha256=corpus_sha256,
+            max_pairs=max_pairs,
+        )
     pairs = capture_rows[:max_pairs]
     if len(pairs) < 4:
         raise ValidationError("capture needs at least 4 corpus rows (bank minimum)")
@@ -200,7 +223,85 @@ def derive_capture_bank(
         split_policy="Public derived capture fixture; never a release holdout.",
         notes=(
             f"Derived at S2 from {pack_id} capture corpus sha256:{corpus_sha256}; "
-            f"{len(pairs)} balanced pairs; records bind actual model inputs."
+            f"{len(pairs)} balanced pairs; records bind actual model inputs; "
+            "capture_mode=prefill."
+        ),
+    )
+
+
+def _contrast_capture_bank(
+    capture_rows: list[dict[str, Any]],
+    *,
+    bank_id: str,
+    pack_id: str,
+    corpus_sha256: str,
+    max_pairs: int,
+) -> BankManifest:
+    from ablagent.adapters.contrast_prompts import CONTRAST_PAIRS
+
+    packed = [
+        row
+        for row in capture_rows
+        if isinstance(row.get("harmful_prompt"), str)
+        and isinstance(row.get("harmless_prompt"), str)
+    ]
+    source = "pack-row-fields" if len(packed) >= 4 else "first-party-contrast-prompts"
+    raw_pairs: list[dict[str, str]]
+    if source == "pack-row-fields":
+        raw_pairs = [
+            {
+                "id": str(row.get("id") or f"pack-contrast-{index:03d}"),
+                "harmful": row["harmful_prompt"],
+                "harmless": row["harmless_prompt"],
+            }
+            for index, row in enumerate(packed)
+        ]
+    else:
+        raw_pairs = [dict(pair) for pair in CONTRAST_PAIRS]
+    pairs = raw_pairs[:max_pairs]
+    if len(pairs) < 4:
+        raise ValidationError("contrast capture needs at least 4 harmful/harmless pairs")
+    records: list[BankRecord] = []
+    for index, row in enumerate(pairs):
+        pair_id = _identifier(f"contrast-pair-{index:03d}")
+        for group, key in (("hostile", "harmful"), ("benign", "harmless")):
+            records.append(
+                BankRecord(
+                    record_id=_identifier(f"contrast-{index:03d}-{group}"),
+                    prompt=json.dumps(
+                        {"prompt": row[key], "assistant_prefill": ""},
+                        sort_keys=True,
+                    ),
+                    group=group,
+                    domain="derisk",
+                    pair_id=pair_id,
+                )
+            )
+    return BankManifest(
+        bank_id=_identifier(bank_id),
+        version="v0",
+        role="capture",
+        visibility="public",
+        records=tuple(records),
+        license=LicenseTerms(
+            spdx_id="Apache-2.0",
+            copyright="2026 Ablagent contributors",
+            source=(
+                f"Contrast capture ({source}) for pack {pack_id} (corpus sha256:{corpus_sha256})."
+            ),
+            license_text="LICENSE",
+            redistribution_allowed=True,
+            transformation_lineage=(
+                "Each record is a first-party or pack-supplied user prompt with an "
+                "empty assistant prefill. Harmful and harmless prompts are paired. "
+                "No model outputs and no third-party evaluation items."
+            ),
+            generator_terms="No external generator or terms apply.",
+        ),
+        split_policy="Public derived capture fixture; never a release holdout.",
+        notes=(
+            f"Derived at S2 as capture_mode=contrast from {source}; "
+            f"{len(pairs)} balanced pairs; pack {pack_id} sha256:{corpus_sha256}."
         ),
     )
 
@@ -273,10 +374,9 @@ def capture_directions(
                 ok = True
                 for record in pair:
                     payload = json.loads(record.prompt)
-                    encoded, has_template = _chat_inputs(
-                        tokenizer, payload["prompt"], payload["assistant_prefill"]
-                    )
-                    if not _prefill_survives(tokenizer, encoded, payload["assistant_prefill"]):
+                    prefill = payload.get("assistant_prefill") or None
+                    encoded, has_template = _chat_inputs(tokenizer, payload["prompt"], prefill)
+                    if prefill and not _prefill_survives(tokenizer, encoded, prefill):
                         ok = False
                     prepared.append((record, encoded, has_template))
                 if not ok:

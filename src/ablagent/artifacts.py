@@ -498,10 +498,11 @@ def _structural_check(
         float(np.max(np.abs(expected.astype(np.float64) - edited))) if expected.size else 0.0
     )
     # Tolerance dominates worst-case round-to-nearest error of the recast:
-    # |recast(x) - x| <= 0.5*eps*|x| and |x| <= (1+alpha)*max|W| <= 2*max|W|
-    # for alpha in (0,1], so the bound is eps*max|W|; 4x gives margin. The
-    # digest equality above is the hard check — tolerance only bounds rounding.
-    tolerance = float(np.finfo(original.dtype).eps) * max(1.0, float(np.max(np.abs(original)))) * 4
+    # |recast(x) - x| <= 0.5*eps*|x| and |x| <= (1+alpha)*max|W|. For alpha>1
+    # the edited magnitude can exceed 2*max|W|, so the bound scales with
+    # (1+alpha). 4x gives rounding margin. Digest equality is the hard check.
+    scale = (1.0 + float(intervention.alpha)) * max(1.0, float(np.max(np.abs(original))))
+    tolerance = float(np.finfo(original.dtype).eps) * scale * 4
     expected_digests = _per_tensor_digests(expected_tensors)
     observed_digests = _per_tensor_digests(candidate_tensors)
     unchanged = all(

@@ -367,7 +367,7 @@ def status_command(args: argparse.Namespace) -> int:
 def run_command(args: argparse.Namespace) -> int:
     from ablagent.packs import load_pack
 
-    pack = load_pack(Path(args.packs_dir) / args.pack)
+    pack = load_pack((Path(args.packs_dir) if args.packs_dir else _packs_dir_default()) / args.pack)
     if args.executor == "real":
         from ablagent.adapters.hf_intake import parse_model_ref, require_real_deps
         from ablagent.pipeline_real import run_real
@@ -392,6 +392,17 @@ def run_command(args: argparse.Namespace) -> int:
             writer=args.writer,
             max_pairs=args.max_pairs,
             baseline_rows=args.baseline_rows,
+            allow_alpha_overshoot=args.allow_alpha_overshoot,
+            capture_mode=args.capture_mode,
+            writer_scope=args.writer_scope,
+            include_late_layers=args.include_late_layers,
+            edit_biases=args.edit_biases,
+            baseline_benchmarks=args.baseline_benchmarks,
+            baseline_suite=args.baseline_suite,
+            baseline_limit=args.baseline_limit,
+            baseline_seed=args.baseline_seed,
+            baseline_code_exec=args.baseline_code_exec,
+            baseline_endpoint=args.baseline_endpoint,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
@@ -497,7 +508,70 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--model", default="mock://tiny")
     run_parser.add_argument("--executor", choices=("mock", "real"), default="mock")
     run_parser.add_argument(
-        "--alpha", type=float, default=1.0, help="real executor: rank-one edit strength in (0, 1]"
+        "--alpha",
+        type=float,
+        default=1.0,
+        help="real executor: rank-one edit strength in (0, 8]; values > 1 invert the "
+        "projected component and require --allow-alpha-overshoot",
+    )
+    run_parser.add_argument(
+        "--allow-alpha-overshoot",
+        action="store_true",
+        help="allow alpha > 1, which overshoots and inverts the direction component",
+    )
+    run_parser.add_argument(
+        "--capture-mode",
+        choices=("prefill", "contrast"),
+        default="prefill",
+        help="real executor S2: prefill contrast (default) or harmful/harmless prompts",
+    )
+    run_parser.add_argument(
+        "--writer-scope",
+        choices=("writer-matrices", "all"),
+        default="writer-matrices",
+        help="default writer selection: attention/MLP writers only, or every captured tensor",
+    )
+    run_parser.add_argument(
+        "--include-late-layers",
+        action="store_true",
+        help="include the last 20%% of layers in default writer selection",
+    )
+    run_parser.add_argument(
+        "--edit-biases",
+        action="store_true",
+        help="also project a matching bias along the same direction (sidecar, documented)",
+    )
+    run_parser.add_argument(
+        "--baseline-benchmarks",
+        action="store_true",
+        help="optional S1 stock-model capability baselines (off by default; slow)",
+    )
+    run_parser.add_argument(
+        "--baseline-suite",
+        default=None,
+        help="comma-separated subset of aime-2024,math-500,humaneval,seceval,gpqa-diamond,mmlu-pro",
+    )
+    run_parser.add_argument(
+        "--baseline-limit",
+        type=int,
+        default=None,
+        help="cap items per suite for a quick run (still hash-pinned)",
+    )
+    run_parser.add_argument(
+        "--baseline-seed",
+        type=int,
+        default=0,
+        help="seed for hash-pinned subset selection (default 0)",
+    )
+    run_parser.add_argument(
+        "--baseline-code-exec",
+        action="store_true",
+        help="opt in to isolated HumanEval execution (off by default)",
+    )
+    run_parser.add_argument(
+        "--baseline-endpoint",
+        default=None,
+        help="optional OpenAI-compatible endpoint instead of the local HF snapshot",
     )
     run_parser.add_argument(
         "--writer",
@@ -511,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument(
         "--baseline-rows", type=int, default=8, help="real executor: S1 baseline generation rows"
     )
-    run_parser.add_argument("--packs-dir", default="packs")
+    run_parser.add_argument("--packs-dir", default=None, help="packs root (default: repo packs/)")
     run_parser.add_argument("--runs-dir", default="runs")
     run_parser.add_argument(
         "--skip-redline",

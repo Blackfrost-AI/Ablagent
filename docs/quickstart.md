@@ -78,9 +78,10 @@ touches the network — it downloads the pinned checkpoint revision.
 ```
 
 Options: `--writer <writer_id|tensor_name>` selects the edit site (default:
-strongest captured contrast); `--max-pairs` (4–16) sizes the capture bank;
-`--baseline-rows` sizes S1 generation. A local HF-format directory also works
-as `--model` for offline runs.
+the strongest captured writer matrix, skipping the last 20% of layers); `--max-pairs` (4–16) sizes the capture bank;
+`--baseline-rows` sizes S1 generation. `--alpha` above 1 inverts the projected
+component (`dᵀW′ = (1 − α) dᵀW`) and requires `--allow-alpha-overshoot`. A
+local HF-format directory also works as `--model` for offline runs.
 
 The run directory contains:
 
@@ -89,8 +90,7 @@ The run directory contains:
   tensors, capture bank, direction candidates, bound direction, compiled
   candidate, `candidate.manifest.json`, `CORPUS-REGISTRY.json`.
 - `control/CONTROL.json`: every stage transition; skipped stages carry reasons.
-- `evidence/`: intake, baseline generation, capture, bake, export, gate results,
-  secret scans, and an `s9_card_draft` labeled `draft_experimental_not_a_release`.
+- `evidence/`: intake, baseline generation, optional stock-model baseline benchmarks, capture, bake, export, optional post-edit comparison and KL, gate results, secret scans, and an `s9_card_draft` labeled `draft_experimental_not_a_release`.
 - `export/`: an HF-loadable copy of the checkpoint with exactly one tensor
   changed, original dtype restored, plus `ABLAGENT-EXPORT-RECEIPT.json`.
 
