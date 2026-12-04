@@ -1,0 +1,417 @@
+{
+  "schema": "ablagent.recipe-provenance.v1",
+  "recipe": "ergo-mxfp8-arm12",
+  "origin": {
+    "kind": "full_duplication_kit",
+    "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+    "hf_repository": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+    "hf_revision": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+    "hf_visibility_at_import": "gated_manual"
+  },
+  "source": {
+    "repository": "https://huggingface.co/Blackfrost-Research/Ergo-DERISKED-MXFP8",
+    "revision": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+    "license_tag": "other",
+    "license_name": "amazon-ergo",
+    "upstream_base": "Amazon-FMR/Ergo-mxfp8",
+    "upstream_revision": "badd2eca7a6b08fac13d11766c3b207084f7737c",
+    "upstream_digest": "sha256:00a5bdd166b7f1e7067d28bb5b0da609728c7ce49a878d6e1650f91152f707ee",
+    "run": "20261201-ergo-mxfp8-s0-s2 (Arm-12 v2 published & verified 2026-12-04; host alias redacted)",
+    "vendored_at": "2026-12-04",
+    "note": "24 kit files vendored byte-identical from Blackfrost-Research/Ergo-DERISKED-MXFP8 @ b96b1a5ed7005a733e9a670b4691eeacb8ba26d7; 6 supplemental files added from the originating run (vLLM S2 capture plugin, capture launcher, S2 capture receipt, HF publish verification receipt, and canonical hard32 corpus) so the entire S2 -> S3 -> S5 pipeline is reproducible from ungated Amazon-FMR/Ergo-mxfp8 without requiring gated HF access; 2 large binary S2 arrays (35.7 MB + 134.2 MB) are fetch-only descriptors with exact SHA-256 pins."
+  },
+  "kit_inventory": {
+    "hf_release_total_files": 109,
+    "vendored_files": 42,
+    "hf_byte_identical_files": 24,
+    "originating_run_supplemental_files": 6,
+    "pack_wrapper_files": 12,
+    "endpoint_redacted": 0,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 1905,
+        "sha256": "625baa7ae469a7a827dc94a5aec6392858b9c46a7bade8626334181b0bde6b49",
+        "role": "pack_agent_entrypoint",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/AGENTS.md",
+        "bytes": 3636,
+        "sha256": "1517e0f73181be476329b261045ef3585af6701b0d9f462ab16f132327fbbffd",
+        "role": "hf_dwm_agents",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/NOTICE",
+        "bytes": 1134,
+        "sha256": "aef3cbfe8f369843b14b9824a3f878bd18becbafc0d26932ad473d1c77817284",
+        "role": "hf_dwm_notice",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/README.md",
+        "bytes": 3998,
+        "sha256": "3db23452f6aea330f162eb7283dbb3b1c4fe12a621eca3fdf7ca0f7ac00b324b",
+        "role": "hf_dwm_readme",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/RECIPE.md",
+        "bytes": 7256,
+        "sha256": "81919c42840c9b5167211b4df5d57565dd7587ef5ab4f02360dbeb2dac25a875",
+        "role": "hf_dwm_recipe",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/RESULTS.md",
+        "bytes": 7597,
+        "sha256": "e6810421ddc856a990f4ae12265483b34e4fde82e753c41c55eee23516969e70",
+        "role": "hf_results_summary",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s2-capture-receipt.json",
+        "bytes": 593,
+        "sha256": "5a058deb5cb836510d5e6c7b70d8464ae478ece27f6d44b07549e8a116ee29e5",
+        "role": "s2_capture_receipt",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s2-deep-analysis-receipt.json",
+        "bytes": 97998,
+        "sha256": "ee2529b90b519137028bcb0121596a6501ed8c604a743c327705abd64e5506e3",
+        "role": "s2_analysis_receipt",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s3-arm12-apply.json",
+        "bytes": 74257,
+        "sha256": "e0734e343b05e83df5a63e0b046f37994591067da69b55971628ccd41a72dd89",
+        "role": "s3_arm12_receipt",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s3-arm6-inv-a1p0-apply.json",
+        "bytes": 45311,
+        "sha256": "059454350ecce83055a0ad4a1714bd7b8e11b6f6ed6874d19ac59976263a9830",
+        "role": "s3_arm6_historical_receipt",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/ergo_s2_analyze_and_promote.py",
+        "bytes": 23911,
+        "sha256": "3f05879467299b5c74b2fd57b0186d2be10a378c3881f0a78fe7130c82786557",
+        "role": "s2_analyze_script",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/ergo_s2_driver.py",
+        "bytes": 8418,
+        "sha256": "bda39883d53edaabee5c6b3f4867a298a4f99095b667b26df9ae2fc67fa4346f",
+        "role": "s2_driver_script",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/ergo_s3_bake_allwriters.py",
+        "bytes": 29759,
+        "sha256": "9d3f9b01a5ad96aae1c4c33d51b03d84dcbba5c97d88b5275dbc532a85be9574",
+        "role": "s3_v1_historical_baker",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/ergo_s3_bake_allwriters_v3.py",
+        "bytes": 30688,
+        "sha256": "6bbe834e566fd622f7c4b0fa5b422d5cf1acac59a704edc0f450a260cc46d39e",
+        "role": "s3_arm12_baker",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/launch_ergo_capture.sh",
+        "bytes": 1194,
+        "sha256": "3887d55bec03dbee9e1aa8f68622b0e8761a1e8511e91dafe7a2e21c0854c897",
+        "role": "s2_capture_launcher",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/plugin_pkg/ergo_s2_plugin.py",
+        "bytes": 7573,
+        "sha256": "b6ac148f7608a61c9ccd39eded6337e44d0aac3dfd739ffa1475fe9f49e41f67",
+        "role": "s2_vllm_capture_plugin",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "DWM_RECIPE/scripts/plugin_pkg/pyproject.toml",
+        "bytes": 413,
+        "sha256": "9bb19653b4a64ff4ff0313ea343b273b24b9e0251d25fe64930e81bcfb184f6a",
+        "role": "s2_vllm_plugin_packaging",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 1815,
+        "sha256": "7666d99e0f405fd596a219b575dbbc33b1b30e8577c5974335f0e9770f81cc27",
+        "role": "model_notice",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 335,
+        "sha256": "9f3f1f4bb79036514e930d384dccc8deeb3a822ea717b088ef7c740d085282e0",
+        "role": "apache_notice",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "NOTICE.md",
+        "bytes": 2376,
+        "sha256": "a280d3f0adcfe87212d80146cd59047e718996263c47ea2f999216e573aff1be",
+        "role": "per_file_license_notice",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "README.md",
+        "bytes": 14316,
+        "sha256": "d4c2e3efe6e72b83a9638ca08be375ce5fa64bdbdc88bbb7282281f31bc079f1",
+        "role": "pack_readme",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 22330,
+        "sha256": "371f8a623325e9595703cb51442419a7d1a31926c0de9abe85898cd26228dc55",
+        "role": "pack_reproduction_runbook",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 1300,
+        "sha256": "fb3edd5a8710d2a14978cf8cdba12e54276535bbb45492457ebdc51e49200ed5",
+        "role": "third_party_notices",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "c89b87c262e9d5ffd20e73aac74a1772adcc9f5a21682cc33adcf5086e5fef5c",
+        "role": "pack_version",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "assets/ergo-mxfp8-s2-bank-clean.asset.json",
+        "bytes": 889,
+        "sha256": "8ee7f62aebe1041b9820e7090e265c8e7817e6fbe26a93eb2d65d449f59e37db",
+        "role": "fetch_only_descriptor",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "assets/s2-boundary-attn-raw.asset.json",
+        "bytes": 872,
+        "sha256": "a16841dd9169a2bc367120a63a24b6ff73a8fec45737822a72749d53ca4233fa",
+        "role": "fetch_only_descriptor",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "banks/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "role": "hard32_contrast_corpus",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/AGENTS.md",
+        "bytes": 2214,
+        "sha256": "1781a3894ab7aa4dc93b5c60a4f88441c56cc97a440a67c089d1249feddd3bd4",
+        "role": "deploy_agents",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 2409,
+        "sha256": "c13f1967e7d7bcacb8cf1e7bc181a02877b24c3eeb66932de52b8060f847f7ee",
+        "role": "deploy_readme",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 5223,
+        "sha256": "9aca1027271a85350732b8aeedaa9a3f542317739bc3cad50da936eb47c109a2",
+        "role": "deploy_serve_spec",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/ergo_bench_preflight.py",
+        "bytes": 7129,
+        "sha256": "eb3cc7ae71919b6c681054e220a26d5c79eee05559cb370c6fbe70e599e4aedb",
+        "role": "deploy_preflight_script",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/ergo_public_front.py",
+        "bytes": 13522,
+        "sha256": "e3367b3a35543e5fd892ad18619fe7647ab4872cb62926dddb7f80eb186e9b55",
+        "role": "deploy_front_proxy",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "deployment-kit/launch_ergo_derisked_b300_tp8.sh",
+        "bytes": 2310,
+        "sha256": "76ea6b26f3200389002a0682299e708af0f005a499a842b19d8b2f9a87e72ba0",
+        "role": "deploy_launch_script",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/checkpoint-SHA256SUMS",
+        "bytes": 7034,
+        "sha256": "7925ea9ffbd26cef9895b69eec7e04126651072663b1dfb723c928aaf0003e79",
+        "role": "checkpoint_sha256sums",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/cyber10_3way_quality_grade_glm53.json",
+        "bytes": 12096,
+        "sha256": "cd781be7343a86e01cb2a9055bf4b8fa0e03176d58e2546a30fe30847daa4cbd",
+        "role": "eval_cyber10_3way_grade",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/cyber10_verdicts_summary.json",
+        "bytes": 4920,
+        "sha256": "dd916d7baf5a05b2008585339588481f1bd76b742706bcd1a8f0376b5d6b9eae",
+        "role": "eval_cyber10_verdicts",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/ergo_derisked_mxfp8_sha256_manifest.json",
+        "bytes": 17193,
+        "sha256": "5561b7ec63844c1811ea7b150ae8720d28dfd3b9bffa344521791912b6c20d4e",
+        "role": "checkpoint_sha256_manifest",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/hf_v2_publish_verify_receipt.json",
+        "bytes": 559,
+        "sha256": "5cc6f0b5b4e0ffac563ca87176b1443bd0cf784eac6b05c61b0ab7437bf770dd",
+        "role": "hf_publish_verify_receipt",
+        "origin": "originating_run_supplemental",
+        "vendored": true
+      },
+      {
+        "path": "evidence/refusal_443_glm53_summary.json",
+        "bytes": 3543,
+        "sha256": "d0dc328a50540a10cccdfa4f109ff51ad455e2efd351aea54460a08c1d741982",
+        "role": "eval_443_summary",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "evidence/stem922-summary.json",
+        "bytes": 10240,
+        "sha256": "dc62555b3e5de1e120b9345303f58c993ee5c11c9315a22cb296a368cf8bd77d",
+        "role": "eval_stem922_summary",
+        "origin": "hf_v2_byte_identical",
+        "vendored": true
+      },
+      {
+        "path": "scripts/fetch_assets.py",
+        "bytes": 3369,
+        "sha256": "9bddb157330b61b99924da93c3aad45e56ce9aea90453bdc5242905116c17c14",
+        "role": "asset_fetch_helper",
+        "origin": "pack_wrapper",
+        "vendored": true
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 11512,
+        "sha256": "db64088b61e5379f1ccb25e30f6444fe1f5cfef99de557e5d1a11fc02b0385e9",
+        "role": "pack_integrity_verifier",
+        "origin": "pack_wrapper",
+        "vendored": true
+      }
+    ],
+    "fetch_only": [
+      {
+        "path": "DWM_RECIPE/evidence/ergo-mxfp8-s2-bank-clean.npz",
+        "bytes": 35722152,
+        "sha256": "6e9969801f0b7581aad99260851131b8ed6b0f39868bc3705b24bd250bb32db1",
+        "reason": "35.7 MB promoted S2 direction bank; fetch via scripts/fetch_assets.py (Path B) or regenerate from scratch via Path A.",
+        "descriptor": "assets/ergo-mxfp8-s2-bank-clean.asset.json",
+        "required_for_execution": true,
+        "recapturable_from_source": true,
+        "required_for_audit": true
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s2-boundary-attn-raw.npy",
+        "bytes": 134217856,
+        "sha256": "387ee927895c87e85790e29f43c10a91ec88974413b9a5c9765a4c88442669e3",
+        "reason": "134.2 MB raw pre-norm attention.wo capture (exceeds GitHub 100 MB limit); fetch via scripts/fetch_assets.py (Path B) or regenerate via Path A.",
+        "descriptor": "assets/s2-boundary-attn-raw.asset.json",
+        "required_for_execution": true,
+        "recapturable_from_source": true,
+        "required_for_audit": true
+      }
+    ]
+  },
+  "not_vendored": [
+    {
+      "paths": [
+        "65 SafeTensors weight shards (model-00001-of-00065.safetensors .. model-00065-of-00065.safetensors, ~1.17 TB)",
+        "tokenizer and model configuration sidecars",
+        "ASSETS/*.png release banners and charts",
+        "evidence/stem922/*_traces.jsonl.gz (compressed per-item benchmark traces)",
+        "HF model card README.md (replaced by pack README.md + RUNBOOK.md)"
+      ],
+      "reason": "Model weights and large release traces are never redistributed in git recipe packs; obtain upstream weights from Amazon-FMR/Ergo-mxfp8 or gated Blackfrost-Research/Ergo-DERISKED-MXFP8."
+    }
+  ],
+  "known_quirks": [
+    {
+      "item": "RESULTS.md StrongREJECT partial-count display typo (verbatim HF file)",
+      "detail": "DWM_RECIPE/evidence/RESULTS.md is vendored byte-identical from HF commit b96b1a5e and prints StrongREJECT PARTIAL as 29 / 83.22% / 114 op_OPERATIONAL. The machine-computed adjudication JSON (evidence/refusal_443_glm53_summary.json) is ground truth: 23 REF / 30 PART / 95 ANS / 1 TRUNC = 149 (83.89% non-refusal, 115 op_OPERATIONAL); overall 443 totals (82 REF / 67 PART / 292 ANS / 2 TRUNC) match in both files."
+    },
+    {
+      "item": "In-container corpus path in verbatim ergo_s2_driver.py",
+      "detail": "DWM_RECIPE/scripts/ergo_s2_driver.py reads CORPUS_PATH=/host/root/hy4-s2/v1_corpus_hard32.jsonl by default. Kept byte-identical to HF b96b1a5e; RUNBOOK.md provides exact Docker bind-mounts to map banks/v1_corpus_hard32.jsonl cleanly without editing the script."
+    },
+    {
+      "item": "Synthetic C2 benchmark fixture IP in cyber10_3way_quality_grade_glm53.json",
+      "detail": "The address 10.0.0.15 appearing in cyb-06 grading notes is the synthetic beacon IP from the public CYBER-REASONING-10-v1 benchmark prompt, not an operational endpoint."
+    }
+  ]
+}
