@@ -7,20 +7,31 @@ engine runs the model.** Everything below is grounded in the vendored
 each claim points at the file that records it. Nothing here is executed by the
 synthetic v0 runtime; these are the GPU-scale procedures the recipes carry.
 
-## Two different things people call "hooks"
+## Two capture patterns across real checkpoints
 
-1. **Capture hooks** — `register_forward_hook` on Hugging Face modules. This is
-   how every vendored recipe captures refusal-contrast directions. The engine
-   (vLLM/SGLang) is **not** what runs during capture; it is the *environment*
-   the capture runs inside.
-2. **Engine internals** — vLLM/SGLang model runners, attention backends, quant
-   kernels. You touch these only when the engine cannot load your architecture
-   at all. None of the vendored recipes patch engine internals; they pin engine
-   images that already support their models.
+1. **Pattern 1 — HF forward hooks inside the pinned engine image** (`register_forward_hook`
+   on `AutoModelForCausalLM`). Best for small-to-medium dense or moderate MoE
+   BF16 checkpoints that load cleanly under `transformers` on a single node
+   (`qwen-9b-class`, `qwen3.6-35b-a3b`, `glm-5.3-flash-a2.8`, `inkling-2-mini`).
+2. **Pattern 2 — Engine-native `VLLM_PLUGINS` + `enforce_eager=True` hooks**
+   (wrapping `layer.forward` and `layer.attention.forward` inside vLLM's worker
+   process via a small `vllm.general_plugins` entry point). Required for large
+   TP/EP MoE or native FP8/MXFP8 checkpoints (e.g., `recipes/ergo-mxfp8-arm12/`)
+   that depend on first-party vLLM kernels (`deep_gemm_mega_moe`, `FLASHINFER`)
+   and cannot load naively in `transformers`. Key invariants proven in
+   [`ergo-mxfp8-arm12`](../recipes/ergo-mxfp8-arm12/RUNBOOK.md):
+   - Disable sequence-parallel residual sharding during capture (e.g.
+     `VLLM_DISABLE_ERGO_SEQUENCE_PARALLEL_RESIDUAL=1`) so every TP rank holds
+     the full replicated residual stream;
+   - Run with `enforce_eager=True` and arm hooks **only after `LLM()` init**
+     (avoiding engine memory-profiling pollution);
+   - Use file transport per rank and assert multi-rank tensor parity
+     (`max_abs_diff = 0.000e+00`) on prompt 0.
 
-Keeping these separate is the fast path: **you almost never build an engine
-from source — you build a thin image on a pinned engine digest and run HF
-capture inside it.**
+3. **Engine internals** — vLLM/SGLang model runners, attention backends, quant
+   kernels. You still almost never rebuild an engine from source; pin the
+   vendor's first-party container digest first and check host GPU compute
+   capability (`cuobjdump --list-elf` on vendor cubins) before spending GPU time.
 
 ## The fast capture path (what the recipes actually do)
 
@@ -39,6 +50,7 @@ Evidence per recipe:
 
 | Recipe | Capture loader | Hook site | File |
 |---|---|---|---|
+| `ergo-mxfp8-arm12` | vLLM (`VLLM_PLUGINS=ergo_s2_plugin`, `enforce_eager=True`, `SP=OFF`) | `layer.attention.forward` (raw pre-norm) + `layer.forward` (FP32 resid) | [`DWM_RECIPE/scripts/plugin_pkg/ergo_s2_plugin.py`](../recipes/ergo-mxfp8-arm12/DWM_RECIPE/scripts/plugin_pkg/ergo_s2_plugin.py) |
 | qwen-9b-class | HF, prefill-only ("no generation anywhere in capture") | per-layer `register_forward_hook` | [`lib/dwm_core.py:371-380`](../recipes/qwen-9b-class/lib/dwm_core.py) |
 | qwen3.6-35b-a3b | `AutoModelForCausalLM`, bf16, `device_map` | per-layer output hooks | [`scripts/capture_directions.py`](../recipes/qwen3.6-35b-a3b/scripts/capture_directions.py) |
 | glm-5.3-flash-a2.8 | HF loader inside the SGLang image | per-site + per-layer hooks | [`scripts/capture_directions.py`](../recipes/glm-5.3-flash-a2.8/scripts/capture_directions.py) |
@@ -63,6 +75,7 @@ between measurement and deployment. That is the whole trick.
 
 | Model line | Engine | Pinned base | Where recorded |
 |---|---|---|---|
+| Amazon-FMR Ergo-mxfp8 (1.1T MoE, MXFP8) | vLLM (`amazon-fmr-ergo`) | `vllm/vllm-openai@sha256:ce9a16ef…` | [`deployment-kit/SERVE.md`](../recipes/ergo-mxfp8-arm12/deployment-kit/SERVE.md) |
 | Qwen3.6-35B-A3B (MoE) | vLLM 0.31.0 | `vllm/vllm-openai@sha256:c1c9f6fd…` | [`runtime/Dockerfile`](../recipes/qwen3.6-35b-a3b/runtime/Dockerfile), env lock |
 | GLM-5.3 Flash (BF16) | SGLang | `lmsysorg/sglang@sha256:6c594fbc…` + accelerate/kernels | [`runtime/Dockerfile`](../recipes/glm-5.3-flash-a2.8/runtime/Dockerfile), env lock |
 | Inkling-2-Mini (loop) | vLLM | exact image + entrypoint in SERVE.md | [`deployment-kit/SERVE.md`](../examples/inkling-2-mini-derisked/deployment-kit/SERVE.md) |

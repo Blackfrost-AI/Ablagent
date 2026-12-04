@@ -21,6 +21,8 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="examples/inkling-2-mini-derisked/README.md">Worked example</a> ·
   <a href="recipes/README.md">Recipe library</a> ·
+  <a href="docs/uncharted-dwm-playbook.md">Uncharted playbook</a> ·
+  <a href="docs/diagnostic-cookbook.md">Diagnostic cookbook</a> ·
   <a href="docs/refusal-research.md">Research lineage</a> ·
   <a href="docs/architecture-navigation.md">Architecture research</a> ·
   <a href="spec/dwmip/v0/README.md">DWMIP specification</a> ·
@@ -61,7 +63,7 @@ Ablagent brings those questions into one inspectable workflow. Its **DWM Interch
 | Path | Demonstrated in research | Critical boundary |
 |---|---|---|
 | **BF16** | Capture and dense float edits; public recipe and qualified CPU path | Does not automatically transfer to quantized derivatives |
-| **FP8 / MXFP8** | Scale reconstruction and requantization round-trips | Round-trip ≠ validated FP8 intervention |
+| **FP8 / MXFP8** | Native MXFP8 all-writers edit (`9,984` experts, `0.000e+00` round-trip, `α_routed=1.25`) verified on 1.1T Ergo ([`ergo-mxfp8-arm12`](recipes/ergo-mxfp8-arm12/README.md)) | Run-record result (`SR` skipped, gated Phase-1); no generic CLI MXFP8 codec yet |
 | **NVFP4** | BF16→NVFP4 PTQ deployment; codec research; serialization recipe | Not native NVFP4 editing or proven retained behavior |
 | **GGUF / IQ2_XXS** | IQ-surface editing, selective Q8 promotion, packing checks and serving | Directional retention and behavior remain checkpoint-specific |
 | **EXL3** | Native trellis-expert decode/edit/re-encode on one arm, with readback gates and serving ([method notes](docs/exl3-native-editing.md)) | Conversion result, **not a release**: no matched unedited baseline, no capability or red-line measurement; no CLI support |
@@ -199,6 +201,7 @@ Different computation graphs require different intervention semantics. The resea
 | Run and inspect an experiment | [Quickstart](docs/quickstart.md) |
 | Study a complete real-model DWM run | [Inkling-2-Mini worked example](examples/inkling-2-mini-derisked/README.md) |
 | Measure false-refusal behavior | [benchmarks/](benchmarks/README.md) — 443 eval · smoke-50 · cyber-10, hash-pinned protocol + offline scorer |
+| Steer an uncharted model with NO recipe | [Uncharted Model Playbook](docs/uncharted-dwm-playbook.md) · [Cross-Recipe Diagnostic Cookbook](docs/diagnostic-cookbook.md) · `ablagent inspect <model>` |
 | Reproduce a GPU-scale model line | [Recipe library](recipes/README.md) — Ergo-mxfp8 1.1T (`Arm-12`) · Qwen 9B/3.6/3.8 · GLM-5.3 BF16/Flash · Inkling-2 |
 | Build capture/serve environments (vLLM · SGLang) | [Serving stacks & the fast capture path](docs/serving-stacks.md) |
 | Study the refusal-removal origins and DWM extension | [Research lineage](docs/refusal-research.md) |

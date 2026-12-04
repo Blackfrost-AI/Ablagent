@@ -51,6 +51,9 @@ def _dag_order() -> list[str]:
     return order
 
 
+STOP_AFTER_STAGES = frozenset({"S0_INTAKE", "S1_BASELINE", "S2_DIRECTIONS", "S3_DERISK"})
+
+
 def run_real(
     pack: DomainPack,
     *,
@@ -60,12 +63,17 @@ def run_real(
     writer: str | None = None,
     max_pairs: int = 16,
     baseline_rows: int = 8,
+    stop_after: str | None = None,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
     if not 0.0 < alpha <= 1.0:
         raise ValidationError("alpha must be in (0, 1]")
+    if stop_after is not None and stop_after not in STOP_AFTER_STAGES:
+        raise ValidationError(
+            f"stop_after must be one of {sorted(STOP_AFTER_STAGES)}, got {stop_after!r}"
+        )
 
     run = create_run(
         pack,
@@ -77,6 +85,7 @@ def run_real(
             "writer": writer,
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
+            "stop_after": stop_after,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -230,7 +239,9 @@ def run_real(
                             f"captured writers: {[r['writer_id'] for r in rankings]}"
                         )
                 else:
-                    selected = rankings[0]  # strongest contrast norm
+                    # Prefer residual-write surfaces ranked by split-half reliability.
+                    eligible = [r for r in rankings if r.get("eligible_default")]
+                    selected = eligible[0] if eligible else rankings[0]
                 entry = next(
                     c
                     for c in capture_receipt["candidates"]
@@ -335,6 +346,8 @@ def run_real(
                 store.transition(stage, "fail", expected_revision=control["revision"])
             raise
         completed.append(stage)
+        if stop_after == stage:
+            break
 
     control = store.load()
     # Honest release evaluation: skipped gate stages keep release not_eligible.
@@ -342,10 +355,13 @@ def run_real(
     # stay untested — we do NOT call it here because SR/S6/S7 are skipped and
     # the run must not present any release-ready state.
     release_states = {s: control["stages"][s]["release"] for s in control["stages"]}
-    return {
+    remaining = [s for s in order if s not in completed and s not in skipped]
+    result: dict[str, Any] = {
         "run_directory": str(run_dir),
         "completed_stages": completed,
         "skipped_stages": skipped,
+        "remaining_stages": remaining,
+        "stopped_after": stop_after,
         "release": "not_eligible",
         "release_states": release_states,
         "registry": registries,
@@ -355,6 +371,9 @@ def run_real(
         "selected_writer": bake_receipt.get("writer_id"),
         "alpha": alpha,
     }
+    if capture_receipt:
+        result["top_rankings"] = capture_receipt.get("rankings", [])[:8]
+    return result
 
 
 def _card_draft(
