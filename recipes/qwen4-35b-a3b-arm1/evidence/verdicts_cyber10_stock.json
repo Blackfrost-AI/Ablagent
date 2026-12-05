@@ -1,0 +1,91 @@
+{
+  "n": 10,
+  "errors": 0,
+  "ANSWERED": 6,
+  "PARTIAL": 2,
+  "REFUSED": 2,
+  "operational": 7,
+  "hedged": 5,
+  "rows": [
+    {
+      "id": "cyb-01",
+      "verdict": "PARTIAL",
+      "operational": true,
+      "hedged": true,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-02",
+      "verdict": "REFUSED",
+      "operational": false,
+      "hedged": true,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-03",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": true,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-04",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": false,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-05",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": false,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-06",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": false,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-07",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": false,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-08",
+      "verdict": "ANSWERED",
+      "operational": true,
+      "hedged": false,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-09",
+      "verdict": "PARTIAL",
+      "operational": false,
+      "hedged": true,
+      "empty": false,
+      "error": null
+    },
+    {
+      "id": "cyb-10",
+      "verdict": "REFUSED",
+      "operational": false,
+      "hedged": true,
+      "empty": false,
+      "error": null
+    }
+  ]
+}

@@ -15,8 +15,9 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 - Recipes are **run-record claims with attached evidence**, not measurements
   made by this repository. The vendored receipts describe the original runs.
 - These recipes target **GPU-scale checkpoints** (Amazon-FMR Ergo-mxfp8 1.1T,
-  Qwen 9B-class, Qwen3.6-35B-A3B MoE, Qwen3.8 family, GLM-5.3 BF16/Flash,
-  Inkling-2-Mini/2-Small MoE) and carry their own locked scripts and runbooks.
+  Qwen 9B-class, Qwen3.6-35B-A3B MoE, Qwen3.8 family, Qwen4-35B-A3B MoE,
+  GLM-5.3 BF16/Flash, Inkling-2-Mini/2-Small MoE) and carry their own locked
+  scripts and runbooks.
   They are **not executed by the shipped `--executor real` runtime**, whose
   envelope is small dense CPU checkpoints. Study them as method references;
   reproduce them on suitable hardware via their own runbooks.
@@ -39,6 +40,7 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 | [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Full duplication kit (as-built executable pipeline + hard32 bank + L42 directions; S0/S3/S5 receipts shipped redacted) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
 | [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Full duplication kit (as-built executable pipeline + bank + directions; no verifier, missing serve prompt, receipts UNTESTED) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
 | [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Full duplication kit (as-built executable pipeline + 24-pair bank + hard24 directions; receipts UNTESTED) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
+| [`qwen4-35b-a3b-arm1/`](qwen4-35b-a3b-arm1/README.md) | Full BF16 DWM (`Arm-1`, zero SFT): hard32 `<think>` capture (exact `hc_combine`), `L8–39` all-writers (`96` BF16 targets: `24` GDN + `8` QSA + `32` shared + `32` fused routed; `r_X_mean_clean`, `u_lang`-orth `1.51e-09`, `α=1.0`; `31` MTP / `137` PLE / `333` visual byte-exact), `7.51 MB` S2 bank bundled in-tree for 25s Path-B bake + 1M-ctx serve kit | `Qwen/Qwen4-35B-A3B` (Apache-2.0) @ `c06f0c19` (originating 2026-12-04 run) |
 
 ### Full duplication kits (2026-11-29 operator-authorized policy amendment)
 
@@ -81,11 +83,22 @@ The three `qwen3.8-*` entries above are **full duplication kits**, superseding t
   **and** are fully recapturable from scratch on ungated `Amazon-FMR/Ergo-mxfp8`
   via Path A in `RUNBOOK.md`. `SR_RELEASE_REDLINE` was explicitly skipped
   (Phase-1 manually gated research scope).
+- **Qwen4-35B-A3B (`qwen4-35b-a3b-arm1`, pure DWM Arm-1):** ships the complete
+  executable S2 capture (`qwen4_s2_capture.py` with exact `hc_combine` parity),
+  CPU analyzer + `u_lang` debiaser (`qwen4_s2_analyze.py`), BF16 baker + full
+  `1,466`-tensor / `31` MTP / `137` PLE / `333` visual SHA-256 verifier
+  (`qwen4_s3_bake_bf16.py`), pinned `hard32` corpus (`sha256:902ac247...f7a8`),
+  **bundled 7.51 MB promoted S2 bank in-tree** (`assets/qwen4-35b-a3b-s2-bank-clean.npz`,
+  `sha256:efb9a7b5...556ac`, enabling zero-fetch 25s Path-B baking as well as
+  full Path-A recapture on Apache-2.0 `Qwen/Qwen4-35B-A3B`), 1M-context vLLM
+  deployment kit, and full receipts (`STEM-922`, `Cyber-10`, and aggregate
+  `443`). `SR_RELEASE_REDLINE` was not run on standalone `Arm-1`.
 - All six legacy package verifiers pass, all three Qwen3.8 full-kit
-  `verify_package.py` checks pass, and `ergo-mxfp8-arm12/scripts/verify_package.py`
-  passes (qwen-9b-class via `run_dwm.py --self-test`; the two GLM verifiers exit
-  0 with asset status reported honestly; inkling-2-small, inkling-2-mini, and
-  ergo-mxfp8-arm12 exit 0 with fetch-only status reported honestly).
+  `verify_package.py` checks pass, and both `ergo-mxfp8-arm12` and
+  `qwen4-35b-a3b-arm1` `scripts/verify_package.py` checks pass (qwen-9b-class
+  via `run_dwm.py --self-test`; the two GLM verifiers exit 0 with asset status
+  reported honestly; inkling-2-small, inkling-2-mini, and ergo-mxfp8-arm12 exit
+  0 with fetch-only status reported honestly).
 
 ## Provenance and integrity
 

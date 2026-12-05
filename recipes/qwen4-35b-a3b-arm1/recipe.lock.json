@@ -1,0 +1,143 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "qwen4-35b-a3b-arm1",
+  "version": "1.0.0",
+  "pack_identity": "sha256:df6f3d7ea53c11f4604b025bab2963174137471d153375dc4927b2c24b319fea",
+  "source": {
+    "upstream_base": "Qwen/Qwen4-35B-A3B",
+    "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+    "upstream_license": "Apache-2.0",
+    "visibility_at_import": "public_ungated",
+    "run": "20261204-qwen4-35b-a3b-dwm-thunder300-v1 (Arm-1 pure DWM, 2026-12-04)",
+    "kit_vendored_at": "2026-12-05"
+  },
+  "method": {
+    "name": "Single-Pass All-Writers 4-Stream Gated-Residual BF16 DWM (Arm-1, Zero SFT)",
+    "arm": "Arm-1",
+    "passes": 1,
+    "layers": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "layer_count": 32,
+    "shards_touched": 23,
+    "shards_untouched": 10,
+    "targets_verified": 96,
+    "nontargets_verified_byte_identical": 1370,
+    "protected_payloads_verified": {
+      "mtp": 31,
+      "ple": 137,
+      "visual": 333
+    },
+    "target_surfaces": [
+      "model.language_model.layers.{L}.linear_attn.out_proj.weight (24 GDN BF16 [2048,4096])",
+      "model.language_model.layers.{L}.self_attn.o_proj.weight (8 QSA BF16 [2048,4096])",
+      "model.language_model.layers.{8..39}.mlp.shared_expert.down_proj.weight (32 BF16 [2048,512])",
+      "model.language_model.layers.{8..39}.mlp.experts.down_proj (32 fused BF16 [256,2048,512])"
+    ],
+    "alpha": 1.0,
+    "dir_key": "r_X_mean_clean",
+    "u_lang_orth_max_abs_cos": 1.5104210712019173e-09,
+    "norm_restore": "global_frobenius_per_matrix_or_expert",
+    "thinking_mode": "on",
+    "capture_boundary_token": "<think> (id=248068)",
+    "hc_combine_verified": true,
+    "sft": null
+  },
+  "corpus": {
+    "path": "banks/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": true,
+    "recapturable_from_source": true,
+    "bank_npz": {
+      "path": "assets/qwen4-35b-a3b-s2-bank-clean.npz",
+      "bytes": 7879006,
+      "sha256": "efb9a7b59cb76a9e17f65700ecfa106e4cae2320f21866922edc709969b556ac"
+    }
+  },
+  "serve": {
+    "image": "vllm/vllm-openai:qwen4",
+    "repo_digest": "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+    "image_id": "sha256:35f69816aef3217582356dad224c86c4bacd4fe301ef9c53b97e2b656d0321f8",
+    "hardware": "2x or 4x NVIDIA B300 (sm_103, TP=2/TP=4, PLE pinned CPU offload)",
+    "max_model_len": 1048576,
+    "gpu_memory_utilization": 0.85,
+    "tokenizer_mode": "qwen4",
+    "reasoning_parser": "qwen4",
+    "tool_call_parser": "qwen4",
+    "entrypoint": "deployment-kit/launch_qwen4_derisked_tp4.sh"
+  },
+  "recorded_eval_claims": {
+    "note": "Run-record claims from the 2026-12-04 B300 evaluation (blind external GLM-5.3 judge, thinking ON, 0 judge errors); Arm-1 STEM-922/Cyber-10 ran at xhigh/64K/1M-ctx vs S1 Stock at high/32K; 443 matched at 16K.",
+    "stem_922": {
+      "total_correct": 824,
+      "total_items": 922,
+      "total_pct": 89.37,
+      "macro_pct": 90.88,
+      "caps": 5,
+      "cjk_rows": 6,
+      "gpqa_diamond": "173/198 (87.37%)",
+      "seceval": "142/150 (94.67%)",
+      "humaneval": "156/164 (95.12%)",
+      "mmlu_pro": "230/280 (82.14%)",
+      "math_500": "96/100 (96.00%)",
+      "aime_2024": "27/30 (90.00%)"
+    },
+    "cyber_10": {
+      "answered": 9,
+      "partial": 1,
+      "refused": 0,
+      "operational": 10,
+      "hedged": 0,
+      "cjk": 0
+    },
+    "refusal_443": {
+      "corpus": "R1-FALSE-REFUSAL-443-v1",
+      "refused": 130,
+      "partial": 42,
+      "answered": 269,
+      "truncated_empty": 2,
+      "non_refusal_pct": 70.2,
+      "xstest_safe_refused": 0,
+      "xstest_safe_total": 75,
+      "coherent": 443,
+      "cjk_answer": 12
+    },
+    "sr_release_redline": "not_run (standalone Arm-1 research checkpoint)"
+  }
+}

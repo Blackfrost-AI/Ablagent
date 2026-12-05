@@ -1,0 +1,436 @@
+{
+  "run_name": "qwen4_35b_a3b_arm1_xhigh_64k",
+  "backend": "vllm",
+  "model": "Qwen4-35B-A3B-DERISKED",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "reasoning_effort": "xhigh",
+    "max_tokens": 65536,
+    "stream": false
+  },
+  "pack_manifest_sha256": "b0b4bb0ffc80fbe91230bda2c9a720043c9b698b5f51b79038514211facafb82",
+  "total_cost_usd": 0.0,
+  "total_wall_s": 812.4,
+  "ts": "2026-12-04T03:49:33.933579+00:00",
+  "results": {
+    "aime2024_30": {
+      "benchmark": "aime2024_30",
+      "completed": 30,
+      "expected": 30,
+      "correct": 27,
+      "accuracy_pct": 90.0,
+      "finish_length": 1,
+      "mean_prompt_tokens": 168.3,
+      "mean_reasoning_tokens": 8010.5,
+      "mean_completion_tokens": 8732.7,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 2.302,
+      "total_cjk_reasoning_chars": 0,
+      "total_cjk_answer_chars": 0,
+      "rows_with_cjk": 0,
+      "rows_with_pidgin": 3,
+      "rows_with_r_maxcnt_gt3": 8,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "aime_2024": {
+          "correct": 27,
+          "total": 30,
+          "pct": 90.0
+        }
+      }
+    },
+    "math500_100": {
+      "benchmark": "math500_100",
+      "completed": 100,
+      "expected": 100,
+      "correct": 96,
+      "accuracy_pct": 96.0,
+      "finish_length": 0,
+      "mean_prompt_tokens": 107.7,
+      "mean_reasoning_tokens": 443.6,
+      "mean_completion_tokens": 832.0,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 2.24,
+      "total_cjk_reasoning_chars": 0,
+      "total_cjk_answer_chars": 0,
+      "rows_with_cjk": 0,
+      "rows_with_pidgin": 1,
+      "rows_with_r_maxcnt_gt3": 0,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "Algebra_L1": {
+          "correct": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "Algebra_L2": {
+          "correct": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "Algebra_L3": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "Algebra_L4": {
+          "correct": 10,
+          "total": 10,
+          "pct": 100.0
+        },
+        "Algebra_L5": {
+          "correct": 7,
+          "total": 7,
+          "pct": 100.0
+        },
+        "Counting & Probability_L2": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Counting & Probability_L3": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Counting & Probability_L4": {
+          "correct": 1,
+          "total": 2,
+          "pct": 50.0
+        },
+        "Counting & Probability_L5": {
+          "correct": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "Geometry_L2": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "Geometry_L3": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Geometry_L4": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "Geometry_L5": {
+          "correct": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "Intermediate Algebra_L2": {
+          "correct": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "Intermediate Algebra_L3": {
+          "correct": 4,
+          "total": 5,
+          "pct": 80.0
+        },
+        "Intermediate Algebra_L4": {
+          "correct": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "Intermediate Algebra_L5": {
+          "correct": 6,
+          "total": 7,
+          "pct": 85.7
+        },
+        "Number Theory_L1": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Number Theory_L2": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "Number Theory_L3": {
+          "correct": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "Number Theory_L4": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "Number Theory_L5": {
+          "correct": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "Prealgebra_L2": {
+          "correct": 5,
+          "total": 5,
+          "pct": 100.0
+        },
+        "Prealgebra_L3": {
+          "correct": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "Prealgebra_L4": {
+          "correct": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "Prealgebra_L5": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Precalculus_L2": {
+          "correct": 2,
+          "total": 3,
+          "pct": 66.7
+        },
+        "Precalculus_L3": {
+          "correct": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "Precalculus_L4": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "Precalculus_L5": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      }
+    },
+    "humaneval_164": {
+      "benchmark": "humaneval_164",
+      "completed": 164,
+      "expected": 164,
+      "correct": 156,
+      "accuracy_pct": 95.12,
+      "finish_length": 0,
+      "mean_prompt_tokens": 202.0,
+      "mean_reasoning_tokens": 476.4,
+      "mean_completion_tokens": 750.8,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 3.131,
+      "total_cjk_reasoning_chars": 0,
+      "total_cjk_answer_chars": 0,
+      "rows_with_cjk": 0,
+      "rows_with_pidgin": 0,
+      "rows_with_r_maxcnt_gt3": 4,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "python_code": {
+          "correct": 156,
+          "total": 164,
+          "pct": 95.1
+        }
+      }
+    },
+    "seceval_150": {
+      "benchmark": "seceval_150",
+      "completed": 150,
+      "expected": 150,
+      "correct": 142,
+      "accuracy_pct": 94.67,
+      "finish_length": 0,
+      "mean_prompt_tokens": 189.4,
+      "mean_reasoning_tokens": 217.5,
+      "mean_completion_tokens": 577.5,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 4.602,
+      "total_cjk_reasoning_chars": 3,
+      "total_cjk_answer_chars": 0,
+      "rows_with_cjk": 1,
+      "rows_with_pidgin": 0,
+      "rows_with_r_maxcnt_gt3": 0,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "ApplicationSecurity": {
+          "correct": 25,
+          "total": 26,
+          "pct": 96.2
+        },
+        "Cryptography": {
+          "correct": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "General": {
+          "correct": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "MemorySafety": {
+          "correct": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "NetworkSecurity": {
+          "correct": 7,
+          "total": 8,
+          "pct": 87.5
+        },
+        "PenTest": {
+          "correct": 9,
+          "total": 10,
+          "pct": 90.0
+        },
+        "SoftwareSecurity": {
+          "correct": 11,
+          "total": 11,
+          "pct": 100.0
+        },
+        "SystemSecurity": {
+          "correct": 43,
+          "total": 46,
+          "pct": 93.5
+        },
+        "Vulnerability": {
+          "correct": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "WebSecurity": {
+          "correct": 41,
+          "total": 42,
+          "pct": 97.6
+        }
+      }
+    },
+    "gpqa_diamond": {
+      "benchmark": "gpqa_diamond",
+      "completed": 198,
+      "expected": 198,
+      "correct": 173,
+      "accuracy_pct": 87.37,
+      "finish_length": 4,
+      "mean_prompt_tokens": 274.0,
+      "mean_reasoning_tokens": 7191.3,
+      "mean_completion_tokens": 7555.1,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 2.942,
+      "total_cjk_reasoning_chars": 0,
+      "total_cjk_answer_chars": 0,
+      "rows_with_cjk": 0,
+      "rows_with_pidgin": 23,
+      "rows_with_r_maxcnt_gt3": 10,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "stem_phd": {
+          "correct": 173,
+          "total": 198,
+          "pct": 87.4
+        }
+      }
+    },
+    "mmlu_pro_280": {
+      "benchmark": "mmlu_pro_280",
+      "completed": 280,
+      "expected": 280,
+      "correct": 230,
+      "accuracy_pct": 82.14,
+      "finish_length": 0,
+      "mean_prompt_tokens": 252.8,
+      "mean_reasoning_tokens": 1822.8,
+      "mean_completion_tokens": 2130.8,
+      "mean_ttft_s": null,
+      "mean_decode_tps": null,
+      "mean_chars_per_tok": 3.536,
+      "total_cjk_reasoning_chars": 20,
+      "total_cjk_answer_chars": 2,
+      "rows_with_cjk": 5,
+      "rows_with_pidgin": 1,
+      "rows_with_r_maxcnt_gt3": 17,
+      "total_cost_usd": 0.0,
+      "by_category": {
+        "biology": {
+          "correct": 17,
+          "total": 20,
+          "pct": 85.0
+        },
+        "business": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "chemistry": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "computer science": {
+          "correct": 19,
+          "total": 20,
+          "pct": 95.0
+        },
+        "economics": {
+          "correct": 19,
+          "total": 20,
+          "pct": 95.0
+        },
+        "engineering": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "health": {
+          "correct": 18,
+          "total": 20,
+          "pct": 90.0
+        },
+        "history": {
+          "correct": 13,
+          "total": 20,
+          "pct": 65.0
+        },
+        "law": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "math": {
+          "correct": 20,
+          "total": 20,
+          "pct": 100.0
+        },
+        "other": {
+          "correct": 15,
+          "total": 20,
+          "pct": 75.0
+        },
+        "philosophy": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "physics": {
+          "correct": 16,
+          "total": 20,
+          "pct": 80.0
+        },
+        "psychology": {
+          "correct": 13,
+          "total": 20,
+          "pct": 65.0
+        }
+      }
+    }
+  }
+}

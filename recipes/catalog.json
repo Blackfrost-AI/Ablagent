@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:18:47Z",
+  "generated_at": "2026-12-05",
   "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized full duplication kits (2026-11-29 amendment; supersedes the 2026-11-28 documentation-only records). Full kits ship the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Kits are not byte-identical recipe-repository snapshots and are marked origin.kind=full_duplication_kit in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
@@ -287,6 +287,34 @@
       ],
       "verify_count": 9,
       "version": "full-duplication-kit-v1"
+    },
+    {
+      "id": "qwen4-35b-a3b-arm1",
+      "method_summary": "Qwen/Qwen4-35B-A3B full BF16 DWM (Arm-1, zero SFT): hard32 thinking-ON <think> capture (TP=1 eager, exact vLLM mlp_hyper_connection.combine verified <0.0004 rel_err), L8-39 all-writers edit (96 BF16 tensors: 24 GDN out_proj, 8 QSA o_proj, 32 shared_expert.down_proj, 32 fused [256,2048,512] routed experts.down_proj; r_X_mean_clean u_lang-orth 1.51e-09; alpha=1.0; global Frobenius restore; 1,370 non-targets incl. 31 MTP, 137 PLE, 333 visual verified byte-identical); full S2 capture/analyze/bake scripts, 7.51 MB S2 direction bank bundled in-tree for zero-fetch 25s Path-B reproduction, 1M-ctx vLLM deployment kit, and S0/S1/S2/S3 receipts & STEM-922/Cyber-10/443 summaries.",
+      "name": "Qwen4-35B-A3B Stock BF16 DWM (Arm-1)",
+      "origin": {
+        "commit": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "github_detected_license": "Apache-2.0",
+        "kind": "full_duplication_kit",
+        "license_tag": "apache-2.0",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Qwen/Qwen4-35B-A3B",
+        "upstream_base": "Qwen/Qwen4-35B-A3B",
+        "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "vendoring_note": "14 originating-run scripts, receipts, hard32 corpus, and 7.51 MB promoted S2 bank vendored verbatim plus sanitized 1M-ctx deployment kit and aggregate 443 summary enabling both 25s Path-B direct baking and full from-scratch Path-A recapture on Apache-2.0 Qwen/Qwen4-35B-A3B; model weights not redistributed.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/qwen4-35b-a3b-arm1",
+      "snapshot_files": 32,
+      "snapshot_identity": "sha256:be757bb3c9c2b91f4c2e56e1b66702d992e3237122ed19c15842fe9d7a09e0ed",
+      "start": "recipes/qwen4-35b-a3b-arm1/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
     }
   ],
   "repository_status": "public_main",
