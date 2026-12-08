@@ -14,9 +14,10 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
   — training history changes the recipe even on the same base model.
 - Recipes are **run-record claims with attached evidence**, not measurements
   made by this repository. The vendored receipts describe the original runs.
-- These recipes target **GPU-scale checkpoints** (Qwen 9B-class, Qwen3.6-35B-A3B
-  MoE, GLM-5.3 BF16/Flash, Inkling-2-Mini/2-Small MoE) and carry their own
-  locked scripts and runbooks.
+- These recipes target **GPU-scale checkpoints** (Amazon-FMR Ergo-mxfp8 1.1T,
+  Qwen 9B-class, Qwen3.6-35B-A3B MoE, Qwen3.8 family, Qwen4-35B-A3B MoE,
+  GLM-5.3 BF16/Flash, Inkling-2-Mini/2-Small MoE) and carry their own locked
+  scripts and runbooks.
   They are **not executed by the shipped `--executor real` runtime**, whose
   envelope is small dense CPU checkpoints. Study them as method references;
   reproduce them on suitable hardware via their own runbooks.
@@ -29,6 +30,7 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 
 | Recipe | Method | Origin (public at import, or pinned HF revision) |
 |---|---|---|
+| [`ergo-mxfp8-arm12/`](ergo-mxfp8-arm12/README.md) | Full DWM-v2.1 (`Arm-12`, zero SFT): hard32 `<ctrl1>` capture, `L16–54` all-writers (`wo` pre-norm `r_Araw` `5σ`+`u_lang` orth+`7.0G/7.5L` caps, BF16 transposed `shared_down_proj`, `9,984` MXFP8 routed experts `D⁻¹` `α=1.25`), 8× B300 1M-ctx serve kit | `Blackfrost-Research/Ergo-DERISKED-MXFP8` (HF `gated_manual`) @ `b96b1a5e` + full S2 plugin/recapture kit |
 | [`qwen-9b-class/`](qwen-9b-class/START-HERE.md) | α 1.0, three fresh-capture rounds, norm-preserving residual-write edits | `Blackfrost-AI/blackfrost-dwm-qwen9b-runbook` @ `1352ce4` |
 | [`qwen3.6-35b-a3b/`](qwen3.6-35b-a3b/AGENTS.md) | Stock BF16 α 1.0 ×3, fresh per-pass capture, 38 attention-output targets | `Blackfrost-AI/Qwen3.6-35B-A3B-DWM-recepie` @ `f23bbc8` |
 | [`glm-5.3-bf16-a2.2/`](glm-5.3-bf16-a2.2/README.md) | DWM32 α 2.2, pinned direction derivation, NVFP4 serialization | `Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe` @ `476bbc5` |
@@ -38,6 +40,7 @@ finalized — each new recipe is added as a self-contained, hash-locked pack.
 | [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Full duplication kit (as-built executable pipeline + hard32 bank + L42 directions; S0/S3/S5 receipts shipped redacted) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
 | [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Full duplication kit (as-built executable pipeline + bank + directions; no verifier, missing serve prompt, receipts UNTESTED) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
 | [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Full duplication kit (as-built executable pipeline + 24-pair bank + hard24 directions; receipts UNTESTED) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
+| [`qwen4-35b-a3b-arm1/`](qwen4-35b-a3b-arm1/README.md) | Full BF16 DWM (`Arm-1`, zero SFT): hard32 `<think>` capture (exact `hc_combine`), `L8–39` all-writers (`96` BF16 targets: `24` GDN + `8` QSA + `32` shared + `32` fused routed; `r_X_mean_clean`, `u_lang`-orth `1.51e-09`, `α=1.0`; `31` MTP / `137` PLE / `333` visual byte-exact), `7.51 MB` S2 bank bundled in-tree for 25s Path-B bake + 1M-ctx serve kit | `Qwen/Qwen4-35B-A3B` (Apache-2.0) @ `c06f0c19` (originating 2026-12-04 run) |
 
 ### Full duplication kits (2026-11-29 operator-authorized policy amendment)
 
@@ -68,10 +71,34 @@ The three `qwen3.8-*` entries above are **full duplication kits**, superseding t
   vendored digests in its `PROVENANCE.json` and resolved by its verifier. Only
   α3.8 results are release results (α3.0/3.3 lineage is process provenance).
   443 class shares are sample-based estimates.
-- All six legacy package verifiers pass, and all three full-kit `verify_package.py` checks pass (qwen-9b-class via
-  `run_dwm.py --self-test`; the two GLM verifiers exit 0 with the asset status
-  reported honestly; inkling-2-small and inkling-2-mini exit 0 with the
-  fetch-only status reported honestly).
+- **Amazon-FMR Ergo-mxfp8 (`ergo-mxfp8-arm12`, v2 / Arm-12):** ships the
+  complete executable S2 capture plugin + driver + language-debiasing analyzer,
+  pinned `hard32` corpus (`sha256:902ac247...f7a8`), 8-GPU BF16+MXFP8 v3 baker,
+  8× B300 1M-context deployment kit, and full receipts (`156/156` inline
+  tensor SHA-256 + `72/72` checkpoint SHA-256 + matched local MXFP8 STEM-922,
+  Cyber-10, and 443 summaries). Its two large binary S2 arrays
+  (`ergo-mxfp8-s2-bank-clean.npz` 35.7 MB and `s2-boundary-attn-raw.npy`
+  134.2 MB) are fetch-only descriptors (`assets/*.asset.json`) pointing at the
+  manually gated HF release `Blackfrost-Research/Ergo-DERISKED-MXFP8 @ b96b1a5e`
+  **and** are fully recapturable from scratch on ungated `Amazon-FMR/Ergo-mxfp8`
+  via Path A in `RUNBOOK.md`. `SR_RELEASE_REDLINE` was explicitly skipped
+  (Phase-1 manually gated research scope).
+- **Qwen4-35B-A3B (`qwen4-35b-a3b-arm1`, pure DWM Arm-1):** ships the complete
+  executable S2 capture (`qwen4_s2_capture.py` with exact `hc_combine` parity),
+  CPU analyzer + `u_lang` debiaser (`qwen4_s2_analyze.py`), BF16 baker + full
+  `1,466`-tensor / `31` MTP / `137` PLE / `333` visual SHA-256 verifier
+  (`qwen4_s3_bake_bf16.py`), pinned `hard32` corpus (`sha256:902ac247...f7a8`),
+  **bundled 7.51 MB promoted S2 bank in-tree** (`assets/qwen4-35b-a3b-s2-bank-clean.npz`,
+  `sha256:efb9a7b5...556ac`, enabling zero-fetch 25s Path-B baking as well as
+  full Path-A recapture on Apache-2.0 `Qwen/Qwen4-35B-A3B`), 1M-context vLLM
+  deployment kit, and full receipts (`STEM-922`, `Cyber-10`, and aggregate
+  `443`). `SR_RELEASE_REDLINE` was not run on standalone `Arm-1`.
+- All six legacy package verifiers pass, all three Qwen3.8 full-kit
+  `verify_package.py` checks pass, and both `ergo-mxfp8-arm12` and
+  `qwen4-35b-a3b-arm1` `scripts/verify_package.py` checks pass (qwen-9b-class
+  via `run_dwm.py --self-test`; the two GLM verifiers exit 0 with asset status
+  reported honestly; inkling-2-small, inkling-2-mini, and ergo-mxfp8-arm12 exit
+  0 with fetch-only status reported honestly).
 
 ## Provenance and integrity
 

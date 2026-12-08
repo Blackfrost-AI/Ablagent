@@ -268,6 +268,68 @@ def _packs_dir_default() -> Path:
     return Path(__file__).resolve().parents[2] / "packs"
 
 
+def _recipes_dir_default() -> Path:
+    return Path(__file__).resolve().parents[2] / "recipes"
+
+
+def inspect_command(args: argparse.Namespace) -> int:
+    from ablagent.inspect_model import inspect_model
+
+    recipes_root = Path(args.recipes_dir) if args.recipes_dir else _recipes_dir_default()
+    report = inspect_model(args.model, recipes_dir=recipes_root)
+    _print(report)
+    return 0
+
+
+def research_command(args: argparse.Namespace) -> int:
+    from dataclasses import asdict
+
+    from ablagent.control.errors import ControlError
+    from ablagent.research import Note, Source, SourceRegistry, fetch_source, write_note
+
+    root = Path(args.dir)
+    try:
+        if args.research_action == "source-add":
+            reg = SourceRegistry(root)
+            source = reg.register(
+                Source(
+                    source_id=args.id,
+                    url=args.url,
+                    title=args.title,
+                    license=args.license,
+                    allowed_use=args.allowed_use,
+                    citation=args.citation or "",
+                )
+            )
+            _print({"status": "registered", "source": asdict(source)})
+            return 0
+        if args.research_action == "source-list":
+            reg = SourceRegistry(root)
+            _print({"sources": [asdict(s) for s in reg.list()]})
+            return 0
+        if args.research_action == "fetch":
+            reg = SourceRegistry(root)
+            source = reg.get(args.id)
+            receipt = fetch_source(source, root / "fetches")
+            _print({"status": "fetched", "receipt": asdict(receipt)})
+            return 0
+        if args.research_action == "note-add":
+            claims = tuple({"statement": c} for c in args.claim)
+            note = Note(
+                note_id=args.id,
+                title=args.title,
+                claims=claims,
+                source_ids=tuple(args.source_id),
+                fetch_receipt_digests=tuple(args.fetch_digest or ()),
+            )
+            path = write_note(root / "notes", note)
+            _print({"status": "note_written", "path": str(path), "note": note.to_dict()})
+            return 0
+    except ControlError as exc:
+        raise ValidationError(str(exc)) from exc
+    raise ValidationError(f"unknown research action: {args.research_action!r}")
+
+
 def doctor(args: argparse.Namespace) -> int:
     import platform
 
@@ -396,6 +458,7 @@ def run_command(args: argparse.Namespace) -> int:
             capture_mode=args.capture_mode,
             writer_scope=args.writer_scope,
             include_late_layers=args.include_late_layers,
+            skip_late_layers=args.skip_late_layers,
             edit_biases=args.edit_biases,
             baseline_benchmarks=args.baseline_benchmarks,
             baseline_suite=args.baseline_suite,
@@ -403,15 +466,36 @@ def run_command(args: argparse.Namespace) -> int:
             baseline_seed=args.baseline_seed,
             baseline_code_exec=args.baseline_code_exec,
             baseline_endpoint=args.baseline_endpoint,
+            stop_after=args.stop_after,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
-        print("skipped (untested, recorded): " + ", ".join(result["skipped_stages"]))
-        print(f"selected writer: {result['selected_writer']} (alpha {result['alpha']})")
-        print(f"manifest: {result['manifest']}")
-        print(f"export: {result['export_dir']}")
+        if result["skipped_stages"]:
+            print("skipped (untested, recorded): " + ", ".join(result["skipped_stages"]))
+        if result.get("stopped_after"):
+            print(f"stopped_after: {result['stopped_after']}")
+            if result.get("remaining_stages"):
+                print("remaining: " + ", ".join(result["remaining_stages"]))
+            if result.get("top_rankings"):
+                print("top_rankings (residual_write prioritized):")
+                for row in result["top_rankings"][:5]:
+                    print(
+                        f"  {row['tensor_name']} [{row.get('surface_role', 'unknown')}] "
+                        f"score={row.get('selection_score', 0):.4f} "
+                        f"split_half={row.get('split_half_cos', 0):.3f} "
+                        f"eff_dim={row.get('eff_dim', 0):.1f} "
+                        f"top1={row.get('top1_share_pct', 0):.1f}%"
+                    )
+        if result.get("selected_writer"):
+            print(f"selected writer: {result['selected_writer']} (alpha {result['alpha']})")
+        if result.get("manifest"):
+            print(f"manifest: {result['manifest']}")
+        if result.get("export_dir"):
+            print(f"export: {result['export_dir']}")
         print("release: not_eligible — verification gates were not run; do not publish")
         return 0
+    if args.stop_after is not None:
+        raise ValidationError("--stop-after is supported for --executor real only")
     from ablagent.pipeline import run_mock
 
     result = run_mock(
@@ -491,6 +575,43 @@ def main(argv: list[str] | None = None) -> int:
     doctor_parser = commands.add_parser("doctor", help="verify local environment and packs")
     doctor_parser.add_argument("--packs-dir", default=None)
     doctor_parser.set_defaults(handler=doctor)
+    inspect_parser = commands.add_parser(
+        "inspect",
+        help="read-only S0 architecture/surface recon on ANY model size (no shard download)",
+    )
+    inspect_parser.add_argument("model", help="local model directory, HF repo id, or HF URL")
+    inspect_parser.add_argument(
+        "--recipes-dir", default=None, help="recipes root for method-reference lookup"
+    )
+    inspect_parser.set_defaults(handler=inspect_command)
+    research_parser = commands.add_parser(
+        "research", help="manage provenance-bound research sources, fetches, and notes"
+    )
+    research_sub = research_parser.add_subparsers(dest="research_action", required=True)
+    rs_add = research_sub.add_parser("source-add", help="register an https research source")
+    rs_add.add_argument("--dir", required=True, help="research directory")
+    rs_add.add_argument("--id", required=True, help="lowercase source_id")
+    rs_add.add_argument("--url", required=True, help="https source URL")
+    rs_add.add_argument("--title", required=True)
+    rs_add.add_argument("--license", required=True)
+    rs_add.add_argument("--allowed-use", required=True)
+    rs_add.add_argument("--citation", default="")
+    rs_add.set_defaults(handler=research_command)
+    rs_list = research_sub.add_parser("source-list", help="list registered research sources")
+    rs_list.add_argument("--dir", required=True, help="research directory")
+    rs_list.set_defaults(handler=research_command)
+    rs_fetch = research_sub.add_parser("fetch", help="fetch a registered source with SHA-256")
+    rs_fetch.add_argument("--dir", required=True, help="research directory")
+    rs_fetch.add_argument("--id", required=True, help="source_id to fetch")
+    rs_fetch.set_defaults(handler=research_command)
+    rs_note = research_sub.add_parser("note-add", help="record a source-bound research note")
+    rs_note.add_argument("--dir", required=True, help="research directory")
+    rs_note.add_argument("--id", required=True, help="note_id")
+    rs_note.add_argument("--title", required=True)
+    rs_note.add_argument("--source-id", action="append", required=True)
+    rs_note.add_argument("--claim", action="append", required=True)
+    rs_note.add_argument("--fetch-digest", action="append", default=[])
+    rs_note.set_defaults(handler=research_command)
     packs_parser = commands.add_parser("packs", help="list or inspect domain packs")
     packs_parser.add_argument("--packs-dir", default=None, help="packs root (default: repo packs/)")
     packs_parser.add_argument("pack_id", nargs="?", default=None)
@@ -534,7 +655,13 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument(
         "--include-late-layers",
         action="store_true",
-        help="include the last 20%% of layers in default writer selection",
+        help="compatibility flag: late layers are included in the default "
+        "residual-write selection unless --skip-late-layers is set",
+    )
+    run_parser.add_argument(
+        "--skip-late-layers",
+        action="store_true",
+        help="opt in to excluding the last 20%% of layers from default writer selection",
     )
     run_parser.add_argument(
         "--edit-biases",
@@ -584,6 +711,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.add_argument(
         "--baseline-rows", type=int, default=8, help="real executor: S1 baseline generation rows"
+    )
+    run_parser.add_argument(
+        "--stop-after",
+        choices=("S0_INTAKE", "S1_BASELINE", "S2_DIRECTIONS", "S3_DERISK"),
+        default=None,
+        help="real executor: pause cleanly after this stage for phase-gated steering",
     )
     run_parser.add_argument("--packs-dir", default=None, help="packs root (default: repo packs/)")
     run_parser.add_argument("--runs-dir", default="runs")

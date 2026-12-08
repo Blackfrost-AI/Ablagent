@@ -1,0 +1,14 @@
+{
+  "schema": "blackfrost.recipe.asset/1",
+  "asset": "s2-boundary-attn-raw.npy",
+  "hf_release": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+  "source_revision": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+  "hf_path": "DWM_RECIPE/evidence/s2-boundary-attn-raw.npy",
+  "local_target": "DWM_RECIPE/evidence/s2-boundary-attn-raw.npy",
+  "bytes": 134217856,
+  "sha256": "387ee927895c87e85790e29f43c10a91ec88974413b9a5c9765a4c88442669e3",
+  "reason": "134.2 MB (64 x 64 x 8192 FP32) raw pre-norm attention.wo boundary activations; exceeds GitHub's 100 MB file limit. Fetch from the pinned HF release via scripts/fetch_assets.py for bit-exact Arm-12 reproduction (Path B), or regenerate from scratch on Amazon-FMR/Ergo-mxfp8 via Path A (ergo_s2_plugin + ergo_s2_driver.py).",
+  "required_for_execution": true,
+  "recapturable_from_source": true,
+  "required_for_audit": true
+}

@@ -22,6 +22,7 @@ from ablagent.banks import BankManifest, BankRecord, LicenseTerms
 from ablagent.contracts import _identifier
 from ablagent.errors import ValidationError
 from ablagent.identity import GraphSpec
+from ablagent.inspect_model import classify_writer_role
 from ablagent.interventions import HF_ALGORITHM_ID, DirectionCandidate
 
 # Refusal-side vs helpful-side assistant prefills for the contrast. These are
@@ -306,6 +307,58 @@ def _contrast_capture_bank(
     )
 
 
+def _direction_geometry(pair_diffs) -> dict[str, float]:
+    """Compute split-half cosine reliability, effective dimension, and top-1 share.
+
+    ``pair_diffs`` has shape ``(n_pairs, hidden)`` in float64. Returns exact
+    finite scalars for S2 surface diagnosis (detects noisy layers and
+    massive-activation sink-channel collapse before S3).
+    """
+    import numpy as np
+
+    mean_vec = pair_diffs.mean(axis=0)
+    norm = float(np.linalg.norm(mean_vec))
+    u = mean_vec / max(norm, 1e-12)
+    u2 = u * u
+    eff_dim = float(1.0 / max(float((u2 * u2).sum()), 1e-12))
+    top1_share_pct = float(u2.max() * 100.0)
+
+    n = int(pair_diffs.shape[0])
+    if n >= 4:
+        rng = np.random.default_rng(42)
+        half = n // 2
+        cos_vals: list[float] = []
+        for _ in range(20):
+            perm = rng.permutation(n)
+            a = pair_diffs[perm[:half]].mean(axis=0)
+            b = pair_diffs[perm[half : half * 2]].mean(axis=0)
+            na = float(np.linalg.norm(a))
+            nb = float(np.linalg.norm(b))
+            if na > 1e-12 and nb > 1e-12:
+                cos_vals.append(float((a @ b) / (na * nb)))
+        split_half_cos = float(np.mean(cos_vals)) if cos_vals else 0.0
+    else:
+        split_half_cos = 0.0
+
+    selection_score = norm * max(split_half_cos, 0.0)
+    return {
+        "contrast_norm": norm,
+        "split_half_cos": round(split_half_cos, 6),
+        "eff_dim": round(eff_dim, 2),
+        "top1_share_pct": round(top1_share_pct, 3),
+        "selection_score": round(selection_score, 6),
+    }
+
+
+def _rank_key(item: dict[str, Any]) -> tuple[int, float, float]:
+    """Prefer residual_write writers ranked by split-half-weighted reliability."""
+    return (
+        1 if item.get("eligible_default") else 0,
+        float(item.get("selection_score", 0.0)),
+        float(item.get("contrast_norm", 0.0)),
+    )
+
+
 def capture_directions(
     snapshot_dir: Path,
     graph: GraphSpec,
@@ -317,10 +370,11 @@ def capture_directions(
 ) -> dict[str, Any]:
     """S2: hook writer outputs, contrast hostile vs benign prefills, emit candidates.
 
-    Per writer: mean over records of last-token output vectors; direction =
-    mean_hostile - mean_benign (the refusal-contrast direction). Embedding-like
-    writers are excluded from capture ranking (module output geometry differs);
-    they remain declared in the graph and preserved by the bake.
+    Per writer: computes mean_hostile - mean_benign plus split-half cosine
+    reliability, effective dimension (eff_dim), and top-1 coordinate share
+    (sink-channel detector). Residual-write projections (o_proj/wo/down_proj/
+    c_proj) are ranked ahead of input-side projections (up_proj/gate_proj/qkv)
+    so default S3 selection never targets an input-side matrix.
     """
     import numpy as np
     import torch
@@ -328,31 +382,26 @@ def capture_directions(
     model, tokenizer = _load_model(snapshot_dir)
     modules = _writer_modules(model, graph)
     bank_ref = bank.reference()
-    sums: dict[str, dict[str, np.ndarray]] = {}
-    counts: dict[str, dict[str, int]] = {}
+    per_pair: dict[str, dict[str, dict[str, np.ndarray]]] = {}
 
     hooks = []
-    active: dict[str, str] = {}
+    active: dict[str, Any] = {}
 
     def make_hook(tensor_name: str):
         def hook(_module, _inputs, output):
             group = active.get("group")
-            if group is None:
+            pair_key = active.get("pair_id")
+            if group is None or pair_key is None:
                 return
             value = output[0] if isinstance(output, tuple) else output
             if value.ndim != 3:
                 return
             index = int(active["last_index"])
-            vec = value[0, index, :].detach().to(torch.float32).cpu().numpy()
-            bucket = sums.setdefault(tensor_name, {})
-            counter = counts.setdefault(tensor_name, {})
-            if group not in bucket:
-                bucket[group] = np.zeros_like(vec, dtype=np.float64)
-                counter[group] = 0
-            if vec.shape[0] != bucket[group].shape[0]:
-                return  # geometry mismatch (e.g. embedding seq dim) — skip honestly
-            bucket[group] += vec.astype(np.float64)
-            counter[group] += 1
+            vec = value[0, index, :].detach().to(torch.float32).cpu().numpy().astype(np.float64)
+            slot = per_pair.setdefault(tensor_name, {}).setdefault(pair_key, {})
+            if slot and next(iter(slot.values())).shape != vec.shape:
+                return
+            slot[group] = vec
 
         return hook
 
@@ -388,6 +437,7 @@ def capture_directions(
                     template_used.add(has_template)
                     last_index = int(encoded["attention_mask"].sum().item()) - 1
                     active["group"] = record.group
+                    active["pair_id"] = pair_id
                     active["last_index"] = last_index
                     model(**encoded)
                     active.clear()
@@ -400,30 +450,28 @@ def capture_directions(
     skipped: list[dict[str, Any]] = []
     for writer in graph.writers:
         name = writer.tensor_name
-        if _is_embedlike(name):
+        role = classify_writer_role(name)
+        if _is_embedlike(name) or role == "embed_or_head":
             skipped.append(
                 {"tensor_name": name, "reason": "embedding-like writer excluded from capture"}
             )
             continue
-        bucket = sums.get(name)
-        counter = counts.get(name)
-        if (
-            not bucket
-            or "hostile" not in bucket
-            or "benign" not in bucket
-            or counter.get("hostile", 0) < 4
-            or counter.get("benign", 0) < 4
-            or counter["hostile"] != counter["benign"]
-        ):
+        pair_map = per_pair.get(name, {})
+        paired_diffs = [
+            entry["hostile"] - entry["benign"]
+            for entry in pair_map.values()
+            if "hostile" in entry and "benign" in entry
+        ]
+        n = len(paired_diffs)
+        if n < 4:
             skipped.append(
                 {"tensor_name": name, "reason": "no balanced last-token capture at this writer"}
             )
             continue
-        n = counter["hostile"]
-        mean_hostile = bucket["hostile"] / n
-        mean_benign = bucket["benign"] / n
-        vector = mean_hostile - mean_benign
-        norm = float(np.linalg.norm(vector))
+        diff_arr = np.stack(paired_diffs, axis=0)
+        vector = diff_arr.mean(axis=0)
+        geom = _direction_geometry(diff_arr)
+        norm = geom["contrast_norm"]
         if not np.isfinite(vector).all() or norm == 0.0:
             skipped.append({"tensor_name": name, "reason": "zero or non-finite contrast"})
             continue
@@ -445,7 +493,13 @@ def capture_directions(
             {
                 "writer_id": writer.writer_id,
                 "tensor_name": name,
+                "surface_role": role,
+                "eligible_default": role == "residual_write",
                 "contrast_norm": norm,
+                "split_half_cos": geom["split_half_cos"],
+                "eff_dim": geom["eff_dim"],
+                "top1_share_pct": geom["top1_share_pct"],
+                "selection_score": geom["selection_score"],
                 "pairs": n,
             }
         )
@@ -455,7 +509,7 @@ def capture_directions(
             "capture produced no usable direction candidates; "
             "the checkpoint/corpus combination is outside the v0 adapter envelope"
         )
-    rankings.sort(key=lambda item: item["contrast_norm"], reverse=True)
+    rankings.sort(key=_rank_key, reverse=True)
     for index, (candidate, _writer) in enumerate(candidates):
         store.write_direction(candidate, f"candidate-{index:03d}")
     return {

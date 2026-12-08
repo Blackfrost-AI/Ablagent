@@ -105,3 +105,73 @@ def select_ranked_writer(
         },
     }
     return selected
+
+
+def select_default_writer(
+    rankings: list[dict[str, Any]],
+    *,
+    scope: str = "writer-matrices",
+    skip_late_layers: bool = False,
+    late_fraction: float = DEFAULT_LATE_LAYER_FRACTION,
+) -> dict[str, Any]:
+    """Default S3 writer: Mode 2 residual-write ranking, optional late-layer skip.
+
+    Capture sorts ``rankings`` so residual-write surfaces come first, ordered by
+    split-half reliability (``selection_score``). The default keeps that order
+    and, when any ranking is labeled ``eligible_default``, restricts the pool to
+    those residual-write surfaces. ``--writer-scope all`` uses the full ranking.
+
+    Skipping the last ~20% of layers is opt-in (``skip_late_layers``) so the
+    default matches main's steering unlock. ``select_ranked_writer`` remains the
+    older regex/late-layer helper used by unit tests.
+    """
+    if scope not in WRITER_SCOPES:
+        raise ValidationError(f"writer scope must be one of {list(WRITER_SCOPES)}")
+    if not rankings:
+        raise ValidationError("capture produced no writer rankings")
+
+    pool = list(rankings)
+    if scope == "writer-matrices":
+        residual = [item for item in pool if item.get("eligible_default")]
+        if residual:
+            pool = residual
+        else:
+            regex_writers = [
+                item for item in pool if is_writer_matrix(str(item.get("tensor_name") or ""))
+            ]
+            if regex_writers:
+                pool = regex_writers
+
+    names = [str(item.get("tensor_name") or "") for item in rankings]
+    n_layers = layer_span(names)
+    cutoff = late_layer_cutoff(n_layers, late_fraction)
+    skipped_late = 0
+    if skip_late_layers and n_layers:
+        kept: list[dict[str, Any]] = []
+        for item in pool:
+            index = parse_layer_index(str(item.get("tensor_name") or ""))
+            if index is not None and index >= cutoff:
+                skipped_late += 1
+                continue
+            kept.append(item)
+        if not kept:
+            raise ValidationError(
+                "no captured writer survived --skip-late-layers "
+                f"(layers={n_layers}, late_cutoff={cutoff}). "
+                "Omit --skip-late-layers or pass --writer explicitly."
+            )
+        pool = kept
+
+    selected = {
+        **pool[0],
+        "selection_policy": {
+            "default": "residual_write_split_half",
+            "scope": scope,
+            "skip_late_layers": skip_late_layers,
+            "late_fraction": late_fraction,
+            "n_layers": n_layers,
+            "late_cutoff": cutoff,
+            "skipped_late": skipped_late,
+        },
+    }
+    return selected

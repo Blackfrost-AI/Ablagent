@@ -26,7 +26,7 @@ from .interventions import validate_rank_one_alpha
 from .packs import DomainPack
 from .run import create_run, write_evidence
 from .security.secret_scan import scan_tree_report
-from .writer_policy import select_ranked_writer
+from .writer_policy import select_default_writer
 
 _SKIP_REASONS: dict[str, str] = {
     "S4_QUANT": "v0 real adapter has no quantizer; quantization not executed this run",
@@ -53,6 +53,9 @@ def _dag_order() -> list[str]:
     return order
 
 
+STOP_AFTER_STAGES = frozenset({"S0_INTAKE", "S1_BASELINE", "S2_DIRECTIONS", "S3_DERISK"})
+
+
 def run_real(
     pack: DomainPack,
     *,
@@ -66,6 +69,7 @@ def run_real(
     capture_mode: str = "prefill",
     writer_scope: str = "writer-matrices",
     include_late_layers: bool = False,
+    skip_late_layers: bool = False,
     edit_biases: bool = False,
     baseline_benchmarks: bool = False,
     baseline_suite: str | None = None,
@@ -73,11 +77,18 @@ def run_real(
     baseline_seed: int = 0,
     baseline_code_exec: bool = False,
     baseline_endpoint: str | None = None,
+    stop_after: str | None = None,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
     validate_rank_one_alpha(alpha, allow_overshoot=allow_alpha_overshoot)
+    if stop_after is not None and stop_after not in STOP_AFTER_STAGES:
+        raise ValidationError(
+            f"stop_after must be one of {sorted(STOP_AFTER_STAGES)}, got {stop_after!r}"
+        )
+    if skip_late_layers and include_late_layers:
+        raise ValidationError("--skip-late-layers and --include-late-layers cannot be combined")
 
     run = create_run(
         pack,
@@ -93,12 +104,14 @@ def run_real(
             "capture_mode": capture_mode,
             "writer_scope": writer_scope,
             "include_late_layers": include_late_layers,
+            "skip_late_layers": skip_late_layers,
             "edit_biases": edit_biases,
             "baseline_benchmarks": baseline_benchmarks,
             "baseline_suite": baseline_suite,
             "baseline_limit": baseline_limit,
             "baseline_seed": baseline_seed,
             "baseline_code_exec": baseline_code_exec,
+            "stop_after": stop_after,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -284,10 +297,13 @@ def run_real(
                             f"captured writers: {[r['writer_id'] for r in rankings]}"
                         )
                 else:
-                    selected = select_ranked_writer(
+                    # Default: Mode 2 residual-write surfaces ranked by split-half
+                    # reliability. Late-layer exclusion is opt-in (--skip-late-layers)
+                    # so this default matches the steering unlock on main.
+                    selected = select_default_writer(
                         rankings,
                         scope=writer_scope,
-                        include_late_layers=include_late_layers,
+                        skip_late_layers=skip_late_layers,
                     )
                 entry = next(
                     c
@@ -441,6 +457,8 @@ def run_real(
                 store.transition(stage, "fail", expected_revision=control["revision"])
             raise
         completed.append(stage)
+        if stop_after == stage:
+            break
 
     control = store.load()
     # Honest release evaluation: skipped gate stages keep release not_eligible.
@@ -448,10 +466,13 @@ def run_real(
     # stay untested — we do NOT call it here because SR/S6/S7 are skipped and
     # the run must not present any release-ready state.
     release_states = {s: control["stages"][s]["release"] for s in control["stages"]}
-    return {
+    remaining = [s for s in order if s not in completed and s not in skipped]
+    result: dict[str, Any] = {
         "run_directory": str(run_dir),
         "completed_stages": completed,
         "skipped_stages": skipped,
+        "remaining_stages": remaining,
+        "stopped_after": stop_after,
         "release": "not_eligible",
         "release_states": release_states,
         "registry": registries,
@@ -461,6 +482,9 @@ def run_real(
         "selected_writer": bake_receipt.get("writer_id"),
         "alpha": alpha,
     }
+    if capture_receipt:
+        result["top_rankings"] = capture_receipt.get("rankings", [])[:8]
+    return result
 
 
 def _card_draft(

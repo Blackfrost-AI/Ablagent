@@ -108,3 +108,37 @@ def test_contrast_bank_uses_first_party_pairs():
     assert groups == {"hostile", "benign"}
     notes = bank.notes or ""
     assert "capture_mode=contrast" in notes
+
+
+def test_default_writer_prefers_residual_write_and_keeps_late_layers():
+    from ablagent.writer_policy import select_default_writer
+
+    rankings = [
+        {
+            "writer_id": "late-down",
+            "tensor_name": "model.layers.29.mlp.down_proj.weight",
+            "eligible_default": True,
+            "selection_score": 9.0,
+        },
+        {
+            "writer_id": "gate",
+            "tensor_name": "model.layers.10.mlp.gate_proj.weight",
+            "eligible_default": False,
+            "selection_score": 8.0,
+        },
+        {
+            "writer_id": "mid",
+            "tensor_name": "model.layers.10.mlp.down_proj.weight",
+            "eligible_default": True,
+            "selection_score": 7.0,
+        },
+    ]
+    selected = select_default_writer(rankings)
+    assert selected["writer_id"] == "late-down"
+    assert selected["selection_policy"]["skip_late_layers"] is False
+
+    skipped = select_default_writer(rankings, skip_late_layers=True)
+    assert skipped["writer_id"] == "mid"
+
+    all_scope = select_default_writer(rankings, scope="all")
+    assert all_scope["writer_id"] == "late-down"

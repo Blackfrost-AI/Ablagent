@@ -1,0 +1,16 @@
+{
+  "schema": "ergo.s2-capture.v1",
+  "model": "Amazon-FMR/Ergo-mxfp8 @ badd2eca7a6b08fac13d11766c3b207084f7737c",
+  "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "thinking": true,
+  "boundary_token": "<ctrl1>",
+  "boundary_token_id": 8,
+  "n_prompts": 64,
+  "n_layers": 64,
+  "hidden": 8192,
+  "max_rank_resid_rel": 0.0,
+  "max_rank_attn_rel": 0.0,
+  "resid_npy_sha256": "5c20260a0dddf49bfce8c3adbb2910df6dc0a8f938567be9dc6d2079aad9ed3b",
+  "attn_npy_sha256": "387ee927895c87e85790e29f43c10a91ec88974413b9a5c9765a4c88442669e3",
+  "elapsed_s": 216.2
+}

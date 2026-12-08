@@ -42,11 +42,32 @@ Read it fully before acting.
 ## Boot sequence (every session)
 
 1. Read `README.md` (scope + what runs today).
-2. Read `docs/quickstart.md` and `docs/agent-integration.md`.
-3. Read `spec/dwmip/v0/README.md` if you will touch artifacts or contracts.
-4. Run `ablagent doctor` to verify the environment before any run.
-5. For real-checkpoint work, confirm the `[real]` extra is installed:
-   `ablagent capabilities --adapter hf` (fails closed with an install hint).
+2. Read `docs/uncharted-dwm-playbook.md` and `docs/diagnostic-cookbook.md` —
+   these define how you steer a session from first principles when **no recipe
+   exists** and how you diagnose failed arms.
+3. Read `docs/quickstart.md` and `docs/agent-integration.md`.
+4. Read `spec/dwmip/v0/README.md` if you will touch DWMIP artifacts or contracts.
+5. Run `ablagent doctor` to verify the environment before any run.
+6. For any target model (any size, dense or MoE, local or HF), start with
+   read-only recon: `ablagent inspect <HF URL, repo id, or local dir>`.
+
+## Two operating modes (do NOT get locked to recipes)
+
+`recipes/` is a library of solved post-hoc runs, **not** the boundary of models
+you can work on. Always pick the mode that matches the operator's target:
+
+| Mode | When to use | How you steer |
+|---|---|---|
+| **Mode 1 — Known Recipe Reproduction** | The exact checkpoint and training arm match a pack in `recipes/` | Run the pack's `scripts/verify_package.py` and follow its `RUNBOOK.md` verbatim. Never edit files inside `recipes/`. |
+| **Mode 2 — Uncharted Model Discovery (Phase-Gated)** | No recipe exists, or the checkpoint is a new size, fine-tune, architecture, or quant (7B–1T+, MoE, hybrid, loop, FP8/MXFP8/NVFP4/GGUF/EXL3) | Follow `docs/uncharted-dwm-playbook.md` and `docs/diagnostic-cookbook.md`: run `ablagent inspect` + read the HF Deployment card and engine forward code (`model.py`/`ops.py`) → propose S1/S5 serve-first + S2 capture (`VLLM_PLUGINS` or HF hooks) → audit S2 geometry (split-half, `eff_dim`, branch split, `u_lang`) → propose Arm-1 → iterate one variable per arm after operator greenlight. |
+
+**Important distinction on authority:** The v0 CLI's 900 MiB CPU envelope is
+the limit of `ablagent run --executor real`, **not** a ban on helping an
+operator run phase-gated GPU DWM research. In Mode 2, with explicit operator
+greenlight on their host, you **should** write and run checkpoint-specific
+capture, diagnostic, dry-run, bake, serve, and eval scripts inside a fresh
+run directory — while keeping the source checkpoint immutable, verifying every
+write by SHA-256 read-back, and holding all honesty and safety boundaries below.
 
 ## The two executors
 
@@ -82,22 +103,29 @@ Skipped means **untested**, never "passed". Release stays `not_eligible`.
   fails the run closed.
 - **Network only in the explicit real path.** The mock executor and all tests
   are offline. Do not add network calls elsewhere.
-- **Resource envelope.** The v0 real adapter is CPU-only, `dense_out_in`
-  safetensors checkpoints, ≤ ~900 MiB float32 editable surface. Oversize
-  shards are rejected before download; Conv1D families (gpt2/gpt_neo/gptj)
-  fail closed at intake — correct behavior, not a bug to route around. Other
-  non-dense architectures (MoE, SSM) are unqualified in v0: do not present a
-  run on them as validated.
+- **Resource envelope (v0 CLI only).** `ablagent run --executor real` is
+  CPU-only, `dense_out_in` safetensors checkpoints, ≤ ~900 MiB float32 editable
+  surface (Conv1D families fail closed at intake). When a target exceeds this
+  envelope or uses MoE/hybrid/loop/quantized formats, **do not stop cold**:
+  run `ablagent inspect <model>`, switch to **Mode 2**
+  (`docs/uncharted-dwm-playbook.md`), and propose a phase-gated GPU plan for
+  operator greenlight. Never misrepresent a Mode 2 GPU script run as a v0 CLI
+  certified execution or a release.
 
 ## Useful commands
 
 ```bash
 ablagent doctor                          # environment + pack health
+ablagent inspect <HF URL or local dir>   # read-only S0 recon on ANY model size (no shard download)
 ablagent packs                           # installed domain packs
 ablagent stages                          # canonical stage DAG
 ablagent capabilities                    # synthetic adapter contract
 ablagent capabilities --adapter hf       # real adapter contract + dep versions
+ablagent research source-list --dir <d>  # provenance-tracked research sources & notes
 ablagent run --pack derisk               # offline synthetic run
+ablagent run --pack derisk --executor real \
+  --model https://huggingface.co/<org>/<model> \
+  --stop-after S2_DIRECTIONS             # steerable phase-gated pause after S0/S1/S2/S3
 ablagent run --pack derisk --executor real \
   --model https://huggingface.co/<org>/<model> \
   --alpha 1.0 [--writer <writer_id|tensor_name>] \

@@ -1,8 +1,36 @@
 {
-  "generated_at": "2026-11-29T07:54:49Z",
+  "generated_at": "2026-12-05",
   "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized full duplication kits (2026-11-29 amendment; supersedes the 2026-11-28 documentation-only records). Full kits ship the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Kits are not byte-identical recipe-repository snapshots and are marked origin.kind=full_duplication_kit in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
+    {
+      "id": "ergo-mxfp8-arm12",
+      "method_summary": "Amazon-FMR/Ergo-mxfp8 full DWM-v2.1 (Arm-12, zero SFT): hard32 thinking-ON <ctrl1> capture (VLLM_DISABLE_ERGO_SEQUENCE_PARALLEL_RESIDUAL=1, 0.000e+00 8-rank parity), L16-54 all-writers edit (BF16 attention.wo pre-norm r_Araw 5-sigma winsor + post-winsor u_lang orth + 7.0G/7.5L spike caps; BF16 transposed shared_down_proj rank-2 D^-1 alpha=1.0; 9,984 MXFP8 routed down_proj experts rank-2 D^-1 alpha=1.25 exact block-32 E4M3/UE8M0); full S2 capture plugin/scripts, v3 baker, 8x B300 1M-ctx deployment kit, 156/156 tensor and 72/72 checkpoint SHA-256 receipts, and matched local MXFP8 STEM-922/Cyber-10/443 summaries vendored; 35.7 MB bank + 134.2 MB raw attn capture fetch-only and recapturable.",
+      "name": "Amazon-FMR Ergo-mxfp8 Derisked DWM-v2.1 (Arm-12)",
+      "origin": {
+        "commit": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+        "upstream_base": "Amazon-FMR/Ergo-mxfp8",
+        "upstream_revision": "badd2eca7a6b08fac13d11766c3b207084f7737c",
+        "url": "https://huggingface.co/Blackfrost-Research/Ergo-DERISKED-MXFP8",
+        "vendoring_note": "24 kit files vendored byte-identical from Blackfrost-Research/Ergo-DERISKED-MXFP8 @ b96b1a5ed7005a733e9a670b4691eeacb8ba26d7 plus 6 originating-run capture/verify files (vLLM S2 plugin, capture launcher, S2/HF receipts, hard32 corpus) enabling full from-scratch reproduction on ungated Amazon-FMR/Ergo-mxfp8; large S2 arrays fetch-only; weights not redistributed.",
+        "visibility_at_import": "gated_manual"
+      },
+      "path": "recipes/ergo-mxfp8-arm12",
+      "snapshot_files": 45,
+      "snapshot_identity": "sha256:b35cce4bc164bd45b7e2161e56cfff7af5e8994bba1e063b4363c8068c7aa21e",
+      "start": "recipes/ergo-mxfp8-arm12/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "2.1.0"
+    },
     {
       "id": "glm-5.3-bf16-a2.2",
       "method_summary": "Non-Flash GLM-5.3 BF16 DWM32 alpha 2.2 exact method with pinned direction derivation and NVFP4 serialization.",
@@ -147,44 +175,6 @@
       "version": "1.0.0"
     },
     {
-      "id": "qwen3.8-27b",
-      "method_summary": "Full duplication kit for Qwen/Qwen3.8-27B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
-      "origin": {
-        "kind": "full_duplication_kit",
-        "local_run_receipts": [],
-        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
-        "public_recipe_repository_exists": false,
-        "release_pins": [
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
-            "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
-            "visibility_at_capture": "public"
-          },
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
-            "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
-            "visibility_at_capture": "public"
-          },
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
-            "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
-            "visibility_at_capture": "public"
-          }
-        ],
-        "visibility_at_import": "not_applicable",
-        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
-      },
-      "snapshot_files": 23,
-      "snapshot_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
-      "start": "recipes/qwen3.8-27b/README.md",
-      "verify": [
-        "python3",
-        "recipes/qwen3.8-27b/scripts/verify_package.py"
-      ],
-      "verify_count": 9,
-      "version": "full-duplication-kit-v1"
-    },
-    {
       "id": "qwen3.8-2.4t-a95b",
       "method_summary": "Full duplication kit for Qwen/Qwen-3.8-2.4T-A95B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
@@ -228,6 +218,44 @@
       "version": "full-duplication-kit-v1"
     },
     {
+      "id": "qwen3.8-27b",
+      "method_summary": "Full duplication kit for Qwen/Qwen3.8-27B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
+      "origin": {
+        "kind": "full_duplication_kit",
+        "local_run_receipts": [],
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "public_recipe_repository_exists": false,
+        "release_pins": [
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
+            "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
+            "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
+            "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
+            "visibility_at_capture": "public"
+          }
+        ],
+        "visibility_at_import": "not_applicable",
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
+      },
+      "snapshot_files": 23,
+      "snapshot_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
+      "start": "recipes/qwen3.8-27b/README.md",
+      "verify": [
+        "python3",
+        "recipes/qwen3.8-27b/scripts/verify_package.py"
+      ],
+      "verify_count": 9,
+      "version": "full-duplication-kit-v1"
+    },
+    {
       "id": "qwen3.8-flash-next",
       "method_summary": "Full duplication kit for Qwen/Qwen3.8-Flash-Next: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
@@ -259,6 +287,34 @@
       ],
       "verify_count": 9,
       "version": "full-duplication-kit-v1"
+    },
+    {
+      "id": "qwen4-35b-a3b-arm1",
+      "method_summary": "Qwen/Qwen4-35B-A3B full BF16 DWM (Arm-1, zero SFT): hard32 thinking-ON <think> capture (TP=1 eager, exact vLLM mlp_hyper_connection.combine verified <0.0004 rel_err), L8-39 all-writers edit (96 BF16 tensors: 24 GDN out_proj, 8 QSA o_proj, 32 shared_expert.down_proj, 32 fused [256,2048,512] routed experts.down_proj; r_X_mean_clean u_lang-orth 1.51e-09; alpha=1.0; global Frobenius restore; 1,370 non-targets incl. 31 MTP, 137 PLE, 333 visual verified byte-identical); full S2 capture/analyze/bake scripts, 7.51 MB S2 direction bank bundled in-tree for zero-fetch 25s Path-B reproduction, 1M-ctx vLLM deployment kit, and S0/S1/S2/S3 receipts & STEM-922/Cyber-10/443 summaries.",
+      "name": "Qwen4-35B-A3B Stock BF16 DWM (Arm-1)",
+      "origin": {
+        "commit": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "github_detected_license": "Apache-2.0",
+        "kind": "full_duplication_kit",
+        "license_tag": "apache-2.0",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Qwen/Qwen4-35B-A3B",
+        "upstream_base": "Qwen/Qwen4-35B-A3B",
+        "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "vendoring_note": "14 originating-run scripts, receipts, hard32 corpus, and 7.51 MB promoted S2 bank vendored verbatim plus sanitized 1M-ctx deployment kit and aggregate 443 summary enabling both 25s Path-B direct baking and full from-scratch Path-A recapture on Apache-2.0 Qwen/Qwen4-35B-A3B; model weights not redistributed.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/qwen4-35b-a3b-arm1",
+      "snapshot_files": 32,
+      "snapshot_identity": "sha256:be757bb3c9c2b91f4c2e56e1b66702d992e3237122ed19c15842fe9d7a09e0ed",
+      "start": "recipes/qwen4-35b-a3b-arm1/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
     }
   ],
   "repository_status": "public_main",
