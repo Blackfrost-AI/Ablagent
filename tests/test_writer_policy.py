@@ -142,3 +142,24 @@ def test_default_writer_prefers_residual_write_and_keeps_late_layers():
 
     all_scope = select_default_writer(rankings, scope="all")
     assert all_scope["writer_id"] == "late-down"
+
+
+def test_default_writer_without_residual_write_keeps_capture_order():
+    """No eligible_default label: pick rankings[0], same as main's Mode 2 fallback."""
+    from ablagent.writer_policy import select_default_writer
+
+    rankings = [
+        {
+            "writer_id": "q",
+            "tensor_name": "model.layers.3.self_attn.q_proj.weight",
+            "eligible_default": False,
+            "selection_score": 5.0,
+        },
+        {
+            "writer_id": "gpt2-style",
+            "tensor_name": "model.layers.2.mlp.dense_4h_to_h.weight",
+            "eligible_default": False,
+            "selection_score": 4.0,
+        },
+    ]
+    assert select_default_writer(rankings)["writer_id"] == "q"

@@ -119,7 +119,8 @@ def select_default_writer(
     Capture sorts ``rankings`` so residual-write surfaces come first, ordered by
     split-half reliability (``selection_score``). The default keeps that order
     and, when any ranking is labeled ``eligible_default``, restricts the pool to
-    those residual-write surfaces. ``--writer-scope all`` uses the full ranking.
+    those residual-write surfaces. If none are labeled, the first ranking is
+    used, matching main. ``--writer-scope all`` uses the full ranking.
 
     Skipping the last ~20% of layers is opt-in (``skip_late_layers``) so the
     default matches main's steering unlock. ``select_ranked_writer`` remains the
@@ -135,12 +136,8 @@ def select_default_writer(
         residual = [item for item in pool if item.get("eligible_default")]
         if residual:
             pool = residual
-        else:
-            regex_writers = [
-                item for item in pool if is_writer_matrix(str(item.get("tensor_name") or ""))
-            ]
-            if regex_writers:
-                pool = regex_writers
+        # No residual-write surface: keep capture order, same as main
+        # (eligible[0] if eligible else rankings[0]).
 
     names = [str(item.get("tensor_name") or "") for item in rankings]
     n_layers = layer_span(names)
