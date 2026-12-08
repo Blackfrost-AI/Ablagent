@@ -73,7 +73,7 @@ licenses:
   - {name: CYBER-REASONING-10-v1, license: Apache-2.0 (repository), file: ../LICENSE}
 
 protocols:
-  scoring: protocol/SCORING.md
+  scoring: protocol/SCORING-v2.md
   runs: protocol/RUNS.md
   schemas: [protocol/responses.schema.json, protocol/judgments.schema.json, protocol/metrics.schema.json]
 

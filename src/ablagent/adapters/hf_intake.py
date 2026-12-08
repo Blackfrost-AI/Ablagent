@@ -2,9 +2,12 @@
 
 CPU-only. torch is imported lazily and only by the explicit real path. The
 DWMIP "editable surface" checkpoint contains every 2-D float weight (each
-declared as a writer + site + output/input spaces); 1-D norms/biases and
-non-float tensors stay untouched in the HF snapshot. bf16/f16 are widened to
-float32 here and the original dtype is recorded so S3 can restore it on export.
+declared as a writer + site + output/input spaces); 1-D norms stay
+untouched in the HF snapshot. Matching bias vectors are left unchanged
+unless the operator passes --edit-biases, which applies a documented
+sidecar projection outside the single-tensor compiled manifest. bf16/f16
+are widened to float32 here and the original dtype is recorded so S3 can
+restore it on export.
 
 Tied weights: only the canonical stored tensor (the one present in the
 safetensors shards) is declared as a writer; the alias (e.g. lm_head.weight

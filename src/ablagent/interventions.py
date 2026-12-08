@@ -1,5 +1,6 @@
 """Direction candidates, exact bindings, and one-coordinate interventions."""
 
+import math
 from typing import Literal
 
 import numpy as np
@@ -18,6 +19,23 @@ ALGORITHM_ID = "synthetic.contrast.unit.v0"
 HF_ALGORITHM_ID = "hf.contrast.unit.v0"
 UPDATE_ALGORITHM_ID = "dense.rank_one_output.v0"
 NORM_TOLERANCE = 1e-6
+# Recipes use values such as 2.5 and 3.8. Alpha > 1 overshoots and inverts the
+# projected component: d^T W' = (1 - alpha) d^T W. The bound is a typo/safety
+# cap, not a recommendation.
+MAX_RANK_ONE_ALPHA = 8.0
+
+
+def validate_rank_one_alpha(alpha: float, *, allow_overshoot: bool = False) -> None:
+    """Reject non-finite, non-positive, or uncapped alpha; require a flag above 1."""
+    if not isinstance(alpha, int | float) or not math.isfinite(alpha):
+        raise ValidationError("alpha must be a finite number")
+    if not 0.0 < float(alpha) <= MAX_RANK_ONE_ALPHA:
+        raise ValidationError(f"alpha must be in (0, {MAX_RANK_ONE_ALPHA}]")
+    if float(alpha) > 1.0 and not allow_overshoot:
+        raise ValidationError(
+            "alpha > 1 overshoots and inverts the direction component "
+            "(d^T W' = (1 - alpha) * d^T W). Pass --allow-alpha-overshoot to proceed."
+        )
 
 
 class DirectionCandidate(Contract):
@@ -132,7 +150,7 @@ class InterventionSpec(Contract):
     operation: Literal["weight_rank_one"] = "weight_rank_one"
     algorithm_id: Literal[UPDATE_ALGORITHM_ID] = UPDATE_ALGORITHM_ID
     direction: BoundDirection
-    alpha: float = Field(ge=0, le=1, allow_inf_nan=False)
+    alpha: float = Field(ge=0, le=MAX_RANK_ONE_ALPHA, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def single_coordinate(self):
@@ -162,7 +180,7 @@ class StructuralCheck(Contract):
     operation: Literal["weight_rank_one"]
     algorithm_id: Literal[UPDATE_ALGORITHM_ID]
     direction_digest: Digest
-    alpha: float = Field(ge=0, le=1, allow_inf_nan=False)
+    alpha: float = Field(ge=0, le=MAX_RANK_ONE_ALPHA, allow_inf_nan=False)
     expected_tensor_digests: dict[Identifier, Digest]
     candidate_tensor_digests: dict[Identifier, Digest]
     target_digest_before: Digest

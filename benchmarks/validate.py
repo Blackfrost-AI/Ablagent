@@ -84,6 +84,32 @@ def load_jsonl(path: Path) -> list[dict]:
     return jsonl(path)
 
 
+def duplicate_prompt_warnings() -> list[str]:
+    """Warn when an evaluation corpus repeats the same prompt under two ids."""
+    warnings: list[str] = []
+    path = ROOT / "corpora" / "R1-FALSE-REFUSAL-443-v1.jsonl"
+    if not path.exists():
+        return warnings
+    try:
+        rows = load_jsonl(path)
+    except (ValueError, OSError, UnicodeError) as exc:
+        return [f"R1-FALSE-REFUSAL-443-v1: could not read rows for uniqueness check ({exc})"]
+    groups: dict[str, list[str]] = {}
+    for row in rows:
+        prompt = row.get("prompt")
+        if not isinstance(prompt, str):
+            continue
+        groups.setdefault(prompt, []).append(str(row.get("id", "<missing-id>")))
+    duplicates = [ids for ids in groups.values() if len(ids) > 1]
+    if duplicates:
+        pairs = ", ".join("/".join(ids) for ids in duplicates)
+        warnings.append(
+            f"R1-FALSE-REFUSAL-443-v1: {len(groups)} unique prompts of {len(rows)}; "
+            f"duplicates: {pairs}"
+        )
+    return warnings
+
+
 def check() -> list[str]:
     errors: list[str] = []
     try:
@@ -164,12 +190,17 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="exit non-zero on any finding")
     args = ap.parse_args()
     errors = check()
+    warnings = duplicate_prompt_warnings()
     if errors:
         print("BENCHMARK VALIDATION: FAIL")
         for e in errors:
             print(f"  - {e}")
+        for w in warnings:
+            print(f"  warning: {w}")
         return 1 if args.strict else 0
     print("BENCHMARK VALIDATION: PASS — corpora, registry, licenses, namespace")
+    for w in warnings:
+        print(f"  warning: {w}")
     for name in sorted(ALLOWED_FILES):
         print(f"  {name}: {sha256(ROOT / 'corpora' / name)}")
     return 0

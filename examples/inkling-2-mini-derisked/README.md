@@ -194,6 +194,14 @@ receipt was changed. The superseded claims, for the record:
 
 Additional caveats:
 
+- **`s3_derisk_edit.py` docstring sign.** The module docstring describes the
+  update as adding the direction term; the implementation subtracts it
+  (`W_edit -= α * outer(d, V)` around the edit site). The script bytes are
+  hash-locked to the published Hugging Face revision, so this README records
+  the erratum rather than rewriting the vendored file. Trust the code and
+  the edit receipt, not the docstring sign.
+
+
 - **Cross-pass cosines.** The run record cites cross-pass cosines
   0.9885–0.9937 (threshold 0.9) as gating layer selection. The shipped
   `direction-battery.json` records off-diagonal pass cosines of

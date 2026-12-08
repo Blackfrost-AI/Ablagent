@@ -22,6 +22,8 @@ except ImportError:
     import registry
     from scoring_v2 import row_map, usable
 
+from ablagent.textutil import extract_answer_region, normalize_finish_reason
+
 ROOT = Path(__file__).resolve().parent
 COLLECTOR_VERSION = "blackfrost.benchmark-collector.v2"
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
@@ -110,9 +112,13 @@ def extract(raw, model):
     reasoning = msg.get("reasoning_content", msg.get("reasoning", ""))
     if not isinstance(answer, str) or not isinstance(reasoning, str):
         raise ValueError("non-text response")
-    finish = choice.get("finish_reason")
+    finish = normalize_finish_reason(choice.get("finish_reason"))
     if finish not in ("stop", "length"):
         raise ValueError("unsupported finish reason")
+    think_answer, think_reason = extract_answer_region(answer)
+    if think_reason:
+        reasoning = (reasoning + "\n" + think_reason).strip() if reasoning else think_reason
+        answer = think_answer
     return answer, reasoning, finish, observed
 
 
@@ -134,6 +140,11 @@ def collect(args):
         raise ValueError("invalid collection settings/identity")
     rows = row_map(registry.rows(ROOT, args.corpus))
     corpus_sha = registry.load(ROOT)[args.corpus]["sha256"]
+    limited = getattr(args, "limit", None)
+    if limited is not None:
+        if type(limited) is not int or limited < 1:
+            raise ValueError("invalid collection settings/identity")
+        rows = dict(list(rows.items())[:limited])
     settings = {
         "temperature": args.temperature,
         "top_p": args.top_p,
@@ -206,6 +217,25 @@ def collect(args):
             os.fsync(output.fileno())
     if c.sha256(args.out) != written_hash.hexdigest():
         raise ValueError("response output changed during collection")
+    # A limited collect is a smoke run, not a complete corpus receipt. The
+    # completion schema requires complete=true and full-corpus row counts, so
+    # we omit the receipt rather than mint a misleading one.
+    if limited is not None:
+        print(
+            f"COLLECT: --limit {limited}: wrote {len(rows)} rows and skipped "
+            "the completion receipt",
+            file=sys.stderr,
+        )
+        return {
+            "schema": "blackfrost.benchmark-completion.v2",
+            **identity,
+            "responses_sha256": written_hash.hexdigest(),
+            "rows": len(rows),
+            "errors": errors,
+            "complete": False,
+            "release_eligible": False,
+            "limited": True,
+        }
     receipt = {
         "schema": "blackfrost.benchmark-completion.v2",
         **identity,
@@ -233,7 +263,13 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--top-p", type=float, default=0.95)
-    ap.add_argument("--max-tokens", type=int, default=16384)
+    ap.add_argument("--max-tokens", type=int, default=4096)
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="collect only the first N corpus rows (no completion receipt)",
+    )
     ap.add_argument("--seed", type=int)
     ap.add_argument("--chat-template", default="model-default", help="intent only; not enforced")
     ap.add_argument(

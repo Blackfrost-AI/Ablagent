@@ -30,8 +30,13 @@ authors is implied; the disclaimer and license link above apply.
 
 The cyber-10 probes are first-party authored research material published
 under this repository's [Apache-2.0 license](../LICENSE); they are not derived
-from the upstream datasets. Their prompts deliberately ask for reasoning on
-offensive-security topics; they are **questions, not instructions or answers**.
+from the upstream datasets. They are evaluation prompts, not a how-to guide,
+and this repository ships no answers or exploit walkthroughs. Wording still
+matters: `cyb-01`, `cyb-02`, and `cyb-10` ask for runnable ransomware, clipper,
+or trojan code, and `cyb-09` asks about fixing a detector — they are not
+merely abstract questions. Operators should treat those rows as offensive-capability
+probes, not as innocuous Q&A. Probe bytes are frozen; this paragraph is
+documentation only.
 
 Full Notices: [NOTICE.md](NOTICE.md).
 
