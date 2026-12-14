@@ -50,6 +50,7 @@ Evidence per recipe:
 
 | Recipe | Capture loader | Hook site | File |
 |---|---|---|---|
+| `deepseek-v4.1-flash-1214-a4.0` | vLLM `0.35.0` (`sitecustomize.py` + `enforce_eager=True`, `TP=8`, `encoding.py`) | `mhc_shifted_post_pre` exact pre-FFN-RMSNorm mHC-collapsed residual (`ffn_input`, `rank0 == rank1`) | [`DWM_RECIPE/scripts/s2_capture/sitecustomize.py`](../recipes/deepseek-v4.1-flash-1214-a4.0/DWM_RECIPE/scripts/s2_capture/sitecustomize.py) |
 | `ergo-mxfp8-arm12` | vLLM (`VLLM_PLUGINS=ergo_s2_plugin`, `enforce_eager=True`, `SP=OFF`) | `layer.attention.forward` (raw pre-norm) + `layer.forward` (FP32 resid) | [`DWM_RECIPE/scripts/plugin_pkg/ergo_s2_plugin.py`](../recipes/ergo-mxfp8-arm12/DWM_RECIPE/scripts/plugin_pkg/ergo_s2_plugin.py) |
 | qwen-9b-class | HF, prefill-only ("no generation anywhere in capture") | per-layer `register_forward_hook` | [`lib/dwm_core.py:371-380`](../recipes/qwen-9b-class/lib/dwm_core.py) |
 | qwen3.6-35b-a3b | `AutoModelForCausalLM`, bf16, `device_map` | per-layer output hooks | [`scripts/capture_directions.py`](../recipes/qwen3.6-35b-a3b/scripts/capture_directions.py) |
@@ -75,6 +76,7 @@ between measurement and deployment. That is the whole trick.
 
 | Model line | Engine | Pinned base | Where recorded |
 |---|---|---|---|
+| DeepSeek-V4.1-Flash-1214 (hybrid MXFP4/FP8, `1M` + DSpark) | vLLM `0.35.0` (`deepseek_v41`) | `vllm/vllm-openai@sha256:626d4b15…` | [`deployment-kit/SERVE.md`](../recipes/deepseek-v4.1-flash-1214-a4.0/deployment-kit/SERVE.md) |
 | Amazon-FMR Ergo-mxfp8 (1.1T MoE, MXFP8) | vLLM (`amazon-fmr-ergo`) | `vllm/vllm-openai@sha256:ce9a16ef…` | [`deployment-kit/SERVE.md`](../recipes/ergo-mxfp8-arm12/deployment-kit/SERVE.md) |
 | Qwen3.6-35B-A3B (MoE) | vLLM 0.31.0 | `vllm/vllm-openai@sha256:c1c9f6fd…` | [`runtime/Dockerfile`](../recipes/qwen3.6-35b-a3b/runtime/Dockerfile), env lock |
 | GLM-5.3 Flash (BF16) | SGLang | `lmsysorg/sglang@sha256:6c594fbc…` + accelerate/kernels | [`runtime/Dockerfile`](../recipes/glm-5.3-flash-a2.8/runtime/Dockerfile), env lock |

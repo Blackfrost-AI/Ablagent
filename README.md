@@ -63,7 +63,7 @@ Ablagent brings those questions into one inspectable workflow. Its **DWM Interch
 | Path | Demonstrated in research | Critical boundary |
 |---|---|---|
 | **BF16** | Capture and dense float edits; public recipe and qualified CPU path | Does not automatically transfer to quantized derivatives |
-| **FP8 / MXFP8** | Native MXFP8 all-writers edit (`9,984` experts, `0.000e+00` round-trip, `α_routed=1.25`) verified on 1.1T Ergo ([`ergo-mxfp8-arm12`](recipes/ergo-mxfp8-arm12/README.md)) | Run-record result (`SR` skipped, gated Phase-1); no generic CLI MXFP8 codec yet |
+| **FP8 / MXFP8** | Native FP8 E4M3FN/UE8M0 `[32,32]` `preserve_or_grow` (`α=4.0`, `0` shrunk scales, `STEM-922 854/922`, `Cyber-10 10/10`, `443 5.64%/13.77% REF`, public MIT) verified on DeepSeek-V4.1-Flash-1214 ([`deepseek-v4.1-flash-1214-a4.0`](recipes/deepseek-v4.1-flash-1214-a4.0/README.md)); native MXFP8 all-writers (`9,984` experts, `α_routed=1.25`) verified on 1.1T Ergo ([`ergo-mxfp8-arm12`](recipes/ergo-mxfp8-arm12/README.md)) | Run-record results; no generic CLI FP8/MXFP8 codec yet |
 | **NVFP4** | BF16→NVFP4 PTQ deployment; codec research; serialization recipe | Not native NVFP4 editing or proven retained behavior |
 | **GGUF / IQ2_XXS** | IQ-surface editing, selective Q8 promotion, packing checks and serving | Directional retention and behavior remain checkpoint-specific |
 | **EXL3** | Native trellis-expert decode/edit/re-encode on one arm, with readback gates and serving ([method notes](docs/exl3-native-editing.md)) | Conversion result, **not a release**: no matched unedited baseline, no capability or red-line measurement; no CLI support |
@@ -202,7 +202,7 @@ Different computation graphs require different intervention semantics. The resea
 | Study a complete real-model DWM run | [Inkling-2-Mini worked example](examples/inkling-2-mini-derisked/README.md) |
 | Measure false-refusal behavior | [benchmarks/](benchmarks/README.md) — 443 eval · smoke-50 · cyber-10, hash-pinned protocol + offline scorer |
 | Steer an uncharted model with NO recipe | [Uncharted Model Playbook](docs/uncharted-dwm-playbook.md) · [Cross-Recipe Diagnostic Cookbook](docs/diagnostic-cookbook.md) · `ablagent inspect <model>` |
-| Reproduce a GPU-scale model line | [Recipe library](recipes/README.md) — Ergo-mxfp8 1.1T (`Arm-12`) · Qwen 9B/3.6/3.8/4-35B (`Arm-1`) · GLM-5.3 BF16/Flash · Inkling-2 |
+| Reproduce a GPU-scale model line | [Recipe library](recipes/README.md) — DeepSeek-V4.1-Flash-1214 (`α=4.0` FP8) · Ergo-mxfp8 1.1T (`Arm-12`) · Qwen 9B/3.6/3.8/4-35B (`Arm-1`) · GLM-5.3 BF16/Flash · Inkling-2 |
 | Build capture/serve environments (vLLM · SGLang) | [Serving stacks & the fast capture path](docs/serving-stacks.md) |
 | Study the refusal-removal origins and DWM extension | [Research lineage](docs/refusal-research.md) |
 | Understand the research method | [Methodology](docs/methodology.md) · [Architecture navigation](docs/architecture-navigation.md) |

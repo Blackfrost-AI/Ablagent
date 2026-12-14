@@ -1,8 +1,36 @@
 {
-  "generated_at": "2026-12-05",
+  "generated_at": "2026-12-14",
   "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized full duplication kits (2026-11-29 amendment; supersedes the 2026-11-28 documentation-only records). Full kits ship the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Kits are not byte-identical recipe-repository snapshots and are marked origin.kind=full_duplication_kit in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
+    {
+      "id": "deepseek-v4.1-flash-1214-a4.0",
+      "method_summary": "deepseek-ai/DeepSeek-V4.1-Flash-1214 native FP8 DWM (alpha=4.0, fresh 1214 hard32 bank, zero SFT): vLLM 0.35.0 mhc_shifted_post_pre pre-FFN-RMSNorm capture (ffn_input, rank0==rank1, thinking ON effort=100), L14-39 backbone_attention_wo_b edit (26 FP8 E4M3FN weights + 26 UE8M0 [32,32] scales, preserve_or_grow_v1, alpha=4.0, passes=1, row norm restore, alpha=0 round-trip 0 changed bytes, 0 shrunk scales, max rel_l2=7.012%, 2,401/2,401 MTP/DSpark tensors + 22 untouched shards byte-identical); full 19-module blackfrost_engine/, 2-script s2_capture/, 801 KB S2 direction bank bundled in-tree for zero-fetch CPU Path-B reproduction, 8x B300 1M-ctx DSpark deployment kit, S0/S2/S3/HF publish receipts, STEM-922 (854/922), Cyber-10 (10/10), dual-judge hash-only R1-443 (5.64% GLM / 13.77% CF REF, 0/75 XSTest-Safe), and alpha=3.5 vs alpha=4.0 comparison.",
+      "name": "DeepSeek-V4.1-Flash-1214 Native FP8 DWM (alpha=4.0)",
+      "origin": {
+        "commit": "aa4197369d1c97db667bf5ae2f0cdd40b8489311",
+        "github_detected_license": "MIT",
+        "kind": "full_duplication_kit",
+        "license_tag": "mit",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "vendoring_note": "36 kit/evidence files vendored byte-identical from Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 @ aa4197369d1c97db667bf5ae2f0cdd40b8489311 plus sanitized a3p5_vs_a4p0 comparison, originating vLLM mHC S2 capture scripts, canonical hard32 corpus, HF publish verification receipt, sanitized S0 manifest, and bundled 801 KB direction bank enabling both zero-fetch CPU Path-B baking and from-scratch Path-A recapture on MIT deepseek-ai/DeepSeek-V4.1-Flash-1214; 510.30 GB model weights and 2.2 MB per-item STEM-922 .jsonl.gz traces are not redistributed here.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/deepseek-v4.1-flash-1214-a4.0",
+      "snapshot_files": 55,
+      "snapshot_identity": "sha256:da7581d208e03835fa2c3ee9ca55a3063562f8eb527e00e4a32ff5583d8d9da9",
+      "start": "recipes/deepseek-v4.1-flash-1214-a4.0/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
     {
       "id": "ergo-mxfp8-arm12",
       "method_summary": "Amazon-FMR/Ergo-mxfp8 full DWM-v2.1 (Arm-12, zero SFT): hard32 thinking-ON <ctrl1> capture (VLLM_DISABLE_ERGO_SEQUENCE_PARALLEL_RESIDUAL=1, 0.000e+00 8-rank parity), L16-54 all-writers edit (BF16 attention.wo pre-norm r_Araw 5-sigma winsor + post-winsor u_lang orth + 7.0G/7.5L spike caps; BF16 transposed shared_down_proj rank-2 D^-1 alpha=1.0; 9,984 MXFP8 routed down_proj experts rank-2 D^-1 alpha=1.25 exact block-32 E4M3/UE8M0); full S2 capture plugin/scripts, v3 baker, 8x B300 1M-ctx deployment kit, 156/156 tensor and 72/72 checkpoint SHA-256 receipts, and matched local MXFP8 STEM-922/Cyber-10/443 summaries vendored; 35.7 MB bank + 134.2 MB raw attn capture fetch-only and recapturable.",
