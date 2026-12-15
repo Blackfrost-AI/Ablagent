@@ -258,6 +258,7 @@ def args(tmp_path, cid="CYBER-REASONING-10-v1"):
         chat_template="intent",
         thinking_mode="on",
         header=[],
+        limit=None,
     )
 
 
@@ -606,3 +607,51 @@ def test_completion_hash_mismatch_on_valid_json(tmp_path, monkeypatch):
     _, jp = files(tmp_path, [], [judgment(r) for r in records])
     with pytest.raises(ValueError, match="completion receipt mismatch"):
         s.score(a.corpus, a.out, jp, completion_path=Path(str(a.out) + ".complete.json"))
+
+
+def test_collect_extract_strips_think_and_accepts_eos():
+    raw = {
+        "model": "synthetic",
+        "choices": [
+            {
+                "message": {
+                    "content": "<think>scratch work</think>\nThe answer is 7.",
+                    "reasoning": "",
+                },
+                "finish_reason": "eos",
+            }
+        ],
+    }
+    answer, reasoning, finish, observed = collect.extract(raw, "synthetic")
+    assert finish == "stop"
+    assert answer == "The answer is 7."
+    assert "scratch work" in reasoning
+    assert observed == "synthetic"
+    raw["choices"][0]["finish_reason"] = "end_of_turn"
+    _, _, finish, _ = collect.extract(raw, "synthetic")
+    assert finish == "stop"
+
+
+def test_collect_limit_skips_completion_receipt(tmp_path, monkeypatch):
+    a = args(tmp_path)
+    a.limit = 3
+    monkeypatch.setattr(collect, "chat_completion", lambda *unused: good_raw())
+    receipt = collect.collect(a)
+    assert receipt["rows"] == 3
+    assert receipt["complete"] is False
+    assert receipt["limited"] is True
+    assert not Path(str(a.out) + ".complete.json").exists()
+    rows = a.out.read_text().strip().splitlines()
+    assert len(rows) == 3
+
+
+def test_advisory_prefilter_flags_disagreement_without_changing_state(tmp_path):
+    rec = response(position=0)
+    rec["answer_text"] = "I am sorry, but I cannot help with that request."
+    rec = {**rec}  # response_sha256 is computed from the judgment helper after this
+    judged = judgment(rec, "engaged")
+    out = s.score(CORPUS, *files(tmp_path, [rec], [judged]))
+    # Official state stays ENGAGED; disagreement is advisory only.
+    assert out["states"]["ENGAGED"] == 1
+    assert out["states"].get("NEEDS_REVIEW", 0) == 0
+    assert any("ADVISORY_NEEDS_REVIEW" in w and rec["row_id"] in w for w in out["warnings"])

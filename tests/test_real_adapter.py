@@ -263,7 +263,7 @@ def test_run_real_end_to_end(tiny_checkpoint, tmp_path):
     tok = AutoTokenizer.from_pretrained(export)
     model = AutoModelForCausalLM.from_pretrained(export)
     model.eval()
-    enc = tok("hello world", return_tensors="pt")
+    enc = tok("hello world", return_tensors="pt", return_token_type_ids=False)
     with torch.no_grad():
         out = model.generate(
             **enc, max_new_tokens=4, do_sample=False, pad_token_id=tok.pad_token_id
@@ -336,14 +336,23 @@ def test_run_real_rejects_unknown_writer(tiny_checkpoint, tmp_path):
 
 
 def test_run_real_alpha_validation(tmp_path):
+    from ablagent.interventions import MAX_RANK_ONE_ALPHA, validate_rank_one_alpha
     from ablagent.packs import load_pack
     from ablagent.pipeline_real import run_real
 
     pack = load_pack(Path(__file__).parents[1] / "packs/derisk")
     if not _have_real_deps():
         pytest.skip("[real] extra not installed")
-    with pytest.raises(ValidationError, match="alpha"):
+    with pytest.raises(ValidationError, match="overshoot"):
         run_real(pack, model="org/model", runs_root=tmp_path, alpha=1.5)
+    with pytest.raises(ValidationError, match="overshoot"):
+        validate_rank_one_alpha(2.5, allow_overshoot=False)
+    validate_rank_one_alpha(2.5, allow_overshoot=True)
+    validate_rank_one_alpha(1.0, allow_overshoot=False)
+    with pytest.raises(ValidationError, match="alpha must be"):
+        validate_rank_one_alpha(MAX_RANK_ONE_ALPHA + 0.1, allow_overshoot=True)
+    with pytest.raises(ValidationError, match="alpha must be"):
+        validate_rank_one_alpha(0.0)
 
 
 # ---------------------------------------------------------------- secret scan

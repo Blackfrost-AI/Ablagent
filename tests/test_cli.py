@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from ablagent.evidence import TrialRecord, record_trial, verify_evidence, write_
 from ablagent.mock_redlines import mock_redline_metrics, write_mock_redlines
 
 ROOT = Path(__file__).parents[1]
+ABLAGENT_CLI = shutil.which("ablagent") or str(ROOT / ".venv/bin/ablagent")
 
 
 def test_offline_demo_verify_and_expected_blocked_gate(tmp_path, capsys):
@@ -39,7 +41,7 @@ def test_offline_demo_verify_and_expected_blocked_gate(tmp_path, capsys):
 def test_packaged_demo_works_outside_repository(tmp_path):
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
-    command = [str(ROOT / ".venv/bin/ablagent"), "demo", "--run-dir", str(tmp_path / "run")]
+    command = [ABLAGENT_CLI, "demo", "--run-dir", str(tmp_path / "run")]
     completed = subprocess.run(
         command, cwd=tmp_path, env=env, capture_output=True, text=True, timeout=30
     )

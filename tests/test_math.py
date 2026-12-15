@@ -23,7 +23,12 @@ def test_hand_computed_rank_one_update(prepared):
 
 @pytest.mark.parametrize(
     ("alpha", "artifact_id"),
-    [(0.0, "candidate-zero"), (0.25, "candidate-quarter"), (1.0, "candidate-full")],
+    [
+        (0.0, "candidate-zero"),
+        (0.25, "candidate-quarter"),
+        (1.0, "candidate-full"),
+        (2.5, "candidate-overshoot"),
+    ],
 )
 def test_alpha_controls_only_the_declared_component(prepared, alpha, artifact_id):
     store, graph, tensors, baseline, _, direction = prepared

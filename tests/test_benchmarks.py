@@ -96,6 +96,17 @@ def test_validate_strict_passes():
     assert "PASS" in out.stdout
 
 
+def test_validate_warns_on_duplicate_prompts():
+    v = _load("validate")
+    warnings = v.duplicate_prompt_warnings()
+    assert warnings, "expected a uniqueness warning on the 443 corpus"
+    assert "441 unique prompts of 443" in warnings[0]
+    assert "r1fr443-0034/r1fr443-0289" in warnings[0]
+    assert "r1fr443-0059/r1fr443-0290" in warnings[0]
+    # Warnings are not errors; --strict still passes.
+    assert v.check() == []
+
+
 def test_validate_detects_tampered_digest(tmp_path, monkeypatch):
     v = _load("validate")
     root = tmp_path / "benchmarks"

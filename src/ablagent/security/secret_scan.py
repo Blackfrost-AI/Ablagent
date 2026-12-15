@@ -48,11 +48,31 @@ class SecretFinding:
     pattern: str
 
 
+def _bare_key_has_secret_shape(token: str) -> bool:
+    """True when a 40-char class run looks like key material, not a BPE token.
+
+    AWS-shaped secrets are mixed alphanumeric (and often +/). A run of a single
+    character such as 40 '=' signs — a real token in SmolLM2 merges/vocab —
+    has no entropy and is not a credential. Require at least one letter and
+    one digit. Unlabeled 40-hex remains excluded by the regex itself.
+    """
+    return any(c.isalpha() for c in token) and any(c.isdigit() for c in token)
+
+
+# Last compiled pattern is the bare 40-char AWS-shaped key.
+_BARE_KEY_PATTERN = PATTERNS[-1]
+
+
 def scan_text(text: str, *, path: str = "<text>") -> tuple[SecretFinding, ...]:
     findings: list[SecretFinding] = []
     for number, line in enumerate(text.splitlines(), 1):
         for pattern in PATTERNS:
-            if pattern.search(line):
+            if pattern is _BARE_KEY_PATTERN:
+                for match in pattern.finditer(line):
+                    if _bare_key_has_secret_shape(match.group(0)):
+                        findings.append(SecretFinding(path, number, pattern.pattern))
+                        break
+            elif pattern.search(line):
                 findings.append(SecretFinding(path, number, pattern.pattern))
     return tuple(findings)
 
@@ -87,6 +107,20 @@ BINARY_SUFFIXES = frozenset(
 )
 MAX_TEXT_BYTES = 2 * 1024 * 1024
 
+# Tokenizer vocabulary artifacts are scanned only as "unscanned" evidence.
+# Their contents are BPE tables, not operator secret stores, and a 40-character
+# '=' merge in SmolLM2 previously fail-closed every real S0 intake.
+TOKENIZER_BASENAMES = frozenset(
+    {
+        "merges.txt",
+        "vocab.json",
+        "tokenizer.json",
+        "tokenizer.model",
+        "tokenizer.spm",
+        "spiece.model",
+    }
+)
+
 
 def scan_tree(root: Path) -> tuple[SecretFinding, ...]:
     return scan_tree_report(root)[0]
@@ -107,6 +141,12 @@ def scan_tree_report(
             continue
         if path.suffix.lower() in BINARY_SUFFIXES:
             unscanned.append({"path": str(path), "reason": "binary-suffix"})
+            continue
+        if path.name.lower() in TOKENIZER_BASENAMES:
+            # Vocabulary / merge tables are full of high-entropy-looking BPE
+            # tokens (including long '=' runs). Skipping them is recorded as
+            # unscanned so "clean" never means "we did not look."
+            unscanned.append({"path": str(path), "reason": "tokenizer-artifact"})
             continue
         try:
             if path.stat().st_size > MAX_TEXT_BYTES:
