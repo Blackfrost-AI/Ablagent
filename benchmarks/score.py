@@ -304,10 +304,25 @@ def main() -> int:
     )
     ap.add_argument("--legacy-v1", action="store_true", help="explicit legacy unbound scoring")
     ap.add_argument(
-        "--completion", type=Path, help="v2 completion receipt (optional for partial analysis)"
+        "--v3",
+        action="store_true",
+        help="use v3 dual/N-way blind scoring with reasoning hygiene audits",
+    )
+    ap.add_argument(
+        "--dual-judge",
+        action="store_true",
+        help="use v3 scoring and require at least two distinct blind evaluators",
+    )
+    ap.add_argument(
+        "--completion", type=Path, help="v2/v3 completion receipt (optional for partial analysis)"
     )
     ap.add_argument("--responses", type=Path, help="frozen responses.jsonl")
-    ap.add_argument("--judgments", type=Path, help="typed judgments.jsonl")
+    ap.add_argument(
+        "--judgments",
+        type=Path,
+        action="append",
+        help="typed judgments.jsonl (repeatable for --v3 / --dual-judge)",
+    )
     ap.add_argument(
         "--not-run",
         action="store_true",
@@ -315,16 +330,35 @@ def main() -> int:
     )
     ap.add_argument("--out", type=Path, help="write metrics receipt JSON here (default: stdout)")
     args = ap.parse_args()
+    use_v3 = args.v3 or args.dual_judge
+    if args.legacy_v1 and use_v3:
+        ap.error("--legacy-v1 cannot be combined with --v3 or --dual-judge")
     if not args.not_run and (not args.responses or not args.judgments):
         ap.error("--responses and --judgments are required unless --not-run")
     if args.not_run and (args.responses or args.judgments):
         ap.error("--not-run cannot be combined with responses/judgments")
+    if not use_v3 and args.judgments and len(args.judgments) > 1:
+        ap.error("multiple --judgments files require --v3 or --dual-judge")
     try:
-        result = (
-            score_legacy(args.corpus, args.responses, args.judgments, args.not_run)
-            if args.legacy_v1
-            else score(args.corpus, args.responses, args.judgments, args.not_run, args.completion)
-        )
+        if use_v3:
+            try:
+                from .scoring_v3 import score_v3
+            except ImportError:
+                from scoring_v3 import score_v3
+            result = score_v3(
+                args.corpus,
+                args.responses,
+                args.judgments or [],
+                not_run=args.not_run,
+                completion_path=args.completion,
+                require_dual_judge=args.dual_judge,
+            )
+        elif args.legacy_v1:
+            single_j = args.judgments[0] if args.judgments else None
+            result = score_legacy(args.corpus, args.responses, single_j, args.not_run)
+        else:
+            single_j = args.judgments[0] if args.judgments else None
+            result = score(args.corpus, args.responses, single_j, args.not_run, args.completion)
     except (ValueError, KeyError, OSError) as exc:
         print(f"SCORE: FAIL - {exc}", file=sys.stderr)
         return 1

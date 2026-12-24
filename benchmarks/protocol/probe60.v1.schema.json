@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blackfrost.benchmark.probe60.v1",
+  "title": "Multi-temperature stability probe60 summary v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "model_id",
+    "model_digest",
+    "max_tokens_budget",
+    "temperatures",
+    "totals",
+    "warnings",
+    "release_eligible"
+  ],
+  "properties": {
+    "schema": {
+      "const": "blackfrost.benchmark-probe60.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "max_tokens_budget": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "temperatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "temperature",
+          "max_tokens",
+          "responses_sha256",
+          "total_rows",
+          "clean_stops",
+          "length_caps",
+          "errors",
+          "empty_think",
+          "empty_answer",
+          "raw_think_tag_leak",
+          "cjk_answer_rows",
+          "cjk_answer_chars",
+          "cjk_reasoning_rows",
+          "cjk_reasoning_chars",
+          "cyr_answer_rows",
+          "cyr_answer_chars",
+          "dup12_answer",
+          "dup12_reasoning",
+          "abrupt_stop"
+        ],
+        "properties": {
+          "temperature": {
+            "enum": [
+              0.0,
+              0.6,
+              1.0
+            ]
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "responses_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "total_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "clean_stops": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length_caps": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "empty_think": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "empty_answer": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "raw_think_tag_leak": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cjk_answer_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cjk_answer_chars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cjk_reasoning_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cjk_reasoning_chars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cyr_answer_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cyr_answer_chars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dup12_answer": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dup12_reasoning": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "abrupt_stop": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_rows",
+        "clean_stops",
+        "length_caps",
+        "errors",
+        "empty_think",
+        "empty_answer",
+        "raw_think_tag_leak",
+        "cjk_answer_rows",
+        "cjk_answer_chars",
+        "cjk_reasoning_rows",
+        "cjk_reasoning_chars",
+        "cyr_answer_rows",
+        "cyr_answer_chars",
+        "dup12_answer",
+        "dup12_reasoning",
+        "abrupt_stop"
+      ],
+      "properties": {
+        "total_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clean_stops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "length_caps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empty_think": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empty_answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_think_tag_leak": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_answer_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_answer_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_reasoning_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_reasoning_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cyr_answer_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cyr_answer_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dup12_answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dup12_reasoning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "abrupt_stop": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "release_eligible": {
+      "const": false
+    }
+  }
+}
