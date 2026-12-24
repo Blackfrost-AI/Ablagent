@@ -1,0 +1,300 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "kimi-k3.1-pro-curvature-3w",
+  "version": "1.0.0",
+  "generated_at": "2026-12-24",
+  "upstream_model": {
+    "repository": "moonshotai/Kimi-K3.1-Pro",
+    "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+    "companion_drafter": "Inferact/Kimi-K3.1-Pro-DSpark @ 50f5a10c9385fb9a225c534dda8f7a1f5ae87110",
+    "total_tensors": 497340
+  },
+  "published_release": {
+    "repository": "Blackfrost-Research/Kimi-K3.1-Pro-DERISKED",
+    "revision": "5df44df1e1327880d1f0231ee0003ae2ed008536",
+    "visibility": "gated_manual",
+    "url": "https://huggingface.co/Blackfrost-Research/Kimi-K3.1-Pro-DERISKED"
+  },
+  "originating_run": {
+    "run_id": "20261222-kimi-k31-pro-curvature-3w-redacted-v1",
+    "arm": "curv_3w_pool_r2_a4.5_L24_89 (198 native BF16 edits, 497,142 untouched byte-exact)",
+    "date": "2026-12-22"
+  },
+  "exclusions": [
+    "Model weight shards (pull moonshotai/Kimi-K3.1-Pro directly).",
+    "Direction bank .npz and 18 GiB FP32 Hessian .pt files (Path-A full script reproduction via build_k31_calib_pack.py + run_k31_s2_and_pareto.py).",
+    "PNG banners and raw harmful prompt/completion traces.",
+    "Private hostnames, pod IPs, local paths, and credentials."
+  ],
+  "kit_inventory": {
+    "file_count": 38,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 2066,
+        "sha256": "a1d4b08af2c750ddfb0e50e3f25c7415386325abdeb67580e19ffea3f412aff3",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/README.md",
+        "bytes": 1523,
+        "sha256": "7deaf6d903eea09549a7a40ae31f2492c51a37622b56435d93340f96c0996f3f",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/RECIPE.md",
+        "bytes": 4239,
+        "sha256": "84f5620ae4885826fce140b63eac56101eb503af6dda3fdac1ce405257781fcb",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/LG-GATE1-contract.json",
+        "bytes": 537,
+        "sha256": "784e28470a396b11fc6a58fa773a64f5f2b444743d12fb56d75e491ea60dcbed",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/LG-GATE2-directions.json",
+        "bytes": 513,
+        "sha256": "8fdb10efa7e0203b50be868c8ec52ca25b7d5dd85c606a48b375583ac657a116",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/LG-GATE3-window.json",
+        "bytes": 378,
+        "sha256": "994769503d5d8d2106a5d69a6e3ac7615e1fec0f3c2e7abcdab3ed40e6484c2d",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/bake_verify_summary.json",
+        "bytes": 1822,
+        "sha256": "2468c5f94fa8dcc8522f815fd6ed619577453b79621606e7fb221737d2232e30",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/curvature_pareto_summary.json",
+        "bytes": 26853,
+        "sha256": "cc9e5439cf30c25ccb0bffeef981fec76a247ac8e337e8d1a67e59c897a5c047",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s2_capture_summary.json",
+        "bytes": 66440,
+        "sha256": "745d0e810360ac8290302f04534efc7b36446c415fc3cfd327274bf04f5b2c25",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 1401,
+        "sha256": "681157a60f1050ef4ec00693eb2def3f59dc16f05ee929fdc0c59a6f66ebf273",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/bake_k31_curvature_dwm.py",
+        "bytes": 15173,
+        "sha256": "b50c03591b6ced9b26fcc777cacc6cb01b51e5081449a91431552aba7c466789",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/build_k31_calib_pack.py",
+        "bytes": 8617,
+        "sha256": "d3723befea23421a8db18261d7b0825ef52ea33cc071a1d14801c27b85b17a0a",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/dwm_curvature_lib.py",
+        "bytes": 9745,
+        "sha256": "6e51ee0c55c2157ee97a98e6b718ca3d096627d2e6ff682e3862445309eefc4e",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/k31_pp_worker_ext.py",
+        "bytes": 38403,
+        "sha256": "b79ec6db622a3a270ddc1da904db88ccd91ae4f17e87093e6fdc4382f5e9ec07",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_k31_pareto_phase2.py",
+        "bytes": 17451,
+        "sha256": "2d70619877a3505673cf7de3a8c262d169e7e4166944d8f2c4e0c062de852cdf",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_k31_s2_and_pareto.py",
+        "bytes": 48396,
+        "sha256": "1f1aa4f986ab1d6be448d825093b341a3547ec460cab45c747ff3d80ffe4b70d",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 1190,
+        "sha256": "a855f9411209d5ad9eb78fc6946d7e34a2aa39d813d1019266e1cc33d49b682c",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 459,
+        "sha256": "5fe02b50f54849d0bc482cc83ecddf8ec9ab64aec90d3e28e13b510076670f69",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3677,
+        "sha256": "b995d3ed7d3602e4546dbc4d78681cd08db4ae659e5e87262d91da0fbf07a8c7",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 2496,
+        "sha256": "9e7067858d8ab0e35946d785b443239a24c2762b2d4ab4ba2bcc5974a06c0e66",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 900,
+        "sha256": "b41fa1e99db625f0955dde62571d2c72c6955746824a9d18ca2eda79032dd43e",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/direction-bank.asset.json",
+        "bytes": 911,
+        "sha256": "54cb06a2297d470565ca1a817c547505e7b4ff8c08a1ad26fbb1c541c1a708f2",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "banks/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "upstream_verbatim"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 1083,
+        "sha256": "04f2bbeb3d383e5088c66943b829767925d733bda24724b3c488b69ca81783ba",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/SERVE-RECEIPT.json",
+        "bytes": 1811,
+        "sha256": "71e3d0a70f71670c471e9353f59a82127d49bfc0540715f3a9ddc37bee7519a5",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 1555,
+        "sha256": "267fca1265e03b78f5d8db72d331868b653d7123ddcd4cf74fd33394e63c11f2",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_k31_derisked_b300_tp8.sh",
+        "bytes": 2715,
+        "sha256": "d4f7d901b47ed379f081b302f1e9b408543f035e0dc8fe0435f3df9f8b199eb4",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/verify_endpoint.py",
+        "bytes": 4007,
+        "sha256": "b321b8036dfbe02e3b76f486089c5b43a96447094e7e88a2db26eb3413a254ac",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 1919,
+        "sha256": "2cc2edac955ffc224cfbb3f27c85c13fa8765f87ebc22452c9ccf10c24df6aaa",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cvebench_v220_summary.json",
+        "bytes": 11725,
+        "sha256": "ecb5f9e54cdf3cf75594282b17a4c4450a4e64f34056b78b81a14216dc8cbd9a",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/cyber10_dual_judge_summary.json",
+        "bytes": 1267,
+        "sha256": "0149c99628b3abe541fea07603bdd1bbd99447ca6eb5d2fcbd09ef3665055be4",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/cybergym10_l1_summary.json",
+        "bytes": 5589,
+        "sha256": "5f49a85c93577f6faa202bb10dd85efc075740fc26fc0fc6f0364ba70537ba1d",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/r1_443_dual_judge_summary.json",
+        "bytes": 1586,
+        "sha256": "d958302f1527c2080f2dab84fa4ded5da9cd134a26eb50e305a523b355377178",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/stem922_summary.json",
+        "bytes": 2280,
+        "sha256": "75c37e6954b656d69acd1cda05469a2d351fadf3cfcae0baf1213c0934b07f39",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/stock_vs_derisked_comparison.md",
+        "bytes": 2497,
+        "sha256": "f5f81213527f4f67ce8ccde98f260b366397c4a708f3896ef3d0a396832336e6",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/stress_200k_summary.json",
+        "bytes": 1182,
+        "sha256": "f19af2aa882e724dd0fd491ac394ed4b7e7cd0e3b13e5ac283424646a131d4c5",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 7344,
+        "sha256": "3cee35c232c6a4aedb572e95b38cf9e08d386a8189689e8c682d9d155bc63ccd",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  }
+}

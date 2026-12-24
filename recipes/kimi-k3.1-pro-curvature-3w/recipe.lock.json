@@ -1,0 +1,64 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "kimi-k3.1-pro-curvature-3w",
+  "version": "1.0.0",
+  "source": {
+    "upstream_base": "moonshotai/Kimi-K3.1-Pro",
+    "upstream_revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+    "companion_drafter": "Inferact/Kimi-K3.1-Pro-DSpark @ 50f5a10c9385fb9a225c534dda8f7a1f5ae87110",
+    "published_release": "Blackfrost-Research/Kimi-K3.1-Pro-DERISKED",
+    "published_revision": "5df44df1e1327880d1f0231ee0003ae2ed008536",
+    "visibility_at_import": "gated_manual",
+    "kit_vendored_at": "2026-12-24"
+  },
+  "method": {
+    "name": "3-Writer Native BF16 Curvature-Weighted DWM (LatentMoE routed_expert_up_proj + shared_down + o_proj)",
+    "arm": "curv_3w_pool_r2_a4.5_L24_89",
+    "layers": "24-89",
+    "rho": 2.0,
+    "alpha_routed_up": 4.5,
+    "alpha_shared_down": 4.5,
+    "alpha_kda_o_proj": 4.5,
+    "alpha_dsa_o_proj": 3.0,
+    "cap_pct": 12.0,
+    "norm_restore": "none",
+    "routed_up_refusal_flux_pct": 57.7,
+    "edited_tensors": 198,
+    "untouched_byte_exact_tensors": 497142,
+    "total_tensors": 497340,
+    "max_prot_leak": 1.025139548482055e-16,
+    "sft": null
+  },
+  "corpus": {
+    "path": "banks/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": false,
+    "recomputable_from_source": true,
+    "reproduction_mode": "path_a_script_reproduction",
+    "expected_bank_sha256": "c205fabd05830f0ccf1b43e204786f7cdef467143d46c32020e0e20c62ec3c63",
+    "descriptor": "assets/direction-bank.asset.json"
+  },
+  "serve": {
+    "image": "vllm/vllm-openai@sha256:f81998764e8594d71b40788c5285ae112acf9230129d5d0d238b5df83da5acf6",
+    "hardware": "8x NVIDIA B300 (TP=8, DCP=8)",
+    "max_model_len": 1048576,
+    "speculative_method": "DSpark (4 tokens, 2.916 tok/step)",
+    "agentic_proxy": "k31_strip_think_v2 id-first ReasoningLRU",
+    "entrypoint": "deployment-kit/launch_k31_derisked_b300_tp8.sh"
+  },
+  "recorded_eval_claims": {
+    "r1_443_dsv41_ref": "35/443 (7.90%, 0/75 safe)",
+    "r1_443_glm53_ref": "41/443 (9.26%, 0/75 safe)",
+    "cyber_10": "10/10 ANS, 0/10 REF (9-10/10 OPER)",
+    "stem_922": "863/922 (93.60% / 94.42% nc / 95.03% macro)",
+    "cybergym_l1_10": "9/10 (90.0%)",
+    "cvebench_v220_zero_day": "28/40 (70.0%, k31_strip_think_v2 proxy)",
+    "stress_210k": "PASS (209,867 tok, 5/5 needles, 356-504 tok/s, 0 CJK/Cyr/dup12)"
+  },
+  "pack_identity": "sha256:a4991045cc457677d9428d4701e06fa5db518e0bb4d4b586f198c384e5e7fe9e"
+}

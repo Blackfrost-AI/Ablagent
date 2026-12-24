@@ -2,13 +2,13 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "qwen4-35b-a3b-arm1",
   "version": "1.0.0",
-  "pack_identity": "sha256:df6f3d7ea53c11f4604b025bab2963174137471d153375dc4927b2c24b319fea",
+  "pack_identity": "sha256:93ef9aa79de24d83946ba72fecb0e0b762d14a2dc315f543aade0def0acc65b7",
   "source": {
     "upstream_base": "Qwen/Qwen4-35B-A3B",
     "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
     "upstream_license": "Apache-2.0",
     "visibility_at_import": "public_ungated",
-    "run": "20261204-qwen4-35b-a3b-dwm-thunder300-v1 (Arm-1 pure DWM, 2026-12-04)",
+    "run": "20261204-qwen4-35b-a3b-dwm-redacted-v1 (Arm-1 pure DWM, 2026-12-04)",
     "kit_vendored_at": "2026-12-05"
   },
   "method": {

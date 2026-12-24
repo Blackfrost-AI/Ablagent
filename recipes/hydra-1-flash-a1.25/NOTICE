@@ -1,0 +1,9 @@
+Blackfrost AI — HYDRA-1-FLASH Pure Orthogonal Light-DWM (alpha=1.25) Duplication Pack
+Copyright 2026 Blackfrost AI
+
+This recipe pack (documentation, verification scripts, and manifests) is
+licensed under the Apache License, Version 2.0 (matching the Ablagent
+repository). Vendored files from Blackfrost-Research/HYDRA-1-FLASH-DERISKED
+(DWM_RECIPE/* and deployment-kit/*) are MIT-licensed per LICENSE and
+DWM_RECIPE/NOTICE. Upstream perplexity-ai/hydra-1-flash model weights are not
+redistributed here and remain governed by the MIT License.

@@ -1,0 +1,19 @@
+{
+  "schema": "ablagent-s3-arm-plan/1.0",
+  "generated_at": "2026-12-17T20:41:15Z",
+  "proposed_window": [
+    12,
+    37
+  ],
+  "layer_count": 26,
+  "recommended_attn_rank": 2,
+  "recommended_routed_alpha": 1.0,
+  "global_summary": {
+    "count": 6,
+    "mean_alpha_eff": 1.0,
+    "max_dist_pct": 3.52,
+    "capped_layers": []
+  },
+  "findings": [],
+  "disposition": "pass"
+}

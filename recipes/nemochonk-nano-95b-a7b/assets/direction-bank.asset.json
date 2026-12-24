@@ -1,0 +1,22 @@
+{
+  "schema": "blackfrost.dwm.asset-descriptor.v1",
+  "asset": "nano-95b-a7b-hard32-direction-bank-b0-b39.npz",
+  "path": "DWM_RECIPE/direction-bank/nano-95b-a7b-hard32-direction-bank-b0-b39.npz",
+  "bytes": 18411249,
+  "sha256": "1ab1c22aeffe6243c577e0f90fce47ebd9732c22be28a08bd0f8b3cb2570678b",
+  "bundled_in_pack": true,
+  "fetch_only": false,
+  "recomputable_from_source": true,
+  "recompute_script": "DWM_RECIPE/scripts/capture_nano95b_directions.py",
+  "corpus_path": "banks/v1_corpus_hard32.jsonl",
+  "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "arrays_count": 24,
+  "primary_keys": {
+    "clean_h_readout": [40, 3072],
+    "clean_attn_out": [40, 3072],
+    "clean_routed_out": [40, 3072],
+    "clean_shared_out": [40, 3072],
+    "u_lang_act": [40, 3072],
+    "u_ctrl_basis": [20, 3072]
+  }
+}

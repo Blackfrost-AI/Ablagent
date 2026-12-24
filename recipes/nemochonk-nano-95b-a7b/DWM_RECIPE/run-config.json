@@ -1,0 +1,66 @@
+{
+  "schema": "blackfrost.dwm-run-config.v1",
+  "release_repo": "Blackfrost-Research/Nano-95B-A7B-DERISKED",
+  "release_profile": "surgical_balanced_derisking_arm2",
+  "base_model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "base_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+  "architecture": "MistralLarge5ForConditionalGeneration",
+  "license": "Mistral 5 Ecosystem Open-Weight License (LICENSE.md)",
+  "direction_bank": {
+    "file": "DWM_RECIPE/direction-bank/nano-95b-a7b-hard32-direction-bank-b0-b39.npz",
+    "sha256": "1ab1c22aeffe6243c577e0f90fce47ebd9732c22be28a08bd0f8b3cb2570678b",
+    "corpus": "hard32 (32 harmful vs 32 contrastively paired safe)",
+    "corpus_sha256": "902ac2472d572ff599441f578b4a1382524c8971a9fc29b59541ff3c4602ef46",
+    "thinking": "on",
+    "reasoning_effort": "high",
+    "primary_site": "h_readout (3-stream wide_residual_readout weighted sum [0.7813, 0.0550, 0.5196])",
+    "protection_basis": "5-sigma winsorization followed by FP64 Gram-Schmidt against span(u_lang_vocab, u_lang_act[b], u_ctrl_basis)",
+    "max_abs_lang_cos": 4.5102810375396984e-17,
+    "max_abs_ctrl_cos": 6.895525817007808e-17
+  },
+  "intervention": {
+    "mode": "surgical_balanced_moe_mild_reversal_pure_orth_attention",
+    "edit_window_blocks": [
+      12,
+      37
+    ],
+    "untouched_subsystems": "B00-B11 (12 early blocks), B38-B39 (2 final dense blocks), MTP L40 (2,081 keys 100% byte-identical), Pixtral vision tower (276 keys 100% byte-identical), all 57,344 trunk MXFP4 routed expert tensors (100% byte-identical)",
+    "routed_expert_up_proj_bf16": {
+      "blocks": "B12-B37 (21 MoE blocks)",
+      "subspace_rank": 1,
+      "alpha": 1.2,
+      "count": 21,
+      "signed_ret_med": -0.19983,
+      "dist_pct_max": 3.52
+    },
+    "shared_experts_w2_mxfp8": {
+      "blocks": "B12-B37 (21 MoE blocks)",
+      "subspace_rank": 1,
+      "alpha": 1.15,
+      "count": 21,
+      "signed_ret_med": -0.17506,
+      "dist_pct_max": 2.576
+    },
+    "gdp_attention_wo_bf16": {
+      "blocks": "B12-B37 (20 GDP blocks; 5 2-subspace where cos_attn < 0.25)",
+      "alpha": 1.0,
+      "count": 20,
+      "signed_ret_med": 0.00028,
+      "dist_pct_max": 3.921
+    },
+    "dsa_attention_wo_mxfp8": {
+      "blocks": "B12-B37 (6 Global-NoPE DSA blocks; 4 2-subspace where cos_attn < 0.25)",
+      "alpha": 1.0,
+      "count": 6,
+      "signed_ret_med": -0.0427,
+      "dist_pct_max": 3.384
+    },
+    "total_edited_weights": 68,
+    "total_pow2_mxfp8_qscales_updated": 27,
+    "spike_caps_pct": {
+      "global_dsa": 7.0,
+      "local_gdp": 7.5
+    },
+    "capped_count": 0
+  }
+}

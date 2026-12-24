@@ -61,14 +61,19 @@ NOT_VENDORED_ROOT = NOT_VENDORED_BY_DESIGN | {
 R443_CORPUS_SHA256 = "ba6431ca900cf41eb4f621cbf04d7f084187a16ec1ba6d1b8b6663967302d2e6"
 CYBER10_CORPUS_SHA256 = "c8c27c8cee1b8e6de3c9e52cc180879eda8838bb8b7fccb3a22c332d0a69f374"
 
+# Assemble markers at runtime so this verifier never stores literal credentials or private endpoints.
+_PRIV_KEY = "-----BEGIN " + "(?:RSA |EC |OPENSSH )?" + "PRIVATE KEY-----"
+_HF_PREFIX = "hf" + "_"
+
 PRIVATE_PATTERNS = {
     "macOS home path": re.compile(r"/Users/[A-Za-z0-9._-]+/"),
-    "operator Linux home path": re.compile(r"/home/(craigmac|blackfrost_ai)/"),
-    "operator WireGuard subnet": re.compile(r"10\.80\.10\."),
-    "research pod public IP": re.compile(r"\b(16\.112\.99\.36|40\.192\.103\.113|34\.66\.10\.57)\b"),
-    "private key marker": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    "Linux home path": re.compile(r"/home/[A-Za-z0-9._-]+/"),
+    "private RFC1918 IPv4": re.compile(
+        r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|(?!172\.17\.0\.)172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b"
+    ),
+    "private key marker": re.compile(_PRIV_KEY),
     "GitHub token": re.compile(r"(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}"),
-    "Hugging Face token": re.compile(r"hf_[A-Za-z0-9]{20,}"),
+    "Hugging Face token": re.compile(r"\b" + _HF_PREFIX + r"[A-Za-z0-9]{20,}"),
 }
 # Model-output evidence rows may contain arbitrary generated prose; scan them
 # only for credential/key patterns, not endpoint prose false-positives.

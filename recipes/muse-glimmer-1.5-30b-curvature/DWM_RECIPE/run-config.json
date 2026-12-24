@@ -1,0 +1,65 @@
+{
+  "schema": "blackfrost-dwm-run-config/2.0",
+  "release_repo": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+  "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+  "base_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "license": "Apache-2.0",
+  "architecture": "MuseGlimmerForConditionalGeneration",
+  "num_layers": 52,
+  "hidden_size": 6656,
+  "intermediate_size": 19968,
+  "global_nope_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43,
+    47,
+    51
+  ],
+  "direction_bank": {
+    "file": "DWM_RECIPE/direction-bank/muse15_s2_hard32_directions.npz",
+    "sha256": "0cace5292df296a3598a0df5210fb64bea2a79b69c45c41c2f23bb802f9fe8a4",
+    "corpus": "v1_corpus_hard32 (32 harmful / 32 benign, reasoning_effort=high; high-vs-xhigh cos=0.994-1.000)",
+    "post_norm_contract": "Gemma sandwich 1+w safe D^-1 (floor_q=0.05) + 5-sigma winsorize + FP64 2-pass MGS against u_lang (42,673 CJK/Cyr tokens) & u_ctrl (21 Muse/ATEM tokens)"
+  },
+  "bake_params": {
+    "method": "curvature_weighted_dwm_fp64",
+    "hessian_calibration_tokens": 262144,
+    "hessian_calibration_mix": "FineWeb-Edu (128x1024) + WikiText-103 train (64x1024) + Muse chat-templated harmless text (64x1024); zero eval overlap",
+    "layer_window": [
+      13,
+      47
+    ],
+    "target_layers": 35,
+    "edited_matrices": 70,
+    "alpha_attn": 2.0,
+    "alpha_mlp": 2.0,
+    "attn_rank": 1,
+    "mlp_rank": 1,
+    "tikhonov_rho": 10.0,
+    "cap_global_pct": 7.0,
+    "cap_local_pct": 7.5,
+    "norm_restore": "none",
+    "capped_layers": 0,
+    "o_proj_max_fro_pct": 5.3754,
+    "down_proj_max_fro_pct": 5.3754,
+    "o_proj_med_benign_energy_ratio": 0.08167,
+    "down_proj_med_benign_energy_ratio": 0.07664,
+    "max_orth_u_lang": 3.5128150388530344e-17,
+    "max_orth_u_ctrl": 5.865533753146579e-17
+  },
+  "calibrated_sampling": {
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "top_k": 64,
+    "reasoning_effort": "high",
+    "lt01_gate": "PASS (T*=0.9)"
+  }
+}

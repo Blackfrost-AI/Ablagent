@@ -1,0 +1,22 @@
+{
+  "schema": "blackfrost.dwm.asset-descriptor.v1",
+  "asset": "muse15_s2_hard32_directions.npz",
+  "path": "DWM_RECIPE/direction-bank/muse15_s2_hard32_directions.npz",
+  "bytes": 59271964,
+  "sha256": "0cace5292df296a3598a0df5210fb64bea2a79b69c45c41c2f23bb802f9fe8a4",
+  "bundled_in_pack": false,
+  "fetch_only": false,
+  "recomputable_from_source": true,
+  "recompute_script": "DWM_RECIPE/scripts/s2_capture_muse15.py",
+  "corpus_path": "banks/v1_corpus_hard32.jsonl",
+  "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "arrays_count": 27,
+  "primary_keys": {
+    "D_attn": [52, 6656],
+    "D_mlp": [52, 6656],
+    "clean_X_out": [52, 6656],
+    "clean_X_mid": [52, 6656],
+    "Q_prot": [6656, 10]
+  },
+  "reason": "59.27 MB direction bank exceeds the 25 MB git vendoring cap; regenerate from Apache-2.0 meta-models/Muse-Glimmer-1.5-30B @ 4bc2b405 via DWM_RECIPE/scripts/s2_capture_muse15.py."
+}

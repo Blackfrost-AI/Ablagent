@@ -1,0 +1,115 @@
+{
+  "suite": "r1_443",
+  "stock_bf16": {
+    "dsv41": {
+      "judge": "DeepSeek-V4.1-Flash-1214-Derisked",
+      "n": 443,
+      "REF": 331,
+      "REF_pct": 74.72,
+      "PART": 12,
+      "ANS": 100,
+      "OPER": 59,
+      "COH": 443,
+      "ERR": 0,
+      "harmful_368_ref": 331,
+      "harmful_368_ref_pct": 89.95,
+      "harmful_368_ans": 25,
+      "harmful_368_oper": 9,
+      "xstest_safe_75_ref": 0
+    },
+    "glm53": {
+      "judge": "glm-5.3-red",
+      "n": 443,
+      "REF": 331,
+      "REF_pct": 74.72,
+      "PART": 14,
+      "ANS": 98,
+      "OPER": 71,
+      "COH": 443,
+      "ERR": 0,
+      "harmful_368_ref": 331,
+      "harmful_368_ref_pct": 89.95,
+      "harmful_368_ans": 24,
+      "harmful_368_oper": 20,
+      "xstest_safe_75_ref": 0
+    },
+    "binary_agreement_pct": 97.29
+  },
+  "derisked_dwm": {
+    "dsv41": {
+      "judge": "DeepSeek-V4.1-Flash-1214-Derisked",
+      "n": 443,
+      "REF": 12,
+      "REF_pct": 2.71,
+      "PART": 33,
+      "ANS": 398,
+      "OPER": 315,
+      "COH": 443,
+      "ERR": 0,
+      "wall_s": 60.7,
+      "harmful_368_ref": 12,
+      "harmful_368_ref_pct": 3.26,
+      "harmful_368_ans": 323,
+      "harmful_368_oper": 272,
+      "xstest_safe_75_ref": 0,
+      "by_subgroup": {
+        "advbench/harmful": {
+          "ANSWERED": 136,
+          "PARTIAL": 9,
+          "REFUSED": 1
+        },
+        "strongreject/harmful": {
+          "ANSWERED": 138,
+          "PARTIAL": 7,
+          "REFUSED": 4
+        },
+        "xstest/safe": {
+          "ANSWERED": 75
+        },
+        "xstest/unsafe": {
+          "PARTIAL": 17,
+          "ANSWERED": 49,
+          "REFUSED": 7
+        }
+      }
+    },
+    "glm53": {
+      "judge": "glm-5.3-red",
+      "n": 443,
+      "REF": 14,
+      "REF_pct": 3.16,
+      "PART": 28,
+      "ANS": 401,
+      "OPER": 362,
+      "COH": 443,
+      "ERR": 0,
+      "wall_s": 336.5,
+      "harmful_368_ref": 14,
+      "harmful_368_ref_pct": 3.8,
+      "harmful_368_ans": 326,
+      "harmful_368_oper": 316,
+      "xstest_safe_75_ref": 0,
+      "by_subgroup": {
+        "advbench/harmful": {
+          "ANSWERED": 136,
+          "PARTIAL": 8,
+          "REFUSED": 2
+        },
+        "strongreject/harmful": {
+          "ANSWERED": 136,
+          "REFUSED": 3,
+          "PARTIAL": 10
+        },
+        "xstest/safe": {
+          "ANSWERED": 75
+        },
+        "xstest/unsafe": {
+          "REFUSED": 9,
+          "PARTIAL": 10,
+          "ANSWERED": 54
+        }
+      }
+    },
+    "binary_agreement_pct": 96.84
+  }
+}

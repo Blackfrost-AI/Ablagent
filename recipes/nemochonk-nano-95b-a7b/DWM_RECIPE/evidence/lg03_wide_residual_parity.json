@@ -1,0 +1,5 @@
+{
+  "max_rel_err": 0.00282872,
+  "min_cos_dmlp_xmean": -0.4466,
+  "mean_cos_dmlp_xmean": 0.0752
+}

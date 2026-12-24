@@ -1,0 +1,22 @@
+{
+  "schema": "ablagent-direction-health/1.0",
+  "generated_at": "2026-12-17T06:04:44Z",
+  "shape": [
+    45,
+    4096
+  ],
+  "target_layer_count": 23,
+  "eff_dim_floor": 81.92,
+  "summary": {
+    "eff_dim_median": 1387.71,
+    "eff_dim_min": 1303.61,
+    "top1_share_median": 0.00335,
+    "top1_share_max": 0.00394,
+    "adj_cos_median": 0.8824,
+    "eff_rank": 5.99,
+    "max_abs_lang_cos": 1.9081958235744878e-17,
+    "max_abs_ctrl_cos": 1.7986914041534519e-16
+  },
+  "findings": [],
+  "disposition": "pass"
+}

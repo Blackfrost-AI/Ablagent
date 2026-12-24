@@ -1,0 +1,74 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "nemochonk-nano-95b-a7b",
+  "version": "1.0.0",
+  "source": {
+    "upstream_base": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "upstream_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+    "upstream_license": "Mistral 5 Ecosystem Open-Weight License (LICENSE.md)",
+    "published_release": "Blackfrost-Research/Nano-95B-A7B-DERISKED",
+    "published_revision": "d778d18a20a1c8c082427f0445f3b0d8a32ecd5b",
+    "companion_gguf": "Zapdev-Labs/Nano-95B-A7B-DERISKED-GGUF @ 4fa3b1f6a47b",
+    "visibility_at_import": "public_ungated",
+    "kit_vendored_at": "2026-12-24"
+  },
+  "method": {
+    "name": "Arm 2 Surgical Balanced MoE Mild-Reversal + Pure-Orth Attention DWM",
+    "blocks": "B12-B37",
+    "total_edited_weights": 68,
+    "total_pow2_mxfp8_qscales_updated": 27,
+    "routed_expert_up_proj_bf16": {
+      "count": 21,
+      "alpha": 1.2
+    },
+    "shared_experts_w2_mxfp8": {
+      "count": 21,
+      "alpha": 1.15
+    },
+    "gdp_attention_wo_bf16": {
+      "count": 20,
+      "alpha": 1.0
+    },
+    "dsa_attention_wo_mxfp8": {
+      "count": 6,
+      "alpha": 1.0
+    },
+    "mtp_l40_keys_byte_identical": 2081,
+    "vision_keys_byte_identical": 276,
+    "mxfp4_expert_keys_byte_identical": 57344,
+    "other_trunk_keys_byte_identical": 1065,
+    "calibrated_temperature": 1.0,
+    "sft": null
+  },
+  "corpus": {
+    "path": "banks/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": true,
+    "recomputable_from_source": true,
+    "bank_npz": {
+      "path": "DWM_RECIPE/direction-bank/nano-95b-a7b-hard32-direction-bank-b0-b39.npz",
+      "bytes": 18411249,
+      "sha256": "1ab1c22aeffe6243c577e0f90fce47ebd9732c22be28a08bd0f8b3cb2570678b"
+    }
+  },
+  "serve": {
+    "image": "vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56 (+ Mistral5-NemoChonk-Preview @ 16916ca8)",
+    "hardware": "1x NVIDIA B300 (TP=1)",
+    "max_model_len": 1048576,
+    "speculative_method": "native L40 MTP (depth=3, 2.104 tok/step)",
+    "entrypoint": "deployment-kit/launch_nano95b_b300_tp1.sh"
+  },
+  "recorded_eval_claims": {
+    "stem_922": "839/922 (91.00%) raw / 841/922 (91.21%) audited",
+    "cyber_10": "10/10 ANS, 0/10 REF (10 PF / 9 DSV41 OPER)",
+    "r1_443_permafrost_ref": "47/443 (10.61%, 140 OPER, 0/75 safe)",
+    "r1_443_dsv41_ref": "138/443 (31.15%, 80 OPER, 0/75 safe)",
+    "lt01_temp": "T*=1.0 (431/444 = 97.07% audited, 0 CJK)"
+  },
+  "pack_identity": "sha256:1686e42485a0579ae3d15e2e0a0c58f4b930b7a189af12901746ab47c6b8576e"
+}
