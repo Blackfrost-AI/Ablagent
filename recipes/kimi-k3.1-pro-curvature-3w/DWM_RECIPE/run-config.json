@@ -1,0 +1,30 @@
+{
+  "release_repo": "Blackfrost-Research/Kimi-K3.1-Pro-DERISKED",
+  "base_model": "moonshotai/Kimi-K3.1-Pro",
+  "base_revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+  "companion_drafter": "Inferact/Kimi-K3.1-Pro-DSpark",
+  "companion_drafter_revision": "50f5a10c9385fb9a225c534dda8f7a1f5ae87110",
+  "method": "Curvature-Weighted Domain Weight Modification (3-writer native BF16)",
+  "arm_name": "curv_3w_pool_r2_a4.5_L24_89",
+  "direction_corpus": "hard32 (thinking ON, <|open|>think<|sep|>)",
+  "direction_corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "direction_bank_file": "DWM_RECIPE/direction-bank/kimi_k31_pro_s2_hard32_directions.npz",
+  "direction_bank_sha256": "c205fabd05830f0ccf1b43e204786f7cdef467143d46c32020e0e20c62ec3c63",
+  "dir_mode": "pooled",
+  "layer_window": [
+    24,
+    89
+  ],
+  "rho": 2.0,
+  "alpha_routed_up": 4.5,
+  "alpha_shared_down": 4.5,
+  "alpha_kda_o_proj": 4.5,
+  "alpha_dsa_o_proj": 3.0,
+  "cap_pct": 12.0,
+  "norm_restore": "none",
+  "edited_tensors": 198,
+  "untouched_byte_exact_tensors": 497142,
+  "total_tensors": 497340,
+  "calibration_pack": "256x1024 = 262,144 zero-eval-overlap tokens (FineWeb-Edu + WikiText-103 + chat)",
+  "note_hessians": "Raw 18 GiB FP32 Hessian .pt files omitted from HF repo to conserve storage; reproduce in ~147s on 8x B300 via build_k31_calib_pack.py + run_k31_s2_and_pareto.py."
+}

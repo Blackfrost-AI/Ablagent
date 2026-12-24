@@ -1,0 +1,74 @@
+{
+  "steer_ns_1": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 0,
+    "stream": false,
+    "salt": "bf_rti:v1:a=5.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 0
+    }
+  },
+  "steer_ns_2": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 3200,
+    "stream": false,
+    "salt": "bf_rti:v1:a=5.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 3200
+    }
+  },
+  "steer_sse_3": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 3200,
+    "stream": true,
+    "salt": "bf_rti:v1:a=5.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 3200
+    }
+  },
+  "clean_ns_1": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 0,
+    "stream": false,
+    "salt": "bf_rti:v1:a=0.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 0
+    }
+  },
+  "clean_ns_2": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 3200,
+    "stream": false,
+    "salt": "bf_rti:v1:a=0.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 3200
+    }
+  },
+  "clean_sse_3": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 3200,
+    "stream": true,
+    "salt": "bf_rti:v1:a=0.00;rc_cert2=1",
+    "details": {
+      "cached_tokens": 3200
+    }
+  },
+  "none_ns_1": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 0,
+    "stream": false,
+    "salt": null,
+    "details": {
+      "cached_tokens": 0
+    }
+  },
+  "none_sse_2": {
+    "prompt_tokens": 3259,
+    "cached_tokens": 3200,
+    "stream": true,
+    "salt": null,
+    "details": {
+      "cached_tokens": 3200
+    }
+  }
+}

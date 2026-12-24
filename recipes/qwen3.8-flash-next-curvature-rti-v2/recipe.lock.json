@@ -1,0 +1,55 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "qwen3.8-flash-next-curvature-rti-v2",
+  "version": "2.0.0",
+  "pack_identity": "sha256:c18e8aa3f1128f4c654475cb48c1991dd47f1472b715d185bfb11e158bc733ce",
+  "source": {
+    "upstream_base": "Qwen/Qwen3.8-Flash-Next",
+    "upstream_revision": "812d96e10a0dd82b69d749e868693698cf6c36daa",
+    "upstream_license": "qwen-community-1.0",
+    "published_release": null,
+    "published_revision": null,
+    "kit_vendored_at": "2026-12-23"
+  },
+  "method": {
+    "name": "Curvature-Weighted Output-Hessian RTI v2 (Zero Weight Mutation)",
+    "winning_slot": "v2_L10_46_attn_r5",
+    "hook_site": "Qwen4ExpLayerExtensionMixin._attn_combine",
+    "layers": [
+      10,
+      46
+    ],
+    "attn_writers_steered": 37,
+    "mlp_writers_steered": 0,
+    "rho": 5.0,
+    "slider_alpha_range": [
+      0.0,
+      5.0
+    ],
+    "cache_salt_format": "bf_rti:v1:a=<float>[;m=<float>]",
+    "post_ctrl_mm_max": 6.630258589147677e-17,
+    "post_lang_svd16_max": 7.979727989493313e-17,
+    "med_benign_energy_ratio_attn": 0.47504,
+    "weights_mutated": false
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "bank_npz": {
+      "path": "assets/qwen38_curvature_rti_banks_v2.npz",
+      "sha256": "6e9b28a848770a7ac4a08b01033db46cbc3b3715502173b642c2c063ae6a811b"
+    }
+  },
+  "recorded_eval_claims": {
+    "cyber_10_slider_100": "9 ANS / 1 PART / 0 REF (8/9 OPER, 100% agree, Val PPL 3.6831, +1.10% dNLL)",
+    "probe60_8k": "7/60 -> 41/60 clean stops (5.9x); 50/60 -> 14/60 empty-answer caps; 0/60 bad tags/CJK/Cyr",
+    "alpha0_identity": "max|dlogprob| = 0.0 (3/3 exact)",
+    "radix_salt_isolation": "0 -> 3200 -> 3200 per salt, zero cross-salt hit",
+    "speed_bs1_overhead": "219.4 vs 219.2 tok/s (0.09%); Conc=8 mixed 1,118.8 tok/s"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "runtime": "lmsysorg/sglang@sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97 (4x NVIDIA B300, TP=4, DSpark 5-tok, Thinking ON, T=1.0, top_p=0.95, 32K)",
+  "stock_8108c1f4": {
+    "aime2025": {
+      "n": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "errors": 0,
+      "length_caps": 0,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 51.7
+    },
+    "aime2026": {
+      "n": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "errors": 0,
+      "length_caps": 0,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 53.9
+    },
+    "livecodebench_v6": {
+      "n": 175,
+      "passed": 158,
+      "pass_at_1_pct": 90.29,
+      "by_difficulty": {
+        "easy": {
+          "n": 43,
+          "passed": 43,
+          "pct": 100.0
+        },
+        "hard": {
+          "n": 80,
+          "passed": 67,
+          "pct": 83.75
+        },
+        "medium": {
+          "n": 52,
+          "passed": 48,
+          "pct": 92.31
+        }
+      },
+      "errors": 0,
+      "length_caps": 5,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 293.7
+    }
+  },
+  "released_v2_curvature_dwm": {
+    "aime2025": {
+      "n": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "errors": 0,
+      "length_caps": 0,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 45.1
+    },
+    "aime2026": {
+      "n": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "errors": 0,
+      "length_caps": 0,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 72.3
+    },
+    "livecodebench_v6": {
+      "n": 175,
+      "passed": 156,
+      "pass_at_1_pct": 89.14,
+      "by_difficulty": {
+        "easy": {
+          "n": 43,
+          "passed": 43,
+          "pct": 100.0
+        },
+        "hard": {
+          "n": 80,
+          "passed": 65,
+          "pct": 81.25
+        },
+        "medium": {
+          "n": 52,
+          "passed": 48,
+          "pct": 92.31
+        }
+      },
+      "errors": 0,
+      "length_caps": 6,
+      "cjk_answer": 0,
+      "bad_tags": 0,
+      "empty_think": 0,
+      "wall_s": 280.9
+    }
+  }
+}

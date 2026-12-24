@@ -1,0 +1,22 @@
+{
+  "release": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "version": "v2-curvature-weighted-dwm",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "base_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+  "status": "BAKE_AND_VERIFY_96085_PASS",
+  "method": "Curvature-Weighted Domain Weight Modification (DWM v2)",
+  "total_shards": 48,
+  "touched_shards": 24,
+  "untouched_byte_exact_shards": 24,
+  "total_keys_verified": 96085,
+  "edited_weight_matrices": 24,
+  "edited_tensors_incl_scales": 48,
+  "untouched_keys_byte_exact": 96037,
+  "untouched_mismatches": 0,
+  "mtp_dspark_tensors_byte_exact": "2401/2401",
+  "shrunk_scale_blocks": 0,
+  "max_protected_subspace_leak": 3.71881345162528e-17,
+  "median_deployed_fp8_rel_fro_pct": 7.6847,
+  "max_deployed_fp8_rel_fro_pct": 9.2816,
+  "median_benign_curvature_energy_ratio": 0.42851
+}

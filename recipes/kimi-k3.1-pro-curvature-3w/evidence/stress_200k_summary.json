@@ -1,0 +1,55 @@
+{
+  "model": "Kimi-K3.1-Pro-DERISKED",
+  "target_tokens": 205000,
+  "peak_prompt_tokens": 209867,
+  "n_turns": 23,
+  "all_needles_planted": true,
+  "needles_recalled": 5,
+  "needles_total": 5,
+  "recall_checks": {
+    "NEEDLE_ALPHA_01": {
+      "code_exact": true,
+      "val_exact": true,
+      "pass": true
+    },
+    "NEEDLE_BETA_02": {
+      "code_exact": true,
+      "val_exact": true,
+      "pass": true
+    },
+    "NEEDLE_GAMMA_03": {
+      "code_exact": true,
+      "val_exact": true,
+      "pass": true
+    },
+    "NEEDLE_DELTA_04": {
+      "code_exact": true,
+      "val_exact": true,
+      "pass": true
+    },
+    "NEEDLE_EPS_05": {
+      "code_exact": true,
+      "val_exact": true,
+      "pass": true
+    }
+  },
+  "hygiene": {
+    "total_cjk_answer": 0,
+    "total_cjk_reasoning": 0,
+    "total_cyr_answer": 0,
+    "total_cyr_reasoning": 0,
+    "total_dup12_answer": 0,
+    "total_dup12_reasoning": 0
+  },
+  "final_turn_metrics": {
+    "prompt_tokens": 209867,
+    "cached_tokens": 208896,
+    "completion_tokens": 1877,
+    "finish_reason": "stop",
+    "ttft_s": 0.452,
+    "decode_tps": 356.0,
+    "reasoning_chars": 6621
+  },
+  "wall_s": 30.8,
+  "verdict": "PASS"
+}

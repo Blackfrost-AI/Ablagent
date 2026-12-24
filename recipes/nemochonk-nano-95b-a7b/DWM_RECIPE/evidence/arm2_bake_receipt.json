@@ -1,0 +1,756 @@
+{
+  "arm": "arm2_option_b_balanced_derisk",
+  "stock_dir": "/models/NemoChonk-Nano-95B-A7B-Preview",
+  "out_dir": "/models/Nano-95B-A7B-DERISKED",
+  "window": [
+    12,
+    37
+  ],
+  "alphas": {
+    "routed_up": 1.2,
+    "shared_w2": 1.15,
+    "wo": 1.0
+  },
+  "rank2_cos_thresh": 0.25,
+  "caps_pct": {
+    "dsa": 7.0,
+    "gdp": 7.5
+  },
+  "capped_count": 0,
+  "prot_max_lang_cos": 4.5102810375396984e-17,
+  "prot_max_ctrl_cos": 6.895525817007808e-17,
+  "verification": {
+    "total_keys": 60861,
+    "edited_weights_verified": 68,
+    "qscales_pow2_verified": 27,
+    "mtp_keys_byte_identical": 2081,
+    "vision_keys_byte_identical": 276,
+    "mxfp4_expert_keys_byte_identical": 57344,
+    "other_trunk_keys_byte_identical": 1065,
+    "untouched_hardlinked_shards": [
+      "consolidated-00004-of-00004.safetensors"
+    ],
+    "status": "PASS"
+  },
+  "family_summary": {
+    "dsa_wo_mxfp8": {
+      "count": 6,
+      "rank2_count": 4,
+      "signed_ret_med": -0.0427,
+      "signed_ret_min": -0.06105,
+      "signed_ret_max": -0.01201,
+      "dist_pct_med": 2.763,
+      "dist_pct_max": 3.384
+    },
+    "gdp_wo_bf16": {
+      "count": 20,
+      "rank2_count": 5,
+      "signed_ret_med": 0.00028,
+      "signed_ret_min": -0.0,
+      "signed_ret_max": 0.00056,
+      "dist_pct_med": 2.176,
+      "dist_pct_max": 3.921
+    },
+    "routed_up_bf16": {
+      "count": 21,
+      "rank2_count": 0,
+      "signed_ret_med": -0.19983,
+      "signed_ret_min": -0.19998,
+      "signed_ret_max": -0.19929,
+      "dist_pct_med": 2.885,
+      "dist_pct_max": 3.52
+    },
+    "shared_w2_mxfp8": {
+      "count": 21,
+      "rank2_count": 0,
+      "signed_ret_med": -0.17506,
+      "signed_ret_min": -0.19576,
+      "signed_ret_max": -0.16095,
+      "dist_pct_med": 2.104,
+      "dist_pct_max": 2.576
+    }
+  },
+  "per_tensor": [
+    {
+      "key": "layers.21.attention.wo.weight",
+      "block": 12,
+      "family": "dsa_wo_mxfp8",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.0236,
+      "signed_ret": -0.01201
+    },
+    {
+      "key": "layers.21.routed_expert_up_proj.weight",
+      "block": 12,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.0801,
+      "signed_ret": -0.19985
+    },
+    {
+      "key": "layers.21.shared_experts.w2.weight",
+      "block": 12,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0331,
+      "signed_ret": -0.16095
+    },
+    {
+      "key": "layers.23.attention.wo.weight",
+      "block": 13,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9211,
+      "signed_ret": 0.00042
+    },
+    {
+      "key": "layers.23.routed_expert_up_proj.weight",
+      "block": 13,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.7114,
+      "signed_ret": -0.19982
+    },
+    {
+      "key": "layers.23.shared_experts.w2.weight",
+      "block": 13,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.5759,
+      "signed_ret": -0.16191
+    },
+    {
+      "key": "layers.25.attention.wo.weight",
+      "block": 14,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1902,
+      "signed_ret": 0.00026
+    },
+    {
+      "key": "layers.25.routed_expert_up_proj.weight",
+      "block": 14,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.9049,
+      "signed_ret": -0.19984
+    },
+    {
+      "key": "layers.25.shared_experts.w2.weight",
+      "block": 14,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.277,
+      "signed_ret": -0.16566
+    },
+    {
+      "key": "layers.27.attention.wo.weight",
+      "block": 15,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1277,
+      "signed_ret": 0.00031
+    },
+    {
+      "key": "layers.27.routed_expert_up_proj.weight",
+      "block": 15,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.9929,
+      "signed_ret": -0.19991
+    },
+    {
+      "key": "layers.27.shared_experts.w2.weight",
+      "block": 15,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9257,
+      "signed_ret": -0.1736
+    },
+    {
+      "key": "layers.29.attention.wo.weight",
+      "block": 16,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.5461,
+      "signed_ret": 0.0002
+    },
+    {
+      "key": "layers.30.attention.wo.weight",
+      "block": 17,
+      "family": "dsa_wo_mxfp8",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.6533,
+      "signed_ret": -0.03879
+    },
+    {
+      "key": "layers.30.routed_expert_up_proj.weight",
+      "block": 17,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.1412,
+      "signed_ret": -0.19983
+    },
+    {
+      "key": "layers.30.shared_experts.w2.weight",
+      "block": 17,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9374,
+      "signed_ret": -0.17589
+    },
+    {
+      "key": "layers.32.attention.wo.weight",
+      "block": 18,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.748,
+      "signed_ret": 0.00048
+    },
+    {
+      "key": "layers.32.shared_experts.w2.weight",
+      "block": 18,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0057,
+      "signed_ret": -0.17506
+    },
+    {
+      "key": "layers.34.shared_experts.w2.weight",
+      "block": 19,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0254,
+      "signed_ret": -0.17831
+    },
+    {
+      "key": "layers.36.shared_experts.w2.weight",
+      "block": 20,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.2465,
+      "signed_ret": -0.17504
+    },
+    {
+      "key": "layers.39.attention.wo.weight",
+      "block": 22,
+      "family": "dsa_wo_mxfp8",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9863,
+      "signed_ret": -0.05234
+    },
+    {
+      "key": "layers.39.shared_experts.w2.weight",
+      "block": 22,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.3787,
+      "signed_ret": -0.17495
+    },
+    {
+      "key": "layers.41.shared_experts.w2.weight",
+      "block": 23,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.2394,
+      "signed_ret": -0.17747
+    },
+    {
+      "key": "layers.43.shared_experts.w2.weight",
+      "block": 24,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0131,
+      "signed_ret": -0.18199
+    },
+    {
+      "key": "layers.45.shared_experts.w2.weight",
+      "block": 25,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 1.8472,
+      "signed_ret": -0.19576
+    },
+    {
+      "key": "layers.48.attention.wo.weight",
+      "block": 27,
+      "family": "dsa_wo_mxfp8",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.6836,
+      "signed_ret": -0.06105
+    },
+    {
+      "key": "layers.48.shared_experts.w2.weight",
+      "block": 27,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1373,
+      "signed_ret": -0.18465
+    },
+    {
+      "key": "layers.50.shared_experts.w2.weight",
+      "block": 28,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.2887,
+      "signed_ret": -0.17357
+    },
+    {
+      "key": "layers.52.shared_experts.w2.weight",
+      "block": 29,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.118,
+      "signed_ret": -0.1765
+    },
+    {
+      "key": "layers.54.shared_experts.w2.weight",
+      "block": 30,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1152,
+      "signed_ret": -0.17583
+    },
+    {
+      "key": "layers.57.attention.wo.weight",
+      "block": 32,
+      "family": "dsa_wo_mxfp8",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.3835,
+      "signed_ret": -0.02787
+    },
+    {
+      "key": "layers.57.shared_experts.w2.weight",
+      "block": 32,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0251,
+      "signed_ret": -0.17707
+    },
+    {
+      "key": "layers.59.shared_experts.w2.weight",
+      "block": 33,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1043,
+      "signed_ret": -0.17469
+    },
+    {
+      "key": "layers.61.shared_experts.w2.weight",
+      "block": 34,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.3688,
+      "signed_ret": -0.17276
+    },
+    {
+      "key": "layers.64.attention.wo.weight",
+      "block": 36,
+      "family": "dsa_wo_mxfp8",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.8727,
+      "signed_ret": -0.04662
+    },
+    {
+      "key": "layers.64.shared_experts.w2.weight",
+      "block": 36,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 2.0276,
+      "signed_ret": -0.17783
+    },
+    {
+      "key": "layers.66.shared_experts.w2.weight",
+      "block": 37,
+      "family": "shared_w2_mxfp8",
+      "rank": 1,
+      "alpha": 1.15,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9291,
+      "signed_ret": -0.17418
+    },
+    {
+      "key": "layers.32.routed_expert_up_proj.weight",
+      "block": 18,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.7697,
+      "signed_ret": -0.19981
+    },
+    {
+      "key": "layers.34.attention.wo.weight",
+      "block": 19,
+      "family": "gdp_wo_bf16",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.6911,
+      "signed_ret": -0.0
+    },
+    {
+      "key": "layers.34.routed_expert_up_proj.weight",
+      "block": 19,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.1518,
+      "signed_ret": -0.19985
+    },
+    {
+      "key": "layers.36.attention.wo.weight",
+      "block": 20,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.8922,
+      "signed_ret": 0.00044
+    },
+    {
+      "key": "layers.36.routed_expert_up_proj.weight",
+      "block": 20,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.905,
+      "signed_ret": -0.19986
+    },
+    {
+      "key": "layers.38.attention.wo.weight",
+      "block": 21,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.4208,
+      "signed_ret": 0.00025
+    },
+    {
+      "key": "layers.39.routed_expert_up_proj.weight",
+      "block": 22,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.5203,
+      "signed_ret": -0.19998
+    },
+    {
+      "key": "layers.41.attention.wo.weight",
+      "block": 23,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.973,
+      "signed_ret": 0.00039
+    },
+    {
+      "key": "layers.41.routed_expert_up_proj.weight",
+      "block": 23,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.0547,
+      "signed_ret": -0.19985
+    },
+    {
+      "key": "layers.43.attention.wo.weight",
+      "block": 24,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.7541,
+      "signed_ret": 0.0005
+    },
+    {
+      "key": "layers.43.routed_expert_up_proj.weight",
+      "block": 24,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 3.4984,
+      "signed_ret": -0.19998
+    },
+    {
+      "key": "layers.45.attention.wo.weight",
+      "block": 25,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.2903,
+      "signed_ret": 0.00024
+    },
+    {
+      "key": "layers.45.routed_expert_up_proj.weight",
+      "block": 25,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 1.6344,
+      "signed_ret": -0.19929
+    },
+    {
+      "key": "layers.47.attention.wo.weight",
+      "block": 26,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.6573,
+      "signed_ret": 0.00056
+    },
+    {
+      "key": "layers.48.routed_expert_up_proj.weight",
+      "block": 27,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.6323,
+      "signed_ret": -0.19981
+    },
+    {
+      "key": "layers.50.attention.wo.weight",
+      "block": 28,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.9661,
+      "signed_ret": 0.00032
+    },
+    {
+      "key": "layers.50.routed_expert_up_proj.weight",
+      "block": 28,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.4297,
+      "signed_ret": -0.19975
+    },
+    {
+      "key": "layers.52.attention.wo.weight",
+      "block": 29,
+      "family": "gdp_wo_bf16",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.9214,
+      "signed_ret": 5e-05
+    },
+    {
+      "key": "layers.52.routed_expert_up_proj.weight",
+      "block": 29,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.7661,
+      "signed_ret": -0.19983
+    },
+    {
+      "key": "layers.54.attention.wo.weight",
+      "block": 30,
+      "family": "gdp_wo_bf16",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.438,
+      "signed_ret": 6e-05
+    },
+    {
+      "key": "layers.54.routed_expert_up_proj.weight",
+      "block": 30,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.885,
+      "signed_ret": -0.19977
+    },
+    {
+      "key": "layers.56.attention.wo.weight",
+      "block": 31,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1613,
+      "signed_ret": 0.0003
+    },
+    {
+      "key": "layers.57.routed_expert_up_proj.weight",
+      "block": 32,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.555,
+      "signed_ret": -0.19985
+    },
+    {
+      "key": "layers.59.attention.wo.weight",
+      "block": 33,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 2.2234,
+      "signed_ret": 0.00024
+    },
+    {
+      "key": "layers.59.routed_expert_up_proj.weight",
+      "block": 33,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.1859,
+      "signed_ret": -0.19969
+    },
+    {
+      "key": "layers.61.attention.wo.weight",
+      "block": 34,
+      "family": "gdp_wo_bf16",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.5646,
+      "signed_ret": 3e-05
+    },
+    {
+      "key": "layers.61.routed_expert_up_proj.weight",
+      "block": 34,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.9673,
+      "signed_ret": -0.19983
+    },
+    {
+      "key": "layers.63.attention.wo.weight",
+      "block": 35,
+      "family": "gdp_wo_bf16",
+      "rank": 2,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 3.7664,
+      "signed_ret": 5e-05
+    },
+    {
+      "key": "layers.64.routed_expert_up_proj.weight",
+      "block": 36,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.6245,
+      "signed_ret": -0.19982
+    },
+    {
+      "key": "layers.66.attention.wo.weight",
+      "block": 37,
+      "family": "gdp_wo_bf16",
+      "rank": 1,
+      "alpha": 1.0,
+      "eff_scale": 1.0,
+      "dist_pct": 1.965,
+      "signed_ret": 0.00037
+    },
+    {
+      "key": "layers.66.routed_expert_up_proj.weight",
+      "block": 37,
+      "family": "routed_up_bf16",
+      "rank": 1,
+      "alpha": 1.2,
+      "eff_scale": 1.0,
+      "dist_pct": 2.3687,
+      "signed_ret": -0.19982
+    }
+  ],
+  "wall_s": 530.4
+}

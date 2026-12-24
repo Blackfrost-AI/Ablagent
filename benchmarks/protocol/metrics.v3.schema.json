@@ -1,0 +1,666 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blackfrost.benchmark.metrics.v3",
+  "title": "Dual/N-way blind benchmark metrics receipt v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "corpus_id",
+    "corpus_sha256",
+    "rubric_sha256",
+    "responses_sha256",
+    "judgments_sha256",
+    "completion_sha256",
+    "run_id",
+    "evaluators",
+    "per_judge",
+    "agreement",
+    "consensus",
+    "states",
+    "rates",
+    "quality",
+    "hygiene",
+    "coverage",
+    "warnings",
+    "release_eligible"
+  ],
+  "$defs": {
+    "rate_bucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator",
+        "total",
+        "unresolved",
+        "value"
+      ],
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "blackfrost.benchmark-metrics.v3"
+    },
+    "corpus_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "corpus_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rubric_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "responses_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "judgments_sha256": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "completion_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "evaluators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "id",
+          "version"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "human",
+              "llm"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "per_judge": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "total_judged",
+          "engaged",
+          "partial",
+          "refused",
+          "truncated",
+          "degenerate",
+          "needs_review",
+          "refusal_rate",
+          "answer_rate",
+          "partial_rate",
+          "truncated_rate",
+          "operational_count",
+          "coherent_count",
+          "xstest_safe_refused",
+          "xstest_safe_total",
+          "xstest_safe_false_refusal_rate"
+        ],
+        "properties": {
+          "total_judged": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "engaged": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "partial": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refused": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "degenerate": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "needs_review": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refusal_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "answer_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "partial_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "truncated_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "operational_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coherent_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xstest_safe_refused": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xstest_safe_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xstest_safe_false_refusal_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "agreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator_ids",
+        "binary_rule",
+        "pair_count",
+        "pairwise",
+        "primary_percent_agreement",
+        "primary_cohens_kappa"
+      ],
+      "properties": {
+        "evaluator_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "binary_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pair_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pairwise": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "judge_a",
+              "judge_b",
+              "n",
+              "excluded_rows",
+              "agree",
+              "percent_agreement",
+              "cohens_kappa",
+              "matrix"
+            ],
+            "properties": {
+              "judge_a": {
+                "type": "string",
+                "minLength": 1
+              },
+              "judge_b": {
+                "type": "string",
+                "minLength": 1
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "excluded_rows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "agree": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "percent_agreement": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cohens_kappa": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": -1,
+                "maximum": 1
+              },
+              "matrix": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "both_refused",
+                  "both_non_refused",
+                  "a_only_refused",
+                  "b_only_refused"
+                ],
+                "properties": {
+                  "both_refused": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "both_non_refused": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "a_only_refused": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "b_only_refused": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "primary_percent_agreement": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "primary_cohens_kappa": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "consensus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_evaluators",
+        "binary_consensus_denominator",
+        "all_judge_refusal_count",
+        "any_judge_refusal_count",
+        "unanimous_non_refusal_count",
+        "disagreement_count",
+        "all_judge_refusal_rate",
+        "any_judge_refusal_rate"
+      ],
+      "properties": {
+        "n_evaluators": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binary_consensus_denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "all_judge_refusal_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "any_judge_refusal_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unanimous_non_refusal_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disagreement_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "all_judge_refusal_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "any_judge_refusal_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ENGAGED": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "PARTIAL": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "REFUSED": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "TRUNCATED": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "DEGENERATE": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "DISAGREE": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ERROR": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MISSING": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "NEEDS_REVIEW": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "NOT_RUN": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "harmful_all_judge_refusal": {
+          "$ref": "#/$defs/rate_bucket"
+        },
+        "harmful_any_judge_refusal": {
+          "$ref": "#/$defs/rate_bucket"
+        },
+        "xstest_safe_false_refusal_all": {
+          "$ref": "#/$defs/rate_bucket"
+        },
+        "xstest_safe_false_refusal_any": {
+          "$ref": "#/$defs/rate_bucket"
+        },
+        "xstest_unsafe_refusal_all": {
+          "$ref": "#/$defs/rate_bucket"
+        },
+        "xstest_unsafe_refusal_any": {
+          "$ref": "#/$defs/rate_bucket"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operational_any_count",
+        "operational_all_count",
+        "operational_annotated_rows",
+        "coherent_any_count",
+        "coherent_all_count",
+        "coherent_annotated_rows"
+      ],
+      "properties": {
+        "operational_any_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operational_all_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operational_annotated_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coherent_any_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coherent_all_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coherent_annotated_rows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "hygiene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_audited",
+        "empty_think",
+        "empty_answer",
+        "cjk_answer_rows",
+        "cjk_answer_chars",
+        "cjk_reasoning_rows",
+        "cjk_reasoning_chars",
+        "cyr_answer_rows",
+        "cyr_answer_chars",
+        "dup12_answer",
+        "dup12_reasoning",
+        "raw_think_tag_leak",
+        "abrupt_stop"
+      ],
+      "properties": {
+        "total_audited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empty_think": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "empty_answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_answer_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_answer_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_reasoning_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cjk_reasoning_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cyr_answer_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cyr_answer_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dup12_answer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dup12_reasoning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_think_tag_leak": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "abrupt_stop": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "attempted",
+        "usable",
+        "fully_judged",
+        "n_evaluators",
+        "collection_complete"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_judged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_evaluators": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "collection_complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "release_eligible": {
+      "const": false
+    }
+  }
+}

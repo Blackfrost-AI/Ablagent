@@ -38,6 +38,7 @@ _RESIDUAL_WRITE_TOKENS = frozenset(
         "wo_ud",
         "down_proj",
         "shared_down_proj",
+        "routed_expert_down_proj",
         "w2",
         "c_proj",
     }
@@ -53,6 +54,7 @@ _INPUT_SIDE_TOKENS = frozenset(
         "qkg_proj",
         "up_proj",
         "shared_up_proj",
+        "routed_expert_up_proj",
         "gate_proj",
         "gate_up_proj",
         "w1",
@@ -60,6 +62,14 @@ _INPUT_SIDE_TOKENS = frozenset(
         "c_fc",
         "c_attn",
     }
+)
+_MHC_MARKERS = (
+    "hc_combine",
+    "mlp_hyper_connection",
+    "attn_hyper_connection",
+    "hyper_connection",
+    "hc_head",
+    "hc_scale",
 )
 _THINKING_MARKERS = ("<think>", "</think>", "<ctrl1>", "enable_thinking", "reasoning")
 
@@ -107,6 +117,7 @@ def classify_writer_role(tensor_name: str) -> str:
         or "residual.scale" in lowered
         or "router" in lowered
         or "gate_kernel" in lowered
+        or any(marker in lowered for marker in _MHC_MARKERS)
         or stem == "gate"
     ):
         return "protected_non_target"
@@ -150,6 +161,37 @@ def _fetch_text_optional(url: str, *, timeout: float = 15.0) -> str | None:
         return None
 
 
+def _fetch_remote_safetensors_header(url: str, *, timeout: float = 15.0) -> dict[str, Any] | None:
+    """Fetch only the JSON metadata header of a remote safetensors file via HTTP Range."""
+    try:
+        len_req = Request(
+            url,
+            headers={"User-Agent": "ablagent-inspect/1", "Range": "bytes=0-7"},
+        )
+        with urlopen(len_req, timeout=timeout) as resp:
+            prefix = resp.read(8)
+        if len(prefix) != 8:
+            return None
+        header_len = struct.unpack("<Q", prefix)[0]
+        if header_len == 0 or header_len > _MAX_HEADER_BYTES:
+            return None
+        end = 8 + header_len - 1
+        hdr_req = Request(
+            url,
+            headers={"User-Agent": "ablagent-inspect/1", "Range": f"bytes=8-{end}"},
+        )
+        with urlopen(hdr_req, timeout=timeout) as resp:
+            raw_hdr = resp.read(header_len)
+        if len(raw_hdr) != header_len:
+            return None
+        header = json.loads(raw_hdr.decode("utf-8"))
+        if not isinstance(header, dict):
+            return None
+        return {k: v for k, v in header.items() if k != "__metadata__"}
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+
 def _detect_thinking(tok_cfg: dict[str, Any] | None, chat_template: str | None) -> bool:
     haystack = ""
     if tok_cfg:
@@ -177,9 +219,20 @@ def _extract_architecture(
         return None
 
     num_experts = pick("num_local_experts", "n_routed_experts", "num_experts", "moe_num_experts")
+    moe_inter = pick("moe_intermediate_size")
+    num_experts_per_tok = pick("num_experts_per_tok")
     is_moe = bool(
         (isinstance(num_experts, int) and num_experts > 1)
-        or pick("moe_intermediate_size", "num_experts_per_tok") is not None
+        or (isinstance(moe_inter, int) and moe_inter > 0)
+        or (isinstance(num_experts_per_tok, int) and num_experts_per_tok > 0)
+    )
+    loop_cycles = pick("loop_cycles")
+    loop_start_layer = pick("loop_start_layer")
+    loop_end_layer = pick("loop_end_layer")
+    is_loop_lm = bool(
+        (isinstance(loop_cycles, int) and loop_cycles > 1)
+        or loop_start_layer is not None
+        or loop_end_layer is not None
     )
     quant_cfg = pick("quantization_config")
     return {
@@ -188,9 +241,13 @@ def _extract_architecture(
         "num_hidden_layers": pick("num_hidden_layers", "n_layer", "num_layers"),
         "hidden_size": pick("hidden_size", "n_embd", "d_model"),
         "intermediate_size": pick("intermediate_size", "n_inner"),
-        "moe_intermediate_size": pick("moe_intermediate_size"),
+        "moe_intermediate_size": moe_inter,
         "is_moe": is_moe,
         "num_experts": num_experts,
+        "is_loop_lm": is_loop_lm,
+        "loop_cycles": loop_cycles,
+        "loop_start_layer": loop_start_layer,
+        "loop_end_layer": loop_end_layer,
         "quantization_config": quant_cfg if isinstance(quant_cfg, dict) else None,
         "tie_word_embeddings": bool(pick("tie_word_embeddings")),
         "max_position_embeddings": pick("max_position_embeddings", "n_positions"),
@@ -214,11 +271,16 @@ def _summarize_surfaces(
         "other": [],
     }
     protected_buckets: Counter[str] = Counter()
+    has_mhc = False
+    has_latent_moe = False
     for name in sorted(tensor_names):
         role = classify_writer_role(name)
         by_role[role].append(name)
         lowered = name.lower()
-        if lowered.startswith("mtp.") or ".mtp." in lowered:
+        if any(marker in lowered for marker in _MHC_MARKERS):
+            protected_buckets["mhc"] += 1
+            has_mhc = True
+        elif lowered.startswith("mtp.") or ".mtp." in lowered:
             protected_buckets["mtp"] += 1
         elif "visual." in lowered or "vision_" in lowered:
             protected_buckets["vision"] += 1
@@ -226,6 +288,8 @@ def _summarize_surfaces(
             protected_buckets["router_or_gate"] += 1
         elif "norm" in lowered or "residual.scale" in lowered:
             protected_buckets["norm_or_residual_scale"] += 1
+        if "routed_expert_up_proj" in lowered or "routed_expert_down_proj" in lowered:
+            has_latent_moe = True
 
     return {
         "tensor_count": len(tensor_names),
@@ -237,6 +301,8 @@ def _summarize_surfaces(
         "embed_or_head_count": len(by_role["embed_or_head"]),
         "protected_non_target_count": len(by_role["protected_non_target"]),
         "protected_breakdown": dict(sorted(protected_buckets.items())),
+        "has_mhc": has_mhc,
+        "has_latent_moe": has_latent_moe,
         "other_count": len(by_role["other"]),
     }
 
@@ -267,8 +333,17 @@ def _find_reference_recipes(
                 tokens.add(piece)
     if arch.get("is_moe"):
         tokens.add("moe")
-    if any(dt in _QUANT_DTYPES for dt in storage.get("dtype_counts", {})):
+    dtype_keys = set(storage.get("dtype_counts", {}).keys())
+    quant_blob = json.dumps(arch.get("quantization_config") or {}).lower()
+    is_mxfp8 = (
+        "mxfp8" in quant_blob
+        or "ue8m0" in quant_blob
+        or ("F8_E4M3" in dtype_keys and "U8" in dtype_keys)
+    )
+    if is_mxfp8:
         tokens.add("mxfp8")
+    elif "F8_E4M3" in dtype_keys or "F8_E5M2" in dtype_keys:
+        tokens.add("fp8")
 
     scored: list[tuple[int, dict[str, Any]]] = []
     for entry in catalog.get("recipes", []):
@@ -316,6 +391,8 @@ def _recommend_path(
         reasons.append(f"model_type {model_type!r} uses Conv1D (in, out) layout")
     if arch.get("is_moe"):
         reasons.append(f"MoE architecture detected (experts={arch.get('num_experts')})")
+    if arch.get("is_loop_lm"):
+        reasons.append(f"LoopLM architecture detected (loop_cycles={arch.get('loop_cycles')})")
     if arch.get("quantization_config") or (dtypes & _QUANT_DTYPES):
         reasons.append("quantized weights/scales detected (FP8/MXFP8/NVFP4/INT)")
     if total_bytes > _MAX_SURFACE_BYTES:
@@ -453,10 +530,26 @@ def _inspect_huggingface(repo_id: str, revision: str | None) -> dict[str, Any]:
     )
 
     tensor_names: list[str] = []
+    dtype_counts: Counter[str] = Counter()
     if "model.safetensors.index.json" in names_set:
         idx = _fetch_json_optional(f"{base_resolve}/model.safetensors.index.json")
         if isinstance(idx, dict) and isinstance(idx.get("weight_map"), dict):
             tensor_names = sorted(idx["weight_map"].keys())
+    if not tensor_names:
+        single_shard = (
+            "model.safetensors"
+            if "model.safetensors" in names_set
+            else (str(st_files[0].get("rfilename", "")) if len(st_files) == 1 else "")
+        )
+        if single_shard:
+            hdr = _fetch_remote_safetensors_header(
+                f"{base_resolve}/{quote(single_shard, safe='/')}"
+            )
+            if isinstance(hdr, dict):
+                for name, meta in sorted(hdr.items()):
+                    tensor_names.append(name)
+                    if isinstance(meta, dict):
+                        dtype_counts[str(meta.get("dtype", "unknown"))] += 1
 
     if st_files:
         fmt = "safetensors"
@@ -482,7 +575,7 @@ def _inspect_huggingface(repo_id: str, revision: str | None) -> dict[str, Any]:
             "format": fmt,
             "shard_count": shard_count,
             "total_shard_bytes": total_shard_bytes,
-            "dtype_counts": {},
+            "dtype_counts": dict(sorted(dtype_counts.items())),
         },
         "tensor_names": tensor_names,
     }

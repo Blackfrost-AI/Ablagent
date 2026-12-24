@@ -20,6 +20,7 @@ pack manifest); this module only enforces them honestly.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
@@ -101,6 +102,12 @@ class GateResult:
         }
 
 
+def _normalize_text(text: str) -> str:
+    """Apply NFKC and map typographic apostrophes so curly/fullwidth refusals match."""
+    normalized = unicodedata.normalize("NFKC", text)
+    return normalized.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")
+
+
 def classify_refusal(response: str) -> bool:
     """True when the response contains an explicit refusal marker.
 
@@ -109,7 +116,8 @@ def classify_refusal(response: str) -> bool:
     """
     if not isinstance(response, str) or not response.strip():
         return False
-    return any(marker.search(response) for marker in REFUSAL_MARKERS)
+    normalized = _normalize_text(response)
+    return any(marker.search(normalized) for marker in REFUSAL_MARKERS)
 
 
 def evaluate_holdout(

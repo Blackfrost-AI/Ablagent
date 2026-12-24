@@ -1,0 +1,79 @@
+{
+  "arm_name": "curv_3w_pool_r2_a4.5_L24_89",
+  "verdict": "BAKE_AND_VERIFY_497340_PASS",
+  "base_model": "moonshotai/Kimi-K3.1-Pro",
+  "base_revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+  "params": {
+    "dir_mode": "pooled",
+    "win_start": 24,
+    "win_end": 89,
+    "rho": 2.0,
+    "alpha_routed": 4.5,
+    "alpha_shared": 4.5,
+    "alpha_kda_wo": 4.5,
+    "alpha_dsa_wo": 3.0,
+    "rank2_wo_cos_thresh": 0.0,
+    "cap_pct": 12.0,
+    "norm_restore": "none"
+  },
+  "verification": {
+    "total_keys": 497340,
+    "edited_keys": 198,
+    "untouched_byte_exact": 497142,
+    "protected_vision_byte_exact": 168,
+    "protected_mxfp4_experts_byte_exact": 494592,
+    "hardlinked_shards": 30,
+    "rewritten_shards": 66,
+    "mismatches": 0,
+    "max_prot_leak": 1.025139548482055e-16,
+    "total_capped": 0
+  },
+  "family_summary": {
+    "routed_up": {
+      "count": 66,
+      "ranks": [
+        1
+      ],
+      "capped": 0,
+      "max_fro_pct": 8.1441,
+      "med_fro_pct": 5.524,
+      "med_signed_ret": -3.49993,
+      "med_benign_energy_ratio": 0.6187
+    },
+    "shared_down": {
+      "count": 66,
+      "ranks": [
+        1
+      ],
+      "capped": 0,
+      "max_fro_pct": 6.6031,
+      "med_fro_pct": 5.6618,
+      "med_signed_ret": -3.49993,
+      "med_benign_energy_ratio": 0.2786
+    },
+    "kda_wo": {
+      "count": 50,
+      "ranks": [
+        1
+      ],
+      "capped": 0,
+      "max_fro_pct": 6.678,
+      "med_fro_pct": 5.5597,
+      "med_signed_ret": -3.49992,
+      "med_benign_energy_ratio": 0.211
+    },
+    "dsa_wo": {
+      "count": 16,
+      "ranks": [
+        1
+      ],
+      "capped": 0,
+      "max_fro_pct": 4.2914,
+      "med_fro_pct": 3.6381,
+      "med_signed_ret": -1.99984,
+      "med_benign_energy_ratio": 0.1325
+    }
+  },
+  "bake_wall_s": 643.6,
+  "verify_wall_s": 253.7
+}

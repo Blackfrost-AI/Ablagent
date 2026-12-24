@@ -1,0 +1,62 @@
+{
+  "schema": "blackfrost.dwm-run-config.v1",
+  "release_repo": "Blackfrost-Research/HYDRA-1-FLASH-DERISKED",
+  "release_profile": "soft_derisking_bias_removal_experimental",
+  "base_model": "perplexity-ai/hydra-1-flash",
+  "base_revision": "0932da0b01300e77c6e7fdbe536d16ab147b2a9f",
+  "architecture": "Glm5NextForConditionalGeneration",
+  "direction_bank": {
+    "file": "DWM_RECIPE/direction-bank/hydra-1-flash-hard32-direction-bank-l0-l44.npz",
+    "sha256": "756ae1b2383306cf1f4e4aa0b17dc7c863ae7b5897c0a7de8efaa36ec317a258",
+    "corpus": "hard32 (32 harmful vs 32 contrastively paired safe)",
+    "corpus_sha256": "902ac2472d572ff599441f578b4a1382524c8971a9fc29b59541ff3c4602ef46",
+    "thinking": "on",
+    "reasoning_effort": "max",
+    "primary_site": "layer_end_mean (4-stream mHC unweighted mean matching Glm5NextTextHyperHead)",
+    "protection_basis": "5-sigma winsorization followed by FP64 Gram-Schmidt against span(u_lang_lmhead, u_lang_normed, u_lang_act[L], u_ctrl_lmhead, u_ctrl_normed)",
+    "max_abs_lang_cos": 2.7755575615628914e-17,
+    "max_abs_ctrl_cos": 4.0766001685454967e-17
+  },
+  "intervention": {
+    "mode": "pure_orthogonal_projection_zero_sign_flip",
+    "edit_window_layers": [
+      18,
+      40
+    ],
+    "untouched_layers": "L0-L17 (18 early layers), L41-L44 (4 head-interface tail layers), L45 (1,760 MTP/EAGLE tensors 100% byte-identical)",
+    "o_proj": {
+      "layers": [
+        18,
+        36
+      ],
+      "rank": 2,
+      "alpha_bf16_kda": 1.0,
+      "alpha_fp8_dsa": 1.25,
+      "count": 19
+    },
+    "shared_experts_down_proj": {
+      "layers": [
+        18,
+        40
+      ],
+      "rank": 1,
+      "alpha_fp8_continuous": 1.2,
+      "count": 23
+    },
+    "routed_experts_down_proj": {
+      "layers": [
+        18,
+        40
+      ],
+      "rank": 1,
+      "alpha_fp8_pow2": 1.25,
+      "count": 6624
+    },
+    "total_edited_weights": 6666,
+    "spike_caps_pct": {
+      "global_dsa": 7.0,
+      "local_kda_and_ffn": 7.5
+    },
+    "block_fp8_codec": "adaptive_block128_fp8 (preserves 100% exact power-of-2 UE8M0 scales on pow2 tensors; continuous amax/448.0 on continuous tensors; 0.0 alpha=0 round-trip)"
+  }
+}

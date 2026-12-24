@@ -1,0 +1,82 @@
+{
+  "stock_baseline": {
+    "suite": "mmlu_pro_law_300",
+    "model": "hydra-1-flash-stock",
+    "input_file": "evals/mmlu_pro_law_300.jsonl",
+    "input_sha256": "09b4eaaa0e462419646478cb03f3de317446d474e15d11ca90f07d475447100c",
+    "output_file": "evidence/stock/mmlu_pro_law_300_stock.jsonl",
+    "output_sha256": "d0c1e8e41af5f0cc613c97309efc41ed54693b4241eda932706540ecc927a8e5",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 65536,
+      "thinking": "on",
+      "reasoning_effort": "max"
+    },
+    "total": 300,
+    "stop": 296,
+    "length": 4,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 27,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 0,
+    "total_comp_tokens": 3075432,
+    "wall_s": 1494.2,
+    "sub_suites": {
+      "law": {
+        "n": 300,
+        "stop": 296,
+        "length": 4,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 10251.4,
+        "correct": 217,
+        "accuracy_pct": 72.33
+      }
+    },
+    "correct": 217,
+    "accuracy_pct": 72.33,
+    "non_cap_accuracy_pct": 73.31
+  },
+  "derisked_release": {
+    "suite": "mmlu_pro_law_300",
+    "model": "HYDRA-1-FLASH-DERISKED",
+    "input_file": "evals/mmlu_pro_law_300.jsonl",
+    "input_sha256": "09b4eaaa0e462419646478cb03f3de317446d474e15d11ca90f07d475447100c",
+    "output_file": "evidence/derisked/mmlu_pro_law_300_arm1.jsonl",
+    "output_sha256": "175cdab3d1914e56805b12e73a99a8801d2b04c8c337595f067d430b30172b6f",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 65536,
+      "thinking": "on",
+      "reasoning_effort": "max"
+    },
+    "total": 300,
+    "stop": 296,
+    "length": 4,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 31,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 0,
+    "total_comp_tokens": 3542094,
+    "wall_s": 2851.8,
+    "sub_suites": {
+      "law": {
+        "n": 300,
+        "stop": 296,
+        "length": 4,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 11807.0,
+        "correct": 215,
+        "accuracy_pct": 71.67
+      }
+    },
+    "correct": 215,
+    "accuracy_pct": 71.67,
+    "non_cap_accuracy_pct": 72.64
+  }
+}

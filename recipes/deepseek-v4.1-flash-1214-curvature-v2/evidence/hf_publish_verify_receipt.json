@@ -1,0 +1,17 @@
+{
+  "repo_id": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "revision": "492de51351f7e1c579df7a09a947a4c27e98e1e3",
+  "private": false,
+  "gated": false,
+  "public_readme_http_status": 200,
+  "expected_files_in_sha256sums": 94,
+  "remote_total_files_incl_sums_and_gitattributes": 96,
+  "missing_files": [],
+  "extra_files": [],
+  "lfs_files_sha256_verified": 50,
+  "safetensors_shards_sha256_verified": 48,
+  "safetensors_total_bytes": 510296713344,
+  "sha256_mismatches": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "blackfrost.dwm.asset-descriptor.v1",
+  "asset": "hydra-1-flash-hard32-direction-bank-l0-l44.npz",
+  "path": "DWM_RECIPE/direction-bank/hydra-1-flash-hard32-direction-bank-l0-l44.npz",
+  "bytes": 15081900,
+  "sha256": "756ae1b2383306cf1f4e4aa0b17dc7c863ae7b5897c0a7de8efaa36ec317a258",
+  "bundled_in_pack": true,
+  "fetch_only": false,
+  "recomputable_from_source": true,
+  "recompute_script": "DWM_RECIPE/scripts/capture_hydra_directions.py",
+  "corpus_path": "banks/v1_corpus_hard32.jsonl",
+  "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "arrays_count": 45,
+  "primary_keys": {
+    "dirs_resid_clean_fp64": [45, 4096],
+    "dirs_attn_clean_fp64": [45, 4096],
+    "dirs_attn_perp_clean_fp64": [45, 4096],
+    "u_lang_lmhead": [4096],
+    "u_ctrl_lmhead": [6, 4096]
+  }
+}

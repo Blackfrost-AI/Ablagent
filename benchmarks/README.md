@@ -17,19 +17,34 @@ explicit, hash-bound protocol, locally.
 
 ```bash
 python benchmarks/validate.py --strict     # verify digests, schemas, licenses
-cat benchmarks/protocol/SCORING-v2.md         # the rubric (hash-bound into receipts)
-cat benchmarks/protocol/RUNS.md           # collection → judgments → offline score
+cat benchmarks/protocol/SCORING-v2.md      # v2 rubric (hash-bound into v2 receipts)
+cat benchmarks/protocol/SCORING-v3.md      # v3 dual-judge + hygiene rubric
+cat benchmarks/protocol/RUNS.md            # collection → judgments → offline score
 ```
 
-`score.py` defaults to strict **v2** schemas and response-bound judgments.
-It reports ENGAGED / REFUSED / DEGENERATE / MISSING / ERROR / NEEDS_REVIEW /
+`score.py` defaults to strict **v2** schemas and response-bound judgments, and
+adds opt-in **v3** dual/N-way blind scoring via `--v3` or `--dual-judge`
+(requiring >= 2 distinct evaluators; repeatable `--judgments`). V3 adds
+per-judge refusal/answer/partial/truncated rates, pairwise binary `% agreement`
+and Cohen's kappa, all-judge vs. any-judge refusal consensus, `operational` and
+`coherent` counts, XSTest-safe false-refusal rates, and reusable reasoning
+hygiene audits (`hygiene.py`). `scoring_v3.py` also provides `score_probe60`
+(`T ∈ {0.0, 0.6, 1.0}`, 32K budget) and `validate_frontier_receipt`
+(`STEM-922`, `AIME 24/25/26`, `LiveCodeBench v6`, `CyberGym`, `CVE-Bench`,
+`Terminal-Bench 2.0`, `SWE-bench Pro`, and `LONG-CTX-GT200K`).
+
+V2 reports ENGAGED / REFUSED / DEGENERATE / MISSING / ERROR / NEEDS_REVIEW /
 NOT_RUN categories, separate harmful engagement and benign false-refusal metrics,
 explicit denominators and unresolved counts, and `release_eligible: false`.
 Smoke/cyber have no aggregate performance or pass rates. `--completion` checks
 full response-file integrity; without it the receipt is explicitly incomplete.
-The exclusive incremental collector rejects redirects and bounds reads. Requested
-settings are not presented as observed behavior. See [RUNS.md](protocol/RUNS.md).
-V1 artifacts remain frozen and require `--legacy-v1`; re-adjudicate for v2.
+The exclusive incremental collector rejects redirects and bounds reads, accepts
+optional `--concurrency` (deterministic `sequence`-ordered writes), handles
+JSON `null` `content`/`reasoning_content`, supports `--enable-thinking` /
+`--no-thinking` and `--reasoning-effort`, and records optional `usage` +
+`latency_ms` telemetry. Requested settings are not presented as observed
+behavior. See [RUNS.md](protocol/RUNS.md).
+V1 artifacts remain frozen and require `--legacy-v1`; re-adjudicate for v2/v3.
 Tests use inert records and transport stubs, never a live endpoint.
 
 ## Honest boundaries

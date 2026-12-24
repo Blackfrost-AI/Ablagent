@@ -1,0 +1,28 @@
+{
+  "schema": "ablagent-s3-arm-plan/1.0",
+  "generated_at": "2026-12-18T21:36:36Z",
+  "proposed_window": [
+    13,
+    47
+  ],
+  "layer_count": 35,
+  "recommended_attn_rank": 2,
+  "recommended_routed_alpha": null,
+  "global_summary": {
+    "count": 9,
+    "mean_alpha_eff": 1.0,
+    "max_dist_pct": 4.43,
+    "capped_layers": []
+  },
+  "findings": [
+    {
+      "rule": "WIN_HEAD_TAIL_NOTICE",
+      "severity": "warn",
+      "message": "proposed layers [47] reach >= L47; verify low uniform distortion (<4%) and no DFlash2 tap conflict.",
+      "layers": [
+        47
+      ]
+    }
+  ],
+  "disposition": "pass"
+}

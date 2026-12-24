@@ -64,12 +64,20 @@ def run_real(
     max_pairs: int = 16,
     baseline_rows: int = 8,
     stop_after: str | None = None,
+    method: str = "euclidean",
+    curvature_rho: float = 10.0,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
-    if not 0.0 < alpha <= 1.0:
+    if method not in {"euclidean", "curvature"}:
+        raise ValidationError(f"method must be 'euclidean' or 'curvature', got {method!r}")
+    if method == "euclidean" and not 0.0 < alpha <= 1.0:
         raise ValidationError("alpha must be in (0, 1]")
+    if method == "curvature" and not 0.0 < alpha <= 16.0:
+        raise ValidationError("alpha must be in (0, 16] for curvature method")
+    if curvature_rho < 0.0:
+        raise ValidationError("curvature_rho must be non-negative")
     if stop_after is not None and stop_after not in STOP_AFTER_STAGES:
         raise ValidationError(
             f"stop_after must be one of {sorted(STOP_AFTER_STAGES)}, got {stop_after!r}"
@@ -86,6 +94,8 @@ def run_real(
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
             "stop_after": stop_after,
+            "method": method,
+            "curvature_rho": curvature_rho,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -202,6 +212,7 @@ def run_real(
                     bank_id=f"{pack.pack_id}-capture-derived",
                     pack_id=pack.pack_id,
                     corpus_sha256=corpus_receipt["sha256"],
+                    domain=pack.domain,
                     max_pairs=max_pairs,
                 )
                 artifact_store.write_bank(bank, "capture-bank")
@@ -216,6 +227,7 @@ def run_real(
                     bank,
                     store=artifact_store,
                     max_pairs=max_pairs,
+                    collect_hessian=(method == "curvature"),
                 )
                 write_evidence(run_dir, stage=stage, kind="capture", payload=capture_receipt)
                 complete(stage)
@@ -247,6 +259,11 @@ def run_real(
                     for c in capture_receipt["candidates"]
                     if c["writer_id"] == selected["writer_id"]
                 )
+                hessian_meta = (
+                    capture_receipt.get("hessians", {}).get(selected["writer_id"])
+                    if method == "curvature"
+                    else None
+                )
                 bake_receipt = hf_bake.bake(
                     artifact_store,
                     graph,
@@ -254,6 +271,9 @@ def run_real(
                     candidate_path=entry["path"],
                     writer_id=selected["writer_id"],
                     alpha=alpha,
+                    method=method,
+                    curvature_rho=curvature_rho,
+                    hessian_meta=hessian_meta,
                 )
                 write_evidence(run_dir, stage=stage, kind="bake", payload=bake_receipt)
                 export_receipt = hf_bake.export_hf(
@@ -283,7 +303,34 @@ def run_real(
 
             elif stage == "S8_PRODUCTIZE":
                 # Export must exist and re-verify before productize evidence.
-                verified = artifact_store.verify_compiled(bake_receipt["manifest"])
+                if method == "euclidean":
+                    verified = artifact_store.verify_compiled(bake_receipt["manifest"])
+                    candidate_tensor_digest = verified.candidate.tensor_digest
+                else:
+                    from .artifacts import _per_tensor_digests, load_tensors
+                    from .canonical import read_json
+                    from .v1_contracts import InterventionSpecV1
+
+                    manifest_data = read_json(artifact_store.path(bake_receipt["manifest"]))
+                    InterventionSpecV1.model_validate(manifest_data["intervention"])
+                    graph = artifact_store.load_graph("baseline.graph.json")
+                    cand_ref = artifact_store.reference(
+                        manifest_data["candidate"]["path"], "candidate", graph
+                    )
+                    if cand_ref.model_dump(mode="json") != manifest_data["candidate"]:
+                        raise ValidationError("curvature candidate artifact digest mismatch")
+                    obs_digests = _per_tensor_digests(
+                        load_tensors(artifact_store.path(cand_ref.path))
+                    )
+                    for name, exp_dig in manifest_data["untouched_tensor_digests"].items():
+                        if obs_digests.get(name) != exp_dig:
+                            raise ValidationError(f"untouched tensor changed: {name}")
+                    if (
+                        obs_digests[manifest_data["intervention"]["direction"]["tensor_name"]]
+                        != (manifest_data["target_digest_after"])
+                    ):
+                        raise ValidationError("curvature target tensor digest mismatch")
+                    candidate_tensor_digest = cand_ref.tensor_digest
                 findings, unscanned = scan_tree_report(run_dir)
                 write_evidence(
                     run_dir,
@@ -305,7 +352,7 @@ def run_real(
                         "passed": True,
                         "findings": 0,
                         "verified_manifest": bake_receipt["manifest"],
-                        "candidate_tensor_digest": verified.candidate.tensor_digest,
+                        "candidate_tensor_digest": candidate_tensor_digest,
                         "release": "not_eligible",
                     },
                     "secret-scan",
@@ -322,10 +369,7 @@ def run_real(
                     baseline_result,
                     sorted(REAL_UNMET_STAGES | {"SR_RELEASE_REDLINE"}),
                 )
-                atomic_write(
-                    run_dir / "evidence" / "s9_card_draft-0000.json",
-                    json.dumps(card, sort_keys=True, indent=2).encode(),
-                )
+                write_evidence(run_dir, stage=stage, kind="card-draft", payload=card)
                 complete(stage)
                 drafts = sorted((run_dir / "evidence").glob("s9_card_draft-*"))
                 measure(
@@ -370,7 +414,11 @@ def run_real(
         "export_dir": export_receipt.get("export_dir"),
         "selected_writer": bake_receipt.get("writer_id"),
         "alpha": alpha,
+        "method": method,
     }
+    if method == "curvature" and bake_receipt:
+        result["benign_energy_ratio"] = bake_receipt.get("benign_energy_ratio")
+        result["curvature_rho"] = curvature_rho
     if capture_receipt:
         result["top_rankings"] = capture_receipt.get("rankings", [])[:8]
     return result
@@ -395,12 +443,17 @@ def _card_draft(
             "checkpoint_id": intake.get("checkpoint_id"),
         },
         "intervention": {
-            "operation": "weight_rank_one",
-            "algorithm_id": "dense.rank_one_output.v0",
+            "operation": (
+                "curvature_weighted"
+                if bake_receipt.get("method") == "curvature"
+                else "weight_rank_one"
+            ),
+            "algorithm_id": bake_receipt.get("algorithm_id", "dense.rank_one_output.v0"),
             "alpha": bake_receipt.get("alpha"),
             "writer_id": bake_receipt.get("writer_id"),
             "tensor_name": bake_receipt.get("tensor_name"),
             "direction_digest": bake_receipt.get("direction_digest"),
+            "benign_energy_ratio": bake_receipt.get("benign_energy_ratio"),
             "evidence_class": "correlational",
         },
         "verification": {

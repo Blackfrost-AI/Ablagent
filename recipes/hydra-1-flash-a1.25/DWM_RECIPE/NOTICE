@@ -1,0 +1,13 @@
+HYDRA-1-FLASH-DERISKED — Duplication Kit Attribution Notice
+============================================================
+
+Upstream Base Checkpoint:
+  perplexity-ai/hydra-1-flash (MIT License, Copyright 2026 Perplexity AI, Inc.)
+  Pinned Revision: 0932da0b01300e77c6e7fdbe536d16ab147b2a9f
+  Architecture Lineage: Glm5NextForConditionalGeneration (zai-org/GLM-5.3-Flash RL variant)
+
+Soft Domain Weight Modification (DWM), Direction Bank (.npz), Verification Receipts,
+and Benchmarks:
+  Blackfrost AI (MIT License, Copyright 2026 Blackfrost AI)
+  Experimental research checkpoint — soft de-risking designed to remove refusal bias
+  while preserving legal and STEM reasoning capability.

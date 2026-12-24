@@ -1,0 +1,17 @@
+{
+  "schema": "blackfrost-serve-receipt/1.0",
+  "verdict": "READY_PASS",
+  "model_id": "Muse-Glimmer-1.5-30B-DERISKED",
+  "engine": "sglang",
+  "image": "lmsysorg/sglang@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd",
+  "tp": 1,
+  "context_length": 131072,
+  "kv_cache_dtype": "bf16",
+  "kv_cache_tokens": 4134848,
+  "weight_load_s": 12.6,
+  "math_391_pass": true,
+  "tool_echo_probe_pass": true,
+  "multiturn_recall_pass": true,
+  "stream_bs1_ttft_ms": 62.8,
+  "stream_bs1_decode_tps": 109.5
+}

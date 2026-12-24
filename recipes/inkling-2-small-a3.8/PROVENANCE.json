@@ -102,6 +102,10 @@
     {
       "item": "redacted-file hashes in HF manifests",
       "detail": "manifests/kit-sha256.json and MANIFEST.sha256 are vendored byte-identical to HF and record ORIGINAL hashes for the 7 endpoint-redacted files. The verifier resolves those entries through the PROVENANCE.json redactions table (original -> vendored digest), keeping both the immutable manifests and the sanitized files verifiable."
+    },
+    {
+      "item": "2026-12-24 verifier OPSEC scrub",
+      "detail": "scripts/verify_package.py PRIVATE_PATTERNS were generalized to generic RFC1918/home/runtime-assembled token regexes (removing literal pod IPv4s, WireGuard subnet, and operator username strings from the verifier source). All 71 vendored science, model, evidence, and manifest files remain byte-identical; SHA256SUMS was updated for PROVENANCE.json and scripts/verify_package.py."
     }
   ]
 }

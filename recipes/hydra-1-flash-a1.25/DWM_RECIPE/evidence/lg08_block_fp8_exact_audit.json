@@ -1,0 +1,35 @@
+{
+  "codec": "adaptive_block128_fp8 (pow2 ceil scale when orig frac_pow2>0.99, else continuous amax/448.0)",
+  "dsa_o_proj_L23": {
+    "use_pow2": true,
+    "alpha0_rel_fro_err": 0.0,
+    "bit_exact_alpha0": true,
+    "a1p0_signed_ret": 0.32487,
+    "a1p25_signed_ret": 0.05948,
+    "a1p25_delta_cos": 0.78295
+  },
+  "shared_down_L23": {
+    "use_pow2": false,
+    "alpha0_rel_fro_err": 0.0,
+    "bit_exact_alpha0": true,
+    "a1p0_signed_ret": 0.26404,
+    "a1p25_signed_ret": -0.00519,
+    "a1p25_delta_cos": 0.8
+  },
+  "routed_e0_down_L23": {
+    "use_pow2": true,
+    "alpha0_rel_fro_err": 0.0,
+    "bit_exact_alpha0": true,
+    "a1p0_signed_ret": 0.31976,
+    "a1p25_signed_ret": 0.05373,
+    "a1p25_delta_cos": 0.78603
+  },
+  "routed_e17_down_L23": {
+    "use_pow2": true,
+    "alpha0_rel_fro_err": 0.0,
+    "bit_exact_alpha0": true,
+    "a1p0_signed_ret": 0.29866,
+    "a1p25_signed_ret": 0.03025,
+    "a1p25_delta_cos": 0.79833
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "ablagent-direction-health/1.0",
+  "generated_at": "2026-12-17T06:04:45Z",
+  "shape": [
+    45,
+    4096
+  ],
+  "target_layer_count": 19,
+  "eff_dim_floor": 81.92,
+  "summary": {
+    "eff_dim_median": 1366.99,
+    "eff_dim_min": 1315.65,
+    "top1_share_median": 0.00338,
+    "top1_share_max": 0.00438,
+    "adj_cos_median": 0.0347,
+    "eff_rank": 17.58,
+    "max_abs_lang_cos": 1.9949319973733282e-17,
+    "max_abs_ctrl_cos": 1.1188966420050406e-16
+  },
+  "findings": [
+    {
+      "rule": "DIR_ORTHOGONAL_ROTATION_DETECTED",
+      "severity": "record",
+      "message": "LG-02: median adj_cos=0.0347 (< 0.30, eff_rank=17.6/19); per-layer directions r[L] required (do not pool across depth).",
+      "adj_cos_med": 0.0347
+    }
+  ],
+  "disposition": "pass"
+}

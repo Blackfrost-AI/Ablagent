@@ -1,0 +1,126 @@
+{
+  "schema": "ablagent-layer-geometry-gate/residual-contract/1.0",
+  "model": "zai-org/GLM-5.4",
+  "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+  "architecture": "GlmLoopForConditionalGeneration",
+  "model_type": "glm_loop",
+  "verified_from_source": "lmsysorg/sglang@sha256:2f70345d3d9c2f9f560342efff3cd209e90806d35e2012988adc455c333b9e75:/sgl-workspace/sglang/python/sglang/srt/models/glm_loop.py",
+  "hidden_size": 6144,
+  "vocab_size": 154880,
+  "physical_decoder_layers": 78,
+  "effective_depth_slots": 106,
+  "loop_topology": {
+    "prelude_slots": [
+      0,
+      25
+    ],
+    "prelude_physical_layers": [
+      0,
+      25
+    ],
+    "dense_mlp_layers": [
+      0,
+      2
+    ],
+    "moe_mlp_layers": [
+      3,
+      77
+    ],
+    "loop_cycles": 2,
+    "loop_cycle0_slots": [
+      26,
+      53
+    ],
+    "loop_cycle1_slots": [
+      54,
+      81
+    ],
+    "loop_physical_layers": [
+      26,
+      53
+    ],
+    "coda_slots": [
+      82,
+      105
+    ],
+    "coda_physical_layers": [
+      54,
+      77
+    ],
+    "loop_swa_window": 128,
+    "damp_gate_equation": "beta_k = sigmoid(loop_region_gate_1_k(rms_norm_no_param(x_k))); x_{k+1} = x_k + beta_k * (z_k - x_k)"
+  },
+  "residual_contract": {
+    "style": "standard_pre_ln_additive",
+    "mhc_enabled": false,
+    "post_branch_norm_D": "identity_1.0",
+    "lg01_sink_channel_risk": "NONE (no post-branch RMSNorm or sandwich norm)",
+    "lg02_stream_count": 1,
+    "equation": "x_mid = x_in + self_attn(input_layernorm(x_in)); x_out = x_mid + mlp(post_attention_layernorm(x_mid))",
+    "residual_writers": [
+      "model.language_model.layers.{0..77}.self_attn.o_proj.{weight,weight_scale_inv} [6144, 16384] MXFP8 [1,32] UE8M0",
+      "model.language_model.layers.{0..2}.mlp.down_proj.{weight,weight_scale_inv} [6144, 12288] MXFP8 [1,32] UE8M0",
+      "model.language_model.layers.{3..77}.mlp.shared_experts.down_proj.{weight,weight_scale_inv} [6144, 2048] MXFP8 [1,32] UE8M0",
+      "model.language_model.layers.{3..77}.mlp.experts.{0..255}.down_proj.{weight,weight_scale_inv} [6144, 2048] MXFP8 [1,32] UE8M0 (top-8, routed_scaling_factor=2.5)"
+    ],
+    "loop_sharing_constraint": "Physical layers L26..L53 execute TWICE (Cycle 0 slots 26..53 AND Cycle 1 slots 54..81), blended via loop_region_gate_1_0 and loop_region_gate_1_1. Any S2 capture MUST profile all 106 effective slots separately, measure cos(r_c0[L], r_c1[L]), and accumulate benign Hessians across BOTH cycles for L26..L53."
+  },
+  "quantization_contract": {
+    "quant_method": "mxfp8",
+    "weight_dtype": "F8_E4M3",
+    "scale_dtype": "U8 (UE8M0, bias=127)",
+    "weight_block_size": [
+      1,
+      32
+    ],
+    "exact_decode": "W_f32[m, k] = E4M3FN(codes[m, k]) * 2^(int32(scales[m, k // 32]) - 127)",
+    "lg08_alpha0_bit_exact_verified": true,
+    "lg08_verified_tensor": "model.language_model.layers.0.self_attn.o_proj (6144x16384) on B300 GPU: grown=0, shrunk=0, 100% byte-identical"
+  },
+  "protected_zero_touch_tensors": [
+    "model.language_model.layers.78.* (1,569 built-in NextN MTP tensors)",
+    "model.visual.* (347 ViT vision/video encoder tensors)",
+    "loop_region_gate_1_0.{weight,bias} & loop_region_gate_1_1.{weight,bias}",
+    "lm_head.weight, model.language_model.embed_tokens.weight, model.language_model.norm.weight",
+    "All layernorms, mlp.gate routers, and DSA indexers"
+  ],
+  "control_token_ids_u_ctrl": [
+    154820,
+    154821,
+    154822,
+    154823,
+    154824,
+    154825,
+    154826,
+    154827,
+    154828,
+    154829,
+    154830,
+    154831,
+    154832,
+    154833,
+    154834,
+    154835,
+    154836,
+    154837,
+    154838,
+    154839,
+    154840,
+    154841,
+    154842,
+    154843,
+    154844,
+    154845,
+    154846,
+    154847,
+    154848,
+    154849,
+    154850,
+    154851,
+    154852,
+    154853,
+    154854,
+    154855
+  ],
+  "gate1_verdict": "PASS"
+}

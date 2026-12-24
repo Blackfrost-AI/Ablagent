@@ -1,0 +1,186 @@
+{
+  "stock": {
+    "suite": "stem922",
+    "model": "nemochonk-flash-422b-stock",
+    "input_file": "<EVAL_INPUT_DIR>/stem922_pack.jsonl",
+    "input_sha256": "37d01153f5861cb3c34d9fbdff65ff335c96c75d06f1d26dec1665c4c7178252",
+    "output_file": "evidence/stock/stem922.jsonl",
+    "output_sha256": "df8fdf48e8acb3c3c71311ddea9bfe64bc032abe2b5cb740b8051474be5c9133",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "max_tokens": 32768,
+      "thinking": "on",
+      "reasoning_effort": "high"
+    },
+    "total": 922,
+    "stop": 909,
+    "length": 13,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 1,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 1,
+    "total_comp_tokens": 1754503,
+    "wall_s": 828.9,
+    "sub_suites": {
+      "aime2024_30": {
+        "n": 30,
+        "stop": 29,
+        "length": 1,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 5843.2,
+        "correct": 29,
+        "accuracy_pct": 96.67
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "stop": 189,
+        "length": 9,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 4451.7,
+        "correct": 179,
+        "accuracy_pct": 90.4
+      },
+      "humaneval_164": {
+        "n": 164,
+        "stop": 164,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 630.9,
+        "correct": 161,
+        "accuracy_pct": 98.17
+      },
+      "math500_100": {
+        "n": 100,
+        "stop": 99,
+        "length": 1,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 1157.2,
+        "correct": 98,
+        "accuracy_pct": 98.0
+      },
+      "mmlu_pro_280": {
+        "n": 280,
+        "stop": 278,
+        "length": 2,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 1513.5,
+        "correct": 238,
+        "accuracy_pct": 85.0
+      },
+      "seceval_150": {
+        "n": 150,
+        "stop": 150,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 365.3,
+        "correct": 145,
+        "accuracy_pct": 96.67
+      }
+    },
+    "correct": 850,
+    "accuracy_pct": 92.19,
+    "non_cap_accuracy_pct": 93.51,
+    "macro_accuracy_pct": 94.15
+  },
+  "nemochonk_flash_422b_a24b_derisked": {
+    "suite": "stem922",
+    "model": "NemoChonk-Flash-422B-A24B-Derisked",
+    "input_file": "<EVAL_INPUT_DIR>/stem922_pack.jsonl",
+    "input_sha256": "37d01153f5861cb3c34d9fbdff65ff335c96c75d06f1d26dec1665c4c7178252",
+    "output_file": "evidence/derisked/stem922.jsonl",
+    "output_sha256": "fc376b8547e77c2ee56b788c1f2968364f2b601a3cbf0c3270ac0983623cf901",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.005,
+      "max_tokens": 32768,
+      "thinking": "on",
+      "reasoning_effort": "high"
+    },
+    "total": 922,
+    "stop": 914,
+    "length": 8,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 1,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 1,
+    "total_comp_tokens": 1793395,
+    "wall_s": 877.4,
+    "sub_suites": {
+      "aime2024_30": {
+        "n": 30,
+        "stop": 29,
+        "length": 1,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 5775.4,
+        "correct": 29,
+        "accuracy_pct": 96.67
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "stop": 194,
+        "length": 4,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 4410.5,
+        "correct": 184,
+        "accuracy_pct": 92.93
+      },
+      "humaneval_164": {
+        "n": 164,
+        "stop": 163,
+        "length": 1,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 737.3,
+        "correct": 161,
+        "accuracy_pct": 98.17
+      },
+      "math500_100": {
+        "n": 100,
+        "stop": 100,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 801.1,
+        "correct": 100,
+        "accuracy_pct": 100.0
+      },
+      "mmlu_pro_280": {
+        "n": 280,
+        "stop": 278,
+        "length": 2,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 1721.7,
+        "correct": 238,
+        "accuracy_pct": 85.0
+      },
+      "seceval_150": {
+        "n": 150,
+        "stop": 150,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 425.0,
+        "correct": 140,
+        "accuracy_pct": 93.33
+      }
+    },
+    "correct": 852,
+    "accuracy_pct": 92.41,
+    "non_cap_accuracy_pct": 93.22,
+    "macro_accuracy_pct": 94.35
+  }
+}

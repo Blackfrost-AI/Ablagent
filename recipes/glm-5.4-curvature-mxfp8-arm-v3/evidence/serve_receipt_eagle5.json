@@ -1,0 +1,78 @@
+{
+  "schema": "ablagent-serve-receipt/1.0",
+  "started_at": "2026-12-24T01:26:39.144586Z",
+  "finished_at": "2026-12-24T01:26:40.519613Z",
+  "base_url": "http://127.0.0.1:8000",
+  "model_id": "GLM-5.4-DERISKED",
+  "plan_hash": "6e35b7b29fee92296a138363dc03afecf4d14782c89e7cf083461494493e403f",
+  "rungs": {
+    "process_alive": {
+      "passed": true,
+      "detail": "TCP connection accepted",
+      "observed_at": "2026-12-24T01:26:39.145712Z"
+    },
+    "health_200": {
+      "passed": true,
+      "detail": "HTTP 200",
+      "observed_at": "2026-12-24T01:26:40.165712Z",
+      "note": "necessary but NOT sufficient for readiness"
+    },
+    "models_listed": {
+      "passed": true,
+      "detail": "expected 'GLM-5.4-DERISKED'; server lists ['GLM-5.4-DERISKED']",
+      "observed_at": "2026-12-24T01:26:40.169369Z",
+      "listed": [
+        "GLM-5.4-DERISKED"
+      ],
+      "max_model_len": 1048576
+    },
+    "forward_pass": {
+      "passed": true,
+      "detail": "HTTP 200 finish=stop content='pong'",
+      "observed_at": "2026-12-24T01:26:40.382334Z",
+      "completion": "pong",
+      "finish_reason": "stop"
+    },
+    "semantic_correct": {
+      "passed": true,
+      "detail": "expected '391' in answer, got '391'",
+      "observed_at": "2026-12-24T01:26:40.519549Z",
+      "answer": "391"
+    },
+    "parser_contract": {
+      "passed": true,
+      "detail": "thinking requested; reasoning_content=43 chars",
+      "observed_at": "2026-12-24T01:26:40.519568Z",
+      "reasoning_chars": 43
+    },
+    "performance": {
+      "passed": true,
+      "detail": "load=286.0s probe_wall=0.14s decode~218.8 tok/s (30 tok)",
+      "observed_at": "2026-12-24T01:26:40.519599Z",
+      "load_seconds": 286.0,
+      "probe_wall_seconds": 0.14,
+      "decode_tokens_per_second": 218.8,
+      "completion_tokens": 30
+    }
+  },
+  "rungs_required": [
+    "process_alive",
+    "health_200",
+    "models_listed",
+    "forward_pass",
+    "semantic_correct",
+    "parser_contract",
+    "performance"
+  ],
+  "contract": "generative",
+  "rungs_missing": [],
+  "rungs_failed": [],
+  "findings": [],
+  "verdict": "ready",
+  "blocked_reason": null,
+  "limits": [
+    "readiness is a point-in-time observation; it does not prove sustained load behaviour",
+    "decode tok/s is derived from a short non-streaming probe and is indicative, not a benchmark"
+  ],
+  "receipt_hash": "86aa87c84752bf1734219ab71b1e5f6dbfdf5a843a0bb49cae7bbcc7582137b7"
+}

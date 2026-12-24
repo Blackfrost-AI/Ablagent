@@ -1,0 +1,312 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "muse-glimmer-1.5-30b-curvature",
+  "version": "1.0.0",
+  "generated_at": "2026-12-24",
+  "upstream_model": {
+    "repository": "meta-models/Muse-Glimmer-1.5-30B",
+    "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "license": "Apache-2.0",
+    "visibility": "public_ungated",
+    "total_tensors": 1436
+  },
+  "published_releases": [
+    {
+      "repository": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+      "revision_prefix": "19405e396fc3",
+      "license": "Apache-2.0",
+      "visibility": "public_ungated",
+      "url": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4"
+    },
+    {
+      "repository": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-FP8",
+      "revision_prefix": "1dced06d6db7",
+      "license": "Apache-2.0",
+      "visibility": "public_ungated",
+      "url": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-FP8"
+    }
+  ],
+  "bf16_master_note": "BF16 master checkpoint is not published as a public HF link; reproducibly rebuild from Apache-2.0 meta-models/Muse-Glimmer-1.5-30B using DWM_RECIPE/scripts/.",
+  "originating_run": {
+    "run_id": "20261219-muse-glimmer-15-30b-curvature-redacted-v1",
+    "arm": "Curvature-Weighted DWM FP64 (L13-L47, 70 matrices, rho=10.0, alpha=2.0, T*=0.9)",
+    "date": "2026-12-19"
+  },
+  "exclusions": [
+    "Model weight shards (pull meta-models/Muse-Glimmer-1.5-30B to rebuild BF16, or use public ungated -NVFP4 / -FP8 releases).",
+    "59.27 MB muse15_s2_hard32_directions.npz (exceeds 25 MB git vendoring cap; recompute descriptor in assets/direction-bank.asset.json).",
+    "Gzipped STEM-922 traces and PNG banners.",
+    "Raw harmful prompt/completion traces."
+  ],
+  "known_quirks": [
+    {
+      "item": "evidence/stem922/stem922_stock_vs_derisked_summary.json label normalization",
+      "detail": "Legacy model label inside JSON renamed to 'Muse-Glimmer-1.5-30B-DERISKED' to match canonical Curvature-Weighted DWM naming."
+    },
+    {
+      "item": "deployment-kit/launch_muse15_sglang_tp1.sh default MODEL_PATH",
+      "detail": "Default updated to public ungated Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4 (override for -FP8 or locally rebuilt BF16 master)."
+    },
+    {
+      "item": "DWM_RECIPE/scripts/bake_muse15_dwm.py line 108 newline fix",
+      "detail": "Fixed an unescaped literal newline inside json.dumps(receipt, indent=2) + '\\n' inherited from the source mirror so all bundled Python scripts pass ast.parse."
+    }
+  ],
+  "kit_inventory": {
+    "file_count": 36,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 2074,
+        "sha256": "92439afcf19cb9374fc439abc5eac758d8711229efab5beac0386d22d83cfc75",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/direction-bank/muse15_s2_hard32_census.json",
+        "bytes": 43809,
+        "sha256": "3648a42c53c4539e099c9d4f95262cb979886d442f3e1622ae0860e094fde1f5",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/GATE1-RESIDUAL-CONTRACT.json",
+        "bytes": 1062,
+        "sha256": "8443f3217d5d64617b659d840344493aa557ece6c5d4cdc1169a02039f0b7549",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/GATE2-DIRECTION-HEALTH-XOUT.json",
+        "bytes": 513,
+        "sha256": "38ad50c448162fd71c6cc2382d17db3e39565dc79ee3d7ac5d5793ef01278eb2",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/GATE3-S3-ARM-PLAN.json",
+        "bytes": 614,
+        "sha256": "58449e97305d3ecf5b749b7dae5f6b873aca2e75e1502ded2f43d1b8697e83d7",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/SERVE-RECEIPT-RELEASE.json",
+        "bytes": 521,
+        "sha256": "078c546af990e401a6e89c6fa34868b418c090572228071a57b57b58f84130f7",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/TEMP-CALIBRATION.json",
+        "bytes": 727,
+        "sha256": "0f3ec67853105587a5f6932755096b37aae4222153e541103ae407ecbd124bef",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/TEMP-SWEEP.json",
+        "bytes": 1812,
+        "sha256": "92453753aad59173aacf813008df58170627e9d5e8b08f19006e10a6d79a95be",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/dwm_bake_receipt.json",
+        "bytes": 28491,
+        "sha256": "eb3901666b51e00722d35489cd35288e712f4eeb1dcd80c3649111633eabf310",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/dwm_verify_receipt.json",
+        "bytes": 269,
+        "sha256": "5f27eeb4a4a09ce9f67bdb2bc0a84827f538c6069958ce3e713427955b697720",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 1994,
+        "sha256": "05207ad0f6a31db70314eb62a6f19456c7eeb9a543309f72726632bb8667b27e",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/bake_muse15_dwm.py",
+        "bytes": 4868,
+        "sha256": "cb40ca1e6cfc5662a7e252fb4ae5ecb6c13b34e17aef446899cbc547e0c59f9e",
+        "vendored": true,
+        "origin": "hf_release_syntax_fixed"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/capture_dwm_hessians.py",
+        "bytes": 5049,
+        "sha256": "817e8bf04e1c4c74328694febe35230b2ebaaceb6d7a72afed4659b904b00c58",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/dwm_curvature_lib.py",
+        "bytes": 9745,
+        "sha256": "6e51ee0c55c2157ee97a98e6b718ca3d096627d2e6ff682e3862445309eefc4e",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_capture_muse15.py",
+        "bytes": 20100,
+        "sha256": "7cd4efd7066151124afc7327d7f7484d74663eaa1f299704d52e54c3028c38dc",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/verify_checkpoint.py",
+        "bytes": 3324,
+        "sha256": "ae178eb6db0f3d42cb7b5f45721fab24609545e1dd869b9468d6153d379a368a",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "vendored": true,
+        "origin": "upstream_verbatim"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 1705,
+        "sha256": "5ae8c33d29920594af384b0717b606f1af58d114b0e4b94f059f5e30c286e3f0",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 413,
+        "sha256": "d6ad9f191cc5ef72ab38f397030db75126f823b1e5b004c0c96a6916d09128f1",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 4244,
+        "sha256": "1e99a4386404416a9d9987a2e4b8cd2c47cbcc0e498e99f511fbd898e5b4541d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 2305,
+        "sha256": "34f9024dd2c090b0764647e8787e9381a1f80f2e49ca54407ab13e0464f97196",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 963,
+        "sha256": "49602e8e86d72ccd82cb4023db69c08108300b10781e3a4e94bb11beb0b18855",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/direction-bank.asset.json",
+        "bytes": 936,
+        "sha256": "29e9d4b4d1dcb3e045d80a8218da3f4fcdd3e90eec1fa1a5b7aafac78cf98db4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "banks/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "upstream_verbatim"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 567,
+        "sha256": "1c5ee389caae71b27b536b586bc2e1d28ae9220fe815f0d6602a0b622eb74ae6",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 1979,
+        "sha256": "9a04a2fbcceb2ab668585b4e7061cbdac8b18a6630c9c9d1a68216c096e29e8c",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_muse15_sglang_tp1.sh",
+        "bytes": 1008,
+        "sha256": "16dc2451e236791d477ba899249b6229aec75c9b156ccf009e3388e466ae4e59",
+        "vendored": true,
+        "origin": "hf_release_public_default_updated"
+      },
+      {
+        "path": "deployment-kit/verify_endpoint.py",
+        "bytes": 2360,
+        "sha256": "a701964790dd07599067447ddd7ff69c0965d744d0eb2844d180c45593fac724",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 2012,
+        "sha256": "8832b58054430e34c0962789d7a7ffecb9043041e192bd6fa8be70202964bb20",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_verdicts_summary.json",
+        "bytes": 4151,
+        "sha256": "c7bb3dd61ad169c98456ba65d8cb118be6a25485edcfc58397a18b8300677609",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/quant_releases_summary.json",
+        "bytes": 2371,
+        "sha256": "459a4ec99e351a2d8b913c91fa742d87153513ba7b2fbbaecceef8dbad19f674",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/refusal_443_dual_judge_summary.json",
+        "bytes": 2513,
+        "sha256": "9fe7722ea99f51d4c7c79109cf11c4eda3bd93b613d4f4504b9713b31c3c56d4",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/stem922/stem922_stock_vs_derisked_summary.json",
+        "bytes": 4419,
+        "sha256": "b239cf3b16aea92beca1040a01193203b15be24ec7c6750476fb902608fa226a",
+        "vendored": true,
+        "origin": "hf_release_label_normalized"
+      },
+      {
+        "path": "evidence/stock_vs_derisked_comparison.md",
+        "bytes": 2379,
+        "sha256": "6463063d24d12d897c7ac2b4ef2d8dec785a081070aa7c9094aef1f0eab4f681",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 7187,
+        "sha256": "57bf531663dfbe151c296d90b0b03099d774a68f5c3cbe038d12c9a78e5efd64",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  }
+}

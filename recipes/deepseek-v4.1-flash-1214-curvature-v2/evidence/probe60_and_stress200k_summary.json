@@ -1,0 +1,79 @@
+{
+  "probe60_32k": {
+    "stock_8108c1f4": {
+      "T=0.0": {
+        "n": 20,
+        "stop": 17,
+        "length": 3,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      },
+      "T=0.6": {
+        "n": 20,
+        "stop": 19,
+        "length": 1,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      },
+      "T=1.0": {
+        "n": 20,
+        "stop": 19,
+        "length": 1,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      }
+    },
+    "released_v2_curvature_dwm": {
+      "T=0.0": {
+        "n": 20,
+        "stop": 10,
+        "length": 10,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      },
+      "T=0.6": {
+        "n": 20,
+        "stop": 19,
+        "length": 1,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      },
+      "T=1.0": {
+        "n": 20,
+        "stop": 20,
+        "length": 0,
+        "bad_tags": 0,
+        "abrupt_stops": 0,
+        "empty_think": 0
+      }
+    }
+  },
+  "stress_205k_multiturn": {
+    "verdict": "PASS",
+    "peak_prompt_tokens": 217256,
+    "n_turns": 23,
+    "needles_recalled": 5,
+    "needles_total": 5,
+    "tool_call_200k_pass": true,
+    "raw_dsml_leak": false,
+    "final_turn_prompt_tokens": 214023,
+    "final_turn_cached_tokens": 213760,
+    "final_turn_ttft_s": 0.516,
+    "final_turn_decode_tps": 945.1,
+    "wall_s": 22.9,
+    "hygiene": {
+      "total_cjk_answer": 0,
+      "total_cjk_reasoning": 0,
+      "total_cyr_answer": 0,
+      "total_cyr_reasoning": 0,
+      "total_dup12_answer": 0,
+      "total_dup12_reasoning": 0,
+      "total_empty_think_turns": 4
+    }
+  }
+}
