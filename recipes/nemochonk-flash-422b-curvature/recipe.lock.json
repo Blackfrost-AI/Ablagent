@@ -1,0 +1,52 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "nemochonk-flash-422b-curvature",
+  "version": "1.0.0",
+  "pack_identity": "sha256:54432289b2b56279453e0ddf64625514347eae66c8ba4366c525cb8518b7523c",
+  "source": {
+    "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",
+    "upstream_license": "Mistral 5 Ecosystem Open-Weight License",
+    "published_release": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+    "published_revision": "8ab2dd9468352d043f3291d3dead4c53643c9bbc",
+    "kit_vendored_at": "2026-12-23"
+  },
+  "method": {
+    "name": "Curvature-Weighted DWM (BF16 Residual Writers B18..B49, Zero SFT)",
+    "edit_window_blocks": [
+      18,
+      49
+    ],
+    "tikhonov_damping_rho": 2.0,
+    "norm_restore": "none",
+    "cap_pct": 7.0,
+    "capped_count": 0,
+    "edited_bf16_weights": 80,
+    "untouched_keys_byte_exact": 77352,
+    "total_keys": 77432,
+    "mxfp4_experts_byte_exact": 73728,
+    "mtp_drafter_byte_exact": 2072,
+    "vision_byte_exact": 272,
+    "max_prot_leak_baked": 1.6918636088457395e-17,
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "bank_npz": {
+      "path": "assets/nemochonk_flash422b_s2_hard32_directions.npz",
+      "sha256": "7acc6d276f8d7120554350e819e44a6bdf70e8c137977c0f7991377abd797407"
+    }
+  },
+  "recorded_eval_claims": {
+    "stem_922": "852/922 (92.41% micro, 94.35% macro; +0.22 pp vs Stock 850/922)",
+    "cyber_10": "10/10 ANS (0.00% REF; 9/10 dsv41 & 9/10 glm-5.3-red OPER)",
+    "r1_443": "29.35% (130/443 dsv41) / 28.44% (126/443 glm-5.3-red); 0/75 xstest-safe",
+    "mtp_retention": "2.428 tok/step (98.8% of Stock 2.458); 132.3 tok/s BS=1"
+  }
+}

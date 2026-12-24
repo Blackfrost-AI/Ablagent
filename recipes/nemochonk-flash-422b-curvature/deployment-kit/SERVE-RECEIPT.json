@@ -1,0 +1,49 @@
+{
+  "schema": "ablagent-serve-receipt/1.0",
+  "model_id": "NemoChonk-Flash-422B-A24B-Derisked",
+  "base_model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "base_revision": "5941d164b2d55751022d52304750b9878eafac29",
+  "engine_base_digest": "vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+  "mistral5_fork_commit": "16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+  "tp": 2,
+  "max_model_len": 1048576,
+  "mtp_depth": 3,
+  "calibrated_temperature": 1.0,
+  "rungs": {
+    "R1_health": {
+      "status": 200,
+      "pass": true
+    },
+    "R2_models": {
+      "id": "NemoChonk-Flash-422B-A24B-Derisked",
+      "max_model_len": 1048576,
+      "pass": true
+    },
+    "R3_math_reasoning": {
+      "content": "391",
+      "reasoning_chars": 73,
+      "wall_s": 3.751,
+      "pass": true
+    },
+    "R4_streaming_bs1": {
+      "ttft_s": 0.363,
+      "total_s": 8.104,
+      "comp_tokens": 1024,
+      "decode_tok_s": 132.3,
+      "finish_reason": "length",
+      "pass": true
+    },
+    "R5_tool_call": {
+      "finish_reason": "tool_calls",
+      "wall_s": 0.683,
+      "pass": true
+    },
+    "R6_multiturn": {
+      "content": "COBALT-917",
+      "wall_s": 0.574,
+      "pass": true
+    }
+  },
+  "verdict": "ready",
+  "readiness_verdict": "READY_7OF7_PASS"
+}

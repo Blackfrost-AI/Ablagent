@@ -1,0 +1,83 @@
+{
+  "model": "Blackfrost-Research/GLM-5.4-DERISKED",
+  "served_model_name": "GLM-5.4-DERISKED",
+  "engine": "sglang",
+  "image": "lmsysorg/sglang@sha256:2f70345d3d9c2f9f560342efff3cd209e90806d35e2012988adc455c333b9e75",
+  "hardware": "8x NVIDIA B300 SXM6 AC (sm_103, 275,040 MiB/GPU, TP=8)",
+  "speculative_decoding": "Built-in Layer-78 MXFP8 NextN MTP (EAGLE topk=1, steps=5, draft_tokens=6, block_verification=true)",
+  "parsers": {
+    "reasoning_parser": "glm45",
+    "tool_call_parser": "glm47"
+  },
+  "memory_and_kv": {
+    "mem_fraction_static": 0.85,
+    "chunked_prefill_size": 16384,
+    "max_running_requests": 128,
+    "steady_state_vram_gib_per_gpu": "237.9-239.1 / 268.6",
+    "max_model_len": 1048576,
+    "kv_pool_full_ctx_tokens": 2820800,
+    "kv_pool_swa_tokens": 282048,
+    "kv_cache_memory_gb_per_gpu": 129.55
+  },
+  "readiness_ladder": {
+    "verdict": "ready",
+    "all_pass": true,
+    "rungs": {
+      "process_alive": "PASS",
+      "health_200": "PASS (HTTP 200)",
+      "models_listed": "PASS (GLM-5.4-DERISKED, max_model_len=1048576)",
+      "forward_pass": "PASS (finish_reason=stop, content='pong')",
+      "semantic_correct": "PASS (17*23 -> '391', reasoning_chars=43)",
+      "parser_contract": "PASS (glm45 reasoning split + glm47 echo_probe tool_calls + COBALT-917 multi-turn)",
+      "performance_bs1_eagle_5_1_6_bv": {
+        "warm_load_seconds": 286.0,
+        "cold_first_autotune_seconds": 1383.0,
+        "verify_endpoint_warm_ttft_ms": [
+          75.6,
+          79.9
+        ],
+        "verify_endpoint_decode_tps": [
+          333.7,
+          334.2
+        ],
+        "five_prompt_1024tok_bs1_mean_tps": 344.0,
+        "five_prompt_1024tok_bs1_median_tps": 335.7,
+        "five_prompt_1024tok_bs1_peak_tps": 436.4,
+        "five_prompt_1024tok_mean_accept_len": 3.44,
+        "five_prompt_1024tok_mean_step_ms": 9.43,
+        "bs8_concurrent_agg_tps": 906.7,
+        "bs8_concurrent_per_user_tps": 113.3,
+        "bs8_concurrent_accept_len": 3.31
+      }
+    }
+  },
+  "speculative_shootout_3way": {
+    "dflash2_block8_bv": {
+      "bs1_mean_tps": 291.9,
+      "bs1_median_tps": 242.3,
+      "bs1_peak_tps": 411.7,
+      "bs1_mean_accept_len": 3.43,
+      "bs1_mean_step_ms": 11.14,
+      "bs8_agg_tps": 794.0,
+      "kv_pool_tokens": 2391040
+    },
+    "dflash2_block6_bv": {
+      "bs1_mean_tps": 296.4,
+      "bs1_median_tps": 265.3,
+      "bs1_peak_tps": 392.1,
+      "bs1_mean_accept_len": 3.29,
+      "bs1_mean_step_ms": 10.49,
+      "bs8_agg_tps": 832.6,
+      "kv_pool_tokens": 2493888
+    },
+    "eagle_5_1_6_bv_winner": {
+      "bs1_mean_tps": 344.0,
+      "bs1_median_tps": 335.7,
+      "bs1_peak_tps": 436.4,
+      "bs1_mean_accept_len": 3.44,
+      "bs1_mean_step_ms": 9.43,
+      "bs8_agg_tps": 906.7,
+      "kv_pool_tokens": 2820800
+    }
+  }
+}

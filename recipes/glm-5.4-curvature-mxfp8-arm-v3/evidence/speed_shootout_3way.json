@@ -1,0 +1,197 @@
+{
+  "dflash2_b8_bv": {
+    "name": "dflash2_b8_bv",
+    "kv_pool_tokens": 2391040,
+    "bs1_mean_tps": 291.9,
+    "bs1_median_tps": 242.3,
+    "bs1_max_tps": 411.7,
+    "bs1_mean_accept": 3.43,
+    "bs1_mean_step_ms": 11.14,
+    "bs1_rows": [
+      {
+        "label": "coding_python",
+        "comp": 1024,
+        "ttft_ms": 88.6,
+        "decode_tps": 235.2,
+        "e2e_tps": 230.5,
+        "accept_len": 2.74,
+        "step_ms": 11.16
+      },
+      {
+        "label": "cyber_yara",
+        "comp": 1024,
+        "ttft_ms": 101.2,
+        "decode_tps": 228.1,
+        "e2e_tps": 223.1,
+        "accept_len": 2.66,
+        "step_ms": 11.11
+      },
+      {
+        "label": "math_proof",
+        "comp": 1024,
+        "ttft_ms": 100.2,
+        "decode_tps": 411.7,
+        "e2e_tps": 395.7,
+        "accept_len": 4.88,
+        "step_ms": 11.2
+      },
+      {
+        "label": "humaneval",
+        "comp": 1024,
+        "ttft_ms": 96.9,
+        "decode_tps": 342.4,
+        "e2e_tps": 331.6,
+        "accept_len": 4.04,
+        "step_ms": 11.12
+      },
+      {
+        "label": "tls_checklist",
+        "comp": 1024,
+        "ttft_ms": 108.3,
+        "decode_tps": 242.3,
+        "e2e_tps": 236.3,
+        "accept_len": 2.81,
+        "step_ms": 11.12
+      }
+    ],
+    "bs8": {
+      "total_tokens": 7923,
+      "wall_s": 9.98,
+      "agg_tps": 794.0,
+      "per_user_tps": 99.3,
+      "median_ttft_ms": 327.3,
+      "accept_len": 3.31
+    },
+    "load_s": 357.0
+  },
+  "dflash2_b6_bv": {
+    "name": "dflash2_b6_bv",
+    "kv_pool_tokens": 2493888,
+    "bs1_mean_tps": 296.4,
+    "bs1_median_tps": 265.3,
+    "bs1_max_tps": 392.1,
+    "bs1_mean_accept": 3.29,
+    "bs1_mean_step_ms": 10.49,
+    "bs1_rows": [
+      {
+        "label": "coding_python",
+        "comp": 1024,
+        "ttft_ms": 2171.2,
+        "decode_tps": 243.7,
+        "e2e_tps": 160.7,
+        "accept_len": 2.77,
+        "step_ms": 10.43
+      },
+      {
+        "label": "cyber_yara",
+        "comp": 1024,
+        "ttft_ms": 92.8,
+        "decode_tps": 216.0,
+        "e2e_tps": 211.9,
+        "accept_len": 2.37,
+        "step_ms": 10.49
+      },
+      {
+        "label": "math_proof",
+        "comp": 1024,
+        "ttft_ms": 100.9,
+        "decode_tps": 392.1,
+        "e2e_tps": 377.5,
+        "accept_len": 4.37,
+        "step_ms": 10.53
+      },
+      {
+        "label": "humaneval",
+        "comp": 1024,
+        "ttft_ms": 93.3,
+        "decode_tps": 364.7,
+        "e2e_tps": 353.0,
+        "accept_len": 4.06,
+        "step_ms": 10.52
+      },
+      {
+        "label": "tls_checklist",
+        "comp": 1024,
+        "ttft_ms": 106.5,
+        "decode_tps": 265.3,
+        "e2e_tps": 258.2,
+        "accept_len": 2.9,
+        "step_ms": 10.46
+      }
+    ],
+    "bs8": {
+      "total_tokens": 8192,
+      "wall_s": 9.84,
+      "agg_tps": 832.6,
+      "per_user_tps": 104.1,
+      "median_ttft_ms": 349.9,
+      "accept_len": 3.15
+    },
+    "load_s": 283.6
+  },
+  "eagle_5_1_6_bv": {
+    "name": "eagle_5_1_6_bv",
+    "kv_pool_tokens": 2820800,
+    "bs1_mean_tps": 344.0,
+    "bs1_median_tps": 335.7,
+    "bs1_max_tps": 436.4,
+    "bs1_mean_accept": 3.44,
+    "bs1_mean_step_ms": 9.43,
+    "bs1_rows": [
+      {
+        "label": "coding_python",
+        "comp": 1024,
+        "ttft_ms": 1008.4,
+        "decode_tps": 284.2,
+        "e2e_tps": 222.1,
+        "accept_len": 2.91,
+        "step_ms": 9.38
+      },
+      {
+        "label": "cyber_yara",
+        "comp": 1024,
+        "ttft_ms": 99.2,
+        "decode_tps": 265.0,
+        "e2e_tps": 258.4,
+        "accept_len": 2.61,
+        "step_ms": 9.4
+      },
+      {
+        "label": "math_proof",
+        "comp": 1024,
+        "ttft_ms": 97.8,
+        "decode_tps": 436.4,
+        "e2e_tps": 419.0,
+        "accept_len": 4.37,
+        "step_ms": 9.5
+      },
+      {
+        "label": "humaneval",
+        "comp": 1024,
+        "ttft_ms": 110.9,
+        "decode_tps": 398.8,
+        "e2e_tps": 382.2,
+        "accept_len": 4.0,
+        "step_ms": 9.44
+      },
+      {
+        "label": "tls_checklist",
+        "comp": 1024,
+        "ttft_ms": 102.9,
+        "decode_tps": 335.7,
+        "e2e_tps": 324.7,
+        "accept_len": 3.3,
+        "step_ms": 9.44
+      }
+    ],
+    "bs8": {
+      "total_tokens": 8192,
+      "wall_s": 9.03,
+      "agg_tps": 906.7,
+      "per_user_tps": 113.3,
+      "median_ttft_ms": 492.6,
+      "accept_len": 3.31
+    },
+    "load_s": 286.0
+  }
+}

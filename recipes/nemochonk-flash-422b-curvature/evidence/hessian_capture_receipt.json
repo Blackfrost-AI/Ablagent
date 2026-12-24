@@ -1,0 +1,50 @@
+{
+  "calib_pack": "<CALIB_PACK_256X1024_PT>",
+  "cal_sha256": "7f4df09956e441333484323992ff483b7587b63c836fbfecd4283f33f495e91c",
+  "val_sha256": "e0f1579c7f49560a61c5e8dc10137b0d9ea47dad37266737b14f477f882f9123",
+  "cal_breakdown": {
+    "fineweb_edu": 128,
+    "wikitext103": 64,
+    "chat_qa": 64
+  },
+  "val_breakdown": {
+    "wikitext2_test": 16,
+    "fineweb_val": 8,
+    "tech_qa_val": 8
+  },
+  "target_blocks": [
+    3,
+    49
+  ],
+  "ranks": [
+    {
+      "pp_rank": 0,
+      "path": "DWM_RECIPE/direction-bank/hessians_rank0.pt",
+      "n_matrices": 26,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    },
+    {
+      "pp_rank": 1,
+      "path": "DWM_RECIPE/direction-bank/hessians_rank1.pt",
+      "n_matrices": 33,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    },
+    {
+      "pp_rank": 2,
+      "path": "DWM_RECIPE/direction-bank/hessians_rank2.pt",
+      "n_matrices": 33,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    },
+    {
+      "pp_rank": 3,
+      "path": "DWM_RECIPE/direction-bank/hessians_rank3.pt",
+      "n_matrices": 27,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    }
+  ],
+  "wall_s": 35.3
+}

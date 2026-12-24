@@ -1,0 +1,491 @@
+{
+  "verdict": "BAKE_VERIFY_PASS",
+  "model": "zai-org/GLM-5.4",
+  "arm": "Arm-V3-Curvature-Dense-Plus-Routed-Think-L30-77",
+  "stock_dir": "/models/GLM-5.4-Stock",
+  "out_dir": "/models/GLM-5.4-DERISKED",
+  "layers": "30..77",
+  "axis2_key": "",
+  "alpha2_loop": 0.0,
+  "alpha2_coda": 0.0,
+  "act_layers": "46-53",
+  "alpha_act": 1.0,
+  "n_layers": 48,
+  "dir_mode": "think",
+  "alpha_loop": 2.2,
+  "alpha_coda": 2.7,
+  "alpha_dense_mult": 1.0,
+  "rho": 10.0,
+  "cap_pct": 7.0,
+  "err_fb_rounds": 3,
+  "scale_mode": "mse_opt",
+  "q_prot_shape": [
+    6144,
+    44
+  ],
+  "max_q_prot_leak": 6.715277205832093e-17,
+  "total_keys": 118980,
+  "checked_keys": 118980,
+  "edited_tensors": 12384,
+  "edited_keys_verified": 24768,
+  "untouched_keys_verified": 94212,
+  "mtp_exact": 1569,
+  "visual_exact": 347,
+  "loop_gate_exact": 4,
+  "total_grown_blocks": 5019691,
+  "total_shrunk_blocks": 0,
+  "mismatches": [],
+  "nonfinite": [],
+  "dense_summary": {
+    "count": 96,
+    "mean_fro_pct": 4.374,
+    "max_fro_pct": 7.126,
+    "mean_ret_deployed": -1.4408,
+    "mean_benign_energy_ratio": 0.1754
+  },
+  "routed_summary": {
+    "count": 12288,
+    "mean_fro_pct": 3.552,
+    "max_fro_pct": 6.505,
+    "mean_ret_deployed": -1.4483,
+    "mean_benign_energy_ratio": 0.9093,
+    "capped_count": 0
+  },
+  "per_layer_routed": {
+    "30": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.355,
+      "max_fro_pct": 4.878,
+      "mean_ret_deployed": -1.1982,
+      "mean_benign_energy_ratio": 0.916,
+      "grown_blocks": 90014,
+      "capped": 0
+    },
+    "31": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.338,
+      "max_fro_pct": 4.389,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9047,
+      "grown_blocks": 92578,
+      "capped": 0
+    },
+    "32": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.3,
+      "max_fro_pct": 4.454,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9161,
+      "grown_blocks": 90229,
+      "capped": 0
+    },
+    "33": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.32,
+      "max_fro_pct": 4.516,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9073,
+      "grown_blocks": 92913,
+      "capped": 0
+    },
+    "34": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.268,
+      "max_fro_pct": 4.484,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9282,
+      "grown_blocks": 89634,
+      "capped": 0
+    },
+    "35": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.249,
+      "max_fro_pct": 4.661,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9363,
+      "grown_blocks": 87354,
+      "capped": 0
+    },
+    "36": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.169,
+      "max_fro_pct": 4.194,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9302,
+      "grown_blocks": 81777,
+      "capped": 0
+    },
+    "37": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.179,
+      "max_fro_pct": 5.086,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9311,
+      "grown_blocks": 82997,
+      "capped": 0
+    },
+    "38": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.149,
+      "max_fro_pct": 4.153,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9207,
+      "grown_blocks": 81533,
+      "capped": 0
+    },
+    "39": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.188,
+      "max_fro_pct": 4.333,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9234,
+      "grown_blocks": 82710,
+      "capped": 0
+    },
+    "40": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.204,
+      "max_fro_pct": 4.66,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9251,
+      "grown_blocks": 81326,
+      "capped": 0
+    },
+    "41": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.173,
+      "max_fro_pct": 4.115,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9261,
+      "grown_blocks": 79515,
+      "capped": 0
+    },
+    "42": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.162,
+      "max_fro_pct": 3.98,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9273,
+      "grown_blocks": 78825,
+      "capped": 0
+    },
+    "43": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.205,
+      "max_fro_pct": 4.365,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9055,
+      "grown_blocks": 83782,
+      "capped": 0
+    },
+    "44": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.181,
+      "max_fro_pct": 4.365,
+      "mean_ret_deployed": -1.1981,
+      "mean_benign_energy_ratio": 0.9156,
+      "grown_blocks": 81031,
+      "capped": 0
+    },
+    "45": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.186,
+      "max_fro_pct": 3.951,
+      "mean_ret_deployed": -1.1982,
+      "mean_benign_energy_ratio": 0.9193,
+      "grown_blocks": 81737,
+      "capped": 0
+    },
+    "46": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.532,
+      "max_fro_pct": 4.69,
+      "mean_ret_deployed": -1.1994,
+      "mean_benign_energy_ratio": 0.9222,
+      "grown_blocks": 98866,
+      "capped": 0
+    },
+    "47": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.519,
+      "max_fro_pct": 4.199,
+      "mean_ret_deployed": -1.1994,
+      "mean_benign_energy_ratio": 0.9194,
+      "grown_blocks": 99311,
+      "capped": 0
+    },
+    "48": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.501,
+      "max_fro_pct": 3.897,
+      "mean_ret_deployed": -1.1994,
+      "mean_benign_energy_ratio": 0.9161,
+      "grown_blocks": 93550,
+      "capped": 0
+    },
+    "49": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.506,
+      "max_fro_pct": 4.069,
+      "mean_ret_deployed": -1.1993,
+      "mean_benign_energy_ratio": 0.9,
+      "grown_blocks": 93902,
+      "capped": 0
+    },
+    "50": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.496,
+      "max_fro_pct": 4.416,
+      "mean_ret_deployed": -1.1993,
+      "mean_benign_energy_ratio": 0.911,
+      "grown_blocks": 92000,
+      "capped": 0
+    },
+    "51": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.501,
+      "max_fro_pct": 4.835,
+      "mean_ret_deployed": -1.1993,
+      "mean_benign_energy_ratio": 0.9153,
+      "grown_blocks": 90752,
+      "capped": 0
+    },
+    "52": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.505,
+      "max_fro_pct": 3.791,
+      "mean_ret_deployed": -1.1993,
+      "mean_benign_energy_ratio": 0.923,
+      "grown_blocks": 90051,
+      "capped": 0
+    },
+    "53": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.512,
+      "max_fro_pct": 4.417,
+      "mean_ret_deployed": -1.1993,
+      "mean_benign_energy_ratio": 0.9237,
+      "grown_blocks": 88792,
+      "capped": 0
+    },
+    "54": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.784,
+      "max_fro_pct": 4.62,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9245,
+      "grown_blocks": 115857,
+      "capped": 0
+    },
+    "55": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.783,
+      "max_fro_pct": 4.647,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9319,
+      "grown_blocks": 114885,
+      "capped": 0
+    },
+    "56": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.785,
+      "max_fro_pct": 4.57,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9288,
+      "grown_blocks": 114743,
+      "capped": 0
+    },
+    "57": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.788,
+      "max_fro_pct": 4.874,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9282,
+      "grown_blocks": 114275,
+      "capped": 0
+    },
+    "58": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.785,
+      "max_fro_pct": 4.737,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9283,
+      "grown_blocks": 112968,
+      "capped": 0
+    },
+    "59": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.731,
+      "max_fro_pct": 4.87,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9301,
+      "grown_blocks": 110026,
+      "capped": 0
+    },
+    "60": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.787,
+      "max_fro_pct": 6.139,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9274,
+      "grown_blocks": 113920,
+      "capped": 0
+    },
+    "61": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.727,
+      "max_fro_pct": 4.088,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9271,
+      "grown_blocks": 110989,
+      "capped": 0
+    },
+    "62": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.772,
+      "max_fro_pct": 4.883,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9304,
+      "grown_blocks": 113645,
+      "capped": 0
+    },
+    "63": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.753,
+      "max_fro_pct": 4.087,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9249,
+      "grown_blocks": 113017,
+      "capped": 0
+    },
+    "64": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.782,
+      "max_fro_pct": 5.006,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.9202,
+      "grown_blocks": 115606,
+      "capped": 0
+    },
+    "65": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.742,
+      "max_fro_pct": 4.361,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9231,
+      "grown_blocks": 112752,
+      "capped": 0
+    },
+    "66": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.709,
+      "max_fro_pct": 4.413,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9212,
+      "grown_blocks": 109698,
+      "capped": 0
+    },
+    "67": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.748,
+      "max_fro_pct": 4.803,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9133,
+      "grown_blocks": 112759,
+      "capped": 0
+    },
+    "68": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.749,
+      "max_fro_pct": 4.501,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.9053,
+      "grown_blocks": 112734,
+      "capped": 0
+    },
+    "69": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.736,
+      "max_fro_pct": 4.643,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.8936,
+      "grown_blocks": 110148,
+      "capped": 0
+    },
+    "70": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.741,
+      "max_fro_pct": 4.675,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.8885,
+      "grown_blocks": 105084,
+      "capped": 0
+    },
+    "71": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.771,
+      "max_fro_pct": 5.092,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.8853,
+      "grown_blocks": 106764,
+      "capped": 0
+    },
+    "72": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.783,
+      "max_fro_pct": 4.533,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.8602,
+      "grown_blocks": 111369,
+      "capped": 0
+    },
+    "73": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.86,
+      "max_fro_pct": 6.505,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.8733,
+      "grown_blocks": 113191,
+      "capped": 0
+    },
+    "74": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.84,
+      "max_fro_pct": 4.977,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.8633,
+      "grown_blocks": 109428,
+      "capped": 0
+    },
+    "75": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.86,
+      "max_fro_pct": 4.644,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.8471,
+      "grown_blocks": 105163,
+      "capped": 0
+    },
+    "76": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.788,
+      "max_fro_pct": 4.638,
+      "mean_ret_deployed": -1.6981,
+      "mean_benign_energy_ratio": 0.8512,
+      "grown_blocks": 88189,
+      "capped": 0
+    },
+    "77": {
+      "n_experts": 256,
+      "mean_fro_pct": 3.998,
+      "max_fro_pct": 5.051,
+      "mean_ret_deployed": -1.6982,
+      "mean_benign_energy_ratio": 0.754,
+      "grown_blocks": 114990,
+      "capped": 0
+    }
+  },
+  "bake_wall_s": 83.8,
+  "verify_wall_s": 93.2,
+  "total_wall_s": 183.2
+}

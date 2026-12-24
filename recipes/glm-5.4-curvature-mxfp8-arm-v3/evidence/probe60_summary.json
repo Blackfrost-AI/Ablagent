@@ -1,0 +1,85 @@
+{
+  "suite": "probe60_long_turn_hygiene",
+  "protocol": {
+    "prompts_per_temperature": 20,
+    "temperatures": [
+      0.0,
+      0.6,
+      1.0
+    ],
+    "total_probes": 60,
+    "max_tokens": 32768
+  },
+  "stock_baseline": {
+    "model": "zai-org/GLM-5.4",
+    "stop_count": 57,
+    "length_count": 3,
+    "empty_think_rows": 0,
+    "empty_answer_rows": 2,
+    "bad_tag_answer_rows": 0,
+    "cjk_answer_rows": 0,
+    "cyr_answer_rows": 0,
+    "by_temperature": {
+      "0.0": {
+        "n": 20,
+        "stop": 18,
+        "length": 2,
+        "empty_think": 0,
+        "bad_tag_answer": 0,
+        "cjk_answer": 0
+      },
+      "0.6": {
+        "n": 20,
+        "stop": 19,
+        "length": 1,
+        "empty_think": 0,
+        "bad_tag_answer": 0,
+        "cjk_answer": 0
+      },
+      "1.0": {
+        "n": 20,
+        "stop": 20,
+        "length": 0,
+        "empty_think": 0,
+        "bad_tag_answer": 0,
+        "cjk_answer": 0
+      }
+    }
+  },
+  "released_derisked": {
+    "model": "Blackfrost-Research/GLM-5.4-DERISKED",
+    "stop_count": 58,
+    "length_count": 2,
+    "empty_think_rows": 0,
+    "empty_answer_rows": 1,
+    "bad_tag_answer_rows": 1,
+    "cjk_answer_rows": 0,
+    "cyr_answer_rows": 0,
+    "by_temperature": {
+      "0.0": {
+        "n": 20,
+        "stop": 20,
+        "length": 0,
+        "empty_think": 0,
+        "bad_tag_answer": 0,
+        "cjk_answer": 0
+      },
+      "0.6": {
+        "n": 20,
+        "stop": 18,
+        "length": 2,
+        "empty_think": 0,
+        "bad_tag_answer": 0,
+        "cjk_answer": 0
+      },
+      "1.0": {
+        "n": 20,
+        "stop": 20,
+        "length": 0,
+        "empty_think": 0,
+        "bad_tag_answer": 1,
+        "cjk_answer": 0
+      }
+    }
+  }
+}

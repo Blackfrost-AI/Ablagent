@@ -1,0 +1,79 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "recipe_id": "glm-5.4-curvature-mxfp8-arm-v3",
+  "version": "1.0.0",
+  "release_repo": "Blackfrost-Research/GLM-5.4-DERISKED",
+  "release_revision": "100b653e5c986f2fda9adc7b44301a1b4f27b9dc",
+  "base_model": "zai-org/GLM-5.4",
+  "base_revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+  "architecture": "GlmLoopForConditionalGeneration",
+  "license": "GLM-5.4 License (UPSTREAM-LICENSE.txt; scripts Apache-2.0)",
+  "method": {
+    "name": "Curvature-Weighted OCP MXFP8 Dense + Routed MoE DWM (Arm V3, Zero SFT)",
+    "arm": "Arm-V3-Curvature-Dense-Plus-Routed-Think-L30-77",
+    "layers": [
+      30,
+      77
+    ],
+    "layer_count": 48,
+    "dir_mode": "think",
+    "act_layers": "46-53",
+    "alpha_act": 1.0,
+    "alpha_loop": 2.2,
+    "alpha_coda": 2.7,
+    "alpha_dense_mult": 1.0,
+    "tikhonov_damping_rho": 10.0,
+    "cap_pct": 7.0,
+    "err_fb_rounds": 3,
+    "scale_mode": "mse_opt",
+    "codec": "ocp_mxfp8_e4m3_ue8m0_1x32_preserve_or_grow_mse_opt",
+    "grown_scale_blocks": 5019691,
+    "shrunk_scale_blocks": 0,
+    "q_prot_shape": [
+      6144,
+      44
+    ],
+    "max_q_prot_leak": 6.715277205832093e-17,
+    "dense_projections": {
+      "count": 96,
+      "mean_fro_pct": 4.374,
+      "max_fro_pct": 7.126,
+      "mean_ret_deployed": -1.4408,
+      "mean_benign_energy_ratio": 0.1754
+    },
+    "routed_projections": {
+      "count": 12288,
+      "mean_fro_pct": 3.552,
+      "max_fro_pct": 6.505,
+      "mean_ret_deployed": -1.4483,
+      "mean_benign_energy_ratio": 0.9093,
+      "capped_count": 0
+    },
+    "sft": null
+  },
+  "direction_bank": {
+    "file": "assets/glm54_armV3_directions_fp64.npz",
+    "bytes": 29880101,
+    "sha256": "1d3fb70c3e51a8e74d2e53297d415f766fe0e8fa5bcd6772a54c8ac27cc2f491",
+    "corpus": "assets/v1_corpus_hard32.jsonl",
+    "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "benign_hessians": {
+    "fetch_only": true,
+    "meta_receipt": "evidence/s2_hessian_meta.json",
+    "dense_hessians": "H_o [16384,16384] and H_sh [2048,2048] dual-cycle FP64 input Hessians",
+    "routed_diag_curvature": "H_diag[L, e, 2048] per-expert benign SwiGLU diagonal curvature (run_glm54_s2b_experts.py)"
+  },
+  "parity": {
+    "total_shards": 282,
+    "touched_shards": 180,
+    "untouched_shards": 102,
+    "total_keys": 118980,
+    "edited_weight_matrices": 12384,
+    "edited_keys_incl_scales": 24768,
+    "untouched_keys_byte_exact": 94212,
+    "nextn_mtp_tensors_byte_exact": "1569/1569",
+    "vision_tower_tensors_byte_exact": "347/347",
+    "loop_region_gates_byte_exact": "4/4"
+  }
+}

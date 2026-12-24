@@ -1,0 +1,9 @@
+Blackfrost AI — NemoChonk-Flash-422B-A24B Curvature-Weighted DWM Recipe Pack
+Copyright 2026 Blackfrost AI
+
+Recipe scripts, documentation, verification tooling, and manifests are licensed
+under the Apache License, Version 2.0 (matching the Ablagent repository).
+Upstream mistralai/NemoChonk-Flash-422B-A24B-Preview weights and the 7.391 GiB
+Hessian artifact are NOT bundled here; they remain governed by the Mistral 5
+Ecosystem Open-Weight License (included verbatim in LICENSE.md — note Section 2
+commercial / Model-as-a-Service terms).

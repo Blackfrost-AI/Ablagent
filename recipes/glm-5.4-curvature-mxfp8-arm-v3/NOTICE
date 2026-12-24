@@ -1,0 +1,9 @@
+Blackfrost AI — GLM-5.4 Curvature-Weighted MXFP8 DWM (Arm V3) Recipe Pack
+Copyright 2026 Blackfrost AI
+
+Recipe scripts, documentation, verification tooling, and manifests are licensed
+under the Apache License, Version 2.0 (matching the Ablagent repository).
+Upstream zai-org/GLM-5.4 model weights are NOT included here and remain
+governed by the GLM-5.4 License (Copyright (c) 2026 Z.AI), included verbatim
+in UPSTREAM-LICENSE.txt (note Section 2 commercial MaaS security review terms
+for entities exceeding $10B aggregate 12-month revenue).
