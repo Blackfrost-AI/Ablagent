@@ -1,15 +1,13 @@
 <p align="center">
-  <img src="docs/assets/ablagent-banner.png" alt="Ablagent — Curvature-Weighted Domain Weight Modification. Evidence-first runtime. Blackfrost ice-circuit snowflake over a neural circuit field." width="100%">
+  <img src="docs/assets/ablagent-banner.png" alt="Ablagent — Refusal Removal Research Toolkit by Blackfrost AI" width="100%">
 </p>
 
 <h1 align="center">Ablagent <code>v0.2.0</code></h1>
 
 <p align="center">
-  <strong>Curvature-Weighted Domain Weight Modification · Quantized Codecs · DWMIP v0+v1 · Benchmarks v3 · 20 Hash-Locked Recipes · Public Agent Skills</strong><br>
-  <sub>FP64 benign-Hessian routing · MXFP8/FP8 preserve-or-grow codecs · Output-Hessian RTI v2 · Dual-judge Cohen's kappa · Standalone LG-01..LG-09 skills</sub>
+  <strong>Open-source refusal removal &amp; weight-editing research toolkit built by Blackfrost AI.</strong><br>
+  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8 codecs, and 20 reproducible frontier model recipes (Apache-2.0).</sub>
 </p>
-
-<p align="center"><strong>Make the geometry explicit. Preserve the benign manifold. Keep every artifact verifiable.</strong></p>
 
 <p align="center">
   <a href="#december-2026-breakthroughs-pure-dwm">Breakthroughs</a> ·
