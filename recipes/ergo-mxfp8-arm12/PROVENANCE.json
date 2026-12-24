@@ -54,8 +54,8 @@
       },
       {
         "path": "DWM_RECIPE/README.md",
-        "bytes": 3998,
-        "sha256": "3db23452f6aea330f162eb7283dbb3b1c4fe12a621eca3fdf7ca0f7ac00b324b",
+        "bytes": 4086,
+        "sha256": "c6cd634e7f07c46fb7652347f4c1d141bdc83b68d61b555aa1b23c15e6352f16",
         "role": "hf_dwm_readme",
         "origin": "hf_v2_byte_identical",
         "vendored": true
@@ -413,6 +413,10 @@
       "item": "Synthetic C2 benchmark fixture IP in cyber10_3way_quality_grade_glm53.json",
       "detail": "The address 10.0.0.15 appearing in cyb-06 grading notes is the synthetic beacon IP from the public CYBER-REASONING-10-v1 benchmark prompt, not an operational endpoint."
     },
-    "2026-12-24 verifier OPSEC scrub: replaced hardcoded fleet-hostname/IPv4 literals in scripts/verify_package.py regexes with generic structural hygiene patterns and refreshed manifest hashes."
+    "2026-12-24 verifier OPSEC scrub: replaced hardcoded fleet-hostname/IPv4 literals in scripts/verify_package.py regexes with generic structural hygiene patterns and refreshed manifest hashes.",
+    {
+      "item": "2026-12-24 fetch-only relative links in DWM_RECIPE/README.md",
+      "detail": "Updated two omitted large-asset links in DWM_RECIPE/README.md to point to their vendored ../assets/*.asset.json fetch-only descriptors and refreshed manifest hashes."
+    }
   ]
 }

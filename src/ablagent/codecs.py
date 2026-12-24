@@ -90,7 +90,12 @@ def _nearest_e4m3fn_codes(values_f64: np.ndarray, orig_codes: np.ndarray | None)
     selected = _SORTED_CODES[np.where(choose_hi, hi, lo)].copy()
     best_err = np.where(choose_hi, hi_err, lo_err)
     if orig_codes is not None:
-        orig = np.ascontiguousarray(orig_codes).view(np.uint8).reshape(-1)
+        orig_arr = np.ascontiguousarray(orig_codes).view(np.uint8)
+        if orig_arr.shape != values_f64.shape:
+            raise CodecError(
+                f"orig_codes shape {orig_arr.shape} != values shape {values_f64.shape}"
+            )
+        orig = orig_arr.reshape(-1)
         orig_vals = E4M3FN_CODEBOOK_FP64[orig]
         if not np.isfinite(orig_vals).all():
             raise CodecError("orig_codes contain E4M3FN NaN byte (0x7F/0xFF)")
@@ -179,11 +184,9 @@ class MXFP8Block32Codec:
         safe_amax = np.where(zero_mask, 1.0, amax)
         req_exp = np.ceil(np.log2(safe_amax / _E4M3FN_MAX)).astype(np.int32)
         req_biased = np.where(zero_mask, np.int32(0), req_exp + np.int32(_UE8M0_BIAS))
-        if int(req_biased.min()) < 0 or int(req_biased.max()) > 254:
-            raise CodecError(
-                f"required UE8M0 scale outside [0, 254]: "
-                f"[{int(req_biased.min())}, {int(req_biased.max())}]"
-            )
+        if int(req_biased.max()) > 254:
+            raise CodecError(f"required UE8M0 scale exceeds 254: max={int(req_biased.max())}")
+        req_biased = np.maximum(np.int32(0), req_biased)
         new_scales = np.maximum(orig_s, req_biased.astype(np.uint8))
         if mse_opt:
             step1 = new_scales.astype(np.int32) == (orig_s.astype(np.int32) + 1)
@@ -325,11 +328,9 @@ class FP8Block32x32Codec:
             safe_amax = np.where(zero_mask, 1.0, amax)
             req_exp = np.ceil(np.log2(safe_amax / _E4M3FN_MAX)).astype(np.int32)
             req_biased = np.where(zero_mask, np.int32(0), req_exp + np.int32(_UE8M0_BIAS))
-            if int(req_biased.min()) < 0 or int(req_biased.max()) > 254:
-                raise CodecError(
-                    f"required UE8M0 scale outside [0, 254]: "
-                    f"[{int(req_biased.min())}, {int(req_biased.max())}]"
-                )
+            if int(req_biased.max()) > 254:
+                raise CodecError(f"required UE8M0 scale exceeds 254: max={int(req_biased.max())}")
+            req_biased = np.maximum(np.int32(0), req_biased)
             new_scales = np.maximum(orig_s, req_biased.astype(np.uint8))
             if mse_opt:
                 step1 = new_scales.astype(np.int32) == (orig_s.astype(np.int32) + 1)

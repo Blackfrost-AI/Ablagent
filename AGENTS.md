@@ -131,10 +131,10 @@ ablagent run --pack derisk --executor real \
   --method curvature --curvature-rho 10.0 \
   --alpha 1.0 [--writer <writer_id|tensor_name>]
 ablagent status <run>
-ablagent verify <run>/artifacts/candidate.manifest.json
+ablagent verify <run>/artifacts/candidate.manifest.v1.json  # candidate.manifest.json for --method euclidean
 ```
 
 ## After material work
 
-- Run: `pytest -q`, `ruff check src tests scripts skills`, `python scripts/export_schemas.py --check`, `python scripts/verify_all_recipes.py --strict`, and `python scripts/check_public_hygiene.py`.
+- Run: `pytest -q`, `ruff check src tests scripts benchmarks skills`, `python scripts/export_schemas.py --check`, `python scripts/verify_all_recipes.py --strict`, and `python scripts/check_public_hygiene.py`.
 - Record what was verified vs. what remains untested.

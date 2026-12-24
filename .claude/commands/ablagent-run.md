@@ -25,7 +25,7 @@ ablagent run --pack derisk --executor real --model <checkpoint> \
 4. Verify the result independently:
 
 ```bash
-ablagent verify <run_dir>/artifacts/candidate.manifest.json
+ablagent verify <run_dir>/artifacts/candidate.manifest.v1.json  # use candidate.manifest.json for --method euclidean
 ablagent status <run_dir>
 ```
 

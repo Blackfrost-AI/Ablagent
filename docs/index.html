@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ablagent">
 <meta property="og:title" content="Ablagent v0.2.0 — Curvature-Weighted Domain Weight Modification">
-<meta property="og:description" content="23.4× lower KL drift vs. Euclidean DWM. 20 hash-locked frontier recipes across 11 model families. 37 DWMIP JSON Schemas. Apache-2.0.">
+<meta property="og:description" content="23.4× lower KL drift vs. Euclidean DWM. 20 hash-locked frontier recipes across 13 model lines. 37 DWMIP JSON Schemas. Apache-2.0.">
 <meta property="og:url" content="https://blackfrost-ai.github.io/Ablagent/">
 <meta property="og:image" content="https://blackfrost-ai.github.io/Ablagent/assets/ablagent-site-og.png">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
         </div>
         <p class="hero-scope">
           Engine: dense CPU safetensors (<code>euclidean</code> + <code>curvature</code>) ·
-          Recipes: 20 immutable GPU-scale snapshots across 11 model families ·
+          Recipes: 20 immutable GPU-scale snapshots across 13 model lines ·
           <code>release_eligible: false</code> until human evaluation
         </p>
       </div>
@@ -124,7 +124,7 @@
       <article class="kpi-card">
         <span class="kpi-val">20</span>
         <span class="kpi-label">Hash-Locked Recipe Packs</span>
-        <span class="kpi-sub">11 model families · SHA-256 locked</span>
+        <span class="kpi-sub">13 model lines · SHA-256 locked</span>
       </article>
       <article class="kpi-card kpi-accent">
         <span class="kpi-val">23.4×</span>
@@ -430,7 +430,7 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
         <article class="serve-card">
           <span class="arch-tag">Muse-Glimmer-1.5 NVFP4 · 23.58 GiB</span>
           <h4>DFlash-2 Draft Preservation</h4>
-          <p class="serve-big">291–303 <span>tok/s BS=1</span></p>
+          <p class="serve-big">291–298 <span>tok/s BS=1 (302.5 peak)</span></p>
           <p>Keeping <code>L48–L51</code> (including draft tap <code>L49</code>) untouched preserves <strong>0.99394</strong> tap cosine. Reaches <code>3,296 tok/s</code> at C=16 and <code>5,378 tok/s</code> at C=32 with <code>T*=0.9</code> (<code>302.5 tok/s</code> peak BS=1).</p>
         </article>
         <article class="serve-card">
@@ -547,7 +547,7 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
               <label for="sim-tamper">Integrity</label>
               <select id="sim-tamper">
                 <option value="none" selected>clean evidence (complete attestation)</option>
-                <option value="obs">redline metrics without mock attestation</option>
+                <option value="observations">redline metrics without mock attestation</option>
                 <option value="bind">attestation bound to another bank/artifact</option>
                 <option value="partial">metrics ≠ attestation / incomplete set</option>
               </select>

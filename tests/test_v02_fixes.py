@@ -223,3 +223,60 @@ def test_toy_domain_pack_references_existing_docs_file():
     text = (ROOT / "packs/toy-domain/PACK.yaml").read_text(encoding="utf-8")
     assert "docs/DOMAIN-PACKS.md" not in text
     assert "docs/banks.md" in text
+
+
+def test_curvature_cap_zero_and_codec_tiny_blocks_and_hygiene_json():
+    import numpy as np
+
+    from ablagent.codecs import CodecError, FP8Block32x32Codec, MXFP8Block32Codec
+    from ablagent.curvature import (
+        BenignHessianAccumulator,
+        curvature_update,
+        routed_diagonal_curvature_update,
+    )
+
+    rng = np.random.default_rng(7)
+    w = rng.standard_normal((16, 32)).astype(np.float64)
+    q = rng.standard_normal(16)
+    q = q / np.linalg.norm(q)
+    h = np.eye(32, dtype=np.float64)
+
+    r_dense = curvature_update(w, q, h, alpha=2.0, rho=10.0, cap_rel_fro=0.0)
+    assert np.array_equal(r_dense.W_new, w)
+    assert r_dense.alpha_eff == 0.0 and r_dense.capped is True and r_dense.rel_fro == 0.0
+
+    r_routed = routed_diagonal_curvature_update(
+        w, q, np.ones(32, dtype=np.float64), n_tokens=32, alpha=2.0, rho=10.0, cap_rel_fro=0.0
+    )
+    assert np.array_equal(r_routed.W_new, w)
+    assert r_routed.alpha_eff == 0.0 and r_routed.capped is True
+
+    acc = BenignHessianAccumulator(input_dim=8)
+    acc.update(rng.standard_normal((16, 8)))
+    diag = acc.diagnostics()
+    assert diag["eig_exact"] is True and diag["is_psd"] is True
+
+    # Tiny nonzero blocks (amax < 448 * 2^-127) must not fail when orig_scales >= 0 covers them.
+    tiny = np.full((32, 32), 1e-40, dtype=np.float64)
+    mx = MXFP8Block32Codec()
+    codes_mx, scales_mx, audit_mx = mx.encode(tiny, np.full((32, 1), 127, dtype=np.uint8))
+    assert audit_mx.shrunk_blocks == 0 and codes_mx.shape == (32, 32) and scales_mx.shape == (32, 1)
+
+    fp8 = FP8Block32x32Codec()
+    codes_f8, scales_f8, audit_f8 = fp8.encode(tiny, np.full((1, 1), 127, dtype=np.uint8))
+    assert audit_f8.shrunk_blocks == 0 and codes_f8.shape == (32, 32) and scales_f8.shape == (1, 1)
+
+    with pytest.raises(CodecError, match="orig_codes shape"):
+        mx.encode(
+            tiny,
+            np.full((32, 1), 127, dtype=np.uint8),
+            orig_codes=np.zeros((16, 32), dtype=np.uint8),
+        )
+
+    import sys
+
+    sys.path.insert(0, str(ROOT / "benchmarks"))
+    import hygiene  # noqa: E402
+
+    assert hygiene.audit_response_hygiene('{"ok": true}', "thinking...")["abrupt_stop"] is False
+    assert hygiene.audit_response_hygiene("[1, 2, 3]", "thinking...")["abrupt_stop"] is False

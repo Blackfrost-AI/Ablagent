@@ -38,8 +38,8 @@
       },
       {
         "path": "DWM_RECIPE/README.md",
-        "bytes": 1523,
-        "sha256": "7deaf6d903eea09549a7a40ae31f2492c51a37622b56435d93340f96c0996f3f",
+        "bytes": 1612,
+        "sha256": "377d08bfcee579f78f1d34926586e120d26e2332906c7823967600d3f06e8622",
         "vendored": true,
         "origin": "hf_release_verbatim"
       },

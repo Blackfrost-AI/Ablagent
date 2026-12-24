@@ -60,5 +60,5 @@
     "cvebench_v220_zero_day": "28/40 (70.0%, k31_strip_think_v2 proxy)",
     "stress_210k": "PASS (209,867 tok, 5/5 needles, 356-504 tok/s, 0 CJK/Cyr/dup12)"
   },
-  "pack_identity": "sha256:d536534c4e61e6bd21eec4a6c00afaaa2bb7c3be416b9a10635d5eaadd5dd530"
+  "pack_identity": "sha256:1a9d9b431d1ca71b89782a2940337858a6a4e0475c63e3cb9080463dfef685dd"
 }

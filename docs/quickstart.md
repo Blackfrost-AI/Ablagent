@@ -92,7 +92,7 @@ works as `--model`.
 Verify independently:
 
 ```bash
-.venv/bin/ablagent verify <run_dir>/artifacts/candidate.manifest.json
+.venv/bin/ablagent verify <run_dir>/artifacts/candidate.manifest.v1.json  # (--method euclidean writes candidate.manifest.json)
 .venv/bin/ablagent status <run_dir>
 ```
 

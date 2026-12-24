@@ -1,6 +1,10 @@
 {
   "schema": "blackfrost-dwm-run-config/2.0",
-  "release_repo": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED",
+  "release_repo": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+  "release_repos_public": [
+    "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+    "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-FP8"
+  ],
   "base_model": "meta-models/Muse-Glimmer-1.5-30B",
   "base_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
   "license": "Apache-2.0",

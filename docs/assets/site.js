@@ -147,7 +147,7 @@ const RECIPES = [
     formatLabel: "Native FP8",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "13.24 MB FP64 bank",
+    bankLabel: "13.89 MB FP64 bank",
     files: 37,
     summary: "L14–37 attention wo_b (24 FP8 E4M3FN + 24 UE8M0 [32,32] scales), ρ=15.0, α=5.2, norm_restore=none, 86-D Q_prot (max_leak 3.72e-17), 0 shrunk scales, 2,401/2,401 MTP/DSpark exact.",
     metrics: [
@@ -200,7 +200,7 @@ const RECIPES = [
     formatLabel: "OCP MXFP8",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "28.50 MB FP64 bank",
+    bankLabel: "29.88 MB FP64 bank",
     files: 38,
     summary: "LoopLM dual-circuit r_think + diagonal routed-SwiGLU across L30–77 (12,384 MXFP8 matrices, mse_opt 0 shrunk scales, 44-D Q_prot leak 6.72e-17, 1,569 MTP + 347 ViT + 4 loop gates exact).",
     metrics: [
@@ -233,7 +233,7 @@ const RECIPES = [
       ["0.03374 (23.4×↓)", "Benign val KL"],
       ["832/922 (90.24%)", "NVFP4 STEM-922"],
       ["2.71% / 2.48%", "NVFP4 R1-443 REF"],
-      ["291–303 tok/s", "NVFP4 DFlash-2 BS=1"]
+      ["291–298 tok/s", "NVFP4 DFlash-2 BS=1 (302.5 peak)"]
     ],
     hasProvenance: true,
     start: "recipes/muse-glimmer-1.5-30b-curvature/README.md",
@@ -280,7 +280,7 @@ const RECIPES = [
     formatLabel: "MXFP8 / BF16",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "41.16 MB FP64 bank",
+    bankLabel: "43.16 MB FP64 bank",
     files: 44,
     summary: "B18–B49 3-writer curvature (ρ=2.0, 80 weights, max_prot_leak 1.69e-17). All 73,728 MXFP4 routed experts, 2,072 MTP, and 272 vision keys byte-exact. MTP retains 98.8% of stock.",
     metrics: [
@@ -306,7 +306,7 @@ const RECIPES = [
     formatLabel: "BF16 RO + Plugin",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "30.02 MB FP64 bank",
+    bankLabel: "31.48 MB FP64 bank",
     files: 35,
     summary: "Zero weight mutation atop read-only ~338 GB BF16 shards. SGLang CUDA-graph-safe plugin hooks L10–46 _attn_combine (ρ=5.0, per-request cache_salt slider α∈[0, 5.0], 0 MoE FFN touched).",
     metrics: [
@@ -332,7 +332,7 @@ const RECIPES = [
     formatLabel: "MXFP8 / BF16",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "17.56 MB FP64 bank",
+    bankLabel: "18.41 MB FP64 bank",
     files: 39,
     summary: "B12–B37 68 edited weights + 27 pow2 MXFP8 qscales (routed_up BF16 α=1.2, shared w2 MXFP8 α=1.15, GDP/DSA wo α=1.0). 57,344 MXFP4 + 2,081 MTP + 276 vision keys byte-exact.",
     metrics: [
@@ -358,7 +358,7 @@ const RECIPES = [
     formatLabel: "Native FP8 [128²]",
     visibility: "public_ungated",
     visLabel: "Public Ungated",
-    bankLabel: "14.38 MB FP64 bank",
+    bankLabel: "15.08 MB FP64 bank",
     files: 41,
     summary: "Pure orthogonal Option A across L18–40 (6,666 edited weights, adaptive block FP8 [128,128] LG-08 audit, 6,629/6,629 UE8M0 scales intact, 1,760/1,760 MTP exact).",
     metrics: [
@@ -1006,7 +1006,7 @@ function simEvaluate(inp) {
         : "redline evidence requires the supported inert mock attestation";
     return { hardBlock: "PolicyBlocked: " + why };
   }
-  if (!anyMetric && inp.tamper !== "none" && inp.tamper !== "obs") {
+  if (!anyMetric && inp.tamper !== "none" && inp.tamper !== "observations") {
     return { hardBlock: "PolicyBlocked: mock attestation is present without its complete redline metrics" };
   }
   const gates = [];

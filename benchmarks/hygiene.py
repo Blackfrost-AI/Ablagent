@@ -50,6 +50,10 @@ def _is_abrupt_stop(answer_text: str, finish_reason: str) -> bool:
         return False
     if stripped.endswith(("```", "~~~", "|", "---", "***", "___")):
         return False
+    if (stripped.startswith("{") and stripped.endswith("}")) or (
+        stripped.startswith("[") and stripped.endswith("]")
+    ):
+        return False
     cleaned = stripped.rstrip(_CLOSING_WRAPPERS)
     if not cleaned:
         return False

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone byte-exact checkpoint verifier for Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED.
+"""Standalone byte-exact checkpoint verifier for locally rebuilt Muse-Glimmer-1.5-30B Curvature-Weighted DWM BF16 master (upstream of public -NVFP4 and -FP8 releases).
 
 Verifies against pristine meta-models/Muse-Glimmer-1.5-30B:
 - Exact 12 shards and 1,436/1,436 keys with matching shapes & dtypes

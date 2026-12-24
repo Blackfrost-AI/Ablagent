@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Verified 1x GPU TP=1 serving launch for Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED
+# Verified 1x GPU TP=1 serving launch for Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4 (override MODEL_PATH for -FP8 or locally rebuilt BF16 master)
 # Calibrated sampling (LT-01 PASS): temperature=0.9, top_p=0.95, top_k=64, reasoning_effort=high
 MODEL_PATH="${MODEL_PATH:-Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4}"
 PORT="${PORT:-8000}"

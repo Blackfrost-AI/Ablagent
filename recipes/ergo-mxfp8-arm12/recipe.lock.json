@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "ergo-mxfp8-arm12",
   "version": "2.1.0",
-  "pack_identity": "sha256:76937f92f7a4cd6c27e971df3a2cc69a5f12135aba8ba162829ae4ca08d8caae",
+  "pack_identity": "sha256:8c02c2dac939ff9c2eaa542c38147645348e4a4af6eb4451e6baff61e653aae1",
   "source": {
     "repository": "https://huggingface.co/Blackfrost-Research/Ergo-DERISKED-MXFP8",
     "revision": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",

@@ -127,8 +127,8 @@
       },
       {
         "path": "DWM_RECIPE/run-config.json",
-        "bytes": 1994,
-        "sha256": "05207ad0f6a31db70314eb62a6f19456c7eeb9a543309f72726632bb8667b27e",
+        "bytes": 2156,
+        "sha256": "faddd4c81810cd4c8799fa6a9b67b0364f6a042fb423100d4196d794191d0405",
         "vendored": true,
         "origin": "hf_release_verbatim"
       },
@@ -162,8 +162,8 @@
       },
       {
         "path": "DWM_RECIPE/scripts/verify_checkpoint.py",
-        "bytes": 3324,
-        "sha256": "ae178eb6db0f3d42cb7b5f45721fab24609545e1dd869b9468d6153d379a368a",
+        "bytes": 3392,
+        "sha256": "d78dce6cc93647ef0ed524fa6640896dcba2aea5ce85ae1657d512ac39f2320d",
         "vendored": true,
         "origin": "hf_release_verbatim"
       },
@@ -246,8 +246,8 @@
       },
       {
         "path": "deployment-kit/launch_muse15_sglang_tp1.sh",
-        "bytes": 1008,
-        "sha256": "16dc2451e236791d477ba899249b6229aec75c9b156ccf009e3388e466ae4e59",
+        "bytes": 1076,
+        "sha256": "7db34a801a8eafcbebcd46f6e0904c26f39b8fd68b3ace93e334515193d5e50e",
         "vendored": true,
         "origin": "hf_release_public_default_updated"
       },

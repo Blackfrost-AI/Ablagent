@@ -1,7 +1,7 @@
 interface:
   display_name: "Ablagent DWM Measurements"
   short_description: "Lock complete evidence into every DWM run"
-  default_prompt: "Use $ablagent-dwm-measurements to validate and archive this DWM run."
+  default_prompt: "Use $dwm-measurements to validate and archive this DWM run."
 
 policy:
   allow_implicit_invocation: true

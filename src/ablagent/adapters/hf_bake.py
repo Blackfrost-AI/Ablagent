@@ -235,6 +235,7 @@ def _curvature_bake(
         "baseline": baseline.model_dump(mode="json"),
         "candidate": cand_ref.model_dump(mode="json"),
         "direction_digest": bound.direction_digest(),
+        "hessian_path": str(hessian_meta["path"]),
         "intervention": intervention.model_dump(mode="json"),
         "structural_check_passed": True,
         "untouched_tensor_digests": {
@@ -387,3 +388,50 @@ def export_hf(
         json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8"
     )
     return receipt
+
+
+def verify_curvature_manifest(store: ArtifactStore, manifest_name: str) -> dict[str, Any]:
+    """Verify a DWMIP v1 curvature-weighted candidate manifest on disk.
+
+    Re-checks schema validity, InterventionSpecV1 contract, baseline and
+    candidate artifact digests, direction baseline binding, saved benign
+    Hessian digest (when recorded), untouched tensor byte-identity, and edited
+    target tensor digest.
+    """
+    from ablagent.canonical import read_json
+    from ablagent.v1_contracts import InterventionSpecV1
+
+    manifest_path = store.path(manifest_name)
+    manifest_data = read_json(manifest_path)
+    if manifest_data.get("schema_version") != "dwmip.curvature-artifact.v1":
+        raise ValidationError(
+            f"unexpected curvature manifest schema_version: {manifest_data.get('schema_version')!r}"
+        )
+    intervention = InterventionSpecV1.model_validate(manifest_data["intervention"])
+    graph = store.load_graph("baseline.graph.json")
+
+    baseline_ref = store.reference(manifest_data["baseline"]["path"], "baseline", graph)
+    if baseline_ref.model_dump(mode="json") != manifest_data["baseline"]:
+        raise ValidationError("curvature baseline artifact digest mismatch")
+    if intervention.direction.baseline_digest != baseline_ref.tensor_digest:
+        raise ValidationError("curvature direction baseline_digest mismatch")
+
+    cand_ref = store.reference(manifest_data["candidate"]["path"], "candidate", graph)
+    if cand_ref.model_dump(mode="json") != manifest_data["candidate"]:
+        raise ValidationError("curvature candidate artifact digest mismatch")
+
+    if intervention.curvature_stat is not None and manifest_data.get("hessian_path"):
+        hessian_path = store.path(str(manifest_data["hessian_path"]))
+        if not hessian_path.is_file():
+            raise ValidationError(f"missing benign Hessian artifact: {hessian_path.name}")
+        if _sha256(hessian_path) != intervention.curvature_stat.artifact_digest:
+            raise ValidationError("benign Hessian artifact digest mismatch")
+
+    obs_digests = _per_tensor_digests(load_tensors(store.path(cand_ref.path)))
+    for name, exp_dig in manifest_data["untouched_tensor_digests"].items():
+        if obs_digests.get(name) != exp_dig:
+            raise ValidationError(f"untouched tensor changed: {name}")
+    target_name = intervention.direction.tensor_name
+    if obs_digests.get(target_name) != manifest_data["target_digest_after"]:
+        raise ValidationError("curvature target tensor digest mismatch")
+    return manifest_data

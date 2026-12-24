@@ -10,7 +10,7 @@ Contribute reusable protocol semantics, architecture adapters, codecs, tests, ev
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 .venv/bin/pytest
-.venv/bin/ruff check src tests
+.venv/bin/ruff check src tests scripts benchmarks skills
 .venv/bin/pip-audit
 ```
 

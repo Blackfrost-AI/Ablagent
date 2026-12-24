@@ -28,7 +28,7 @@ Every Ergo transformer block applies massive-activation elementwise scale vector
 | [`scripts/ergo_s3_bake_allwriters.py`](scripts/ergo_s3_bake_allwriters.py) | Historical v1 (`Arm-6`) baker archived for comparison |
 | [`scripts/ergo_s2_driver.py`](scripts/ergo_s2_driver.py) | S2 thinking-ON activation capture driver (`VLLM_DISABLE_ERGO_SEQUENCE_PARALLEL_RESIDUAL=1`, `0.000e+00` 8-rank parity) |
 | [`scripts/ergo_s2_analyze_and_promote.py`](scripts/ergo_s2_analyze_and_promote.py) | S2 direction promotion, split-half stability, and language-hygiene audit |
-| [`evidence/ergo-mxfp8-s2-bank-clean.npz`](evidence/ergo-mxfp8-s2-bank-clean.npz) | Promoted language-debiased S2 direction bank (`sha256:6e996980...2db1`, `35 MB`) |
-| [`evidence/s2-boundary-attn-raw.npy`](evidence/s2-boundary-attn-raw.npy) | Measured pre-norm `attention.wo` activations (`64 × 64 × 8192` FP32, `129 MB`) |
+| [`../assets/ergo-mxfp8-s2-bank-clean.asset.json`](../assets/ergo-mxfp8-s2-bank-clean.asset.json) | Fetch-only descriptor for the promoted language-debiased S2 direction bank (`sha256:6e996980...2db1`, `35 MB`) |
+| [`../assets/s2-boundary-attn-raw.asset.json`](../assets/s2-boundary-attn-raw.asset.json) | Fetch-only descriptor for measured pre-norm `attention.wo` activations (`64 × 64 × 8192` FP32, `129 MB`) |
 | [`evidence/s3-arm12-apply.json`](evidence/s3-arm12-apply.json) | Complete `Arm-12` (`156/156` SHA-256 verified) per-layer distortion, `eff_dim`, `delta_cos`, `u_lang` hygiene, and retention receipt |
 | [`evidence/RESULTS.md`](evidence/RESULTS.md) | Full verified matched local MXFP8 benchmark scorecard (STEM-922, Cyber-10 + 3-way blind quality, 443 blind GLM-5.3) |

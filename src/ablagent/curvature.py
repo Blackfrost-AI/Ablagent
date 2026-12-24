@@ -76,8 +76,7 @@ def orth_basis(
                 prot_basis = np.stack(prot_cols, axis=1)
 
     if isinstance(vectors, np.ndarray) and vectors.ndim == 2:
-        # Treat columns as vectors when passed a 2D array? Check docstring:
-        # iterables yield 1D vectors; for a 2D array rows are yielded by iteration.
+        # 2D arrays are treated as row-stacked 1D vectors, matching standard iteration.
         raw_iter: Iterable[np.ndarray] = [vectors[i] for i in range(vectors.shape[0])]
     else:
         raw_iter = vectors
@@ -259,25 +258,35 @@ class BenignHessianAccumulator:
             return 0.0
         return float(np.trace(self.H) / float(self.n_tokens))
 
-    def diagnostics(self) -> dict[str, float | int | bool]:
-        """Return trace and conditioning diagnostics for the accumulated matrix."""
+    def diagnostics(self) -> dict[str, float | int | bool | None]:
+        """Return trace and conditioning diagnostics for the accumulated matrix.
+
+        Exact eigenvalues are computed when ``input_dim <= 1024``; for larger
+        dimensions, diagonal summary statistics are reported and ``eig_exact``
+        is ``False`` so diagonal bounds are never misreported as exact spectrum.
+        """
         h_sym = self.finalize()
         diag = np.diag(h_sym)
         trace_val = float(np.sum(diag))
         mean_diag = float(np.mean(diag))
         min_diag = float(np.min(diag))
         max_diag = float(np.max(diag))
+        diag_cond = float(max_diag / max(abs(min_diag), 1e-15)) if max_diag > 0 else float("inf")
         if self.input_dim <= 1024:
             eigs = np.linalg.eigvalsh(h_sym)
-            min_eig = float(eigs[0])
-            max_eig = float(eigs[-1])
-            cond = float(max_eig / max(abs(min_eig), 1e-15)) if max_eig > 0 else float("inf")
-            is_psd = bool(min_eig >= -1e-12 * max(1.0, max_eig))
+            min_eig: float | None = float(eigs[0])
+            max_eig: float | None = float(eigs[-1])
+            cond: float | None = (
+                float(max_eig / max(abs(min_eig), 1e-15)) if max_eig > 0 else float("inf")
+            )
+            is_psd: bool | None = bool(min_eig >= -1e-12 * max(1.0, max_eig))
+            eig_exact = True
         else:
-            min_eig = min_diag
-            max_eig = max_diag
-            cond = float(max_diag / max(abs(min_diag), 1e-15)) if max_diag > 0 else float("inf")
-            is_psd = bool(min_diag >= -1e-12 * max(1.0, max_diag))
+            min_eig = None
+            max_eig = None
+            cond = None
+            is_psd = None
+            eig_exact = False
         return {
             "input_dim": self.input_dim,
             "n_tokens": self.n_tokens,
@@ -285,6 +294,8 @@ class BenignHessianAccumulator:
             "mean_diag": mean_diag,
             "min_diag": min_diag,
             "max_diag": max_diag,
+            "diag_cond": diag_cond,
+            "eig_exact": eig_exact,
             "min_eig": min_eig,
             "max_eig": max_eig,
             "condition_number": cond,
@@ -468,9 +479,22 @@ def curvature_update(
     uncapped_rel_fro = float(alpha) * float(np.linalg.norm(dw_unit)) / max(wfro, 1e-12)
     capped = False
     alpha_eff = float(alpha)
-    if cap_rel_fro is not None and cap_rel_fro > 0.0 and uncapped_rel_fro > cap_rel_fro:
-        alpha_eff = float(alpha) * (cap_rel_fro / uncapped_rel_fro)
-        capped = True
+    if cap_rel_fro is not None:
+        if cap_rel_fro == 0.0:
+            return CurvatureUpdateResult(
+                W_new=W.copy(),
+                delta=np.zeros_like(w64),
+                rel_fro=0.0,
+                benign_energy_ratio=1.0,
+                capped=bool(uncapped_rel_fro > 0.0),
+                lambda_used=lam,
+                alpha_req=float(alpha),
+                alpha_eff=0.0,
+                signed_ret_q0=1.0,
+            )
+        if uncapped_rel_fro > cap_rel_fro:
+            alpha_eff = float(alpha) * (cap_rel_fro / uncapped_rel_fro)
+            capped = True
 
     w_new64 = _apply_norm_restore(w64 - alpha_eff * dw_unit, w64, norm_restore)
     w_out = w_new64.astype(src_dtype)
@@ -478,13 +502,11 @@ def curvature_update(
     delta = w_dep - w64
     rel_fro = float(np.linalg.norm(delta) / max(wfro, 1e-12))
 
-    if norm_restore == "none":
-        f_curv = alpha_eff * f_unit
-    else:
-        f_curv, *_ = np.linalg.lstsq(q64, -delta, rcond=None)
-    f_euc = alpha_eff * u.T
-    e_curv = float(np.sum(f_curv * (f_curv @ h_sym)))
-    e_euc = float(np.sum(f_euc * (f_euc @ h_sym)))
+    # Measure full post-cast/post-restore benign energy tr(delta H_sym delta^T)
+    # against the matched Euclidean delta_euc = -alpha_eff * Q U^T.
+    delta_euc = -alpha_eff * (q64 @ u.T)
+    e_curv = float(np.sum(delta * (delta @ h_sym)))
+    e_euc = float(np.sum(delta_euc * (delta_euc @ h_sym)))
     benign_ratio = e_curv / max(e_euc, 1e-12)
     signed_ret = _signed_retention_q0(w64, w_dep, q64)
 
@@ -581,9 +603,22 @@ def routed_diagonal_curvature_update(
     uncapped_rel_fro = float(alpha) * float(np.linalg.norm(dw_unit)) / max(wfro, 1e-12)
     capped = False
     alpha_eff = float(alpha)
-    if cap_rel_fro is not None and cap_rel_fro > 0.0 and uncapped_rel_fro > cap_rel_fro:
-        alpha_eff = float(alpha) * (cap_rel_fro / uncapped_rel_fro)
-        capped = True
+    if cap_rel_fro is not None:
+        if cap_rel_fro == 0.0:
+            return CurvatureUpdateResult(
+                W_new=W.copy(),
+                delta=np.zeros_like(w64),
+                rel_fro=0.0,
+                benign_energy_ratio=1.0,
+                capped=bool(uncapped_rel_fro > 0.0),
+                lambda_used=lam,
+                alpha_req=float(alpha),
+                alpha_eff=0.0,
+                signed_ret_q0=1.0,
+            )
+        if uncapped_rel_fro > cap_rel_fro:
+            alpha_eff = float(alpha) * (cap_rel_fro / uncapped_rel_fro)
+            capped = True
 
     w_new64 = w64 - alpha_eff * dw_unit
     w_out = w_new64.astype(src_dtype)

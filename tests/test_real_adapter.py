@@ -462,3 +462,19 @@ def test_run_real_curvature_end_to_end(tiny_checkpoint, tmp_path):
     assert bake["payload"]["norm_restore"] == "none"
     assert bake["payload"]["sign_test"]["passed"] is True
     assert Path(result["export_dir"]).is_dir()
+
+    # Verify the documented CLI `ablagent verify` flow works on curvature v1 manifests
+    # and rejects tampering of the saved benign Hessian artifact.
+    from ablagent.cli import main as cli_main
+
+    manifest_v1 = run_dir / "artifacts" / bake["payload"]["manifest"]
+    assert manifest_v1.name == "candidate.manifest.v1.json"
+    assert cli_main(["verify", str(manifest_v1)]) == 0
+    hess_rel = json.loads(manifest_v1.read_text())["hessian_path"]
+    hess_file = run_dir / "artifacts" / hess_rel
+    orig_bytes = hess_file.read_bytes()
+    try:
+        hess_file.write_bytes(orig_bytes[:-1] + bytes([orig_bytes[-1] ^ 0xFF]))
+        assert cli_main(["verify", str(manifest_v1)]) == 1
+    finally:
+        hess_file.write_bytes(orig_bytes)

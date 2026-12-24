@@ -82,7 +82,7 @@
       },
       "path": "recipes/ergo-mxfp8-arm12",
       "snapshot_files": 45,
-      "snapshot_identity": "sha256:cecbffc84e0e8aa77a4ce07d4aa101b0acacbe041121546e24210f3e5ef7c8c4",
+      "snapshot_identity": "sha256:bddbd143f002665c70d016d1d7b3d542f0683296d39d46b70f8c0d1171e8959f",
       "start": "recipes/ergo-mxfp8-arm12/README.md",
       "verify": [
         "python3",
@@ -256,7 +256,7 @@
       },
       "path": "recipes/kimi-k3.1-pro-curvature-3w",
       "snapshot_files": 41,
-      "snapshot_identity": "sha256:895b0afe581fe2cd8cdb6c9db1f87c997baa54d1624431a3068b0d6d3bbc23aa",
+      "snapshot_identity": "sha256:e0d2a32c0a935eff44cffe6dc67961f4a048ebf3cd8419d1ef922dc07cbd4b92",
       "start": "recipes/kimi-k3.1-pro-curvature-3w/README.md",
       "verify": [
         "python3",
@@ -296,7 +296,7 @@
       },
       "path": "recipes/muse-glimmer-1.5-30b-curvature",
       "snapshot_files": 39,
-      "snapshot_identity": "sha256:807c976ee61d6c9bacedae29c77f65a84b76c6f807e51109a5807e55bbe00128",
+      "snapshot_identity": "sha256:08d36d145785e587c8345fc394a63b701a822e837d46a9f53344c8f9beb76dcf",
       "start": "recipes/muse-glimmer-1.5-30b-curvature/README.md",
       "verify": [
         "python3",

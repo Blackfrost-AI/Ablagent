@@ -95,12 +95,38 @@ def build_rules(extra_terms: list[str] | None = None) -> list[tuple[str, re.Patt
             re.compile(rf"\b10\.(?:{nonzero_octet}\.{octet}|0\.{nonzero_octet})\.{octet}\b"),
         ),
         (
+            "private_192_168",
+            re.compile(rf"\b192\.168\.{octet}\.{octet}\b"),
+        ),
+        (
+            "private_172_subnet",
+            re.compile(
+                rf"\b172\.(?:16|1[89]|2[0-9]|3[01])\.{octet}\.{octet}\b"
+                rf"|\b172\.17\.{nonzero_octet}\.{octet}\b"
+            ),
+        ),
+        (
             "legacy_method_abbrev",
-            re.compile(r"\b" + _join("O", "B", "S", "-", "D", "W", "M") + r"\b", re.IGNORECASE),
+            re.compile(r"\b" + _join("O", "B", "S") + r"(?:[-_]DWM)?\b", re.IGNORECASE),
         ),
         (
             "legacy_method_prose",
-            re.compile(_join("Opti", "mal ", "Bra", "in ", "Surg", "eon"), re.IGNORECASE),
+            re.compile(
+                _join("Opti", "mal ", "Bra", "in ")
+                + r"(?:"
+                + _join("Surg", "eon")
+                + "|"
+                + _join("Dam", "age")
+                + ")",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "private_bf16_muse_slug",
+            re.compile(
+                _join("Blackfrost-Research/", "Muse-Glimmer-1.5-30B-DERISKED")
+                + r"(?!-(?:NVFP4|FP8)\b)",
+            ),
         ),
     ]
     for idx, term in enumerate(extra_terms or [], 1):

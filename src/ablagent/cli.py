@@ -710,8 +710,15 @@ def main(argv: list[str] | None = None) -> int:
                 _print(capabilities())
             return 0
         if args.handler == "verify":
-            store = ArtifactStore(Path(args.path).parent)
-            _print(store.verify_compiled(Path(args.path).name))
+            manifest_path = Path(args.path)
+            store = ArtifactStore(manifest_path.parent)
+            raw_manifest = read_json(manifest_path)
+            if raw_manifest.get("schema_version") == "dwmip.curvature-artifact.v1":
+                from ablagent.adapters.hf_bake import verify_curvature_manifest
+
+                _print(verify_curvature_manifest(store, manifest_path.name))
+            else:
+                _print(store.verify_compiled(manifest_path.name))
             return 0
         if args.handler == "evidence":
             store = ArtifactStore(Path(args.path).parent)

@@ -52,7 +52,7 @@ drafter memory overhead!).
 ### Other Verified Speculative Numbers
 
 - **`Muse-Glimmer-1.5-30B-DERISKED-NVFP4` (`1× B300`, `DFlash-2`):**
-  **`291–303 tok/s`** `BS=1` (`3,296` tok/s at `C=16`) vs. `109.5 tok/s` no-draft BF16;
+  **`291–298 tok/s`** `BS=1` (`302.5` peak; `3,296` tok/s at `C=16`) vs. `109.5 tok/s` no-draft BF16;
   `-FP8`: `251–258 tok/s` (tap `L49` kept untouched, cosine **`0.99394`**).
 - **`Kimi-K3.1-Pro-DERISKED` (`8× B300`, `DSpark`):** **`2.916 tok/step`** live
   (`1.07M` drafts; `75.7% / 53.7% / 37.0% / 25.2%` acceptance).
@@ -91,7 +91,7 @@ accelerated by speculative decoding! Deploy
 For zero-weight-mutation steering with a per-request refusal slider, see
 [`qwen3.8-flash-next-curvature-rti-v2`](../recipes/qwen3.8-flash-next-curvature-rti-v2/README.md):
 
-- Hooks `Q`/`_attn_combine` across `L10–46` (`37` attention writers, `0` MLP
+- Hooks `Qwen4ExpLayerExtensionMixin._attn_combine` across `L10–46` (`37` attention writers, `0` MLP
   writers) using a **CUDA-graph-safe `16`-slot pinned ring buffer** (no host
   synchronization or graph recaptures when switching sliders).
 - Reads `cache_salt` (`bf_rti:v1:a=<float>[;m=<float>]`), failing closed to

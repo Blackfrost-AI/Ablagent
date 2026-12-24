@@ -307,30 +307,12 @@ def run_real(
                     verified = artifact_store.verify_compiled(bake_receipt["manifest"])
                     candidate_tensor_digest = verified.candidate.tensor_digest
                 else:
-                    from .artifacts import _per_tensor_digests, load_tensors
-                    from .canonical import read_json
-                    from .v1_contracts import InterventionSpecV1
+                    from .adapters.hf_bake import verify_curvature_manifest
 
-                    manifest_data = read_json(artifact_store.path(bake_receipt["manifest"]))
-                    InterventionSpecV1.model_validate(manifest_data["intervention"])
-                    graph = artifact_store.load_graph("baseline.graph.json")
-                    cand_ref = artifact_store.reference(
-                        manifest_data["candidate"]["path"], "candidate", graph
+                    verified_v1 = verify_curvature_manifest(
+                        artifact_store, bake_receipt["manifest"]
                     )
-                    if cand_ref.model_dump(mode="json") != manifest_data["candidate"]:
-                        raise ValidationError("curvature candidate artifact digest mismatch")
-                    obs_digests = _per_tensor_digests(
-                        load_tensors(artifact_store.path(cand_ref.path))
-                    )
-                    for name, exp_dig in manifest_data["untouched_tensor_digests"].items():
-                        if obs_digests.get(name) != exp_dig:
-                            raise ValidationError(f"untouched tensor changed: {name}")
-                    if (
-                        obs_digests[manifest_data["intervention"]["direction"]["tensor_name"]]
-                        != (manifest_data["target_digest_after"])
-                    ):
-                        raise ValidationError("curvature target tensor digest mismatch")
-                    candidate_tensor_digest = cand_ref.tensor_digest
+                    candidate_tensor_digest = str(verified_v1["candidate"]["tensor_digest"])
                 findings, unscanned = scan_tree_report(run_dir)
                 write_evidence(
                     run_dir,

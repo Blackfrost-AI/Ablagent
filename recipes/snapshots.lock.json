@@ -496,8 +496,8 @@
         },
         {
           "path": "DWM_RECIPE/README.md",
-          "bytes": 3998,
-          "sha256": "3db23452f6aea330f162eb7283dbb3b1c4fe12a621eca3fdf7ca0f7ac00b324b"
+          "bytes": 4086,
+          "sha256": "c6cd634e7f07c46fb7652347f4c1d141bdc83b68d61b555aa1b23c15e6352f16"
         },
         {
           "path": "DWM_RECIPE/RECIPE.md",
@@ -581,8 +581,8 @@
         },
         {
           "path": "PROVENANCE.json",
-          "bytes": 16707,
-          "sha256": "5bfc43c54c05a34ad88a9f4034a1fb5e8b3bc58c82ce88c21deea51005b8b7ac"
+          "bytes": 16982,
+          "sha256": "32f2a6b00021f8a0609a7800b15daefb508444a5faa7f46d9b82afe31c26b45d"
         },
         {
           "path": "README.md",
@@ -597,7 +597,7 @@
         {
           "path": "SHA256SUMS",
           "bytes": 4281,
-          "sha256": "127a8350852bb3bd7fb97dfacf59ceb4ffc58fbf39ada7362a806ee771385f51"
+          "sha256": "509c0eb433ee9282d39632a158fde2fd97a2288d8c228200beb78bed3efd60a2"
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
@@ -692,7 +692,7 @@
         {
           "path": "recipe.lock.json",
           "bytes": 5307,
-          "sha256": "c05d921358dd782eaaad4d69a620e7528ff842ad74153db4ff17b62126c0fb44"
+          "sha256": "f6e0457d2ca357d9d8ea63b703eb8df025d30ce8dde32a83d10d7cff812f9436"
         },
         {
           "path": "scripts/fetch_assets.py",
@@ -706,7 +706,7 @@
         }
       ],
       "id": "ergo-mxfp8-arm12",
-      "identity": "sha256:cecbffc84e0e8aa77a4ce07d4aa101b0acacbe041121546e24210f3e5ef7c8c4",
+      "identity": "sha256:bddbd143f002665c70d016d1d7b3d542f0683296d39d46b70f8c0d1171e8959f",
       "origin_commit": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
       "path": "recipes/ergo-mxfp8-arm12"
     },
@@ -1975,7 +1975,7 @@
     },
     {
       "id": "kimi-k3.1-pro-curvature-3w",
-      "identity": "sha256:895b0afe581fe2cd8cdb6c9db1f87c997baa54d1624431a3068b0d6d3bbc23aa",
+      "identity": "sha256:e0d2a32c0a935eff44cffe6dc67961f4a048ebf3cd8419d1ef922dc07cbd4b92",
       "origin_commit": "5df44df1e1327880d1f0231ee0003ae2ed008536",
       "path": "recipes/kimi-k3.1-pro-curvature-3w",
       "files": [
@@ -1986,8 +1986,8 @@
         },
         {
           "path": "DWM_RECIPE/README.md",
-          "bytes": 1523,
-          "sha256": "7deaf6d903eea09549a7a40ae31f2492c51a37622b56435d93340f96c0996f3f"
+          "bytes": 1612,
+          "sha256": "377d08bfcee579f78f1d34926586e120d26e2332906c7823967600d3f06e8622"
         },
         {
           "path": "DWM_RECIPE/RECIPE.md",
@@ -2072,7 +2072,7 @@
         {
           "path": "PROVENANCE.json",
           "bytes": 10576,
-          "sha256": "6ca0ec324346a1386ece7977771b856eec3099e9631d543971ef16de3c63da8a"
+          "sha256": "a654604d48042d3e0aea5b9d67aaa0ee89b27bbfa06e9c425b9a3d59498a9502"
         },
         {
           "path": "README.md",
@@ -2087,7 +2087,7 @@
         {
           "path": "SHA256SUMS",
           "bytes": 3881,
-          "sha256": "2d425f42853b01ba942719ba9503d574e730fb30f0c6e905f3630accaa1dfe0a"
+          "sha256": "6c6f542917278d0a59318ba30b3a785c43331fecd8b45d857b1807605ead6b08"
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
@@ -2177,7 +2177,7 @@
         {
           "path": "recipe.lock.json",
           "bytes": 2596,
-          "sha256": "a948553e05970138bdae5c87f28b4a9df3222374204ddb953b1146da2c0d0ea0"
+          "sha256": "72c8721503ef3f08a89593d1bb1af2c0b2113e8a9f54b92649490d103be4fc05"
         },
         {
           "path": "scripts/verify_package.py",
@@ -2188,7 +2188,7 @@
     },
     {
       "id": "muse-glimmer-1.5-30b-curvature",
-      "identity": "sha256:807c976ee61d6c9bacedae29c77f65a84b76c6f807e51109a5807e55bbe00128",
+      "identity": "sha256:08d36d145785e587c8345fc394a63b701a822e837d46a9f53344c8f9beb76dcf",
       "origin_commit": "19405e396fc3",
       "path": "recipes/muse-glimmer-1.5-30b-curvature",
       "files": [
@@ -2244,8 +2244,8 @@
         },
         {
           "path": "DWM_RECIPE/run-config.json",
-          "bytes": 1994,
-          "sha256": "05207ad0f6a31db70314eb62a6f19456c7eeb9a543309f72726632bb8667b27e"
+          "bytes": 2156,
+          "sha256": "faddd4c81810cd4c8799fa6a9b67b0364f6a042fb423100d4196d794191d0405"
         },
         {
           "path": "DWM_RECIPE/scripts/bake_muse15_dwm.py",
@@ -2269,8 +2269,8 @@
         },
         {
           "path": "DWM_RECIPE/scripts/verify_checkpoint.py",
-          "bytes": 3324,
-          "sha256": "ae178eb6db0f3d42cb7b5f45721fab24609545e1dd869b9468d6153d379a368a"
+          "bytes": 3392,
+          "sha256": "d78dce6cc93647ef0ed524fa6640896dcba2aea5ce85ae1657d512ac39f2320d"
         },
         {
           "path": "LICENSE",
@@ -2290,7 +2290,7 @@
         {
           "path": "PROVENANCE.json",
           "bytes": 11469,
-          "sha256": "b11c443e5eef645e04f796f55d5578ae7a86b63d790abb376587a624c5a36fbe"
+          "sha256": "e34e4e87d3653b9a0c7110c4f4c42d46aa568e561dc7d0b28d676a4fc3651790"
         },
         {
           "path": "README.md",
@@ -2305,7 +2305,7 @@
         {
           "path": "SHA256SUMS",
           "bytes": 3725,
-          "sha256": "749381ab8cddfedf3503f0596a0897157ecb86ded0a6d34f08d482773d0e8f45"
+          "sha256": "8295c7fb5f635b3d39778c72e028dba4abb718edc1a34e2b5abbfe4cbe83be95"
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
@@ -2339,8 +2339,8 @@
         },
         {
           "path": "deployment-kit/launch_muse15_sglang_tp1.sh",
-          "bytes": 1008,
-          "sha256": "16dc2451e236791d477ba899249b6229aec75c9b156ccf009e3388e466ae4e59"
+          "bytes": 1076,
+          "sha256": "7db34a801a8eafcbebcd46f6e0904c26f39b8fd68b3ace93e334515193d5e50e"
         },
         {
           "path": "deployment-kit/verify_endpoint.py",
@@ -2380,7 +2380,7 @@
         {
           "path": "recipe.lock.json",
           "bytes": 2803,
-          "sha256": "38a4f873496ac2efe4e591d0e5dd6fb52b77517f01780d7c15672f54b947696f"
+          "sha256": "594967a21cab7bbeb3435e60828bf528aef29cbc5b3d7b37bed2523c5f26733d"
         },
         {
           "path": "scripts/verify_package.py",
