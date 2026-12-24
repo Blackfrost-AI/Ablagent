@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "nemochonk-flash-422b-curvature",
   "version": "1.0.0",
-  "pack_identity": "sha256:54432289b2b56279453e0ddf64625514347eae66c8ba4366c525cb8518b7523c",
+  "pack_identity": "sha256:9df2465154a6a3220c34aa3b171ebb343ac2bcdcca96236c9aeda9bebd983afc",
   "source": {
     "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",

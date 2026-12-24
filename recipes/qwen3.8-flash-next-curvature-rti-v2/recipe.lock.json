@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "qwen3.8-flash-next-curvature-rti-v2",
   "version": "2.0.0",
-  "pack_identity": "sha256:c18e8aa3f1128f4c654475cb48c1991dd47f1472b715d185bfb11e158bc733ce",
+  "pack_identity": "sha256:9a253b5e1f564d044dbe54ed2517dd3096a62469c70eb6481a9e3da349514d66",
   "source": {
     "upstream_base": "Qwen/Qwen3.8-Flash-Next",
     "upstream_revision": "812d96e10a0dd82b69d749e868693698cf6c36daa",

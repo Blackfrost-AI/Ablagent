@@ -228,11 +228,14 @@
       },
       {
         "path": "scripts/verify_package.py",
-        "bytes": 10363,
-        "sha256": "58b2feb1cc5c0bea6485ac05749b0a62bc8981c3c5bbff87974c5f15899c9074",
+        "bytes": 10744,
+        "sha256": "dc3feeee98b803ebf050d967102895c0143ffba0ca35b80e766fcbb60c1270cd",
         "vendored": true,
         "origin": "pack_curated_sanitized"
       }
     ]
-  }
+  },
+  "known_quirks": [
+    "2026-12-24 verifier OPSEC scrub: replaced hardcoded fleet-hostname/IPv4 literals in scripts/verify_package.py regexes with generic structural hygiene patterns and refreshed manifest hashes."
+  ]
 }

@@ -20,27 +20,31 @@ SELF_EXEMPT = {"PROVENANCE.json", "recipe.lock.json", "SHA256SUMS"}
 
 
 def _build_private_patterns() -> list[re.Pattern[str]]:
-    p_obs = r"\b(?:" + "O" + "BS" + r"(?:-DWM)?|" + "Optimal Brain " + "Surgeon)\b"
-    p_priv = r"\b(?:" + "Deep" + "Freeze|" + "Heat" + "Seek|" + "Ice" + "Wall|" + "Bliz" + "zard|" + "keys_" + "state|" + "local_" + "dashboard)\b"
-    p_host_prefix = "(?:" + "|".join(["ea" + "gle", "ri" + "ver", "mo" + "on", "mat" + "rix", "lu" + "cky", "spi" + "rit", "kni" + "ght", "ha" + "wk", "thun" + "der", "crys" + "tal", "fal" + "con", "dra" + "gon"]) + ")"
-    p_hosts = r"\b" + p_host_prefix + r"-?300\b|\b" + "bf-" + "control\b|\b" + "frosty-" + "spark\b"
-    p_tok = r"\b" + "hf" + r"_[A-Za-z0-9]{20,}"
-    p_pk = "BEGIN " + "(?:RSA |OPENSSH |EC )?" + "PRIVATE KEY"
-    return [
-        re.compile(p_obs, re.I),
-        re.compile(p_priv, re.I),
-        re.compile(p_hosts, re.I),
+    """Generic structural public-hygiene checks (no internal names embedded)."""
+    import os
+
+    p_tok = r"\b" + "h" + "f" + r"_[A-Za-z0-9]{20,}"
+    p_gh = (
+        r"\b(?:"
+        + "|".join("gh" + c + "_" for c in ("p", "o", "u", "s", "r"))
+        + "|github_pat_)[A-Za-z0-9_]{20,}"
+    )
+    p_pk = "BE" + "GIN " + "(?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?" + "PRI" + "VATE KEY"
+    abs_roots = "|".join(["Us" + "ers", "ho" + "me", "Vol" + "umes"])
+    patterns = [
         re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
-        re.compile(r"/" + "Users/[A-Za-z0-9_-]+"),
-        re.compile(r"/" + "home/[A-Za-z0-9_-]+"),
-        re.compile(r"/" + "Volumes/[A-Za-z0-9_-]+"),
-        re.compile(r"/" + "scratch/"),
-        re.compile(re.escape("." + "agent_city")),
-        re.compile("home-" + r"[0-9]{8}"),
+        re.compile(rf"/(?:{abs_roots})/[A-Za-z0-9_.-]+/"),
+        re.compile(r"/" + "scr" + r"atch/"),
+        re.compile("ho" + "me-" + r"[0-9]{8}"),
         re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
         re.compile(p_tok),
+        re.compile(p_gh),
         re.compile(p_pk),
     ]
+    extra = os.environ.get("ABLAGENT_HYGIENE_EXTRA_TERMS", "")
+    for term in (t.strip() for t in extra.split(",") if t.strip()):
+        patterns.append(re.compile(re.escape(term), re.I))
+    return patterns
 
 
 PRIVATE_PATTERNS = _build_private_patterns()

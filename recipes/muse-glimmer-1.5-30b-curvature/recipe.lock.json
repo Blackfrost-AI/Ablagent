@@ -68,5 +68,5 @@
     "nvfp4_speed_bs1": "291-298 tok/s (302.5 best, 3,296 C=16, 5,378 C=32)",
     "fp8_wikitext2_drift": "+0.244% PPL / KL 0.01064"
   },
-  "pack_identity": "sha256:10a85f27e5447879c09c9b1f6b2c9c6eb4dc359430952c50dfdc3c06be9d2b85"
+  "pack_identity": "sha256:d8344020e313d289e00efc706b447bd5a2d793391d035604a5938e18c1fa8b94"
 }

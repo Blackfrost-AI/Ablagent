@@ -145,7 +145,7 @@ def verify_provenance() -> dict:
     require(prov["source"]["repository"].endswith(SOURCE_REPO), "provenance source repo mismatch")
     require(prov["source"]["revision"] == SOURCE_REVISION, "provenance revision mismatch")
     reds = prov["redactions"]
-    require(len(reds) == 7, f"expected 7 documented redactions, found {len(reds)}")
+    require(len(reds) == 8, f"expected 8 documented redactions, found {len(reds)}")
     for row in reds:
         require(re.fullmatch(r"[0-9a-f]{64}", row["original_sha256"]) is not None,
                 f"bad original digest: {row['path']}")
@@ -199,7 +199,7 @@ def verify_kit_manifest() -> dict:
             require(any(r["vendored_sha256"] == actual for r in rows),
                     f"kit manifest drift not covered by a documented redaction: {rel}")
             redacted += 1
-    require(redacted == 7, f"expected 7 redaction-resolved entries, got {redacted}")
+    require(redacted == 8, f"expected 8 redaction-resolved entries, got {redacted}")
     return {"byte_identical": checked, "redaction_resolved": redacted,
             "self_referential_skipped": selfskip, "fetch_only": fetchonly,
             "wrapper_or_presentation": replaced}

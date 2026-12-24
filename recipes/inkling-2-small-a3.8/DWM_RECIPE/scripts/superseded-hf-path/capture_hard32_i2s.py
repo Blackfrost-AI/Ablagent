@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inkling-2-Small (thinkingmachines/Inkling-2-Small, rev 885d78bf) S2:
 real stateful full-prefill hard32 capture. Adapted from Inkling-Small v1
-capture_hard32_v1.py (run 20261127-inkling-small-s0-s2-crystal300-v1, proven).
+capture_hard32_v1.py (run 20261127-inkling-small-s0-s2-redacted-v1, proven).
 
 Inkling-2-Small differences (verified on-disk 2026-11-27):
 - 48 physical layers, hidden 4608, NO loop passes (every layer once)

@@ -279,8 +279,8 @@
       },
       {
         "path": "scripts/verify_package.py",
-        "bytes": 8527,
-        "sha256": "999babc82478b392369267ecbb27f64384e120efc95ad945edc5a9b2003edc53",
+        "bytes": 8238,
+        "sha256": "ad30759e122e469b891807be905a622327cd52a8583bef7f0e769d166f594ee4",
         "vendored": true,
         "origin": "pack_curated_sanitized"
       }

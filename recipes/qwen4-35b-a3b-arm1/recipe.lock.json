@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "qwen4-35b-a3b-arm1",
   "version": "1.0.0",
-  "pack_identity": "sha256:93ef9aa79de24d83946ba72fecb0e0b762d14a2dc315f543aade0def0acc65b7",
+  "pack_identity": "sha256:fed9086b1b66fcd136486adfc6356e38af764f02072912f0a01d99fbb913fc37",
   "source": {
     "upstream_base": "Qwen/Qwen4-35B-A3B",
     "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",

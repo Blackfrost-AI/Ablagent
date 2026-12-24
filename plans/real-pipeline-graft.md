@@ -5,8 +5,8 @@ graft ablagentv2's control plane into the public repo (one package, DWMIP stays 
 evidence spine), take sterile v2 material, then agent boot docs + shortcuts.
 
 ## Sources (surveyed, sterility verified)
-- Public: /Volumes/craigssd/Ablagent (DWMIP protocol + evidence/gate engine, 98 tests)
-- v2: /Volumes/craigssd/code/Observatory/ablagentv2 — TAKE: constants.py (S0–S10 DAG),
+- Public: <public-ablagent-repo> (DWMIP protocol + evidence/gate engine, 98 tests)
+- v2: <private-v2-prototype> — TAKE: constants.py (S0–S10 DAG),
   control/ (~750 lines), executors/ (local/ssh/mock, injection-safe), research/ (fetch
   with provenance), packs.py + packs/derisk (synthetic corpora), run.py, pipeline.py,
   security/ (redline classifier, secret_scan, evidence), tests (627 lines).

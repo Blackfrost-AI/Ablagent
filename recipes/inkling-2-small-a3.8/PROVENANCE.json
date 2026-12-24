@@ -14,8 +14,8 @@
   "kit_inventory": {
     "hf_release_kit_files": 75,
     "vendored_kit_files": 71,
-    "byte_identical": 64,
-    "endpoint_redacted": 7,
+    "byte_identical": 63,
+    "endpoint_redacted": 8,
     "self_referential_manifest": "manifests/kit-sha256.json (records its own pre-finalization hash on HF; vendored byte-identical)",
     "fetch_only": 1,
     "wrapper_replaced": [
@@ -92,6 +92,12 @@
       "original_sha256": "d5b259cab4298ccfcd4fadcc225f831292a5cfc75a83ec245044294366cfd7ba",
       "vendored_sha256": "91eec4dcc64c6ef69346232f13bc3310b0f99062e9abc46737372c6b7fcebff8",
       "change": "duplicate of DWM_RECIPE/evidence/s5-serve-receipt.json; same redaction"
+    },
+    {
+      "path": "DWM_RECIPE/scripts/superseded-hf-path/capture_hard32_i2s.py",
+      "original_sha256": "284003c4ed10187102973bbea6c7950884ed0cd5a1db95cbf4a422674ce29665",
+      "vendored_sha256": "39498058be0ed60cf5d9951fa7dcbb1f56443ae8cf3674efe2655979ecea8f29",
+      "change": "replaced internal host suffix in superseded docstring comment with 'redacted'"
     }
   ],
   "known_quirks": [
@@ -106,6 +112,10 @@
     {
       "item": "2026-12-24 verifier OPSEC scrub",
       "detail": "scripts/verify_package.py PRIVATE_PATTERNS were generalized to generic RFC1918/home/runtime-assembled token regexes (removing literal pod IPv4s, WireGuard subnet, and operator username strings from the verifier source). All 71 vendored science, model, evidence, and manifest files remain byte-identical; SHA256SUMS was updated for PROVENANCE.json and scripts/verify_package.py."
+    },
+    {
+      "item": "2026-12-24 superseded docstring OPSEC redaction",
+      "detail": "Replaced an internal host suffix in DWM_RECIPE/scripts/superseded-hf-path/capture_hard32_i2s.py docstring comment with 'redacted' and recorded original -> vendored SHA-256 in the PROVENANCE.json redactions table."
     }
   ]
 }

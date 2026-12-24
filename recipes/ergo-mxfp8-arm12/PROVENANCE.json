@@ -358,8 +358,8 @@
       },
       {
         "path": "scripts/verify_package.py",
-        "bytes": 11512,
-        "sha256": "db64088b61e5379f1ccb25e30f6444fe1f5cfef99de557e5d1a11fc02b0385e9",
+        "bytes": 11904,
+        "sha256": "fdb15eeb5ec8adbfdb2f717e31adca3f6c844930bc4ab54b86935cab36863ca4",
         "role": "pack_integrity_verifier",
         "origin": "pack_wrapper",
         "vendored": true
@@ -412,6 +412,7 @@
     {
       "item": "Synthetic C2 benchmark fixture IP in cyber10_3way_quality_grade_glm53.json",
       "detail": "The address 10.0.0.15 appearing in cyb-06 grading notes is the synthetic beacon IP from the public CYBER-REASONING-10-v1 benchmark prompt, not an operational endpoint."
-    }
+    },
+    "2026-12-24 verifier OPSEC scrub: replaced hardcoded fleet-hostname/IPv4 literals in scripts/verify_package.py regexes with generic structural hygiene patterns and refreshed manifest hashes."
   ]
 }

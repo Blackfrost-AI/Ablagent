@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "deepseek-v4.1-flash-1214-a4.0",
   "version": "1.0.0",
-  "pack_identity": "sha256:cae0a4ebc8a8f199d200eb7507d9081cfba7280eff28a5db5e5e90883d2bb1aa",
+  "pack_identity": "sha256:7c62c7feab7d01e37bcfe8220d7af25d0e2822804cff5513296b59c84a1ad7ac",
   "source": {
     "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",

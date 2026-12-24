@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "glm-5.4-curvature-mxfp8-arm-v3",
   "version": "1.0.0",
-  "pack_identity": "sha256:97ebb132a86cdeb8c17dc79f97b916955e700604a314bb7805b8a5587a00683d",
+  "pack_identity": "sha256:047ac2b7f7c97803cd3a497dc77ad723b47be14564a9749b7d826006915be853",
   "source": {
     "upstream_base": "zai-org/GLM-5.4",
     "upstream_revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",

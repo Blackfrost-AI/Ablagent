@@ -2,7 +2,7 @@
   "schema": "blackfrost.dwm.locked-method.v1",
   "recipe_id": "deepseek-v4.1-flash-1214-curvature-v2",
   "version": "2.0.0",
-  "pack_identity": "sha256:8c435773d90cf204b9085d942d6f4b3e3f6ec35b37ced99bac899dbb47715751",
+  "pack_identity": "sha256:cf0fc8162701dc97bcf29f8175297049e92094e16ebf99ec4cadd46c2da30a05",
   "source": {
     "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",

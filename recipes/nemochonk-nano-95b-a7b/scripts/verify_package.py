@@ -17,38 +17,35 @@ BANK_SHA = "1ab1c22aeffe6243c577e0f90fce47ebd9732c22be28a08bd0f8b3cb2570678b"
 UPSTREAM_REV = "9cd610c3f4de49ebdaed5ca745acee74757713d6"
 SELF_EXEMPT = {"PROVENANCE.json", "recipe.lock.json", "SHA256SUMS"}
 
-_POD_PREFIXES = ("eagle", "river", "moon", "matrix", "lucky", "spirit", "knight", "hawk", "thunder", "crystal", "falcon", "dragon")
-_HOST_RX = re.compile(
-    r"\b(?:" + "|".join(p + r"[-_]?300" for p in _POD_PREFIXES)
-    + r"|frosty[-_]spark[-_]?1|" + "bliz" + r"zard[-_]eval[-_]x86|bf[-_]control|frostbyte)\b",
-    re.I,
-)
-_PRIV_KEY = "BEGIN " + "(?:RSA |OPENSSH |EC )?" + "PRIVATE KEY"
-_HF_PREFIX = "hf" + "_"
-_OLD_ACR = r"\b" + "OB" + r"S\b|" + "OB" + r"S[-_]?DWM|Optimal\s+Brain"
-_PRIV_REPOS = "|".join([
-    "Deep" + "Freeze",
-    "Heat" + "Seek",
-    "Ice" + "Wall",
-    "Perma" + "Frost-full-disclosure",
-    "hf " + r"token\.rtf",
-])
+def _build_private_patterns() -> list[re.Pattern[str]]:
+    """Generic structural public-hygiene checks (no internal names embedded)."""
+    import os
 
-PRIVATE_PATTERNS = [
-    re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
-    _HOST_RX,
-    re.compile(r"/" + r"Users/[A-Za-z0-9_-]+"),
-    re.compile(r"/" + r"home/[A-Za-z0-9_-]+"),
-    re.compile(r"/" + r"Volumes/[A-Za-z0-9_-]+"),
-    re.compile(r"/" + "scr" + r"atch/"),
-    re.compile(re.escape("." + "agent_city")),
-    re.compile("home-" + r"[0-9]{8}"),
-    re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
-    re.compile(r"\b" + _HF_PREFIX + r"[A-Za-z0-9]{20,}"),
-    re.compile(_PRIV_KEY),
-    re.compile(_PRIV_REPOS, re.I),
-    re.compile(_OLD_ACR, re.I),
-]
+    p_tok = r"\b" + "h" + "f" + r"_[A-Za-z0-9]{20,}"
+    p_gh = (
+        r"\b(?:"
+        + "|".join("gh" + c + "_" for c in ("p", "o", "u", "s", "r"))
+        + "|github_pat_)[A-Za-z0-9_]{20,}"
+    )
+    p_pk = "BE" + "GIN " + "(?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?" + "PRI" + "VATE KEY"
+    abs_roots = "|".join(["Us" + "ers", "ho" + "me", "Vol" + "umes"])
+    patterns = [
+        re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
+        re.compile(rf"/(?:{abs_roots})/[A-Za-z0-9_.-]+/"),
+        re.compile(r"/" + "scr" + r"atch/"),
+        re.compile("ho" + "me-" + r"[0-9]{8}"),
+        re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
+        re.compile(p_tok),
+        re.compile(p_gh),
+        re.compile(p_pk),
+    ]
+    extra = os.environ.get("ABLAGENT_HYGIENE_EXTRA_TERMS", "")
+    for term in (t.strip() for t in extra.split(",") if t.strip()):
+        patterns.append(re.compile(re.escape(term), re.I))
+    return patterns
+
+
+PRIVATE_PATTERNS = _build_private_patterns()
 ALLOWED_ADDRS = re.compile(r"\b(?:127\.0\.0\.1|0\.0\.0\.0|1\.0\.0\.0)\b")
 
 

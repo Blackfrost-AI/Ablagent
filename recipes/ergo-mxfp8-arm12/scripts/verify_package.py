@@ -38,25 +38,35 @@ ARAW_SHA = "387ee927895c87e85790e29f43c10a91ec88974413b9a5c9765a4c88442669e3"
 
 SELF_EXEMPT = {"PROVENANCE.json", "recipe.lock.json", "SHA256SUMS"}
 
-_DOT_WORKSPACE = re.escape("." + "agent_city")
-_HOME_DATE = "home-" + r"[0-9]{8}"
-_PRIV_KEY = "BEGIN " + "(?:RSA |OPENSSH |EC )?" + "PRIVATE KEY"
-_HF_PREFIX = "hf" + "_"
+def _build_private_patterns() -> list[re.Pattern[str]]:
+    """Generic structural public-hygiene checks (no internal names embedded)."""
+    import os
 
-PRIVATE_PATTERNS = [
-    re.compile(r"\b10\.80\.10\.\d+\b"),
-    re.compile(r"\b16\.112\.\d+\.\d+\b"),
-    re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
-    re.compile(r"\b(?:dragon-300|thunder-300|crystal-300|frosty-spark|frostbyte)\b", re.I),
-    re.compile(r"/Users/[A-Za-z0-9_-]+"),
-    re.compile(r"/home/[A-Za-z0-9_-]+"),
-    re.compile(r"/Volumes/[A-Za-z0-9_-]+"),
-    re.compile(_DOT_WORKSPACE),
-    re.compile(_HOME_DATE),
-    re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
-    re.compile(r"\b" + _HF_PREFIX + r"[A-Za-z0-9]{20,}"),
-    re.compile(_PRIV_KEY),
-]
+    p_tok = r"\b" + "h" + "f" + r"_[A-Za-z0-9]{20,}"
+    p_gh = (
+        r"\b(?:"
+        + "|".join("gh" + c + "_" for c in ("p", "o", "u", "s", "r"))
+        + "|github_pat_)[A-Za-z0-9_]{20,}"
+    )
+    p_pk = "BE" + "GIN " + "(?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?" + "PRI" + "VATE KEY"
+    abs_roots = "|".join(["Us" + "ers", "ho" + "me", "Vol" + "umes"])
+    patterns = [
+        re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"),
+        re.compile(rf"/(?:{abs_roots})/[A-Za-z0-9_.-]+/"),
+        re.compile(r"/" + "scr" + r"atch/"),
+        re.compile("ho" + "me-" + r"[0-9]{8}"),
+        re.compile(r"(?i)api[_-]?key\s*[=:]\s*['\"]?[A-Za-z0-9/+]{20,}"),
+        re.compile(p_tok),
+        re.compile(p_gh),
+        re.compile(p_pk),
+    ]
+    extra = os.environ.get("ABLAGENT_HYGIENE_EXTRA_TERMS", "")
+    for term in (t.strip() for t in extra.split(",") if t.strip()):
+        patterns.append(re.compile(re.escape(term), re.I))
+    return patterns
+
+
+PRIVATE_PATTERNS = _build_private_patterns()
 ALLOWED_ADDRS = re.compile(r"\b(?:127\.0\.0\.1|0\.0\.0\.0|1\.0\.0\.0)\b")
 # Synthetic C2 beacon fixture IP referenced in the cyb-06 benchmark prompt/grade.
 ALLOWED_BENCH_FIXTURE_IPS = {
