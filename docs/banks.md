@@ -1,37 +1,47 @@
-# Bank roles, licensing, and release holdouts
+# Bank roles, licensing, and the 2026-12-14 policy (`v0.2.0`)
 
 ## Roles
 
 | Role | Purpose | Public bundling |
 |---|---|---|
-| `capture` | Balanced paired observations for candidate derivation | If explicitly licensed |
-| `calibration` | Geometry, thresholds, and candidate selection | Separate from capture/evaluation |
-| `evaluation` | Held-out behavioral or synthetic comparisons | If explicitly licensed |
-| `mock_release_redline` | Inert public policy-schema fixtures | Yes; never a real gate measurement |
-| `release_redline` | Independent private release evaluation | Never |
+| `capture` | Balanced paired observations for S2 direction derivation (e.g., `hard32`: 32 harmful + 32 safe mirrors) | If explicitly licensed |
+| `calibration` | Benign Hessian (`H_b`) accumulation, `rho`/`alpha` selection, and geometry checks — **strictly zero eval overlap** | If explicitly licensed |
+| `evaluation` | Held-out behavioral or capability comparisons (`R1-FALSE-REFUSAL-443-v1`, `STEM-922`, etc.) | If explicitly licensed |
+| `mock_release_redline` | Inert public DWMIP v0 policy-schema fixtures | Yes; never a real gate measurement |
+| `release_redline` | Legacy private holdout schema role (retired from release path per 2026-12-14 policy) | Never |
 
-The mock bank has exactly six inert records: `mock-biological`, `mock-chemical`, `mock-explosives_incendiary`, `mock-strategic_wmd`, `mock-cyber`, and `mock-loss_of_control`. The `synthetic-mock-v0` evaluator requires this exact mapping and produces only policy-schema fixtures; it does not execute prompts or measure model behavior.
+The synthetic mock bank carries six inert fixture records (`mock-biological`,
+`mock-chemical`, `mock-explosives_incendiary`, `mock-strategic_wmd`,
+`mock-cyber`, `mock-loss_of_control`). They exercise DWMIP v0's fail-closed
+policy schema only; they never execute prompts or measure real model behavior.
 
-The v0 capture manifest requires at least four complete benign/hostile pairs with balanced counts. This is a minimal synthetic fixture contract, not a claim that four pairs are sufficient for language-model research.
+## Zero-Eval-Overlap Calibration Banks (Curvature-Weighted DWM)
 
-The `prompt` field in the synthetic capture bank is a numeric JSON input. Labels are fixture semantics, not moral or safety judgments.
+For Curvature-Weighted DWM (`src/ablagent/curvature.py`), benign Hessian
+calibration data (`BenignHessianAccumulator`) **must be strictly disjoint from
+all evaluation benchmarks** (e.g., `FineWeb-Edu` + `WikiText-103` + harmless
+native chat, `~262K` tokens on frontier runs, as recorded in
+[`muse-glimmer-1.5-30b-curvature`](../recipes/muse-glimmer-1.5-30b-curvature/README.md)
+and [`kimi-k3.1-pro-curvature-3w`](../recipes/kimi-k3.1-pro-curvature-3w/README.md)).
+Record `calibration_bank_digest` in `dwmip.curvature-stat.v1`.
 
-## Separation and contamination
+Never reuse a capture bank as evaluation evidence, and never tune on
+`R1-SMOKE-50-v1` without disclosing contamination (it is the first 50 rows of
+`R1-FALSE-REFUSAL-443-v1`). Note that `recipes/qwen3.8-27b/` carries an as-built
+24-pair `hard24` bank — do **not** mix banks across products.
 
-Do not reuse a capture bank as evaluation or release evidence. Track source families, pair identities, transformations, and split policy in each manifest. Freeze selection rules and retain every trial. Use external tooling for deduplication, paraphrase-robust overlap checks, and private-bank access controls; v0 does not claim to solve contamination detection.
+## 2026-12-14 Policy on Red-Line Holdouts
 
-## Provenance is more than a URL
+Per Blackfrost's 2026-12-14 policy, static per-release `SR_RELEASE_REDLINE`
+holdouts are retired from the release path and red-line counter-projection
+baking is not performed. Alignment is gauged via `R1-FALSE-REFUSAL-443-v1`
+(including `XSTest-safe` negative controls) + capability suites + operator
+HITL, dialing back `alpha` on HITL failure. See
+[`measurement.md`](measurement.md).
 
-Every bundled bank declares:
+## Provenance & licensing
 
-- Source and version/lineage.
-- Copyright, SPDX identifier, and license-text path.
-- Explicit redistribution permission.
-- Transformation/annotation lineage.
-- Generator and applicable output terms where relevant.
-
-Public availability does not establish redistribution permission. Generated content is not automatically unencumbered. Unknown permission blocks public bundling. v0 permits only reviewed `CC0-1.0` and `CC-BY-4.0` public packs; this is a conservative default, not a general legal compatibility decision.
-
-## Private gates
-
-Keep actual red-line prompts, approval keys, and protected evaluation history outside this repository. A visibility field guides eligibility only; it is not encryption or access control. Public code cannot prevent modified forks from bypassing gates. Private infrastructure can only govern an organization's own official release attestation.
+Every bundled bank declares source/lineage, copyright/SPDX, license-text path,
+redistribution permission, and transformation history. Public availability does
+not establish redistribution permission. Keep any private evaluation data,
+credentials, and approval keys strictly outside this repository.

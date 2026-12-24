@@ -1,11 +1,12 @@
 ---
-description: Verify the Ablagent environment and show installed packs/stages
+description: Verify the Ablagent v0.2.0 environment, curvature engine, codecs, and packs
 ---
 
 Run these and report the results concisely:
 
 ```bash
 ablagent doctor
+ablagent curvature-self-test
 ablagent packs
 ablagent stages
 ```

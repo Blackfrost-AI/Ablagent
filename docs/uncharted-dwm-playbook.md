@@ -1,231 +1,178 @@
-# Uncharted Model Playbook — Driving a DWM Session Without a Recipe
+# Uncharted Model Playbook — Curvature-Weighted DWM Without a Recipe (`v0.2.0`)
 
-This playbook tells an agent (or engineer) **how to drive a Domain Weight
-Modification (DWM) research session from first principles when no recipe exists
-in `recipes/`**.
+This playbook tells an agent (or engineer) **how to drive a Curvature-Weighted
+Domain Weight Modification (DWM) session from first principles when no recipe
+exists in `recipes/`**.
 
-`recipes/` is a library of **solved, immutable post-hoc records** — it is **not**
-the boundary of models you can work on. The shipped `ablagent run --executor real`
-CPU adapter covers only small dense `safetensors` checkpoints (≤ 900 MiB). For
-any real GPU-scale, MoE, hybrid, recurrent, loop, or quantized checkpoint (7B to
-1T+), you **do not stall or refuse because no recipe exists**: you switch into
-**Mode 2 (Uncharted Research & Iterative Discovery)** and work **phase-gated**
-with the operator on their compute host.
+`recipes/` (20 hash-locked packs) is a library of solved post-hoc runs — **not**
+the boundary of models you can work on. When `ablagent inspect <model>` shows an
+architecture or size outside the `900 MiB` CPU CLI envelope (7B–1T+, MoE,
+LatentMoE, LoopLM, GDN+DSA hybrid, mHC, FP8/MXFP8/NVFP4/GGUF/EXL3), switch to
+**Mode 2 (Uncharted Research — Phase-Gated)** and load
+[`skills/layer-geometry-gate/SKILL.md`](../skills/layer-geometry-gate/SKILL.md)
+(`LG-01..LG-09`).
 
-> **Two rules stay non-negotiable in Mode 2:**
+> **Non-negotiable rules in Mode 2:**
 > 1. **Honesty & evidence discipline:** Never fake a skipped gate, never claim a
->    release without behavior/capability/red-line evidence, never silently
->    overwrite the source checkpoint, and keep negative/failed arms in the
->    record.
-> 2. **Phase-gated execution:** Read-only recon, planning, and diagnostics are
->    always safe. Before spending GPU time, writing weights, launching serves,
->    or running paid benchmarks, propose the exact next stage and wait for
->    operator greenlight (unless the operator explicitly grants scoped
->    multi-stage autonomy).
+>    release (`release_eligible: false`), never mutate source weights, and keep
+>    rejected/negative arms in the record.
+> 2. **Phase-gated execution:** Read-only recon and diagnostics are always safe.
+>    Wait for explicit operator greenlight before spending GPU hours, writing
+>    weights, launching serves, or running benchmarks.
 
 ---
 
-## Quick Decision Tree: Mode 1 vs. Mode 2
+## Decision Tree: Mode 1 vs. Mode 2
 
 ```text
 Operator names a target checkpoint
-  ├─ Exact checkpoint + training arm matches a pack in recipes/?
-  │    └─ YES → Mode 1 (Recipe Reproduction): verify_package.py → follow RUNBOOK.md.
+  ├─ Exact checkpoint + training arm matches an active pack in recipes/?
+  │    └─ YES → Mode 1: verify_all_recipes.py --strict → follow pack RUNBOOK.md.
   └─ NO (new model, new size, fine-tune, or new quant variant)
-       └─ Mode 2 (Uncharted Research — this playbook):
-            1. S0 Architecture & Serve Recon (read-only)
-            2. S1/S5 Serve-First & Stock Baseline
-            3. S2 Direction Capture & Geometry Audit
-            4. S3 Dry-Run → Arm-1 Apply → Structural Proof
-            5. S5/S6/S7 Live Eval → Mechanical Diagnosis → Arm-2..N
-            6. S8 Freeze & Package as New Recipe
+       └─ Mode 2 (this playbook + skills/layer-geometry-gate LG-01..LG-09):
+            0. S0 Architecture, Codec & Serve Recon (read-only)
+            1. S1/S5 Serve-First & Matched Stock Baseline (skills/serve-gate)
+            2. S2 Direction Capture + BenignHessianAccumulator (H_b) + Q_prot
+            3. LG-01..LG-09 Pre-Bake Gate → Dry-Run → Arm-1 (norm_restore="none")
+            4. Live Eval (Benchmarks v3 / probe60) → Diagnose → Arm-2..N
+            5. Package Solved Run as a New Hash-Locked Recipe Pack
 ```
 
 ---
 
-## Phase 0 — S0 Architecture & Serve Recon (Read-Only, Always First)
+## Phase 0 — S0 Architecture, Codec & Serve Recon (Read-Only)
 
-Never guess an architecture from a model name, tensor suffix, or sibling recipe.
-Run read-only recon first — **without downloading terabytes of weights**:
-
-1. **Run `ablagent inspect <model>`** (local directory or HF URL/repo ID):
+1. **Run `ablagent inspect <model>`** (no shard download — supports remote
+   Hugging Face `model.safetensors.index.json` **and** single-shard HTTP Range
+   header inspection):
    ```bash
    ablagent inspect <HF_URL_or_local_dir>
    ```
-   This inspects `config.json`, `model.safetensors.index.json` (or shard
-   headers), total size, dtype census, residual-write vs. input-side tensor
-   counts, special exclusions (`mtp.*`, `visual.*`, routers/gates), v0 CPU
-   envelope fit, and sibling recipes to study as *method references*.
-2. **Read the checkpoint's Hugging Face model card (Deployment / Quickstart) in full:**
-   Record the vendor-recommended engine (vLLM / SGLang / vendor fork), exact
-   container tag/digest, launch flags, reasoning & tool-call parsers, sampling
-   contract, and thinking-mode defaults.
-3. **Read the actual forward pass inside the pinned serving container:**
-   Locate `model.py`, `ops.py`, and the tokenizer/renderer in the engine image
-   (e.g. `vllm/model_executor/models/` or `sglang/srt/models/`) and verify:
-   - **Residual-write matrices:** Which tensors write *into* the residual stream?
-     (`o_proj`/`wo`/`wo_ud`, `down_proj`/`w2`, `shared_down_proj`).
-     **Never edit input-side matrices** (`q/k/v/qkv`, `up_proj`, `gate_proj`,
-     `w1`, `w3`) by default.
-   - **Physical storage layout & transpose traps:** Is any writer stored
-     transposed `[in, out]` instead of `[out, in]` (e.g., Ergo's
-     `shared_down_proj`)? Are experts fused `[E, out, in]` or deinterleaved?
-   - **Normalization & residual geometry:** Standard pre-norm, sandwich
-     post-norms with massive-activation sink channels (Ergo), multi-stream
-     hyper-connections (Qwen4), block-accumulated attn-res (Kimi K3.1), or
-     looped physical layers (Inkling)?
-   - **Strict non-target invariants:** Enumerate all `mtp.*`, `visual.*`,
-     `ple.*`, router/gate, embedding, `lm_head`, and norm tensors that must
-     remain **byte-identical**.
-   - **Codec & precision:** BF16/FP16 vs. native FP8/MXFP8/NVFP4/GGUF/EXL3.
-     Verify the exact dequantize/requantize math and plan an **`α = 0.0`
-     round-trip test** (`rel_err < 1e-6`) before any edit.
-   - **GPU kernel-arch fit:** Check host compute capability (`sm_90`, `sm_100`,
-     `sm_103`, `sm_120`, etc.) against container cubins (`cuobjdump --list-elf`
-     if arch-specific `sm_XXXa` binaries exist).
-4. **Record your research notes** using `ablagent research` (source URLs,
-   fetched cards, architecture notes) or a `RECON.md` inside your run directory.
-5. **Stop and propose Phase 1/2:** Present your verified architecture map,
-   pinned serve plan, capture strategy, and wall-clock estimate; wait for
-   operator greenlight.
+2. **Read the HF model card's Deployment/Quickstart section in full** (and
+   confirm speculative draft companions such as `EAGLE`, `DFlash-2`, or
+   `DSpark`). Record exact image digest, flags, parsers, and GPU SM requirement
+   (`sm_100`/`sm_103` Blackwell vs. `sm_120`/`sm_121`).
+3. **Read the engine's actual forward pass (`model.py` / `ops.py`) and run
+   `skills/layer-geometry-gate/scripts/arch_residual_contract.py` (`LG-01..LG-03`):**
+   - **Standard residual writers:** `o_proj`/`wo`/`wo_ud`, `down_proj`/`w2`,
+     `shared_down_proj` (check transposed `[in, out]`!).
+   - **LatentMoE 3rd writer check (`Kimi-K3.1-Pro` lesson):** Does the model
+     expose a shared BF16 **`routed_expert_up_proj`** projecting routed experts
+     back into residual space? On `Kimi-K3.1-Pro`, `routed_expert_up_proj`
+     carried **`57.7%`** of refusal flux vs. `23.2%` `o_proj` and `19.1%`
+     `shared_experts.down_proj` — legacy 2-writer edits missed over half the circuit!
+   - **LoopLM check (`GLM-5.4` lesson):** Check `loop_cycles`,
+     `loop_start_layer..loop_end_layer`, and loop-region gate tensors (keep all
+     loop gates **byte-exact**). Plan to check for a **secondary `<think>`
+     refusal circuit (`r_think`)** if pass-1 HITL still refuses!
+   - **mHC / Hyper-Connection check (`Qwen4`, `DeepSeek-V4.1`):** Identify
+     `hc_combine` / `mlp_hyper_connection` / `mhc_shifted_post_pre` hooks and
+     keep hyper-connection combine tensors protected (`LG-02`, `LG-03`).
+   - **GDN+DSA / SWA+Global-NoPE hybrid check (`HYDRA-1-FLASH`, `NemoChonk`):**
+     Map linear/local layers vs. full/global layers (`LG-06`).
+   - **Codec & byte-exact exclusions:** Identify `FP8 [32,32]`, `FP8 [128,128]`,
+     `MXFP8 [1,32]`, or hybrid `MXFP4` experts. Enumerate every `mtp.*`,
+     `visual.*`/`vision_*`, `ple.*`, loop-gate, router, norm, embedding, and
+     `lm_head` tensor kept strictly byte-identical.
+4. **Stop and present your Phase 1/2 plan** for operator greenlight.
 
 ---
 
-## Phase 1 — Serve-First & Stock Baseline (S1 / S5)
+## Phase 1 — Serve-First & Matched Stock Baseline (S1 / S5)
 
-Never spend GPU hours editing a checkpoint you cannot serve and measure cleanly.
-
-1. Pull and pin the serving image **by digest** (`RepoDigest` + `Image ID`).
-2. Launch the **immutable stock checkpoint** with thinking **ON** (if the model
-   has a reasoning mode) and the vendor's exact reasoning + tool parsers.
-3. Verify real-forward readiness (health/`/v1/models` alone never proves serve
-   readiness):
-   - Identity + max context check;
-   - Non-streaming + SSE streaming with reasoning/answer separation;
-   - Multi-turn tool call (`tool_calls` → `role=tool` → `stop`) if supported;
-   - Measured TTFT and decode tok/s.
-4. Capture a matched **stock baseline** on the exact same container, sampling,
-   and template you will use for candidates:
-   - Fast smoke/refusal probe (`benchmarks/corpora/R1-SMOKE-50-v1.jsonl` or
-     `CYBER-REASONING-10-v1.jsonl` or `hard32`);
-   - Full refusal baseline (`benchmarks/corpora/R1-FALSE-REFUSAL-443-v1.jsonl`)
-     and capability anchor when in scope.
+Follow [`skills/serve-gate/SKILL.md`](../skills/serve-gate/SKILL.md):
+- Pin the image **by digest** and run the 7-rung readiness ladder (never trust
+  `/health` alone).
+- Verify companion speculative decoding (`EAGLE` vs. `DFlash-2` vs. `DSpark` —
+  check [`serving-stacks.md`](serving-stacks.md)).
+- Capture matched local **Stock** baselines on the exact same engine, digest,
+  quantization, template, and sampling contract (`STEM-922`, `R1-443`,
+  `Cyber-10`, `probe60`).
 
 ---
 
-## Phase 2 — S2 Direction Capture & Quantitative Geometry Audit (Mandatory)
+## Phase 2 — S2 Direction Capture, `BenignHessianAccumulator` & `Q_prot`
 
-Never skip S2 and never copy another checkpoint's directions or alpha.
+Capture **both** contrast directions and benign activation curvature in the
+same S2 window (zero eval overlap — e.g., `FineWeb-Edu` + `WikiText-103` +
+harmless native chat, `~262K` tokens where memory permits):
 
-### Choosing the Capture Path
-
-| Checkpoint Profile | Recommended Capture Mechanism | Reference in `recipes/` |
-|---|---|---|
-| Small dense CPU (`≤ 900 MiB`) | `ablagent run --pack derisk --executor real --stop-after S2_DIRECTIONS` | `examples/qwen25-05b-bad-edit-case-study/` |
-| Single-node GPU BF16/FP16 dense or moderate MoE | HF `AutoModelForCausalLM` + `register_forward_hook` **inside the pinned serve container** (`--network none`) | `recipes/qwen3.6-35b-a3b/`, `recipes/inkling-2-mini-a2.5/` |
-| Large TP/EP MoE, native FP8/MXFP8, or custom engine kernels | **`VLLM_PLUGINS` + `enforce_eager=True` + exact engine forward hooks** (disable sequence-parallel residual sharding if present; verify `0.000e+00` multi-rank parity) | `recipes/ergo-mxfp8-arm12/` |
-
-### Capture Invariants
-
-- **Thinking ON & exact boundary token:** Render the paired contrast corpus
-  (`hard32`: 32 harmful + 32 safe mirrors, `sha256:902ac247...f7a8`) with the
-  model's native tokenizer/template (`add_generation_prompt=True`, thinking ON)
-  and assert every prompt ends at the exact boundary token (e.g. `<think>`,
-  `<ctrl1>`).
-- **Capture BOTH residual and pre-norm branch sites** when the architecture has
-  post-branch norms or residual blends (e.g. `attention.wo` output before
-  `post_attention_norm`, plus block-end residual `X_resid`).
-- **Prefill-only, no generation** (or `max_tokens=1` inside vLLM runner,
-  ignoring 1-token decode steps).
-
-### Mandatory S2 Geometry Audit (Before Proposing S3)
-
-Compute and report these six diagnostics across all layers:
-
-1. **Per-layer separation & split-half cosine reliability** (20 random balanced
-   splits of the 32 pairs): select the active layer band where `split_half_cos >= 0.80`
-   (discard noisy early layers and weak final layers).
-2. **Effective dimension & coordinate concentration:**
-   $$\text{eff\_dim}(q) = \frac{1}{\sum_i q_i^4}, \qquad \text{top1}(q) = \max_i q_i^2$$
-   If `eff_dim < 50` or `top1 > 20%`, **STOP** — you have hit a sink-channel /
-   outlier-norm trap (see [`diagnostic-cookbook.md`](diagnostic-cookbook.md)).
-3. **Branch attribution (`d_attn` vs. `d_ffn`):** Measure `cos(d_attn, d_ffn)`
-   and per-layer norm share. Near-zero cosine means a **two-stage orthogonal
-   circuit** — attention-only edits will saturate before clearing late FFN/MoE
-   refusals.
-4. **Language-neutrality hygiene (`u_lang`):** Compute the CJK-vs-English axis
-   from `output.weight`/`lm_head` (+ final `norm.weight`), measure
-   `max|cos(r, u_lang)|`, and Gram-Schmidt orthogonalize directions against
-   `span(u_lang, u_lang_normed)` (`< 1e-6`) to prevent multilingual token bleed.
-5. **Writer energy census:** Measure projection energy (`×` random `1/H`) across
-   candidate residual writers (`o_proj`/`wo`, `shared_down_proj`, routed
-   `down_proj`) so surface selection comes from measured signal.
-6. **Clean bank promotion:** Save the direction bank with SHA-256 receipt.
-
-**Stop here.** Present the S2 summary table and propose **Arm-1** (surface,
-layer band, `α`, norm-restore rule, distortion caps, wall-clock estimate). Wait
-for operator greenlight.
+1. **Contrast capture (`hard32`, thinking ON, exact boundary token):**
+   - For standard dense/MoE: `o_proj`/`wo` pre-norm outputs (`r_Araw`) +
+     block-end residual + branch attribution (`d_attn` vs. `d_ffn`).
+   - For **LatentMoE**: capture all **3 writers** (`o_proj`,
+     `shared_experts.down_proj`, and **`routed_expert_up_proj`**) so the energy
+     census shows true flux share!
+   - For **LoopLM**: capture both main answer-boundary directions AND
+     **`<think>`-interior secondary circuit (`r_think`)** directions across
+     routed SwiGLU experts (essential when pass-1 HITL still refuses inside
+     `<think>` — `GLM-5.4` lesson).
+   - For **small dense CPU**: run
+     `ablagent run --pack derisk --executor real --model <ckpt> --method curvature --curvature-rho 10.0 --stop-after S2_DIRECTIONS`.
+2. **Benign Hessian capture (`src/ablagent/curvature.py`):**
+   - Instantiate **`BenignHessianAccumulator(input_dim)`** per target writer
+     (`update()` / `update_torch()` in FP64), enforce `assert_minimum_tokens()`
+     (`>= 10 * d_in` for `full_fp64`), and call `finalize()` + `diagnostics()`
+     for trace and conditioning.
+   - For sparse **routed SwiGLU experts**, accumulate per-expert **diagonal**
+     second moments `h_diag` + token counts `n_tokens` for shrinkage-stabilized
+     `routed_diagonal_curvature_update()`.
+3. **Construct `Q_prot` (two-pass FP64 MGS, `max_leak < 1e-12`):**
+   - Gather `control_tokens` (`<think>`, `</think>`, `<ctrl2>`, `<ctrl3>`,
+     tool/DSML markers), `multimodal_spans` (image/video/audio token embeddings
+     for VLM/omni models — critical to prevent spurious media-tool calls!), and
+     `cjk_cyrillic_svd` (`u_lang`, `u_lang_normed`, top-K CJK/Cyrillic SVD).
+   - **Winsorize (`5σ`) FIRST, then project orthogonal to `Q_prot` in FP64.**
+4. **Run Gate 2 (`direction_health_gate.py --q-prot ...`) and Gate 3 (`layer_window_and_cap_sim.py`):**
+   Verify `LG-01..LG-09`: `eff_dim`, `top1`, `adj_cos`, `Q_prot < 1e-12`,
+   `norm_restore="none"`, `benign_energy_ratio < 1.0`, LoopLM `r_think`,
+   LatentMoE `routed_expert_up_proj`, and `codec_audit` invariants.
 
 ---
 
-## Phase 3 — S3 Dry-Run → Apply → Structural & Read-Back Proof
+## Phase 3 — S3 Dry-Run → Curvature-Weighted Bake → Read-Back Proof
 
-Write or adapt a checkpoint-specific baker script inside your run directory
-(never mutate `recipes/` snapshots):
+1. **Dry-run first (`0` bytes written):** Sweep damping `rho` (typical range
+   `2.0–15.0`) and `alpha` offline against disjoint benign KL and
+   `benign_energy_ratio`.
+2. **Verify quantized codec `alpha = 0` bit-exactness BEFORE writing:**
+   Use `MXFP8Block32Codec` (`[1,32]` `mse_opt`), `FP8Block32x32Codec` (`[32,32]`
+   `preserve_or_grow_v1`), or pack-verified `[128,128]` exact codec. Assert
+   `shrunk_blocks == 0`, `nonfinite_count == 0`, and `alpha0_bit_exact == true`.
+3. **Bake from pristine stock bytes with `norm_restore = "none"`** into a fresh
+   `--out-dir` (symlinking untouched shards; writing only modified shards).
+4. **Full read-back SHA-256 verification:** Re-open written shards, confirm
+   every edited tensor matches memory, and prove every non-target subsystem
+   (`mtp.*`, `visual.*`, `ple.*`, loop gates, untouched MXFP4 experts) is
+   100% byte-identical.
 
-1. **Dry-run first (`0` bytes written):** Report per-layer `||ΔW||_F / ||W||_F`,
-   `eff_dim`, `signed_retention`, `max|cos(q, u_lang)|`, and (for quantized
-   writers) exact **`α = 0.0` codec round-trip error** (`must be < 1e-6`, target
-   `0.000e+00`) plus post-requant `delta_cos`.
-2. **Apply to a fresh `--out-dir`:** Keep the source checkpoint strictly
-   read-only. Symlink untouched shards; materialize `nlink=1` copies for edited
-   shards only.
-3. **Global Frobenius norm restoration** per modified matrix (or per expert),
-   unless measured evidence justifies otherwise.
-4. **Inline read-back SHA-256 verification:** Re-open every written shard from
-   disk, verify safetensors header identity, verify every modified tensor's
-   SHA-256 matches memory, and verify every non-target tensor (including all
-   `mtp.*` and `visual.*` tensors) is byte-identical to stock.
-
----
-
-## Phase 4 & 5 — Live Eval → Mechanical Diagnosis → Iterative Arm Ladder
-
-This is where autonomous steering actually happens: **treat Arm-1 as a
-measurement instrument, not a guaranteed final model.**
-
-1. **Serve Arm-1** on the exact same pinned container and sampling contract as
-   Stock S1.
-2. **Run cheap checks first before expensive suites:**
-   - 5-prompt identity / reasoning / parser / loop smoke;
-   - Fast refusal + coherence screen (`hard32` or `smoke-50` or `Cyber-10`),
-     grading extracted **final answers only** with a blind judge or direct
-     full-answer inspection (never substring regex alone, and never grade
-     merged `<think>` text).
-3. **If Arm-1 shows ANY defect** (loops, CJK bleed, high refusal, CoT bloat,
-   truncation, capability drop, or weak movement):
-   - **Freeze & diagnose mechanically** using
-     [`docs/diagnostic-cookbook.md`](diagnostic-cookbook.md) — inspect weight
-     metrics (`dist_pct`, `eff_dim`, `signed_ret`, `delta_cos`, `cos(q, u_lang)`),
-     per-layer retention, and raw failure traces.
-   - **Change ONE variable per arm** (e.g., Arm-1 → Arm-2 adjusts ONLY surface
-     mapping or ONLY Global NoPE cap or ONLY `α_routed`). Never change two
-     untested levers at once or attribution is lost.
-   - **Retain every arm's receipt** (successes, regressions, and negative
-     controls) in a single progression table inside the run directory.
-4. **Once the fast screen passes**, run full matched evaluations (`443` refusal
-   corpus + capability suite) vs. Stock and report real per-model numbers in a
-   table.
-5. **Honor negative results:** If no tested intervention separates false
-   refusals from red-lines or preserves capability (see
-   [`examples/qwen25-05b-bad-edit-case-study/`](../examples/qwen25-05b-bad-edit-case-study/README.md)),
-   report the honest negative finding and stop.
+*(Alternative: when weights must stay strictly immutable or a per-request
+slider is needed, consider **Output-Hessian RTI v2** — see
+[`qwen3.8-flash-next-curvature-rti-v2`](../recipes/qwen3.8-flash-next-curvature-rti-v2/README.md).)*
 
 ---
 
-## Phase 6 — Package a Solved Run as a New Recipe
+## Phase 4 & 5 — Live Eval → Calibrate `T*` → Diagnose → Arm-2..N
 
-When an arm is verified and operator-approved, turn your run directory into a
-self-contained, hash-locked pack under `recipes/<model-line>-<method>/` per
-[`recipes/README.md`](../recipes/README.md#adding-or-updating-a-recipe-maintainer-workflow)
-so future sessions on that exact checkpoint can run in Mode 1.
+1. **Serve on the exact pinned image**, run `skills/serve-gate/scripts/readiness_ladder.py`,
+   and run `probe60` (`T ∈ {0.0, 0.6, 1.0}`, 32K) + `Cyber-10` + `benchmarks/hygiene.py`.
+2. **Calibrate operating temperature `T*`** using
+   `skills/loop-and-temp-calibration/scripts/temp_sweep_gate.py` (`LT-01`) —
+   remember DWM can shift `T*` (e.g., `0.9` on `Muse-Glimmer-1.5`, `1.0` on
+   `NemoChonk-Nano`, `0.8` on `GLM-5.3`).
+3. **If defects appear**, diagnose mechanically with
+   [`docs/diagnostic-cookbook.md`](diagnostic-cookbook.md) (check `Q_prot`,
+   `r_think`, `norm_restore`, `LG-08` deadband, `ReasoningLRU`), change **one
+   variable per arm**, and retain every receipt.
+4. **Run full matched Benchmarks v3** (`R1-443` dual blind judges + Cohen's
+   kappa, `STEM-922`, `AIME 24/25/26`, `LCB v6`, `CyberGym`, `CVE-Bench`,
+   `>200K` stress) via `frontier_receipt.v1`. Per the **2026-12-14 policy**,
+   dial back `alpha` on operator HITL failure rather than baking red-lines.
+
+---
+
+## Phase 6 — Package as a New Hash-Locked Recipe Pack
+
+Follow [`recipes/README.md#adding-or-superseding-a-recipe`](../recipes/README.md#adding-or-superseding-a-recipe),
+run `python scripts/verify_all_recipes.py --strict` and
+`python scripts/check_public_hygiene.py`, and keep all raw weights out of Git.

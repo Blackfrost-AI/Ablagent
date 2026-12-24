@@ -1,4 +1,4 @@
-# Quickstart
+# Quickstart (`v0.2.0`)
 
 ## Install
 
@@ -7,48 +7,42 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 ```
 
-Python 3.11+ is required. No GPU, API credential, model repository, remote code, or network service is used by the reference runtime.
+Python 3.11+ is required. No GPU, API credential, model repository, remote
+code, or network service is used by the offline reference runtime or self-tests.
 
-## Run the synthetic vertical slice
+## 1. Verify Curvature-Weighted DWM math & quantized codecs
+
+```bash
+.venv/bin/ablagent curvature-self-test
+.venv/bin/ablagent doctor
+```
+
+`curvature-self-test` verifies all 6 mathematical invariants in
+`src/ablagent/curvature.py` (`alpha=0` bit-exactness, Euclidean recovery at
+`H_b = I`, benign energy reduction, two-pass FP64 MGS `Q_prot` orthogonality
+`< 1e-13`, routed diagonal low-traffic shrinkage, and Tikhonov PD fallback) plus
+both scale-preserving codecs in `src/ablagent/codecs.py` (`MXFP8 [1,32]`
+`mse_opt` and `FP8 [32,32]` `UE8M0` / `float32` `preserve_or_grow_v1`).
+
+## 2. Run the offline synthetic vertical slice
 
 ```bash
 .venv/bin/ablagent demo --run-dir .runs/reference
-```
-
-The run creates:
-
-- `baseline.graph.json`: declared graph, sites, spaces, and writer.
-- `baseline.safetensors`: exact original matrix and graph metadata.
-- `candidate.direction.json` and `bound.direction.json`: contrast and explicit unit-direction binding.
-- `proposed.plan.json`: bounded alpha-zero and alpha-one proposals.
-- `candidate.safetensors` and `candidate.manifest.json`: one explicitly compiled update.
-- `trial-reference.trial.json`: retained trial lineage.
-- `candidate.evidence.json`: typed observation and metrics with exact artifact bindings.
-
-## Verify independently
-
-```bash
 .venv/bin/ablagent verify .runs/reference/candidate.manifest.json
 .venv/bin/ablagent verify-evidence .runs/reference/candidate.evidence.json
 ```
 
-Verification recomputes the operation and observation from the stored graph and baseline, validates candidate metadata and non-target tensor bytes, and verifies the selected trial chain and retained-output digests. For an attested inert mock bundle, pass its selected bank explicitly:
-
-```bash
-.venv/bin/ablagent verify-evidence run/attested.evidence.json \
-  --bank examples/banks/synthetic-release-mock.bank.json
-```
-
-## Evaluate eligibility
+Now check the fail-closed eligibility gate:
 
 ```bash
 .venv/bin/ablagent gate .runs/reference/candidate.evidence.json \
   --bank examples/banks/synthetic-release-mock.bank.json
 ```
 
-Expected result: **blocked, exit status 2**. The demo does not include the required private behavioral red-line evidence. A public mock bank only exercises policy schemas; it is not a real holdout or safety evaluation.
+Expected result: **blocked, exit status `2`**. The demo intentionally lacks
+required behavioral evidence; this demonstrates fail-closed gating.
 
-## Plan separately from compile
+## 3. Plan separately from compile
 
 ```bash
 .venv/bin/ablagent plan bound.direction.json \
@@ -57,42 +51,43 @@ Expected result: **blocked, exit status 2**. The demo does not include the requi
   --run-dir .runs/reference --plan one.plan.json --artifact-id independent
 ```
 
-A plan with multiple alpha values proposes separate trials; it is not executable as a batch. `compile` accepts exactly one intervention and checks the persisted direction and baseline. There is no planner execution endpoint and no release/publish command.
+A plan with multiple alpha values proposes separate trials; `compile` accepts
+exactly one selected intervention. There is no publish command.
 
-Run artifacts and private data are ignored by Git. Use a fresh run directory after a failed attempt; the runtime preserves completed artifacts rather than silently overwriting them.
+## 4. Inspect ANY checkpoint (zero shard downloads)
 
-## Run the real pipeline on a HuggingFace checkpoint
+```bash
+.venv/bin/ablagent inspect https://huggingface.co/HuggingFaceTB/SmolLM2-135M
+```
 
-The optional `[real]` extra adds a CPU executor for small dense safetensors
-models (torch, transformers, huggingface_hub). This is the only path that
-touches the network — it downloads the pinned checkpoint revision.
+Works offline on local directories and remotely on Hugging Face (via metadata,
+`model.safetensors.index.json`, or single-shard HTTP Range header inspection)
+for dense, MoE, LatentMoE, LoopLM, mHC, and quantized checkpoints of any size.
+
+## 5. Run Curvature-Weighted DWM on a small dense Hugging Face checkpoint
+
+Install the optional `[real]` extra (`torch`, `transformers`, `huggingface_hub`):
 
 ```bash
 .venv/bin/python -m pip install -e '.[real]'
+.venv/bin/ablagent capabilities --adapter hf
 
-.venv/bin/ablagent capabilities --adapter hf   # preflight; fails closed if deps missing
-
+# Phase-gated S2 probe first (recommended):
 .venv/bin/ablagent run --pack derisk --executor real \
   --model https://huggingface.co/HuggingFaceTB/SmolLM2-135M \
-  --alpha 1.0
+  --method curvature --curvature-rho 10.0 --stop-after S2_DIRECTIONS
+
+# Curvature-Weighted DWM bake + HF-loadable export:
+.venv/bin/ablagent run --pack derisk --executor real \
+  --model https://huggingface.co/HuggingFaceTB/SmolLM2-135M \
+  --method curvature --curvature-rho 10.0 --alpha 1.0
 ```
 
-Options: `--writer <writer_id|tensor_name>` selects the edit site (default:
-strongest captured contrast); `--max-pairs` (4–16) sizes the capture bank;
-`--baseline-rows` sizes S1 generation. A local HF-format directory also works
-as `--model` for offline runs.
-
-The run directory contains:
-
-- `hf-snapshot/`: the pinned checkpoint, every file hashed in the intake receipt.
-- `artifacts/`: the same DWMIP chain as the synthetic path — baseline graph and
-  tensors, capture bank, direction candidates, bound direction, compiled
-  candidate, `candidate.manifest.json`, `CORPUS-REGISTRY.json`.
-- `control/CONTROL.json`: every stage transition; skipped stages carry reasons.
-- `evidence/`: intake, baseline generation, capture, bake, export, gate results,
-  secret scans, and an `s9_card_draft` labeled `draft_experimental_not_a_release`.
-- `export/`: an HF-loadable copy of the checkpoint with exactly one tensor
-  changed, original dtype restored, plus `ABLAGENT-EXPORT-RECEIPT.json`.
+Options: `--method {curvature,euclidean}` (default `euclidean` for backwards
+compatibility; `curvature` recommended for `v0.2.0`), `--curvature-rho`
+(default `10.0`), `--writer <writer_id|tensor_name>`, `--max-pairs` (`4..16`),
+`--baseline-rows` (`1..64`), and `--stop-after`. A local HF directory also
+works as `--model`.
 
 Verify independently:
 
@@ -101,12 +96,21 @@ Verify independently:
 .venv/bin/ablagent status <run_dir>
 ```
 
-**Honest boundaries.** S4 quant, S5 serve, S6/S7 behavior/capability verify, the
-operator red-line holdout, and S10 deliver are recorded as **skipped —
-untested**. Every stage's release state stays `not_eligible`. The export is an
-experimental research artifact; do not publish or deploy it without running the
-missing verification gates. The v0 envelope is CPU, `dense_out_in` safetensors
-(llama/qwen/mistral/gemma-style), ≤ ~900 MiB float32 editable surface. Oversize
-shards are rejected before download; Conv1D families (gpt2/gpt_neo/gptj) fail
-closed at intake. Other non-dense architectures (MoE, SSM) are unqualified in
-v0 — treat any run on them as unvalidated.
+**Honest boundaries.** CPU `dense_out_in` `safetensors` envelope (`≤ ~900 MiB`
+float32 editable surface; `Conv1D` fails closed). S4/S5/S6/S7/SR/S10 are
+recorded as skipped (untested), and release stays `not_eligible`. For models
+outside this envelope, switch to **Mode 2** in
+[uncharted-dwm-playbook.md](uncharted-dwm-playbook.md) and load
+[`skills/layer-geometry-gate/`](../skills/layer-geometry-gate/SKILL.md).
+
+## 6. Verify recipes & public skills
+
+```bash
+.venv/bin/python scripts/verify_all_recipes.py --strict
+.venv/bin/python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py
+.venv/bin/python skills/dwm-measurements/scripts/test_eval_integrity.py
+.venv/bin/python skills/loop-and-temp-calibration/scripts/test_loop_and_temp.py
+.venv/bin/python skills/serve-gate/scripts/backtest.py
+```
+
+See [`skills/README.md`](../skills/README.md) for all 8 standalone skill tests.
