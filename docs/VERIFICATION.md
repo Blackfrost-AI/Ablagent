@@ -1,25 +1,22 @@
 # Verification record (`v0.2.0` — 2026-12-24)
 
-## `v0.2.0` Wave-1 & Docs/Skills Verification (2026-12-24)
+## `v0.2.0` Release Certification (2026-12-24)
 
-Verified locally on **2026-12-24** on branch `feat/v02-docs-skills` (branched
-from merged Wave 1 `f20bb45`) on macOS arm64 using Python 3.12 (`Ablagent-revamp/.venv`).
+Verified locally on **2026-12-24** against the `v0.2.0` release tree on macOS
+arm64 using Python 3.12 (`pip install -e '.[dev,real]'`).
 
 | Check | Command | Result |
 |---|---|---|
 | Core curvature & codec self-test | `ablagent curvature-self-test` | **PASS** — 6/6 curvature checks (`benign_energy_ratio=0.1625`, `isotropic_max_abs_err=4.44e-16`, `mgs_max_leak=6.96e-18`, `signed_ret_q0=-1.0`, `routed_empty_max_abs_err=0.0`, `tikhonov_recon_err=0.0`) + 4/4 codec checks (`mxfp8_e4m3_ue8m0_1x32`, `fp8_e4m3_block_32x32:ue8m0`, `fp8_e4m3_block_32x32:float32` all `alpha0_bit_exact: true`, `mse_opt_ok: true`) |
-| Schema export freshness (`v0` + `v1`) | `python scripts/export_schemas.py --check` | **PASS** (32 frozen `v0` + 5 additive `v1` schemas match Pydantic v2 contracts) |
-| Full pytest suite (worktree without local `.venv`) | `pytest -q` | `300 passed, 1 skipped` (`raw-capture.npz` fetch-only); `2` tests failed solely because they hardcode `ROOT / ".venv/bin/ablagent"` inside the linked worktree (pass in the main venv checkout) |
-| Public skill: `layer-geometry-gate` (`LG-01..LG-09`) | `python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py` | **PASS** — `24/24` checks |
-| Public skill: `dwm-measurements` | `python skills/dwm-measurements/scripts/test_eval_integrity.py` | **PASS** — `5/5` checks |
-| Public skill: `loop-and-temp-calibration` (`LT-01..LT-05`) | `python skills/loop-and-temp-calibration/scripts/test_loop_and_temp.py` | **PASS** — `8/8` checks |
-| Public skill: `serve-gate` (`backtest`) | `python skills/serve-gate/scripts/backtest.py` | **PASS** — `25/25` checks across 10 cases |
-| Public skill: `serve-gate` (`readiness`) | `python skills/serve-gate/scripts/test_readiness.py` | **PASS** — `27/27` checks |
-| Public skill: `serve-gate` (`publish`) | `python skills/serve-gate/scripts/test_publish.py` | **PASS** — `15/15` checks |
-| Public skill: `serve-gate` (`advisor`) | `python skills/serve-gate/scripts/test_advisor.py` | **PASS** — `32/32` checks |
-| Public skill: `serve-gate` (`prod_auth_opsec`) | `python skills/serve-gate/scripts/test_prod_auth_opsec.py` | **PASS** — `4/4` checks |
-| Skills lint & format | `ruff check skills && ruff format --check skills` | **PASS** — `All checks passed!`, `24 files already formatted` |
-| Public hygiene & relative link checks | `scripts/check_public_hygiene.py` (with extra-terms env) + link validator | Verified clean before commit (`EXIT 0`, `0` broken local links) |
+| Full pytest suite + coverage | `pytest --cov=ablagent --cov-report=term-missing -q` | **PASS** — `303 passed, 1 skipped` (`raw-capture.npz` fetch-only), `79%` coverage |
+| Real-adapter & steering offline suite | `ABLAGENT_REQUIRE_REAL_TESTS=1 HF_HUB_OFFLINE=1 pytest tests/test_real_adapter.py tests/test_steering.py -q` | **PASS** — `26 passed` (incl. end-to-end `--method curvature` + `ablagent verify` v1 manifest tamper test) |
+| Schema export freshness (`v0` + `v1`) | `python scripts/export_schemas.py --check` | **PASS** — 32 frozen `v0` + 5 additive `v1` schemas match Pydantic v2 contracts (`0` drift on `spec/dwmip/v0/`) |
+| All 20 hash-locked recipe packs | `python scripts/verify_all_recipes.py --strict` | **PASS** — `20/20` packs verified (`verify_rc=0` across all 20 packs) |
+| Example provenance & benchmarks | `python scripts/verify_example_provenance.py && python benchmarks/validate.py --strict` | **PASS** — all vendored example digests, 3 corpora, v2 + v3 `--not-run` flows clean |
+| Fail-closed CLI, gate & conformance | `ablagent demo / plan / compile / verify / gate / conformance` | **PASS** — `ablagent gate` exits `2` (fail-closed); `13/13` DWMIP v0 conformance fixtures pass |
+| Public skill suites (`skills/`) | 8 standalone test scripts (`LG-01..LG-09`, `dwm-measurements`, `LT-01..LT-05`, `serve-gate`) | **PASS** — `140/140` checks (`24+5+8+25+27+15+32+4`) |
+| Lint, format, build & audit | `ruff check/format`, `python -m build`, `pip-audit` | **PASS** — `0` lint/format issues across `123` files, clean wheel/sdist build, `0` known vulnerabilities |
+| Public hygiene & relative link audit | `python scripts/check_public_hygiene.py` + repo-wide link validator | **PASS** — `0` excluded patterns, `0` broken local links across docs, recipes, skills, and site |
 
 > **Scope note:** Offline tests validate the `v0.2.0` Python engines, codecs,
 > DWMIP v0+v1 schemas, Benchmarks v3 scoring/hygiene tooling, recipe lock
@@ -35,13 +32,16 @@ from merged Wave 1 `f20bb45`) on macOS arm64 using Python 3.12 (`Ablagent-revamp
 python -m pip install -e '.[dev]'
 ablagent curvature-self-test
 ablagent doctor
-ruff check src tests scripts skills
-ruff format --check src tests scripts skills
+ruff check src tests scripts benchmarks skills
+ruff format --check src tests scripts benchmarks skills
 python scripts/export_schemas.py --check
 python scripts/verify_all_recipes.py --strict
+python scripts/verify_example_provenance.py
 python scripts/check_public_hygiene.py
-pytest -q
+pytest --cov=ablagent --cov-report=term-missing -q
 python benchmarks/validate.py --strict
+python -m build
+pip-audit
 
 # Standalone public skills (140/140 checks):
 python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py

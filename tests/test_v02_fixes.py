@@ -276,7 +276,7 @@ def test_curvature_cap_zero_and_codec_tiny_blocks_and_hygiene_json():
     import sys
 
     sys.path.insert(0, str(ROOT / "benchmarks"))
-    import hygiene  # noqa: E402
+    import hygiene
 
     assert hygiene.audit_response_hygiene('{"ok": true}', "thinking...")["abrupt_stop"] is False
     assert hygiene.audit_response_hygiene("[1, 2, 3]", "thinking...")["abrupt_stop"] is False
