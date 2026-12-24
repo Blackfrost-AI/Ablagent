@@ -40,6 +40,7 @@ _HF_URL_RE = re.compile(
     r"^(?:https?://)?(?:www\.)?huggingface\.co/(?P<repo>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)"
     r"(?:/(?:tree|resolve|blob)/(?P<rev>[A-Za-z0-9_.-]+))?(?:/.*)?$"
 )
+_LAYER_INDEX_RE = re.compile(r"(?:^|\.)(?:layers|h|blocks)\.(\d+)\.")
 
 
 def require_real_deps() -> dict[str, str]:
@@ -134,8 +135,9 @@ def download_snapshot(repo_id: str, revision: str | None, dest: Path) -> dict[st
 def _preflight_shard_sizes(info: Any) -> None:
     """Fail closed BEFORE downloading when shards exceed the v0 envelope.
 
-    Uses remote file metadata; a float32 surface is at most 2x the bf16 shard
-    bytes, so shard bytes > cap is a definite oversize (conservative, no OOM).
+    Uses remote file metadata with a conservative 2x expansion factor so BF16/FP16
+    checkpoints whose widened float32 editable surface exceeds the cap fail fast
+    before downloading.
     """
     total = 0
     for sibling in getattr(info, "siblings", []) or []:
@@ -143,12 +145,38 @@ def _preflight_shard_sizes(info: Any) -> None:
         size = getattr(sibling, "size", None)
         if name.endswith(".safetensors") and size:
             total += int(size)
-    if total > _MAX_SURFACE_BYTES:
+    if total * 2 > _MAX_SURFACE_BYTES:
         raise ValidationError(
             "model exceeds the v0 real-adapter resource envelope "
-            f"(safetensors shards total > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB); "
-            "use a smaller dense model"
+            f"(2x safetensors shard bytes > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB "
+            "float32 surface cap); use a smaller dense model"
         )
+
+
+def _estimate_local_surface_bytes(shards: list[Path]) -> int:
+    """Estimate widened editable-surface bytes from local safetensors headers."""
+    import struct
+
+    elem_bytes = {"BF16": 4, "F16": 4, "F32": 4, "F64": 8}
+    total = 0
+    for shard in shards:
+        with shard.open("rb") as handle:
+            raw_len = handle.read(8)
+            if len(raw_len) != 8:
+                return shard.stat().st_size * 2
+            header_len = struct.unpack("<Q", raw_len)[0]
+            if header_len == 0 or header_len > 64 * 1024 * 1024:
+                return shard.stat().st_size * 2
+            header = json.loads(handle.read(header_len).decode("utf-8"))
+        for name, meta in header.items():
+            if name == "__metadata__" or not isinstance(meta, dict):
+                continue
+            shape = meta.get("shape") or []
+            dt = str(meta.get("dtype", ""))
+            if len(shape) == 2 and dt in elem_bytes:
+                elems = int(shape[0]) * int(shape[1])
+                total += elems * elem_bytes[dt]
+    return total
 
 
 def _pin_local_snapshot(local_path: Path, dest: Path) -> dict[str, Any]:
@@ -161,11 +189,11 @@ def _pin_local_snapshot(local_path: Path, dest: Path) -> dict[str, Any]:
             f"{local_path} has no safetensors shards; "
             "the v0 real adapter supports safetensors dense checkpoints only"
         )
-    total = sum(p.stat().st_size for p in shards)
+    total = _estimate_local_surface_bytes(shards)
     if total > _MAX_SURFACE_BYTES:
         raise ValidationError(
             "model exceeds the v0 real-adapter resource envelope "
-            f"(safetensors shards total > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB); "
+            f"(estimated editable surface > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB); "
             "use a smaller dense model"
         )
     dest.mkdir(parents=True, exist_ok=True)
@@ -216,6 +244,8 @@ def build_editable_surface(
     import numpy as np
     import torch
 
+    from ablagent.inspect_model import classify_writer_role
+
     tie = bool(getattr(config, "tie_word_embeddings", False))
     stored_names = set(tensors)
     excluded_aliases: dict[str, str] = {}
@@ -258,15 +288,23 @@ def build_editable_surface(
             raise ValidationError(f"editable surface exceeds {_MAX_TENSORS} tensors (v0 envelope)")
         original_dtype = str(tensor.dtype).removeprefix("torch.")
         transposed[name] = False  # dense_out_in only; Conv1D families fail closed above
-        arr = tensor.detach().to(torch.float32).cpu().numpy()
-        arr = np.array(arr, dtype=np.float32, copy=True)
+        if tensor.dtype == torch.float64:
+            target_torch_dtype = torch.float64
+            target_np_dtype = np.float64
+            writer_dtype = "float64"
+        else:
+            target_torch_dtype = torch.float32
+            target_np_dtype = np.float32
+            writer_dtype = "float32"
+        arr = tensor.detach().to(target_torch_dtype).cpu().numpy()
+        arr = np.array(arr, dtype=target_np_dtype, copy=True)
         if not np.isfinite(arr).all():
             raise ValidationError(f"tensor {name!r} contains non-finite values")
         total_bytes += arr.nbytes
         if total_bytes > _MAX_SURFACE_BYTES:
             raise ValidationError(
                 "model exceeds the v0 real-adapter resource envelope "
-                f"(editable surface > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB float32); "
+                f"(editable surface > {_MAX_SURFACE_BYTES // (1024 * 1024)} MiB); "
                 "use a smaller dense model"
             )
         out_dim, in_dim = int(arr.shape[0]), int(arr.shape[1])
@@ -277,14 +315,20 @@ def build_editable_surface(
         space_id = f"{tid}-out"
         input_space_id = f"{tid}-in"
         site_id = f"{tid}-site"
-        logical_layer = len(sites)
+        layer_match = _LAYER_INDEX_RE.search(name)
+        logical_layer = int(layer_match.group(1)) if layer_match else None
+        role = classify_writer_role(name)
         lowered = name.lower()
-        if "attn" in lowered or "attention" in lowered:
+        if role in {"residual_write", "input_side"} and (
+            "attn" in lowered or "attention" in lowered
+        ):
             out_kind = "attention_output"
-        elif "mlp" in lowered or "feed_forward" in lowered or "ffn" in lowered:
+        elif role in {"residual_write", "input_side"} and (
+            "mlp" in lowered or "feed_forward" in lowered or "ffn" in lowered
+        ):
             out_kind = "mlp_output"
         else:
-            out_kind = "residual_stream"  # embeddings/heads write into the residual basis
+            out_kind = "residual_stream"  # embeddings/heads/protected stay in residual basis
         spaces.append(
             SpaceSpec(
                 space_id=space_id,
@@ -317,7 +361,7 @@ def build_editable_surface(
                 coordinate=SiteCoordinate(site_id=site_id, logical_layer=logical_layer),
                 output_space_id=space_id,
                 input_space_id=input_space_id,
-                dtype="float32",
+                dtype=writer_dtype,
                 shape=(out_dim, in_dim),
                 operations=("rank_one_output",),
             )

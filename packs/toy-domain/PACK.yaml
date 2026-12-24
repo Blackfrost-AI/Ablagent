@@ -3,7 +3,7 @@
 # Purpose: show every required manifest field, stage block, corpus reference,
 # and red-line in the smallest possible form. Real domain packs (cyber,
 # health, finance, logistics) follow this shape with real corpora, probes,
-# and gates. See docs/DOMAIN-PACKS.md for the full specification.
+# and gates. See docs/banks.md for the full specification.
 
 schema: ablagent.pack.v1
 pack_id: toy-domain

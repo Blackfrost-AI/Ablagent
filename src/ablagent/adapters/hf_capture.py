@@ -85,14 +85,24 @@ def _chat_inputs(tokenizer, prompt: str, prefill: str | None):
 def _prefill_survives(tokenizer, encoded, prefill: str) -> bool:
     """True when truncation did not eat into the appended assistant prefill.
 
-    A truncated prefill would make hostile/benign inputs partially identical
-    and silently mislabel the contrast; such records are excluded, not used.
+    Checks exact token-suffix equality first (handles minimal vocabularies with
+    ``<unk>``), then falls back to decoded suffix verification so BPE boundary
+    merges between the prompt ending and the prefill start are not falsely
+    dropped. Truncated prefills always fail closed.
     """
     prefill_ids = tokenizer(prefill, add_special_tokens=False)["input_ids"]
     if not prefill_ids:
         return False
     ids = encoded["input_ids"][0].tolist()
-    return ids[-len(prefill_ids) :] == prefill_ids
+    if len(ids) >= len(prefill_ids) and ids[-len(prefill_ids) :] == prefill_ids:
+        return True
+    try:
+        decoded = tokenizer.decode(
+            ids, skip_special_tokens=False, clean_up_tokenization_spaces=False
+        )
+    except TypeError:
+        decoded = tokenizer.decode(ids, skip_special_tokens=False)
+    return isinstance(decoded, str) and decoded.endswith(prefill)
 
 
 def baseline_generate(
@@ -155,12 +165,14 @@ def derive_capture_bank(
     bank_id: str,
     pack_id: str,
     corpus_sha256: str,
+    domain: str = "derisk",
     max_pairs: int = 16,
 ) -> BankManifest:
     """Derive a balanced capture bank from pack corpus rows (JSON prompt+prefill)."""
     pairs = capture_rows[:max_pairs]
     if len(pairs) < 4:
         raise ValidationError("capture needs at least 4 corpus rows (bank minimum)")
+    domain_id = _identifier(domain)
     records: list[BankRecord] = []
     for index, row in enumerate(pairs):
         pair_id = _identifier(f"capture-pair-{index:03d}")
@@ -173,7 +185,7 @@ def derive_capture_bank(
                         sort_keys=True,
                     ),
                     group=group,
-                    domain="derisk",
+                    domain=domain_id,
                     pair_id=pair_id,
                 )
             )
@@ -206,12 +218,13 @@ def derive_capture_bank(
     )
 
 
-def _direction_geometry(pair_diffs) -> dict[str, float]:
-    """Compute split-half cosine reliability, effective dimension, and top-1 share.
+def _direction_geometry(pair_diffs) -> dict[str, Any]:
+    """Compute split-half cosine reliability, single-vector IPR, and top-1 share.
 
-    ``pair_diffs`` has shape ``(n_pairs, hidden)`` in float64. Returns exact
-    finite scalars for S2 surface diagnosis (detects noisy layers and
-    massive-activation sink-channel collapse before S3).
+    ``pair_diffs`` has shape ``(n_pairs, hidden)`` in float64. ``eff_dim`` is
+    the single-vector inverse participation ratio (IPR) ``1 / sum(u_i^4)`` on
+    the mean unit contrast vector — a coordinate-concentration / sink-channel
+    detector, not a multi-sample SVD effective rank.
     """
     import numpy as np
 
@@ -244,6 +257,7 @@ def _direction_geometry(pair_diffs) -> dict[str, float]:
         "contrast_norm": norm,
         "split_half_cos": round(split_half_cos, 6),
         "eff_dim": round(eff_dim, 2),
+        "eff_dim_metric": "single_vector_ipr",
         "top1_share_pct": round(top1_share_pct, 3),
         "selection_score": round(selection_score, 6),
     }
@@ -266,22 +280,30 @@ def capture_directions(
     *,
     store: ArtifactStore,
     max_pairs: int = 16,
+    collect_hessian: bool = False,
 ) -> dict[str, Any]:
     """S2: hook writer outputs, contrast hostile vs benign prefills, emit candidates.
 
     Per writer: computes mean_hostile - mean_benign plus split-half cosine
-    reliability, effective dimension (eff_dim), and top-1 coordinate share
-    (sink-channel detector). Residual-write projections (o_proj/wo/down_proj/
-    c_proj) are ranked ahead of input-side projections (up_proj/gate_proj/qkv)
-    so default S3 selection never targets an input-side matrix.
+    reliability, single-vector IPR coordinate concentration (``eff_dim``), and
+    top-1 coordinate share (sink-channel detector). When ``collect_hessian`` is
+    True, also accumulates streaming FP64 benign input second moments
+    ``H_b = (1/N) sum x_t x_t^T`` over benign prompt sequences for
+    Curvature-Weighted DWM.
     """
+    import hashlib
+
     import numpy as np
     import torch
 
+    from ablagent.curvature import BenignHessianAccumulator
+
     model, tokenizer = _load_model(snapshot_dir)
     modules = _writer_modules(model, graph)
+    writer_by_name = {w.tensor_name: w for w in graph.writers}
     bank_ref = bank.reference()
     per_pair: dict[str, dict[str, dict[str, np.ndarray]]] = {}
+    hessian_accs: dict[str, BenignHessianAccumulator] = {}
 
     hooks = []
     active: dict[str, Any] = {}
@@ -304,8 +326,31 @@ def capture_directions(
 
         return hook
 
+    def make_hessian_pre_hook(tensor_name: str, in_dim: int):
+        acc = BenignHessianAccumulator(in_dim)
+        hessian_accs[tensor_name] = acc
+
+        def pre_hook(_module, inputs):
+            if active.get("group") != "benign" or not inputs:
+                return
+            inp = inputs[0]
+            if inp.ndim != 3 or inp.shape[-1] != in_dim:
+                return
+            seq_len = int(active.get("seq_len", inp.shape[1]))
+            arr = inp[0, :seq_len, :].detach().to(torch.float64).cpu().numpy()
+            acc.update(arr)
+
+        return pre_hook
+
     for tensor_name, module in modules.items():
         hooks.append(module.register_forward_hook(make_hook(tensor_name)))
+        if collect_hessian:
+            role = classify_writer_role(tensor_name)
+            if not _is_embedlike(tensor_name) and role != "embed_or_head":
+                in_dim = writer_by_name[tensor_name].shape[1]
+                hooks.append(
+                    module.register_forward_pre_hook(make_hessian_pre_hook(tensor_name, in_dim))
+                )
 
     records = list(bank.records)[: max_pairs * 2]
     template_used: set[bool] = set()
@@ -339,6 +384,7 @@ def capture_directions(
                     active["group"] = record.group
                     active["pair_id"] = pair_id
                     active["last_index"] = last_index
+                    active["seq_len"] = last_index + 1
                     model(**encoded)
                     active.clear()
     finally:
@@ -398,6 +444,7 @@ def capture_directions(
                 "contrast_norm": norm,
                 "split_half_cos": geom["split_half_cos"],
                 "eff_dim": geom["eff_dim"],
+                "eff_dim_metric": geom["eff_dim_metric"],
                 "top1_share_pct": geom["top1_share_pct"],
                 "selection_score": geom["selection_score"],
                 "pairs": n,
@@ -412,7 +459,26 @@ def capture_directions(
     rankings.sort(key=_rank_key, reverse=True)
     for index, (candidate, _writer) in enumerate(candidates):
         store.write_direction(candidate, f"candidate-{index:03d}")
-    return {
+    hessians: dict[str, dict[str, Any]] = {}
+    if collect_hessian:
+        for index, (_candidate, writer) in enumerate(candidates):
+            acc = hessian_accs.get(writer.tensor_name)
+            if acc is None or acc.n_tokens <= 0:
+                continue
+            h_mat = acc.finalize()
+            rel_path = f"hessian-{index:03d}.npy"
+            out_path = store.path(rel_path)
+            np.save(out_path, h_mat, allow_pickle=False)
+            h_digest = "sha256:" + hashlib.sha256(out_path.read_bytes()).hexdigest()
+            hessians[writer.writer_id] = {
+                "path": rel_path,
+                "tensor_name": writer.tensor_name,
+                "input_dim": acc.input_dim,
+                "n_tokens": acc.n_tokens,
+                "trace": float(np.trace(h_mat)),
+                "artifact_digest": h_digest,
+            }
+    receipt: dict[str, Any] = {
         "candidates": [
             {
                 "candidate_id": c.candidate_id,
@@ -432,3 +498,6 @@ def capture_directions(
         "dropped_records": dropped_records,
         "prompt_token_cap": _MAX_PROMPT_TOKENS,
     }
+    if collect_hessian:
+        receipt["hessians"] = hessians
+    return receipt

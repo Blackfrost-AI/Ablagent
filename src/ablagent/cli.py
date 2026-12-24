@@ -281,6 +281,22 @@ def inspect_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def curvature_self_test_command(_args: argparse.Namespace) -> int:
+    from ablagent.codecs import run_codec_self_test
+    from ablagent.curvature import run_curvature_self_test
+
+    curvature = run_curvature_self_test()
+    codecs = run_codec_self_test()
+    report = {
+        "schema": "ablagent.curvature-self-test.v1",
+        "passed": bool(curvature["passed"] and codecs["passed"]),
+        "curvature": curvature,
+        "codecs": codecs,
+    }
+    _print(report)
+    return 0 if report["passed"] else 1
+
+
 def research_command(args: argparse.Namespace) -> int:
     from dataclasses import asdict
 
@@ -455,6 +471,8 @@ def run_command(args: argparse.Namespace) -> int:
             max_pairs=args.max_pairs,
             baseline_rows=args.baseline_rows,
             stop_after=args.stop_after,
+            method=args.method,
+            curvature_rho=args.curvature_rho,
         )
         print(f"run: {result['run_directory']}")
         print("completed: " + ", ".join(result["completed_stages"]))
@@ -484,6 +502,8 @@ def run_command(args: argparse.Namespace) -> int:
         return 0
     if args.stop_after is not None:
         raise ValidationError("--stop-after is supported for --executor real only")
+    if args.method != "euclidean":
+        raise ValidationError("--method curvature is supported for --executor real only")
     from ablagent.pipeline import run_mock
 
     result = run_mock(
@@ -572,6 +592,11 @@ def main(argv: list[str] | None = None) -> int:
         "--recipes-dir", default=None, help="recipes root for method-reference lookup"
     )
     inspect_parser.set_defaults(handler=inspect_command)
+    curv_test_parser = commands.add_parser(
+        "curvature-self-test",
+        help="verify Curvature-Weighted DWM mathematical and quantized codec invariants",
+    )
+    curv_test_parser.set_defaults(handler=curvature_self_test_command)
     research_parser = commands.add_parser(
         "research", help="manage provenance-bound research sources, fetches, and notes"
     )
@@ -617,7 +642,22 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--model", default="mock://tiny")
     run_parser.add_argument("--executor", choices=("mock", "real"), default="mock")
     run_parser.add_argument(
-        "--alpha", type=float, default=1.0, help="real executor: rank-one edit strength in (0, 1]"
+        "--alpha",
+        type=float,
+        default=1.0,
+        help="real executor: edit strength (euclidean: (0, 1], curvature: (0, 16])",
+    )
+    run_parser.add_argument(
+        "--method",
+        choices=("euclidean", "curvature"),
+        default="euclidean",
+        help="real executor: update rule (default: euclidean; curvature uses benign H_b)",
+    )
+    run_parser.add_argument(
+        "--curvature-rho",
+        type=float,
+        default=10.0,
+        help="real executor: Tikhonov damping rho for --method curvature",
     )
     run_parser.add_argument(
         "--writer",
