@@ -1,6 +1,6 @@
 /* Ablagent v0.2.0 — Grounded in recipes/catalog.json, PROVENANCE.json,
    src/ablagent/curvature.py, src/ablagent/policy.py, spec/dwmip/v1/, and SCORING-v3.md.
-   All 20 recipes embedded locally so filtering works offline and on GitHub Pages. */
+   All 21 recipes embedded locally so filtering works offline and on GitHub Pages. */
 "use strict";
 
 const GH_TREE = "https://github.com/Blackfrost-AI/Ablagent/blob/main/";
@@ -134,7 +134,7 @@ const METHODS = {
   }
 };
 
-/* ---------------- All 20 Verified Recipes (synced with recipes/catalog.json) ---------------- */
+/* ---------------- All 21 Verified Recipes (synced with recipes/catalog.json) ---------------- */
 const RECIPES = [
   {
     id: "deepseek-v4.1-flash-1214-curvature-v2",
@@ -214,6 +214,32 @@ const RECIPES = [
     hfUrl: "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED",
     hfLabel: "HF Release ↗",
     keywords: "glm 5.4 looplm mxfp8 moe swiglu eagle dflash2 curvature arm v3"
+  },
+  {
+    id: "hy4.1-flash-curvature-bf16-arm8",
+    name: "Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8)",
+    family: "Hy4.1-flash",
+    version: "1.0.0",
+    method: "curvature",
+    methodLabel: "Curvature-Weighted",
+    formats: ["bf16"],
+    formatLabel: "Native BF16",
+    visibility: "public_ungated",
+    visLabel: "Public Ungated",
+    bankLabel: "5.11 MB FP64 4-axis bank",
+    files: 38,
+    summary: "4-axis Hybrid DSA/SWA + iHC + LatentMoE + Engram BF16 DWM across L25–41 (50/1,968 keys = 0.38%, o_proj skips L36, ρ=6.0, rank-76 CJK48 Q_prot leak 8.50e-17, 6.54× lower KL vs Euclidean; DFly2.1 shard 132, 512×41 experts, 63.5B Engram, 441 ViT exact).",
+    metrics: [
+      ["329.8 / 494.8", "DFly2.1 T=0.9 / T=0 peak"],
+      ["837/922 (92.97% macro)", "STEM-922 (-0.42 pp)"],
+      ["18.21% / 16.30%", "R1-443 H368 / consensus"],
+      ["10/10 (0% REF)", "Cyber-10 & 10/10 Tools"]
+    ],
+    hasProvenance: true,
+    start: "recipes/hy4.1-flash-curvature-bf16-arm8/README.md",
+    hfUrl: "https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED",
+    hfLabel: "HF Release ↗",
+    keywords: "tencent hy4.1 flash hunyuan ihc latent moe engram dfly dfly2.1 bf16 4-axis curvature arm 8"
   },
   {
     id: "muse-glimmer-1.5-30b-curvature",

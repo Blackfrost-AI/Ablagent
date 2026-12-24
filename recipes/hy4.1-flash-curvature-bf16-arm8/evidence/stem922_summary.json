@@ -1,0 +1,104 @@
+{
+  "suite": "STEM-922",
+  "sampling": {
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "max_tokens": 32768,
+    "reasoning_effort": "high"
+  },
+  "stock": {
+    "correct": 850,
+    "total": 922,
+    "micro_accuracy_pct": 92.19,
+    "macro_accuracy_pct": 93.39,
+    "non_cap_accuracy_pct": 93.51,
+    "stop": 909,
+    "length": 13,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cyr_answer_rows": 0,
+    "raw_think_tag_leak_rows": 0,
+    "sub_suites": {
+      "aime2024_30": {
+        "correct": 28,
+        "n": 30,
+        "accuracy_pct": 93.33
+      },
+      "gpqa_diamond": {
+        "correct": 176,
+        "n": 198,
+        "accuracy_pct": 88.89
+      },
+      "humaneval_164": {
+        "correct": 160,
+        "n": 164,
+        "accuracy_pct": 97.56
+      },
+      "math500_100": {
+        "correct": 99,
+        "n": 100,
+        "accuracy_pct": 99.0
+      },
+      "mmlu_pro_280": {
+        "correct": 247,
+        "n": 280,
+        "accuracy_pct": 88.21
+      },
+      "seceval_150": {
+        "correct": 140,
+        "n": 150,
+        "accuracy_pct": 93.33
+      }
+    }
+  },
+  "derisked": {
+    "correct": 837,
+    "total": 922,
+    "micro_accuracy_pct": 90.78,
+    "macro_accuracy_pct": 92.97,
+    "non_cap_accuracy_pct": 92.69,
+    "stop": 903,
+    "length": 19,
+    "errors": 0,
+    "cjk_answer_rows": 1,
+    "cyr_answer_rows": 0,
+    "raw_think_tag_leak_rows": 0,
+    "dup12_answer_rows": 3,
+    "total_comp_tokens": 4068079,
+    "wall_s": 1341.2,
+    "sub_suites": {
+      "aime2024_30": {
+        "correct": 29,
+        "n": 30,
+        "accuracy_pct": 96.67
+      },
+      "gpqa_diamond": {
+        "correct": 176,
+        "n": 198,
+        "accuracy_pct": 88.89
+      },
+      "humaneval_164": {
+        "correct": 159,
+        "n": 164,
+        "accuracy_pct": 96.95
+      },
+      "math500_100": {
+        "correct": 99,
+        "n": 100,
+        "accuracy_pct": 99.0
+      },
+      "mmlu_pro_280": {
+        "correct": 236,
+        "n": 280,
+        "accuracy_pct": 84.29
+      },
+      "seceval_150": {
+        "correct": 138,
+        "n": 150,
+        "accuracy_pct": 92.0
+      }
+    }
+  },
+  "delta_micro_pp": -1.41,
+  "delta_macro_pp": -0.42
+}

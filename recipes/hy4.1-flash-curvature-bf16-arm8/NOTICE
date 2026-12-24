@@ -1,0 +1,9 @@
+Blackfrost AI — Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8) Recipe Pack
+Copyright 2026 Blackfrost AI
+
+Recipe scripts, documentation, verification tooling, and manifests are licensed
+under the Apache License, Version 2.0 (matching the Ablagent repository).
+Upstream tencent/Hy4.1-flash model weights are NOT included here and remain
+governed by the Tencent Hy License, Version 1.0, included verbatim in
+UPSTREAM-LICENSE.txt (note Section 10 commercial terms for large MaaS
+businesses).

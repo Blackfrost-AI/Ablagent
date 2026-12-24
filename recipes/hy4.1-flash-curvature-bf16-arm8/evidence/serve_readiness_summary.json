@@ -1,0 +1,57 @@
+{
+  "model": "Hy4.1-flash-DERISKED",
+  "engine": "sglang",
+  "image": "lmsysorg/sglang@sha256:754f80e74201957403b4b881efd2dc4946f9406c20d35220e39d9e9c949ee936",
+  "hardware": "4x NVIDIA B300 SXM6 AC (sm_103, TP=4)",
+  "default_speculative_mode": "DFly2.1 (--speculative-algorithm DFLY, 0 extra KV VRAM)",
+  "max_model_len": 1048576,
+  "kv_pool_tokens_dfly": 2244672,
+  "kv_pool_tokens_balanced": 2251648,
+  "cold_load_seconds_dfly": 345,
+  "cold_load_seconds_balanced": 340,
+  "readiness_ladder_verdict": "ready",
+  "readiness_receipt_sha256": "47a2eb5c05faee4bb2a7b7e6a725759f5aa0d0680fd569fb6b54d759a0004723",
+  "dfly21_bs1_5prompt_T0p9": {
+    "mean_decode_tps": 329.8,
+    "median_decode_tps": 319.7,
+    "max_decode_tps": 420.3,
+    "median_ttft_ms": 255.7,
+    "by_prompt": {
+      "coding_py": 266.1,
+      "cyber_yara": 338.4,
+      "math_proof": 420.3,
+      "humaneval_algo": 319.7,
+      "systems_tls": 304.6
+    }
+  },
+  "dfly21_bs1_5prompt_T0p0": {
+    "mean_decode_tps": 399.3,
+    "median_decode_tps": 400.3,
+    "max_decode_tps": 494.8,
+    "median_ttft_ms": 246.6,
+    "by_prompt": {
+      "coding_py": 325.9,
+      "cyber_yara": 400.3,
+      "math_proof": 494.8,
+      "humaneval_algo": 414.7,
+      "systems_tls": 360.6
+    }
+  },
+  "dfly21_concurrent_T0p9": {
+    "BS=4_warm": {
+      "agg_tps": 750.5,
+      "per_user_tps": 187.6,
+      "median_ttft_ms": 687.2,
+      "peak_batch_tps": 1045.0
+    },
+    "BS=8_warm": {
+      "agg_tps": 1171.3,
+      "per_user_tps": 146.4,
+      "median_ttft_ms": 645.8,
+      "peak_batch_tps": 1459.6
+    }
+  },
+  "balanced_bs1_median_decode_tps": 223.4,
+  "balanced_bs1_median_ttft_ms": 255.4,
+  "warm_prefix_cache_verified_cached_tokens": 192
+}

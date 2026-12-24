@@ -18,7 +18,7 @@ ablagent inspect <HF URL, repo id, or local dir>
 - Remote Hugging Face repos: fetches metadata/index JSONs — **and supports
   single-shard remote HTTP Range header inspection** when no index JSON exists.
 - Classifies `residual_write` surfaces vs. `input_side` projections,
-  protected non-targets (`mtp.*`, `visual.*`, `vision_*`, `audio_*`, `.ple.*`,
+  protected non-targets (`mtp.*`, `dfly_layers.*`, `.engram.*`, `visual.*`, `vision_*`, `audio_*`, `.ple.*`,
   norms, routers, hyper-connection markers), dtype/quant hints, CPU envelope fit,
   and sibling reference recipes.
 
@@ -48,17 +48,26 @@ identity, and serving identity. Missing semantics fail closed (`UNSUPPORTED`).
   [`inkling-2-mini-a2.5`](../recipes/inkling-2-mini-a2.5/README.md),
   [`inkling-2-small-a3.8`](../recipes/inkling-2-small-a3.8/README.md).
 
-### 2. LatentMoE (3-writer decomposition — e.g., `Kimi-K3.1-Pro`)
+### 2. LatentMoE (3-writer decomposition — e.g., `Kimi-K3.1-Pro`, `Hy4.1-flash`)
 
 - **Critical discovery:** Legacy 2-writer edits (`o_proj` +
   `shared_experts.down_proj`) miss **`routed_expert_up_proj`** — the native
   BF16 projection shared across all sparse routed experts (`896` MXFP4 experts
-  on `Kimi-K3.1-Pro`) that expands latent expert outputs back into residual
-  space.
+  on `Kimi-K3.1-Pro`, `512` BF16 LatentMoE experts on `Hy4.1-flash`) that
+  expands latent expert outputs back into residual space.
 - On [`kimi-k3.1-pro-curvature-3w`](../recipes/kimi-k3.1-pro-curvature-3w/README.md),
   3-writer S2 decomposition measured **`routed_expert_up_proj` carrying `57.7%`
   (`+143.32`) of total refusal flux**, vs. `23.2%` (`+57.68`) in `self_attn.o_proj`
   and `19.1%` (`+47.32`) in `shared_experts.down_proj`.
+- On [`hy4.1-flash-curvature-bf16-arm8`](../recipes/hy4.1-flash-curvature-bf16-arm8/README.md)
+  (Hybrid DSA/SWA + `4`-stream `iHC` + `512→1536` LatentMoE + `63.5B` Engram +
+  `DFly2.1`), `routed_expert_up_proj` (`[3072, 1536]`) is the residual-stream
+  exit while `routed_expert_down_proj` (`[1536, 3072]`) is the latent input
+  bottleneck. Editing ONLY `50 / 1,968` residual-writer matrices across `L25–41`
+  (`o_proj` skips `L36`, `~0.38%` of `220.27B` params) with 4-axis Curvature-Weighted
+  DWM cut Rank-3 Val KL **`6.54×`** vs. Euclidean and left `1,918/1,968` keys —
+  all `512×41` routed experts, all `63.5B` Engram tables (`0.00–0.07` refusal
+  flux), all `441` ViT keys, and `DFly2.1` shard 132 — **100% byte-identical**.
 - **Huge win for hybrid quantization:** Editing those `198` BF16 matrices across
   `L24–89` leaves **`497,142 / 497,340`** keys (all MXFP4 routed experts + MTP)
   100% byte-identical!

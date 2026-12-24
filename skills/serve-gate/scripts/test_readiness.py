@@ -83,6 +83,25 @@ class MockHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if MODE["value"] == "deepthink" and int(request.get("max_tokens") or 0) < 128:
+            self._send(
+                200,
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "content": "",
+                                "reasoning_content": "thinking...",
+                            },
+                            "finish_reason": "length",
+                        }
+                    ],
+                    "usage": {"completion_tokens": int(request.get("max_tokens") or 32)},
+                },
+            )
+            return
+
         if "17 * 23" in prompt:
             answer = "trescientos noventa y uno" if MODE["value"] == "wrongmath" else "391"
         else:
@@ -341,6 +360,15 @@ def main() -> int:
             check=False,
         )
         check("forged: contract swap rejected", proc.returncode == 1, proc.stdout.strip()[:200])
+
+        # 13 --- deep-thinking model needing >32 tokens on forward_pass passes with --expect-think
+        code, receipt = run_ladder("deepthink", port, True, tmp, plan=plan_path)
+        check("deepthink: exit 0 with --expect-think", code == 0, f"exit {code}")
+        check(
+            "deepthink: verdict ready",
+            receipt.get("verdict") == "ready",
+            str(receipt.get("verdict")),
+        )
 
     finally:
         server.shutdown()

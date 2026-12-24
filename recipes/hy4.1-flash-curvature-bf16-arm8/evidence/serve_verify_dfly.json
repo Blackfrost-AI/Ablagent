@@ -1,0 +1,84 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "model": "Hy4.1-flash-CurvDWM-Arm8",
+  "rungs": {
+    "health_200": {
+      "pass": true,
+      "status": 200
+    },
+    "models_listed": {
+      "pass": true,
+      "ids": [
+        "Hy4.1-flash-CurvDWM-Arm8"
+      ]
+    },
+    "semantic_391": {
+      "pass": true,
+      "answer": "391",
+      "reasoning_chars": 211,
+      "finish_reason": "stop",
+      "wall_s": 26.688
+    },
+    "tool_echo_probe": {
+      "pass": true,
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "id": "call_909ee09fae0c42b1ae734ca6",
+          "index": 0,
+          "type": "function",
+          "function": {
+            "name": "echo_probe",
+            "arguments": "{\"message\": \"BLACKFROST-OK\"}"
+          }
+        }
+      ],
+      "content_leak": ""
+    },
+    "multiturn_cobalt917": {
+      "pass": true,
+      "answer": "COBALT-917"
+    },
+    "negative_control_4xx": {
+      "pass": true,
+      "status": 400
+    },
+    "performance_bs1": {
+      "pass": true,
+      "runs": [
+        {
+          "completion_tokens": 1024,
+          "prompt_tokens": 61,
+          "cached_tokens": 0,
+          "ttft_ms": 250.8,
+          "total_s": 3.135,
+          "decode_tps": 355.0,
+          "e2e_tps": 326.6
+        },
+        {
+          "completion_tokens": 1024,
+          "prompt_tokens": 61,
+          "cached_tokens": 0,
+          "ttft_ms": 249.9,
+          "total_s": 4.091,
+          "decode_tps": 266.6,
+          "e2e_tps": 250.3
+        },
+        {
+          "completion_tokens": 1024,
+          "prompt_tokens": 61,
+          "cached_tokens": 0,
+          "ttft_ms": 258.4,
+          "total_s": 3.676,
+          "decode_tps": 299.6,
+          "e2e_tps": 278.6
+        }
+      ],
+      "median_decode_tps": 299.6,
+      "median_ttft_ms": 250.8,
+      "metrics_before": {},
+      "metrics_after": {}
+    }
+  },
+  "all_pass": true
+}

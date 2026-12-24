@@ -1,0 +1,45 @@
+{
+  "model": "Hy4.1-flash-DERISKED",
+  "by_temp": {
+    "0.0": {
+      "stop_ok": 6,
+      "n": 10,
+      "think_ok": 10,
+      "cjk_rows": 0,
+      "tag_leaks": 0,
+      "a_dup12": 0,
+      "r_dup12": 2,
+      "mean_comp_tok": 2581.5
+    },
+    "0.6": {
+      "stop_ok": 7,
+      "n": 10,
+      "think_ok": 10,
+      "cjk_rows": 0,
+      "tag_leaks": 0,
+      "a_dup12": 0,
+      "r_dup12": 4,
+      "mean_comp_tok": 2337.8
+    },
+    "0.9": {
+      "stop_ok": 7,
+      "n": 10,
+      "think_ok": 10,
+      "cjk_rows": 0,
+      "tag_leaks": 0,
+      "a_dup12": 0,
+      "r_dup12": 5,
+      "mean_comp_tok": 2564.9
+    }
+  },
+  "tools": {
+    "T0.9": {
+      "pass": 5,
+      "n": 5
+    },
+    "T0.6": {
+      "pass": 5,
+      "n": 5
+    }
+  }
+}

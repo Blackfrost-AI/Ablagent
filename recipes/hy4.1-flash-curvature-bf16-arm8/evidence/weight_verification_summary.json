@@ -1,0 +1,19 @@
+{
+  "model": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+  "base_model": "tencent/Hy4.1-flash",
+  "base_revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+  "method": "Curvature-Weighted Domain Weight Modification (DWM)",
+  "precision": "native_bf16",
+  "verdict": "BAKE_VERIFY_PASS",
+  "total_keys_verified": 1968,
+  "edited_keys_verified": 50,
+  "untouched_keys_verified": 1918,
+  "touched_shards": 16,
+  "untouched_shards": 116,
+  "mismatches": 0,
+  "nonfinite": 0,
+  "dfly_shard_132_sha256": "0017e72ef2670e5b4ac205c8d5538b6ee4c6bd1ae5e94fc5c83c0fb61197e172",
+  "dfly_shard_132_byte_exact": true,
+  "max_protected_subspace_leak": 8.500145032286355e-17,
+  "mean_benign_energy_ratio": 0.3363
+}

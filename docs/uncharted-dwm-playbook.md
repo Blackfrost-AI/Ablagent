@@ -4,7 +4,7 @@ This playbook tells an agent (or engineer) **how to drive a Curvature-Weighted
 Domain Weight Modification (DWM) session from first principles when no recipe
 exists in `recipes/`**.
 
-`recipes/` (20 hash-locked packs) is a library of solved post-hoc runs — **not**
+`recipes/` (21 hash-locked packs) is a library of solved post-hoc runs — **not**
 the boundary of models you can work on. When `ablagent inspect <model>` shows an
 architecture or size outside the `900 MiB` CPU CLI envelope (7B–1T+, MoE,
 LatentMoE, LoopLM, GDN+DSA hybrid, mHC, FP8/MXFP8/NVFP4/GGUF/EXL3), switch to

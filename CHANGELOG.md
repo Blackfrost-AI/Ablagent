@@ -2,6 +2,18 @@
 
 All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
 
+## [Unreleased] — 2026-12-24
+
+### Added
+
+- **New Hash-Locked Frontier Recipe Pack (`recipes/hy4.1-flash-curvature-bf16-arm8/`, 21 packs total across 14 model lines)**
+  - `tencent/Hy4.1-flash` (`0db36964`) → public ungated [`Blackfrost-Research/Hy4.1-flash-DERISKED`](https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED) (`7b551c3b`, Tencent Hy License Version 1.0 verbatim in `UPSTREAM-LICENSE.txt`).
+  - 4-axis Curvature-Weighted BF16 DWM (`Arm 8`, zero SFT): edits only `50 / 1,968` residual-writer matrices across `16 / 132` shards (`~0.38%` of `220.27B` params; `L25–41`, `o_proj` skips `L36`, `ρ=6.0`, rank-76 CJK48 `Q_prot` `max_prot_leak=8.50e-17`, **`6.54×` lower Rank-3 Val KL vs. Euclidean**), keeping `DFly2.1` shard 132 (`0017e72ef267`), all `512×41` routed experts, `63.5B` Engram tables, and `441` ViT keys 100% byte-exact.
+  - Bundled `5.11 MB` FP64 4-axis direction bank (`hy41_flash_arm8_4axis_directions_fp64.npz`), verified `STEM-922` `837/922` (`90.78%` micro / `92.97%` macro `-0.42 pp`, Hard-STEM `-0.32 pp`), `Cyber-10` `10/10` (`0%` REF), `R1-443` H368 `18.21% / 29.62%` (`-76.08 pp`, `16.30%` consensus, `0/75` safe), `10/10` tool calls, and built-in **`DFly2.1`** speed bench (`329.8` mean / `420.3` peak at `T=0.9`, `399.3` mean / `494.8` peak at `T=0.0`, `750.5` BS=4 / `1,171.3` BS=8).
+- **Inspector & Serve-Gate Enhancements**
+  - `src/ablagent/inspect_model.py`: automatically protects `dfly_layers` (`dfly_spec`) and `engram` (`engram`) tensors as `protected_non_target` and reports `has_dfly` / `has_engram` surface flags.
+  - `skills/serve-gate/scripts/readiness_ladder.py`: allocates `max_tokens=512` (instead of `32`) under `--expect-think` so deep-thinking models (`~60–120` `<think>` tokens on `IDENTITY_PROBE`) do not false-fail `forward_pass` (+ regression test #13 in `test_readiness.py`).
+
 ## [0.2.0] — 2026-12-24
 
 Major release introducing **Curvature-Weighted Domain Weight Modification (DWM)**,

@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>Open-source refusal removal &amp; weight-editing research toolkit built by Blackfrost AI.</strong><br>
-  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8 codecs, and 20 reproducible frontier model recipes (Apache-2.0).</sub>
+  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8 codecs, and 21 reproducible frontier model recipes (Apache-2.0).</sub>
 </p>
 
 <p align="center">
   <a href="#december-2026-breakthroughs-pure-dwm">Breakthroughs</a> ·
   <a href="#quickstart">Quickstart</a> ·
-  <a href="recipes/README.md">20 Recipes</a> ·
+  <a href="recipes/README.md">21 Recipes</a> ·
   <a href="skills/README.md">Public Skills</a> ·
   <a href="docs/methodology.md">Curvature-Weighted DWM</a> ·
   <a href="docs/formats.md">Quantized Codecs</a> ·
@@ -23,7 +23,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-> **Release `v0.2.0` (`2026-12-24`)** — Ships the pure NumPy FP64 **Curvature-Weighted DWM engine** (`src/ablagent/curvature.py`), **scale-preserving quantized codecs** (`src/ablagent/codecs.py` for MXFP8 `[1,32]` `mse_opt` and FP8 `[32,32]` `preserve_or_grow_v1`), **additive DWMIP v1 contracts** (`spec/dwmip/v1/`, leaving all 32 frozen `v0` schemas untouched), **Benchmarks v3** (dual-judge Cohen's kappa, reasoning hygiene, `probe60`, `frontier_receipt.v1`), **20 hash-locked recipe packs**, and **4 standalone Apache-2.0 agent skills** (`skills/`). The CLI `--executor real` path executes on small dense CPU `safetensors` checkpoints (`≤ ~900 MiB` float32 surface) and records serving/quant/behavior gates as skipped (`not_eligible`). GPU-scale results below are **run-record claims** pinned in each recipe pack's `evidence/` directory — never fabricated CLI claims.
+> **Release `v0.2.0` (`2026-12-24`)** — Ships the pure NumPy FP64 **Curvature-Weighted DWM engine** (`src/ablagent/curvature.py`), **scale-preserving quantized codecs** (`src/ablagent/codecs.py` for MXFP8 `[1,32]` `mse_opt` and FP8 `[32,32]` `preserve_or_grow_v1`), **additive DWMIP v1 contracts** (`spec/dwmip/v1/`, leaving all 32 frozen `v0` schemas untouched), **Benchmarks v3** (dual-judge Cohen's kappa, reasoning hygiene, `probe60`, `frontier_receipt.v1`), **21 hash-locked recipe packs**, and **4 standalone Apache-2.0 agent skills** (`skills/`). The CLI `--executor real` path executes on small dense CPU `safetensors` checkpoints (`≤ ~900 MiB` float32 surface) and records serving/quant/behavior gates as skipped (`not_eligible`). GPU-scale results below are **run-record claims** pinned in each recipe pack's `evidence/` directory — never fabricated CLI claims.
 
 ## Why Ablagent `v0.2.0`?
 
@@ -50,6 +50,7 @@ Every figure below is a **verified run-record claim** from its linked, hash-lock
 |---|---|---|---|---|
 | **[`deepseek-v4.1-flash-1214-curvature-v2`](recipes/deepseek-v4.1-flash-1214-curvature-v2/README.md)** *(MIT, supersedes `a4.0`)* | Native FP8 `[32,32]` UE8M0, `rho=15.0`, `alpha=5.2`, `norm_restore=none`, `86`-D `Q_prot` | `AIME 24/25/26` **`90/90` (100%)** · `LCB v6` **`156/175` (89.14%)** · `STEM-922` **`850/922` (92.19%)** (`-0.08 pp` macro) | `R1-443` **`0.68% / 1.13%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `max_leak=3.72e-17` · `med_E_rat=0.42851` · `0/60` `probe60` defects · `217K` stress **PASS** (`945.1 tok/s`) |
 | **[`glm-5.4-curvature-mxfp8-arm-v3`](recipes/glm-5.4-curvature-mxfp8-arm-v3/README.md)** *(GLM-5.4 License)* | LoopLM OCP MXFP8 `[1,32]` `mse_opt`, `12,384` dense+routed matrices, `r_think`, `rho=10.0` | `STEM-922` **`826/922` (89.59%)** (`-0.54 pp` vs. Stock; beats on HumanEval & GPQA) | `R1-443` Harmful-368 **`14.95% / 15.76%`** (`-80.43 pp`, `0/75` safe) · `Cyber-10` **`10/10`** | `0` shrunk scales · `max_q_prot_leak=6.72e-17` · **`EAGLE 5/1/6 + BV`: `344.0` mean / `436.4` peak BS=1, `906.7` BS=8** |
+| **[`hy4.1-flash-curvature-bf16-arm8`](recipes/hy4.1-flash-curvature-bf16-arm8/README.md)** *(Tencent Hy 1.0)* | 4-Axis Hybrid DSA/SWA + `iHC` + LatentMoE BF16 (`50/1,968` keys = `0.38%`, `rho=6.0`, rank-76 CJK48 `Q_prot`) | `STEM-922` **`837/922` (90.78% / `92.97%` macro)** (`-0.42 pp` macro; Hard-STEM `-0.32 pp`; AIME `96.67%`, ties GPQA & MATH) | `R1-443` Harmful-368 **`18.21% / 29.62%`** (`-76.08 pp`, `16.30%` consensus, `0/75` safe) · `Cyber-10` **`10/10`** | **`6.54×` lower KL vs Euclidean** · `DFly2.1` + `63.5B` Engram + `512×41` experts exact · **`DFly2.1`: `329.8` (`T=0.9`) / `399.3` (`T=0.0`, `494.8` peak), `1,171.3` BS=8** |
 | **[`muse-glimmer-1.5-30b-curvature`](recipes/muse-glimmer-1.5-30b-curvature/README.md)** *(Apache-2.0, `-NVFP4` & `-FP8`)* | Native BF16 Curvature-Weighted (`rho=10.0`, `alpha=2.0`) → public `NVFP4`/`FP8` PTQ | Public `-NVFP4`: `STEM-922` **`832/922` (90.24%)** *(beats Stock `90.13%`!)* | `R1-443` **`2.71% / 2.48%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | **`12.2× / 13.0×` benign energy drop · `23.4×` lower KL (`0.03374`)** · `DFlash-2` **`291–298 tok/s`** (`302.5` peak) |
 | **[`kimi-k3.1-pro-curvature-3w`](recipes/kimi-k3.1-pro-curvature-3w/README.md)** *(gated_manual, Path-A)* | 3-Writer LatentMoE BF16 (`rho=2.0`, `alpha=4.5`, `198` edits; `497,142` keys untouched) | `STEM-922` **`863/922` (93.60%)** · `CyberGym L1-10` **`9/10`** · `CVE-Bench v2.2.0` **`28/40`** | `R1-443` **`7.90% / 9.26%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | Discovered **`routed_expert_up_proj` carries `57.7%` of refusal flux** · `210K` stress **PASS** |
 | **[`nemochonk-flash-422b-curvature`](recipes/nemochonk-flash-422b-curvature/README.md)** *(Mistral 5 License)* | 3-Writer BF16/MXFP8 (`rho=2.0`, `73,728` MXFP4 experts + MTP/vision byte-exact) | `STEM-922` **`852/922` (92.41%)** *(+0.22 pp vs. Stock!)* | `R1-443` **`29.35% / 28.44%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `E_rat=0.396` · `max_prot_leak=1.69e-17` · MTP retention **`2.428 tok/step` (98.8% of Stock)** |
@@ -114,7 +115,7 @@ LoopLM, hybrid, or quantized model, switch to **Mode 2**
 | **Quantized Codecs** | `MXFP8Block32Codec` (`[1,32]` `UE8M0` `mse_opt`), `FP8Block32x32Codec` (`[32,32]` `UE8M0`/`float32` `preserve_or_grow_v1`), `shrunk_blocks == 0`, `alpha=0` bit-exactness | `src/ablagent/codecs.py` · [`docs/formats.md`](docs/formats.md) |
 | **DWMIP v0 + v1** | **32 frozen `v0` contracts** (unchanged) + **5 additive `v1` schemas** (`curvature-stat`, `subspace-projection`, `codec-verification`, `intervention`, `composite-intervention`) | [`spec/dwmip/v0/README.md`](spec/dwmip/v0/README.md) · [`spec/dwmip/v1/README.md`](spec/dwmip/v1/README.md) |
 | **Benchmarks v3** | Blind dual/N-way scoring (`SCORING-v3.md`, Cohen's kappa), `hygiene.py`, `probe60` (`T ∈ {0.0, 0.6, 1.0}`, 32K), `frontier_receipt.v1` | [`benchmarks/README.md`](benchmarks/README.md) · [`docs/measurement.md`](docs/measurement.md) |
-| **20 Hash-Locked Recipes** | 6 Curvature-Weighted & RTI v2 · 7 Native FP8/MXFP8/BF16 Surgical · 7 Historical & Superseded Reference Packs (`a4.0` superseded by `curvature-v2`) | [`recipes/README.md`](recipes/README.md) |
+| **21 Hash-Locked Recipes** | 7 Curvature-Weighted & RTI v2 · 7 Native FP8/MXFP8/BF16 Surgical · 7 Historical & Superseded Reference Packs (`a4.0` superseded by `curvature-v2`) | [`recipes/README.md`](recipes/README.md) |
 | **4 Public Agent Skills** | Standalone Apache-2.0 skills: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`140/140` checks passing) | [`skills/README.md`](skills/README.md) |
 
 ### Benchmarks v3 & 2026-12-14 Policy
@@ -139,7 +140,7 @@ and [`benchmarks/protocol/SCORING-v3.md`](benchmarks/protocol/SCORING-v3.md).
 | Navigate LoopLM, LatentMoE, mHC, GDN+DSA | [`docs/architecture-navigation.md`](docs/architecture-navigation.md) |
 | Serve on Blackwell `B200`/`B300` (EAGLE / DFlash-2 / RTI v2 / `ReasoningLRU`) | [`docs/serving-stacks.md`](docs/serving-stacks.md) |
 | Load the 4 standalone agent skills (`LG-01..LG-09`) | [`skills/README.md`](skills/README.md) |
-| Browse or verify all 20 recipe packs | [`recipes/README.md`](recipes/README.md) |
+| Browse or verify all 21 recipe packs | [`recipes/README.md`](recipes/README.md) |
 | Run Benchmarks v3 (`SCORING-v3.md`, `probe60`, `frontier_receipt.v1`) | [`benchmarks/README.md`](benchmarks/README.md) · [`docs/measurement.md`](docs/measurement.md) |
 | Study small-model & loop case studies | [`examples/inkling-2-mini-derisked/README.md`](examples/inkling-2-mini-derisked/README.md) · [`examples/qwen25-05b-bad-edit-case-study/README.md`](examples/qwen25-05b-bad-edit-case-study/README.md) |
 | Check DWMIP specs & exact CLI limits | [`spec/dwmip/v0/README.md`](spec/dwmip/v0/README.md) · [`spec/dwmip/v1/README.md`](spec/dwmip/v1/README.md) · [`docs/support-matrix.md`](docs/support-matrix.md) |

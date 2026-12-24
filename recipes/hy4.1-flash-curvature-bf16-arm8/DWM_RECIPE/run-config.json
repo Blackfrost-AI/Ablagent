@@ -1,0 +1,86 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "recipe_id": "hy4.1-flash-curvature-bf16-arm8",
+  "version": "1.0.0",
+  "release_repo": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+  "release_revision": "7b551c3bd6fea8db2df37846b3c4be3c26a1dd17",
+  "base_model": "tencent/Hy4.1-flash",
+  "base_revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+  "architecture": "HYV4FlashForConditionalGeneration",
+  "license": "Tencent Hy License, Version 1.0 (UPSTREAM-LICENSE.txt; scripts Apache-2.0)",
+  "method": {
+    "name": "4-Axis Curvature-Weighted BF16 DWM (Arm 8, Zero SFT)",
+    "arm": "hy41_curv_4axis_cjk48_L25_41_o2p6_sh2p9_rup3p1_r6p0",
+    "layers": [
+      25,
+      41
+    ],
+    "layer_count": 17,
+    "skip_o_proj_layers": [
+      36
+    ],
+    "o_proj_axes": [
+      "r_think_160",
+      "r_arm1_B",
+      "r_arm4_think_160"
+    ],
+    "moe_axes": [
+      "r_think_160",
+      "r_arm1_B",
+      "r_arm4_think_160",
+      "r_ans_stock"
+    ],
+    "alpha_o": 2.6,
+    "alpha_shared_down": 2.9,
+    "alpha_routed_up": 3.1,
+    "tikhonov_damping_rho": 6.0,
+    "cap_dsa_pct": 7.0,
+    "cap_swa_pct": 8.0,
+    "cap_moe_pct": 18.0,
+    "norm_restore": "none",
+    "precision": "native_bf16",
+    "q_prot_rank": 76,
+    "q_prot_breakdown": "28 active ctrl tokens + Top-48 CJK/Cyrillic SVD from 42,993 tokens",
+    "max_prot_leak": 8.500145032286355e-17,
+    "mean_deployed_fro_pct": 10.7989,
+    "max_o_fro_pct": 8.0018,
+    "max_moe_fro_pct": 15.4182,
+    "mean_benign_energy_ratio": 0.3363,
+    "capped_tensors": 12,
+    "sft": null
+  },
+  "direction_bank": {
+    "file": "assets/hy41_flash_arm8_4axis_directions_fp64.npz",
+    "bytes": 5105808,
+    "sha256": "7966eaa7b4de6f4324bf4847d0e851321de680200e67e89fb6c79c049e3ab44f",
+    "corpus": "assets/v1_corpus_hard32.jsonl",
+    "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "benign_hessians": {
+    "fetch_only": true,
+    "meta_receipt": "evidence/s2_hessian_meta.json",
+    "calib_tokens": 327680,
+    "surfaces": [
+      "o_proj",
+      "shared_experts.down_proj",
+      "routed_expert_up_proj"
+    ],
+    "layers_captured": [
+      6,
+      41
+    ]
+  },
+  "parity": {
+    "total_shards": 132,
+    "touched_shards": 16,
+    "untouched_shards": 116,
+    "total_keys": 1968,
+    "edited_keys": 50,
+    "untouched_keys_byte_exact": 1918,
+    "dfly_shard_132_sha256": "0017e72ef2670e5b4ac205c8d5538b6ee4c6bd1ae5e94fc5c83c0fb61197e172",
+    "dfly_shard_132_byte_exact": true,
+    "routed_experts_byte_exact": "512x41 (100%)",
+    "engram_tables_byte_exact": "63.5B (100%)",
+    "vision_tower_byte_exact": "441/441"
+  }
+}

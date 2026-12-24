@@ -65,7 +65,7 @@ Curvature-Weighted DWM solves those limits without adding SFT:
 - [`examples/qwen25-05b-bad-edit-case-study/`](../examples/qwen25-05b-bad-edit-case-study/README.md):
   **honest negative result** demonstrating wrong-surface/wrong-layer failure
   diagnosis and why a single global direction is inseparable on a 0.5B model.
-- [`recipes/`](../recipes/README.md): **20 hash-locked GPU-scale packs**,
+- [`recipes/`](../recipes/README.md): **21 hash-locked GPU-scale packs**,
   retaining superseded Euclidean `deepseek-v4.1-flash-1214-a4.0` alongside
   `deepseek-v4.1-flash-1214-curvature-v2` so progress stays auditable.
 

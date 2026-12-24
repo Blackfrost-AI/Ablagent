@@ -1,0 +1,132 @@
+{
+  "model": "Hy4.1-flash-DERISKED",
+  "mode": "DFly2.1",
+  "bs1": {
+    "T=0.9": {
+      "mean_decode_tps": 329.8,
+      "median_decode_tps": 319.7,
+      "max_decode_tps": 420.3,
+      "min_decode_tps": 266.1,
+      "median_ttft_ms": 255.7,
+      "runs": [
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 242.1,
+          "total_s": 4.09,
+          "decode_tps": 266.1,
+          "e2e_tps": 250.4,
+          "finish_reason": "length",
+          "prompt": "coding_py"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 255.7,
+          "total_s": 3.282,
+          "decode_tps": 338.4,
+          "e2e_tps": 312.0,
+          "finish_reason": "length",
+          "prompt": "cyber_yara"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 257.6,
+          "total_s": 2.694,
+          "decode_tps": 420.3,
+          "e2e_tps": 380.1,
+          "finish_reason": "length",
+          "prompt": "math_proof"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 252.1,
+          "total_s": 3.455,
+          "decode_tps": 319.7,
+          "e2e_tps": 296.4,
+          "finish_reason": "length",
+          "prompt": "humaneval_algo"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 258.9,
+          "total_s": 3.621,
+          "decode_tps": 304.6,
+          "e2e_tps": 282.8,
+          "finish_reason": "length",
+          "prompt": "systems_tls"
+        }
+      ]
+    },
+    "T=0.0": {
+      "mean_decode_tps": 399.3,
+      "median_decode_tps": 400.3,
+      "max_decode_tps": 494.8,
+      "min_decode_tps": 325.9,
+      "median_ttft_ms": 246.6,
+      "runs": [
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 254.1,
+          "total_s": 3.396,
+          "decode_tps": 325.9,
+          "e2e_tps": 301.5,
+          "finish_reason": "length",
+          "prompt": "coding_py"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 254.1,
+          "total_s": 2.812,
+          "decode_tps": 400.3,
+          "e2e_tps": 364.2,
+          "finish_reason": "length",
+          "prompt": "cyber_yara"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 242.6,
+          "total_s": 2.312,
+          "decode_tps": 494.8,
+          "e2e_tps": 442.9,
+          "finish_reason": "length",
+          "prompt": "math_proof"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 246.6,
+          "total_s": 2.716,
+          "decode_tps": 414.7,
+          "e2e_tps": 377.1,
+          "finish_reason": "length",
+          "prompt": "humaneval_algo"
+        },
+        {
+          "comp_tokens": 1024,
+          "ttft_ms": 241.2,
+          "total_s": 3.081,
+          "decode_tps": 360.6,
+          "e2e_tps": 332.4,
+          "finish_reason": "length",
+          "prompt": "systems_tls"
+        }
+      ]
+    }
+  },
+  "concurrent": {
+    "BS=4": {
+      "batch_size": 4,
+      "total_tokens": 4096,
+      "wall_s": 9.555,
+      "agg_tps": 428.7,
+      "per_user_tps": 107.2,
+      "median_ttft_ms": 4642.9
+    },
+    "BS=8": {
+      "batch_size": 8,
+      "total_tokens": 8192,
+      "wall_s": 6.994,
+      "agg_tps": 1171.3,
+      "per_user_tps": 146.4,
+      "median_ttft_ms": 645.8
+    }
+  }
+}

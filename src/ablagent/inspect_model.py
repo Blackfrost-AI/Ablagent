@@ -102,6 +102,10 @@ def classify_writer_role(tensor_name: str) -> str:
     if (
         lowered.startswith("mtp.")
         or ".mtp." in lowered
+        or "dfly_layers" in lowered
+        or ".dfly_" in lowered
+        or ".engram." in lowered
+        or "engram_" in lowered
         or "visual." in lowered
         or "vision_tower" in lowered
         or "vision_model" in lowered
@@ -273,6 +277,8 @@ def _summarize_surfaces(
     protected_buckets: Counter[str] = Counter()
     has_mhc = False
     has_latent_moe = False
+    has_engram = False
+    has_dfly = False
     for name in sorted(tensor_names):
         role = classify_writer_role(name)
         by_role[role].append(name)
@@ -282,6 +288,12 @@ def _summarize_surfaces(
             has_mhc = True
         elif lowered.startswith("mtp.") or ".mtp." in lowered:
             protected_buckets["mtp"] += 1
+        elif "dfly_layers" in lowered or ".dfly_" in lowered:
+            protected_buckets["dfly_spec"] += 1
+            has_dfly = True
+        elif ".engram." in lowered or "engram_" in lowered:
+            protected_buckets["engram"] += 1
+            has_engram = True
         elif "visual." in lowered or "vision_" in lowered:
             protected_buckets["vision"] += 1
         elif "router" in lowered or "gate_kernel" in lowered or lowered.endswith(".gate.weight"):
@@ -303,6 +315,8 @@ def _summarize_surfaces(
         "protected_breakdown": dict(sorted(protected_buckets.items())),
         "has_mhc": has_mhc,
         "has_latent_moe": has_latent_moe,
+        "has_engram": has_engram,
+        "has_dfly": has_dfly,
         "other_count": len(by_role["other"]),
     }
 

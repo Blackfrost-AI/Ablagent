@@ -15,7 +15,7 @@ import verify_all_recipes  # noqa: E402
 def test_verify_all_recipes_strict_passes():
     report = verify_all_recipes.verify_all_recipes(REPO_ROOT, strict=True)
     assert report["ok"] is True, report["errors"]
-    assert report["recipes_checked"] == 20
+    assert report["recipes_checked"] == 21
     assert all(r["ok"] and r["verify_returncode"] == 0 for r in report["recipes"])
 
 

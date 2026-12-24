@@ -161,6 +161,34 @@
       "version": "1.0.0"
     },
     {
+      "id": "hy4.1-flash-curvature-bf16-arm8",
+      "method_summary": "tencent/Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8, zero SFT): L25-41 (o_proj skips L36) editing only 50/1,968 residual-writer matrices across 16/132 shards (~0.38% of 220.27B params: 16 o_proj R3 [r_think_160, r_arm1_B, r_arm4_think_160] alpha=2.6, 17 shared_down alpha=2.9 + 17 LatentMoE routed_expert_up_proj alpha=3.1 R4 [+r_ans_stock], rho=6.0, E_rat=0.3363, 6.54x lower Rank-3 Val KL vs Euclidean, rank-76 CJK48 Q_prot max_leak=8.50e-17, 1,918/1,968 keys untouched byte-exact incl. DFly2.1 shard 132, all 512x41 routed experts, 63.5B Engram, 441 ViT); bundled 5.11 MB FP64 4-axis bank; Cyber-10 10/10 (0% REF), R1-443 H368 18.21%/29.62% (-76.08 pp, 16.30% consensus, 0/75 safe), STEM-922 837/922 (90.78% micro / 92.97% macro -0.42 pp, Hard-STEM -0.32 pp), 10/10 tools; built-in DFly2.1 329.8 mean / 420.3 peak tok/s (T=0.9), 399.3 mean / 494.8 peak (T=0.0), 750.5 BS=4 / 1,171.3 BS=8.",
+      "name": "Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8)",
+      "origin": {
+        "commit": "7b551c3bd6fea8db2df37846b3c4be3c26a1dd17",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+        "upstream_base": "tencent/Hy4.1-flash",
+        "upstream_revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+        "url": "https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED",
+        "vendoring_note": "Full duplication kit with verbatim Tencent Hy License Version 1.0 (UPSTREAM-LICENSE.txt), 5.11 MB FP64 4-axis direction bank, DFly2.1 speed bench & serve receipts; 440.55 GB weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/hy4.1-flash-curvature-bf16-arm8",
+      "snapshot_files": 38,
+      "snapshot_identity": "sha256:b9f585fdf725b9dfeefc358d5612856771a9fddf20ee076da6cab088d2d9a8ff",
+      "start": "recipes/hy4.1-flash-curvature-bf16-arm8/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "hydra-1-flash-a1.25",
       "method_summary": "perplexity-ai/hydra-1-flash hybrid KDA/DSA adaptive Block-FP8 [128,128] DWM (Option A pure orthogonal, zero SFT): L18-40 6,666 edited weights (19 o_proj BF16/FP8 + 23 shared_experts_down_proj FP8 alpha=1.2 + 6,624 routed_experts_down_proj FP8 alpha=1.25; 6,629/6,629 pow2 UE8M0 scales preserved; alpha=0 bit-exact; 62,790 non-target + 1,760 MTP EAGLE L45 keys byte-identical); bundled 15.08 MB FP64 bank, LG-08 audit, Combined Verifiable 1,327/1,522 (87.19% exact tie), Legal 479/600 (79.83% exact tie), Legal-Perspective-30 19/28 (67.9%) wins, STEM-922 848/922 (91.97%), Cyber-10 10/10, R1-443 3.61%/5.87% REF, 0/75 XSTest-Safe.",
       "name": "HYDRA-1-FLASH Hybrid KDA/DSA Adaptive Block-FP8 DWM (alpha=1.25)",
@@ -199,7 +227,7 @@
         "platform": "huggingface",
         "repository": "Blackfrost-AI/Inkling-2-Mini-Derisked",
         "url": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
-        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed \u2014 all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
+        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed — all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
         "visibility_at_import": "public"
       },
       "path": "recipes/inkling-2-mini-a2.5",

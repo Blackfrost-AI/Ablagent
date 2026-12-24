@@ -1,0 +1,123 @@
+{
+  "hessian_file_count": 108,
+  "calib_tokens": 327680,
+  "layers_captured": [
+    6,
+    41
+  ],
+  "surfaces": [
+    "o_proj",
+    "shared_down",
+    "routed_up"
+  ],
+  "samples": [
+    {
+      "file": "H_o_L06.pt",
+      "shape": [
+        16384,
+        16384
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_o_L07.pt",
+      "shape": [
+        16384,
+        16384
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_o_L08.pt",
+      "shape": [
+        16384,
+        16384
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_o_L09.pt",
+      "shape": [
+        8192,
+        8192
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_o_L10.pt",
+      "shape": [
+        16384,
+        16384
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_o_L11.pt",
+      "shape": [
+        16384,
+        16384
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L36.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L37.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L38.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L39.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L40.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    },
+    {
+      "file": "H_sh_L41.pt",
+      "shape": [
+        1536,
+        1536
+      ],
+      "dtype": "torch.float32",
+      "n_tokens": 327680
+    }
+  ]
+}

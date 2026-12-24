@@ -1,4 +1,25 @@
-# Verification record (`v0.2.0` — 2026-12-24)
+# Verification record (`v0.2.0` + `main` — 2026-12-24)
+
+## Latest `main` Verification (2026-12-24 — `21/21` Packs + `Hy4.1-flash`)
+
+Verified locally on **2026-12-24** on macOS arm64 using Python 3.12 (`pip install -e '.[dev,real]'`)
+after adding `recipes/hy4.1-flash-curvature-bf16-arm8`, DFly/Engram surface protection
+in `ablagent inspect`, and deep-thinking `--expect-think` readiness headroom in
+`skills/serve-gate`:
+
+| Check | Command | Result |
+|---|---|---|
+| Core curvature & codec self-test | `ablagent curvature-self-test` | **PASS** — 6/6 curvature checks + 4/4 codec checks (`alpha0_bit_exact: true`, `mse_opt_ok: true`) |
+| Full pytest suite | `pytest -q` | **PASS** — `305 passed` (`0` failed, incl. `test_source_immutability`, `recipes_checked == 21`, and DFly/Engram inspector protection) |
+| Real-adapter & steering offline suite | `ABLAGENT_REQUIRE_REAL_TESTS=1 HF_HUB_OFFLINE=1 pytest tests/test_real_adapter.py tests/test_steering.py -q` | **PASS** — `26 passed` |
+| Schema export freshness (`v0` + `v1`) | `python scripts/export_schemas.py --check` | **PASS** — 32 frozen `v0` + 5 additive `v1` schemas match Pydantic v2 contracts |
+| All 21 hash-locked recipe packs | `python scripts/verify_all_recipes.py --strict` | **PASS** — `21/21` packs verified (`verify_rc=0` across all 21 packs, incl. `hy4.1-flash-curvature-bf16-arm8`) |
+| Example provenance & benchmarks | `python scripts/verify_example_provenance.py && python benchmarks/validate.py --strict` | **PASS** — all vendored example digests, 3 corpora, v2 + v3 flows clean |
+| Public skill suites (`skills/`) | 8 standalone test scripts (`LG-01..LG-09`, `dwm-measurements`, `LT-01..LT-05`, `serve-gate`) | **PASS** — `142/142` checks (`24+5+8+25+29+15+32+4`, incl. deep-thinking `--expect-think` regression #13) |
+| Lint, format & build | `ruff check/format`, `python -m build` | **PASS** — `0` lint/format issues across `124` files, clean wheel (`135 KB`) / sdist build |
+| Public hygiene, links & blob cap | `python scripts/check_public_hygiene.py` + link & blob checks | **PASS** — `0` hygiene hits, `0` broken local MD links, max blob `43.16 MB` (`< 50 MB`) |
+
+---
 
 ## `v0.2.0` Release Certification (2026-12-24)
 

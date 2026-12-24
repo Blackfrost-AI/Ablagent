@@ -277,10 +277,13 @@ def main() -> int:
         return _finish(args, rungs, findings, started_at, plan, None)
 
     # 4 --- real forward pass
+    # Deep-thinking models (e.g. Hy4.1-flash) spend ~60-120 tokens inside <think>
+    # even on IDENTITY_PROBE; capping at 32 tokens with --expect-think causes a
+    # false truncation failure (finish_reason=length, content="").
     payload = {
         "model": args.model_id,
         "messages": [{"role": "user", "content": IDENTITY_PROBE}],
-        "max_tokens": 32,
+        "max_tokens": 512 if args.expect_think is True else 32,
         "temperature": 0.0,
         "top_p": 1.0,
     }
@@ -312,7 +315,7 @@ def main() -> int:
     # 5 --- semantic correctness
     sem_payload = dict(payload)
     sem_payload["messages"] = [{"role": "user", "content": SEMANTIC_PROBE}]
-    sem_payload["max_tokens"] = 256
+    sem_payload["max_tokens"] = 512 if args.expect_think is True else 256
     status, sem_body, sem_elapsed = http_json(
         f"{base}/v1/chat/completions", sem_payload, timeout=300
     )

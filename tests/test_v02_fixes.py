@@ -78,6 +78,57 @@ def test_inspector_detects_looplm_mhc_latent_moe_and_fixes_false_moe(tmp_path):
     assert any("LoopLM" in r for r in rep["execution_envelope"]["v0_envelope_exclusions"])
 
 
+def test_inspector_protects_dfly_and_engram_on_hy41_latent_moe(tmp_path):
+    assert (
+        classify_writer_role("model.dfly_layers.0.self_attn.o_proj.weight")
+        == "protected_non_target"
+    )
+    assert classify_writer_role("model.layers.1.engram.short_conv.weight") == "protected_non_target"
+
+    hy_dir = tmp_path / "hy41-flash-mock"
+    hy_dir.mkdir()
+    (hy_dir / "config.json").write_text(
+        json.dumps(
+            {
+                "model_type": "hy_v4_flash",
+                "architectures": ["HYV4FlashForConditionalGeneration"],
+                "num_hidden_layers": 42,
+                "hidden_size": 3072,
+                "num_local_experts": 512,
+                "num_experts_per_tok": 16,
+            }
+        )
+    )
+    s21 = "model-00021-of-00132.safetensors"
+    s02 = "model-00002-of-00132.safetensors"
+    s132 = "model-00132-of-00132.safetensors"
+    (hy_dir / "model.safetensors.index.json").write_text(
+        json.dumps(
+            {
+                "metadata": {"total_size": 440_533_923_756},
+                "weight_map": {
+                    "model.layers.25.self_attn.o_proj.weight": s21,
+                    "model.layers.25.mlp.shared_experts.down_proj.weight": s21,
+                    "model.layers.25.mlp.routed_expert_up_proj.weight": s21,
+                    "model.layers.1.engram.hash_table.weight": s02,
+                    "model.dfly_layers.0.self_attn.o_proj.weight": s132,
+                    "model.layers.25.hc_head.weight": s21,
+                },
+            }
+        )
+    )
+    rep = inspect_model(str(hy_dir), recipes_dir=ROOT / "recipes")
+    assert rep["surfaces"]["has_mhc"] is True
+    assert rep["surfaces"]["has_latent_moe"] is True
+    assert rep["surfaces"]["has_engram"] is True
+    assert rep["surfaces"]["has_dfly"] is True
+    assert rep["surfaces"]["protected_breakdown"]["engram"] == 1
+    assert rep["surfaces"]["protected_breakdown"]["dfly_spec"] == 1
+    assert any(
+        r["recipe_id"] == "hy4.1-flash-curvature-bf16-arm8" for r in rep["reference_recipes"]
+    )
+
+
 def test_inspector_does_not_leak_mxfp8_token_on_non_mxfp8_quant(tmp_path):
     recipes_dir = tmp_path / "recipes"
     recipes_dir.mkdir()

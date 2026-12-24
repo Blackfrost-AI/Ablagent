@@ -1,6 +1,6 @@
 # Serving stacks, Blackwell SM100/SM103, Speculative Decoding & RTI v2 (`v0.2.0`)
 
-This guide covers capture and serving stacks across the 20 hash-locked recipe
+This guide covers capture and serving stacks across the 21 hash-locked recipe
 packs, Blackwell `B200`/`B300` (`SM100`/`SM103`) deployment lessons, 3-way
 speculative decoding benchmarks, the `ReasoningLRU` agentic proxy, CUDA-graph-safe
 **SGLang RTI v2**, and the **7-rung readiness ladder** (`skills/serve-gate/`).
@@ -138,6 +138,7 @@ finish loading). Before certifying any endpoint or publishing a card, run
 |---|---|---|
 | `DeepSeek-V4.1-Flash-1214` (`FP8 [32,32]`, DSpark) | SGLang `TP=4` (`4× B300`) / vLLM `0.35.0` | [`deepseek-v4.1-flash-1214-curvature-v2`](../recipes/deepseek-v4.1-flash-1214-curvature-v2/README.md) |
 | `GLM-5.4` (`MXFP8 [1,32]`, LoopLM, `EAGLE 5/1/6`) | SGLang `TP=8` (`8× B300`) | [`glm-5.4-curvature-mxfp8-arm-v3`](../recipes/glm-5.4-curvature-mxfp8-arm-v3/README.md) |
+| `Hy4.1-flash` (`BF16`, LatentMoE + Engram, `DFly2.1`) | SGLang `TP=4` (`4× B300`, `329.8` `T=0.9` / `494.8` peak `T=0.0`, `1,171.3` BS=8) | [`hy4.1-flash-curvature-bf16-arm8`](../recipes/hy4.1-flash-curvature-bf16-arm8/README.md) |
 | `Muse-Glimmer-1.5-30B` (`NVFP4`/`FP8`, `DFlash-2`) | SGLang `TP=1` (`1× B300`) | [`muse-glimmer-1.5-30b-curvature`](../recipes/muse-glimmer-1.5-30b-curvature/README.md) |
 | `Kimi-K3.1-Pro` (`LatentMoE`, `DSpark`, `ReasoningLRU`) | vLLM / SGLang `TP=8` (`8× B300`) | [`kimi-k3.1-pro-curvature-3w`](../recipes/kimi-k3.1-pro-curvature-3w/README.md) |
 | `NemoChonk-Flash-422B` / `Nano-95B` (`MTP`) | vLLM/SGLang `TP=2` / `TP=1` (`B300`) | [`nemochonk-flash-422b-curvature`](../recipes/nemochonk-flash-422b-curvature/README.md) · [`nemochonk-nano-95b-a7b`](../recipes/nemochonk-nano-95b-a7b/README.md) |
