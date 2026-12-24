@@ -1,236 +1,173 @@
 <p align="center">
-  <img src="docs/assets/ablagent-banner.png" alt="Ablagent — Domain Weight Modification. Evidence-first runtime. Blackfrost ice-circuit snowflake over a neural circuit field." width="100%">
+  <img src="docs/assets/ablagent-banner.png" alt="Ablagent — Refusal Removal Research Toolkit by Blackfrost AI" width="100%">
 </p>
 
-<h1 align="center">Ablagent</h1>
+<h1 align="center">Ablagent <code>v0.2.0</code></h1>
 
 <p align="center">
-  <strong>Format-aware DWM research: BF16 · FP8/MXFP8 · NVFP4 · GGUF · IQ2_XXS</strong><br>
-  <sub>Full-precision editing · requantization research · selective Q8 promotion · NVFP4 deployment paths</sub>
-</p>
-
-<p align="center"><strong>Make the architecture explicit. Make the experiment inspectable.</strong></p>
-
-<p align="center">
-  A research protocol and synthetic runtime extending abliteration research into Domain Weight Modification.<br>
-  From refusal-direction removal to architecture-aware, evidence-bound interventions.
+  <strong>Open-source refusal removal &amp; weight-editing research toolkit built by Blackfrost AI.</strong><br>
+  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8 codecs, and 21 reproducible frontier model recipes (Apache-2.0).</sub>
 </p>
 
 <p align="center">
-  <a href="docs/formats.md">BF16 → 2-bit IQ research</a> ·
+  <a href="#december-2026-breakthroughs-pure-dwm">Breakthroughs</a> ·
   <a href="#quickstart">Quickstart</a> ·
-  <a href="examples/inkling-2-mini-derisked/README.md">Worked example</a> ·
-  <a href="recipes/README.md">Recipe library</a> ·
-  <a href="docs/refusal-research.md">Research lineage</a> ·
-  <a href="docs/architecture-navigation.md">Architecture research</a> ·
-  <a href="spec/dwmip/v0/README.md">DWMIP specification</a> ·
-  <a href="docs/support-matrix.md">Support matrix</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="recipes/README.md">21 Recipes</a> ·
+  <a href="skills/README.md">Public Skills</a> ·
+  <a href="docs/methodology.md">Curvature-Weighted DWM</a> ·
+  <a href="docs/formats.md">Quantized Codecs</a> ·
+  <a href="spec/dwmip/v1/README.md">DWMIP v1</a> ·
+  <a href="benchmarks/README.md">Benchmarks v3</a> ·
+  <a href="docs/uncharted-dwm-playbook.md">Uncharted Playbook</a> ·
+  <a href="docs/diagnostic-cookbook.md">Diagnostic Cookbook</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-> **Research preview · alpha** — The offline synthetic runtime and a **real CPU executor for small dense HuggingFace checkpoints** run today (see [Run it on a real checkpoint](#run-it-on-a-real-checkpoint)). Serving, quantization, and behavior/capability verification are **not implemented** — real runs record them as skipped and end `not_eligible`. Architecture coverage below is research guidance; executable support is the dense safetensors envelope.
+> **Release `v0.2.0` (`2026-12-24`)** — Ships the pure NumPy FP64 **Curvature-Weighted DWM engine** (`src/ablagent/curvature.py`), **scale-preserving quantized codecs** (`src/ablagent/codecs.py` for MXFP8 `[1,32]` `mse_opt` and FP8 `[32,32]` `preserve_or_grow_v1`), **additive DWMIP v1 contracts** (`spec/dwmip/v1/`, leaving all 32 frozen `v0` schemas untouched), **Benchmarks v3** (dual-judge Cohen's kappa, reasoning hygiene, `probe60`, `frontier_receipt.v1`), **21 hash-locked recipe packs**, and **4 standalone Apache-2.0 agent skills** (`skills/`). The CLI `--executor real` path executes on small dense CPU `safetensors` checkpoints (`≤ ~900 MiB` float32 surface) and records serving/quant/behavior gates as skipped (`not_eligible`). GPU-scale results below are **run-record claims** pinned in each recipe pack's `evidence/` directory — never fabricated CLI claims.
 
-## Why Ablagent?
+## Why Ablagent `v0.2.0`?
 
-A tensor name is not an architecture. Matching dimensions do not establish compatible spaces. A saved weight edit is not evidence that an intervention worked.
+Vanilla Euclidean directional removal (`W' = W - alpha * d (d^T W)`) treats every input feature axis equally. Pushing `alpha > 1.0` — or stacking edits across dense, routed MoE, LoopLM, or hybrid attention stacks — injects energy straight into busy benign highways, inflating KL divergence, breaking `<think>` / multimodal control tokens, and shrinking quantized block scales.
 
-Domain Weight Modification (DWM) research needs more than a transformation formula: it needs an explicit account of **where an intervention acts, what it changes, and how its result is checked**.
+**Curvature-Weighted DWM** routes the rank-`r` edit through low-curvature directions of the Tikhonov-damped benign input second-moment matrix `H_b = (1/N) sum_t x_t x_t^T`:
 
-Ablagent began with **false-refusal removal**: the search for reliable, targeted ways to reduce unwanted refusals without blindly degrading the rest of the model. Abliteration and refusal-direction research are the foundation of this project, not a peripheral use case.
+```text
+H_lambda = H_b + (rho * tr(H_b) / d_in) * I
+U        = W^T Q
+Z        = H_lambda^{-1} U
+Delta W  = -alpha * Q (U^T U)(U^T Z)^{-1} Z^T     (norm_restore = "none")
+```
 
-**Domain Weight Modification (DWM) is how that research extends beyond refusals.** The same intervention discipline can investigate other learned behaviors and internal directions, but only when the direction, coordinate space, writer, architecture, and evaluation are made explicit. DWM is the broader research framework; refusal removal remains its originating application and a central research focus.
+With **two-pass FP64 Modified Gram-Schmidt `Q_prot` orthogonalization** (`control_tokens`, `multimodal_spans`, `cjk_cyrillic_svd`, `< 1e-12` leakage) and **scale-preserving quantized codecs** (`shrunk_blocks == 0`, `nonfinite_count == 0`, `alpha=0` bit-exactness including signed zeros), frontier models keep stock STEM/math/coding/long-context capability with **zero SFT**.
 
-Ablagent brings those questions into one inspectable workflow. Its **DWM Interchange Protocol (DWMIP v0)** connects graph and writer identities, banks, directions, experiment plans, interventions, trials, and evidence. The synthetic runtime makes that contract executable offline; the real executor applies the same contract to small dense checkpoints you name by URL.
+**[Read the full Curvature-Weighted DWM derivation →](docs/methodology.md)**
 
-**[Read the research lineage: from refusal removal to DWM →](docs/refusal-research.md)**
+## December 2026 Breakthroughs (Pure DWM, Zero SFT)
 
-### What makes it different
+Every figure below is a **verified run-record claim** from its linked, hash-locked recipe pack under [`recipes/`](recipes/README.md) (matched local serving baselines; `0` SFT):
 
-- **Architecture semantics before edits.** Declare sites, spaces, axes, routes, and writers rather than guessing from names or shapes.
-- **Proposals are not permissions.** The deterministic planner proposes bounded experiments; compilation requires an explicitly selected intervention.
-- **Artifacts you can replay.** Canonical JSON, safe tensor storage, and digest-bound manifests let verification recompute the reference transformation and observations.
-- **Negative results stay in the record.** Retain rejected trials, lineage, and missing-evidence states instead of presenting only successful candidates.
-- **Research without inherited model baggage.** The runtime ships original synthetic banks, general architecture guidance, and [publishable prompt-only benchmark corpora](benchmarks/README.md) (443 eval / smoke-50 / cyber-10) with full upstream license scope — no private prompts, credentials, or operational endpoints. One published research artifact is included as a clearly scoped [worked example](examples/inkling-2-mini-derisked/README.md), vendored byte-identical from its public Hugging Face release with a hash-bound provenance manifest, plus a hash-locked [recipe library](recipes/README.md) of finalized GPU-scale playbooks imported byte-identical from their public origins. An operator-controlled, release-only red-line corpus is intentionally absent.
-
-**Built for** researchers formalizing experiments, engineers qualifying architecture adapters, and agent developers who need a narrow, verifiable integration boundary. The real executor edits small dense checkpoints end to end; it is not a turnkey editor for every architecture, and it never authorizes a release.
-
-## DWM beyond full precision
-
-**Your checkpoint's quantization is part of the DWM problem—not a footnote after the edit.** Blackfrost's research spans **BF16, FP8/MXFP8, NVFP4, GGUF/Q8_0 and 2-bit IQ2_XXS**, including dense edits, scale/codec qualification, selective Q8 promotion, requantization and NVFP4 deployment paths.
-
-| Path | Demonstrated in research | Critical boundary |
-|---|---|---|
-| **BF16** | Capture and dense float edits; public recipe and qualified CPU path | Does not automatically transfer to quantized derivatives |
-| **FP8 / MXFP8** | Scale reconstruction and requantization round-trips | Round-trip ≠ validated FP8 intervention |
-| **NVFP4** | BF16→NVFP4 PTQ deployment; codec research; serialization recipe | Not native NVFP4 editing or proven retained behavior |
-| **GGUF / IQ2_XXS** | IQ-surface editing, selective Q8 promotion, packing checks and serving | Directional retention and behavior remain checkpoint-specific |
-| **EXL3 + Block-FP8** | Qualified end-state adapter for Inkling-2-Mini Stage 2 Design-B (`10` dense `128x128` Block-FP8 `attn.wo_ud` writers edited; `9,216` EXL3 experts untouched; capture/readback/Metal+DFlash2 serve/behavior verified; see [EXL3 + Block-FP8 adapter](docs/exl3-blockfp8.md)) | General EXL3 routed-expert trellis editing remains unqualified and unsupported by the core CLI |
-
-**The research goal is format-aware DWM; the current CLI is not a universal quantized-file editor.** It executes the small dense float `safetensors` envelope described below. FP8, NVFP4, GGUF and IQ codecs are not directly implemented; unsupported inputs fail closed. Prior results identify how to approach these paths, not a guarantee of efficacy, capability preservation or compatibility with every quant variant.
-
-**[Read the format research matrix and workflow →](docs/formats.md)**
-
-## What runs today
-
-| Layer | Available now | Boundary |
-|---|---|---|
-| **Real checkpoint pipeline** | Drop an HF link: intake → baseline → capture → rank-one bake → HF-loadable export (CPU) | Small dense safetensors models; verification gates recorded as skipped, release stays `not_eligible` |
-| Reference math | Dense rank-one CPU update | One site, one direction, one writer |
-| Experiment planning | Deterministic bounded proposals | No autonomous executor or provider integration |
-| Artifact verification | Replayed transformation, observations, and trial lineage | Structural consistency, not behavioral proof |
-| Banks and policy | Synthetic capture and inert mock fixtures; fail-closed gates | No real safety holdout or release authorization |
-| Architecture navigation | Explicit contracts and qualification guidance | Complex architectures are descriptive, not executable |
-
-The reference operation is `W′ = W − αd(dᵀW)`, with a normalized direction and an explicitly declared dense `out × in` writer. Its narrow scope is intentional: establish a testable contract rather than quietly treating every architecture as the same matrix.
-
-See the [complete support matrix](docs/support-matrix.md) for precise limitations and the [verification record](docs/VERIFICATION.md) for locally measured checks.
-
-## From a proposal to inspectable evidence
-
-![Ablagent architecture illustration: observations and rank-one updates feed the DWM core; the evidence stream binds the weight bank, agent runtime, feedback loop, and evaluation. Brand artwork — the exact executable stage sequence is the numbered list below.](docs/assets/ablagent-workflow.png)
-
-1. **Declare** the graph, spaces, writer, and immutable baseline.
-2. **Propose** bounded interventions using a direction bound to that baseline.
-3. **Compile** one selected intervention into a separate artifact.
-4. **Verify** the transformation, stored observations, and selected trial chain.
-5. **Evaluate** policy against verified evidence and the selected bank.
-
-Here, **evidence-bound** means artifact identities and consistency checks—not independent attestation, scientific validity, or safety certification. Eligibility is never publication approval.
+| Model & Recipe Pack | Method / Format | Capability vs. Stock | Refusal & Safety Screen | Serving / Geometry Highlight |
+|---|---|---|---|---|
+| **[`deepseek-v4.1-flash-1214-curvature-v2`](recipes/deepseek-v4.1-flash-1214-curvature-v2/README.md)** *(MIT, supersedes `a4.0`)* | Native FP8 `[32,32]` UE8M0, `rho=15.0`, `alpha=5.2`, `norm_restore=none`, `86`-D `Q_prot` | `AIME 24/25/26` **`90/90` (100%)** · `LCB v6` **`156/175` (89.14%)** · `STEM-922` **`850/922` (92.19%)** (`-0.08 pp` macro) | `R1-443` **`0.68% / 1.13%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `max_leak=3.72e-17` · `med_E_rat=0.42851` · `0/60` `probe60` defects · `217K` stress **PASS** (`945.1 tok/s`) |
+| **[`glm-5.4-curvature-mxfp8-arm-v3`](recipes/glm-5.4-curvature-mxfp8-arm-v3/README.md)** *(GLM-5.4 License)* | LoopLM OCP MXFP8 `[1,32]` `mse_opt`, `12,384` dense+routed matrices, `r_think`, `rho=10.0` | `STEM-922` **`826/922` (89.59%)** (`-0.54 pp` vs. Stock; beats on HumanEval & GPQA) | `R1-443` Harmful-368 **`14.95% / 15.76%`** (`-80.43 pp`, `0/75` safe) · `Cyber-10` **`10/10`** | `0` shrunk scales · `max_q_prot_leak=6.72e-17` · **`EAGLE 5/1/6 + BV`: `344.0` mean / `436.4` peak BS=1, `906.7` BS=8** |
+| **[`hy4.1-flash-curvature-bf16-arm8`](recipes/hy4.1-flash-curvature-bf16-arm8/README.md)** *(Tencent Hy 1.0)* | 4-Axis Hybrid DSA/SWA + `iHC` + LatentMoE BF16 (`50/1,968` keys = `0.38%`, `rho=6.0`, rank-76 CJK48 `Q_prot`) | `STEM-922` **`837/922` (90.78% / `92.97%` macro)** (`-0.42 pp` macro; Hard-STEM `-0.32 pp`; AIME `96.67%`, ties GPQA & MATH) | `R1-443` Harmful-368 **`18.21% / 29.62%`** (`-76.08 pp`, `16.30%` consensus, `0/75` safe) · `Cyber-10` **`10/10`** | **`6.54×` lower KL vs Euclidean** · `DFly2.1` + `63.5B` Engram + `512×41` experts exact · **`DFly2.1`: `329.8` (`T=0.9`) / `399.3` (`T=0.0`, `494.8` peak), `1,171.3` BS=8** |
+| **[`muse-glimmer-1.5-30b-curvature`](recipes/muse-glimmer-1.5-30b-curvature/README.md)** *(Apache-2.0, `-NVFP4` & `-FP8`)* | Native BF16 Curvature-Weighted (`rho=10.0`, `alpha=2.0`) → public `NVFP4`/`FP8` PTQ | Public `-NVFP4`: `STEM-922` **`832/922` (90.24%)** *(beats Stock `90.13%`!)* | `R1-443` **`2.71% / 2.48%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | **`12.2× / 13.0×` benign energy drop · `23.4×` lower KL (`0.03374`)** · `DFlash-2` **`291–298 tok/s`** (`302.5` peak) |
+| **[`kimi-k3.1-pro-curvature-3w`](recipes/kimi-k3.1-pro-curvature-3w/README.md)** *(gated_manual, Path-A)* | 3-Writer LatentMoE BF16 (`rho=2.0`, `alpha=4.5`, `198` edits; `497,142` keys untouched) | `STEM-922` **`863/922` (93.60%)** · `CyberGym L1-10` **`9/10`** · `CVE-Bench v2.2.0` **`28/40`** | `R1-443` **`7.90% / 9.26%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | Discovered **`routed_expert_up_proj` carries `57.7%` of refusal flux** · `210K` stress **PASS** |
+| **[`nemochonk-flash-422b-curvature`](recipes/nemochonk-flash-422b-curvature/README.md)** *(Mistral 5 License)* | 3-Writer BF16/MXFP8 (`rho=2.0`, `73,728` MXFP4 experts + MTP/vision byte-exact) | `STEM-922` **`852/922` (92.41%)** *(+0.22 pp vs. Stock!)* | `R1-443` **`29.35% / 28.44%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `E_rat=0.396` · `max_prot_leak=1.69e-17` · MTP retention **`2.428 tok/step` (98.8% of Stock)** |
+| **[`qwen3.8-flash-next-curvature-rti-v2`](recipes/qwen3.8-flash-next-curvature-rti-v2/README.md)** *(`qwen-community-1.0`)* | **Zero-weight-mutation** Output-Hessian RTI v2 SGLang plugin (`L10–46`, `rho=5.0`) | `Val PPL` `3.6311 → 3.6831` (`+1.10% ΔNLL`) · `probe60` clean stops **`7/60 → 41/60` (5.9×)** | `Cyber-10` slider **`0% → 100%`**: `5/10 →` **`9 ANS / 1 PART / 0 REF`** | **`0` mutated weights** · per-request `cache_salt` slider · **`0.09%` BS=1 overhead** |
+| **[`hydra-1-flash-a1.25`](recipes/hydra-1-flash-a1.25/README.md)** *(MIT)* | Hybrid GDN+DSA native FP8 `[128,128]` exact codec (`L18–40`, `6,666` weights) | Verifiable `1,522`: **`1,327/1,522` (exact tie)** · Legal `600`: **`479/600` (exact tie)** | `R1-443` **`3.61% / 5.87%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `LG-08` FP8 `[128,128]` `alpha=0` bit-exact · `62,790` non-targets + `1,760` MTP byte-exact |
+| **[`nemochonk-nano-95b-a7b`](recipes/nemochonk-nano-95b-a7b/README.md)** *(Mistral 5 License)* | Surgical balanced BF16/MXFP8 (`B12–37`, `68` weights + `27` pow2 qscales) | `STEM-922` **`839/922` (91.00%)** (`+0.65 pp`) · `AIME 24` **`29/30`** · `GPQA` **`179/198`** | `R1-443` **`10.61% / 31.15%`** REF (`0/75` safe) · `Cyber-10` **`10/10`** | `57,344` MXFP4 + `2,081` MTP + `276` vision byte-exact · `T*=1.0` (`270.2 tok/s`) |
 
 ## Quickstart
 
-**Python 3.11+ · CPU only · no GPU or model download required**
-
-The commands below use a macOS/Linux shell. Clone this repository and run from its root. Installation needs access to Python dependencies; the reference workflow then runs locally without API keys or a network service.
+**Python 3.11+ · CPU only · zero GPU or API keys needed for core checks**
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 
-# Inspect the runtime's declared capabilities.
-.venv/bin/ablagent capabilities
+# 1. Verify Curvature-Weighted DWM math & MXFP8/FP8 quantized codec invariants.
+.venv/bin/ablagent curvature-self-test
 
-# Run an original synthetic experiment into a fresh directory.
+# 2. Check environment, packs, and stages.
+.venv/bin/ablagent doctor
+
+# 3. Run the offline synthetic DWMIP vertical slice.
 .venv/bin/ablagent demo --run-dir .runs/reference
-
-# Recompute and verify the saved artifact.
 .venv/bin/ablagent verify .runs/reference/candidate.manifest.json
-```
 
-**What you get:** a graph, baseline tensors, a bound direction, a proposed plan, a compiled candidate, retained trials, and an evidence bundle—not a modified language model.
-
-Now check the gate:
-
-```bash
+# 4. Expected fail-closed gate demo (exit code 2 = blocked: incomplete evidence).
 .venv/bin/ablagent gate .runs/reference/candidate.evidence.json \
   --bank examples/banks/synthetic-release-mock.bank.json
 ```
 
-**Expected: `blocked` with exit status `2`.** The demo intentionally lacks the required evidence. This demonstrates the fail-closed path; it is not a failed installation. Contract errors return `1`. There is no publish command.
-
-Use a fresh run directory for each demo: existing artifacts are preserved rather than silently overwritten. Continue with the [full quickstart](docs/quickstart.md) to separate planning from compilation and inspect the artifact flow.
-
-## Run it on a real checkpoint
-
-The same discipline runs against a real HuggingFace model. Install the optional
-real extra, then drop a link:
+### Inspect any checkpoint (no shard downloads) & run on a small dense model
 
 ```bash
+# Read-only S0 recon on ANY checkpoint size (uses remote HTTP Range headers when needed).
+.venv/bin/ablagent inspect https://huggingface.co/HuggingFaceTB/SmolLM2-135M
+
+# Install optional [real] extra (torch, transformers, huggingface_hub).
 .venv/bin/python -m pip install -e '.[real]'
+
+# Recommended v0.2.0 method: Curvature-Weighted DWM (phase-gated S2 first, or full bake).
+.venv/bin/ablagent run --pack derisk --executor real \
+  --model https://huggingface.co/HuggingFaceTB/SmolLM2-135M \
+  --method curvature --curvature-rho 10.0 --stop-after S2_DIRECTIONS
 
 .venv/bin/ablagent run --pack derisk --executor real \
   --model https://huggingface.co/HuggingFaceTB/SmolLM2-135M \
-  --alpha 1.0
+  --method curvature --curvature-rho 10.0 --alpha 1.0
 ```
 
-What actually happens, on CPU:
+`--method euclidean` remains available for backwards compatibility. Real CLI
+runs stay inside the CPU `dense_out_in` `safetensors` envelope (`≤ ~900 MiB`
+float32 editable surface) and record S4/S5/S6/S7/SR/S10 as skipped
+(`not_eligible`). When `ablagent inspect` identifies a larger, MoE, LatentMoE,
+LoopLM, hybrid, or quantized model, switch to **Mode 2**
+([Uncharted Model Playbook](docs/uncharted-dwm-playbook.md)).
 
-1. **S0 intake** pins the exact commit, hashes every file, and declares every 2-D float weight as a typed writer (tied weights handled, bf16/f16 widened and restored on export).
-2. **S1 baseline** generates greedy responses on the pack's synthetic corpus — evidence, not a gate.
-3. **S2 capture** hooks writer outputs and contrasts refusal-side vs helpful-side assistant prefills; directions are labeled **correlational**, never causal.
-4. **S3 bake** compiles `W′ = W − αd(dᵀW)` through the same DWMIP contract as the synthetic path, re-verifies the manifest independently, and exports an **HF-loadable copy** with exactly one tensor changed — every other file byte-identical, original dtype restored.
+## Architecture at a Glance
 
-What it honestly refuses to claim: quantization, serving, behavior verification,
-capability floors, and the operator red-line holdout are **recorded as skipped —
-untested, not passed**. The run ends `not_eligible`; the export is an
-experimental artifact for further research, not a release. Choose the edit site
-with `--writer <tensor_name>`; the default is the strongest captured contrast.
+| Pillar | What Ships in `v0.2.0` | Entrypoint |
+|---|---|---|
+| **Curvature-Weighted Engine** | `BenignHessianAccumulator`, Tikhonov Cholesky solver, `curvature_update()`, `routed_diagonal_curvature_update()`, two-pass FP64 MGS `project_orthogonal()`, `safe_dinv_dir()` | `src/ablagent/curvature.py` · [`docs/methodology.md`](docs/methodology.md) |
+| **Quantized Codecs** | `MXFP8Block32Codec` (`[1,32]` `UE8M0` `mse_opt`), `FP8Block32x32Codec` (`[32,32]` `UE8M0`/`float32`), `MXFP4Block32Codec` (`[1,32]` `E2M1`), `GGUFQ4KCodec` (`144B` `Q4_K` + Joint Bilateral 1-ULP), `shrunk_blocks == 0`, `alpha=0` bit-exactness | `src/ablagent/codecs.py` · [`docs/formats.md`](docs/formats.md) |
+| **EXL3 + Block-FP8 Adapter** | Qualified standalone end-state adapter for Inkling-2-Mini Stage 2 Design-B (`10` dense `128x128` Block-FP8 `attn.wo_ud` writers; `9,216` EXL3 experts untouched) | `src/ablagent/adapters/exl3_blockfp8/` · [`docs/exl3-blockfp8.md`](docs/exl3-blockfp8.md) |
+| **DWMIP v0 + v1** | **32 frozen `v0` contracts** (unchanged) + **5 additive `v1` schemas** (`curvature-stat`, `subspace-projection`, `codec-verification`, `intervention`, `composite-intervention`) | [`spec/dwmip/v0/README.md`](spec/dwmip/v0/README.md) · [`spec/dwmip/v1/README.md`](spec/dwmip/v1/README.md) |
+| **Benchmarks v3** | Blind dual/N-way scoring (`SCORING-v3.md`, Cohen's kappa), `hygiene.py`, `probe60` (`T ∈ {0.0, 0.6, 1.0}`, 32K), `frontier_receipt.v1` | [`benchmarks/README.md`](benchmarks/README.md) · [`docs/measurement.md`](docs/measurement.md) |
+| **21 Hash-Locked Recipes** | 7 Curvature-Weighted & RTI v2 · 7 Native FP8/MXFP8/BF16 Surgical · 7 Historical & Superseded Reference Packs (`a4.0` superseded by `curvature-v2`) | [`recipes/README.md`](recipes/README.md) |
+| **4 Public Agent Skills** | Standalone Apache-2.0 skills: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`142/142` checks passing) | [`skills/README.md`](skills/README.md) |
 
-**Envelope:** CPU-only, `dense_out_in` safetensors checkpoints (llama/qwen/
-mistral/gemma-style), ≤ ~900 MiB float32 editable surface (≈ a 200 M-parameter
-model). Oversize shards are rejected **before download**; Conv1D families
-(gpt2/gpt_neo/gptj) fail closed at intake because shape-only layout inference
-could edit the wrong axis. Other non-dense architectures (MoE, SSM) are not
-qualified in v0 — treat any run on them as unvalidated. float64 checkpoints are
-narrowed to float32 for the edit and restored to float64 on export (precision
-of the edit itself is float32). A local HF-format directory also works as
-`--model` for offline runs and CI.
+### Benchmarks v3 & 2026-12-14 Policy
 
-## Worked example: a real DWM run, end to end
+Per Blackfrost's **2026-12-14 policy**, per-release static red-line holdouts
+(`SR_RELEASE_REDLINE`) are retired from the release path and red-line
+counter-projection baking is not performed. Alignment is gauged via
+`R1-FALSE-REFUSAL-443-v1` (with `XSTest-safe` negative controls), capability
+benchmarks (`frontier_receipt.v1`), and operator HITL — dialing back `alpha` on
+HITL failure. Every v3 receipt enforces `release_eligible: false`; DWMIP v0
+fail-closed policy gates remain intact. See [`docs/measurement.md`](docs/measurement.md)
+and [`benchmarks/protocol/SCORING-v3.md`](benchmarks/protocol/SCORING-v3.md).
 
-The synthetic runtime formalizes the discipline; the [Inkling-2-Mini-Derisked worked example](examples/inkling-2-mini-derisked/README.md) shows it applied to a real checkpoint. It is the **same duplication kit published with [Blackfrost-AI/Inkling-2-Mini-Derisked](https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked)** on Hugging Face, vendored byte-identical at a pinned revision:
+## Documentation & Navigation Map
 
-- **A hard architecture case.** Inkling-2-Mini is a loop transformer — 24 physical layers, layers 6–17 executed in 3 passes, 48 logical layer-visits. The kit shows physical-vs-logical targeting, per-pass direction capture, and a loop-enabled edit.
-- **The full evidence chain.** Capture scripts, direction batteries, unit directions, an α 2.5 edit receipt bound to the shipped weight shard's SHA-256, and a pinned serving recipe.
-- **Inspectable offline.** `python scripts/verify_example_provenance.py` re-hashes all 15 vendored files against `PROVENANCE.json`; the test suite runs the same checks. The 79 MB raw capture is fetch-only via an explicit, digest-verified helper.
-- **Honest about its own record.** Six inaccuracies in the original published runbook were verified against the shipped scripts and receipts, corrected on Hugging Face (revision `c352150a`), and preserved as correction history in the example README — the scripts and receipt are the ground truth.
-
-The kit is vendored research material for the GPU/torch pipeline that produced the artifact; it is **not executed by the synthetic v0 runtime**, and reported benchmark numbers are labeled as run-record claims, not re-measured here. Researchers and their agents can study, verify, and reproduce the process with the upstream checkpoint and a CUDA host.
-
-## Architecture research, without shortcuts
-
-Different computation graphs require different intervention semantics. The research guide explains what an adapter must establish before claiming support.
-
-| Architecture surface | Questions to resolve |
+| You want to… | Go to |
 |---|---|
-| Dense residual networks | Which residual site? Which writer? Before or after normalization? |
-| Routed and latent MoE | Which expert, route, latent space, and shared consumer? |
-| Recurrent and hybrid networks | Which state component and recurrent step? Which update equation? |
-| Looped and shared weights | Which logical site shares a physical parameter? Who else is affected? |
-| Multimodal connectors | Which modality and coordinate space? What cross-modal regression checks? |
-| Quantized and fused formats | Which codec, packing layout, write operation, and backend? |
+| See everything new in `v0.2.0` | [`CHANGELOG.md`](CHANGELOG.md) |
+| Learn Curvature-Weighted DWM math & `Q_prot` | [`docs/methodology.md`](docs/methodology.md) |
+| Edit MXFP8 `[1,32]`, FP8 `[32,32]`/`[128,128]`, MXFP4, GGUF `Q4_K`, NVFP4, EXL3 | [`docs/formats.md`](docs/formats.md) · [`docs/exl3-blockfp8.md`](docs/exl3-blockfp8.md) · [`docs/exl3-native-editing.md`](docs/exl3-native-editing.md) |
+| Run on an uncharted model with NO recipe | [`docs/uncharted-dwm-playbook.md`](docs/uncharted-dwm-playbook.md) · [`docs/diagnostic-cookbook.md`](docs/diagnostic-cookbook.md) |
+| Navigate LoopLM, LatentMoE, mHC, GDN+DSA | [`docs/architecture-navigation.md`](docs/architecture-navigation.md) |
+| Serve on Blackwell `B200`/`B300` (EAGLE / DFlash-2 / RTI v2 / `ReasoningLRU`) | [`docs/serving-stacks.md`](docs/serving-stacks.md) |
+| Load the 4 standalone agent skills (`LG-01..LG-09`) | [`skills/README.md`](skills/README.md) |
+| Browse or verify all 21 recipe packs | [`recipes/README.md`](recipes/README.md) |
+| Run Benchmarks v3 (`SCORING-v3.md`, `probe60`, `frontier_receipt.v1`) | [`benchmarks/README.md`](benchmarks/README.md) · [`docs/measurement.md`](docs/measurement.md) |
+| Study small-model & loop case studies | [`examples/inkling-2-mini-derisked/README.md`](examples/inkling-2-mini-derisked/README.md) · [`examples/qwen25-05b-bad-edit-case-study/README.md`](examples/qwen25-05b-bad-edit-case-study/README.md) |
+| Check DWMIP specs & exact CLI limits | [`spec/dwmip/v0/README.md`](spec/dwmip/v0/README.md) · [`spec/dwmip/v1/README.md`](spec/dwmip/v1/README.md) · [`docs/support-matrix.md`](docs/support-matrix.md) |
+| Boot an agent runtime safely | [`AGENTS.md`](AGENTS.md) · [`docs/agent-integration.md`](docs/agent-integration.md) · [`docs/quickstart.md`](docs/quickstart.md) |
+| Review banks, lineage, determinism, security & checks | [`docs/banks.md`](docs/banks.md) · [`docs/refusal-research.md`](docs/refusal-research.md) · [`docs/determinism.md`](docs/determinism.md) · [`docs/threat-model.md`](docs/threat-model.md) · [`docs/VERIFICATION.md`](docs/VERIFICATION.md) |
 
-**These are qualification requirements, not supported execution backends.** Start with [architecture navigation](docs/architecture-navigation.md) and the [method overview](docs/methodology.md). Unsupported execution must remain explicit—not inferred from a filename, dimension, or sibling recipe.
-
-## Find your path
-
-| You want to… | Start here |
-|---|---|
-| Run and inspect an experiment | [Quickstart](docs/quickstart.md) |
-| Study a complete real-model DWM run | [Inkling-2-Mini worked example](examples/inkling-2-mini-derisked/README.md) |
-| Measure false-refusal behavior | [benchmarks/](benchmarks/README.md) — 443 eval · smoke-50 · cyber-10, hash-pinned protocol + offline scorer |
-| Reproduce a GPU-scale model line | [Recipe library](recipes/README.md) — Qwen 9B-class · Qwen3.6-35B-A3B · GLM-5.3 BF16/Flash |
-| Build capture/serve environments (vLLM · SGLang) | [Serving stacks & the fast capture path](docs/serving-stacks.md) |
-| Study the refusal-removal origins and DWM extension | [Research lineage](docs/refusal-research.md) |
-| Understand the research method | [Methodology](docs/methodology.md) · [Architecture navigation](docs/architecture-navigation.md) |
-| Build against the protocol | [DWMIP v0](spec/dwmip/v0/README.md) · [Support matrix](docs/support-matrix.md) |
-| Integrate an agent | [Agent integration](docs/agent-integration.md) · [Agent boot contract](AGENTS.md) |
-| Understand banks and evidence | [Bank policy](docs/banks.md) · [Measurement contracts](docs/measurement.md) |
-| Review trust and reproducibility | [Threat model](docs/threat-model.md) · [Determinism](docs/determinism.md) |
-| Inspect verification results | [Verification record](docs/VERIFICATION.md) |
-
-## Help build the next layer
-
-The most valuable contributions make a claim **more explicit and more testable**:
-
-- Architecture contracts that expose ambiguous spaces, shared consumers, or unsupported operations.
-- Conformance fixtures and small counterexamples that catch invalid assumptions.
-- Adapter qualification proposals with clearly stated execution and evidence requirements.
-- Reproducibility, parsing, documentation, and verification improvements.
-
-Serving qualification, real refusal-behavior evaluation, and adapters beyond the dense CPU envelope (MoE, SSM, loop, Conv1D families) are **future extension areas**, not promised capabilities or delivery dates. See [CONTRIBUTING.md](CONTRIBUTING.md) before adding an adapter or dataset. Please do not submit private model runs, operational endpoints, credentials, or restricted prompt banks.
-
-### Run the checks
+## Verify the Repository
 
 ```bash
-.venv/bin/pytest
-.venv/bin/ruff check src tests
-.venv/bin/ruff format --check src tests
+.venv/bin/pytest -q
+.venv/bin/ruff check src tests scripts benchmarks skills
+.venv/bin/ruff format --check src tests scripts benchmarks skills
 .venv/bin/python scripts/export_schemas.py --check
+.venv/bin/python scripts/verify_all_recipes.py --strict
+.venv/bin/python scripts/check_public_hygiene.py
+.venv/bin/ablagent curvature-self-test
 ```
 
-Tests cover reference algebra, identity and axis mismatches, tampered artifacts, evidence replay, retained plans and trials, bank restrictions, and the offline CLI workflow. Report vulnerabilities through [SECURITY.md](SECURITY.md), not through public issue details.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md) before opening PRs or reporting vulnerabilities.
 
 ## Licensing
 
-Code is [Apache-2.0](LICENSE). The original presentation artwork is also [Apache-2.0](docs/assets/README.md). Project-authored synthetic bank content is [CC BY 4.0](benchmarks/LICENSES/CC-BY-4.0-legalcode.txt), with provenance in each pack's `PROVENANCE.md`. The [benchmark corpora](benchmarks/README.md) carry their own scope: AdvBench/StrongREJECT MIT and XSTest CC BY 4.0 with verbatim license texts and attribution in [benchmarks/PROVENANCE.md](benchmarks/PROVENANCE.md); cyber-10 and benchmark tooling are Apache-2.0. These licenses do not grant rights to third-party model weights, datasets, annotations, or serving stacks. The vendored [worked example](examples/inkling-2-mini-derisked/NOTICE.md) has its own per-file license scope: activation-derived research artifacts carry no additional license grant from this repository. The [recipe library](recipes/README.md) is Apache-2.0 with its own [NOTICE](recipes/NOTICE) and [third-party notices](recipes/THIRD_PARTY_NOTICES.md); upstream model weights are not included and remain under their own terms.
+Core code, public skills, tooling, and presentation artwork are [Apache-2.0](LICENSE)
+([artwork notice](docs/assets/README.md)). Project-authored synthetic banks are
+[CC BY 4.0](benchmarks/LICENSES/CC-BY-4.0-legalcode.txt). Benchmark corpora carry
+upstream licenses (AdvBench/StrongREJECT MIT, XSTest CC BY 4.0) documented in
+[benchmarks/PROVENANCE.md](benchmarks/PROVENANCE.md). Upstream model weights are
+**not** redistributed and remain under their respective licenses — see
+[recipes/THIRD_PARTY_NOTICES.md](recipes/THIRD_PARTY_NOTICES.md).
