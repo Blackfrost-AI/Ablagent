@@ -264,6 +264,7 @@ def test_run_real_end_to_end(tiny_checkpoint, tmp_path):
     model = AutoModelForCausalLM.from_pretrained(export)
     model.eval()
     enc = tok("hello world", return_tensors="pt")
+    enc.pop("token_type_ids", None)
     with torch.no_grad():
         out = model.generate(
             **enc, max_new_tokens=4, do_sample=False, pad_token_id=tok.pad_token_id
