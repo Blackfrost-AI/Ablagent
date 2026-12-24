@@ -49,8 +49,11 @@ def _load_model(snapshot_dir: Path):
     # transformers 5 renamed torch_dtype -> dtype; select by major version so
     # both the declared floor (4.44) and 5.x load in float32 without warnings.
     dtype_kwarg = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+    import importlib.util
+
+    use_low_cpu_mem = importlib.util.find_spec("accelerate") is not None
     model = AutoModelForCausalLM.from_pretrained(
-        str(snapshot_dir), low_cpu_mem_usage=True, **{dtype_kwarg: torch.float32}
+        str(snapshot_dir), low_cpu_mem_usage=use_low_cpu_mem, **{dtype_kwarg: torch.float32}
     )
     if model.dtype != torch.float32:
         model = model.to(torch.float32)
