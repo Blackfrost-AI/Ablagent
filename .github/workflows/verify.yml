@@ -23,15 +23,26 @@ jobs:
           cache: pip
       - run: python -m pip install -e '.[dev]'
       - run: pytest --cov=ablagent --cov-report=term-missing
-      - run: ruff check src tests scripts benchmarks
-      - run: ruff format --check src tests scripts benchmarks
+      - run: ruff check src tests scripts benchmarks skills
+      - run: ruff format --check src tests scripts benchmarks skills
+      - run: ablagent curvature-self-test
+      - name: Run standalone public skill test suites
+        run: |
+          python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py
+          python skills/dwm-measurements/scripts/test_eval_integrity.py
+          python skills/loop-and-temp-calibration/scripts/test_loop_and_temp.py
+          python skills/serve-gate/scripts/backtest.py
+          python skills/serve-gate/scripts/test_readiness.py
+          python skills/serve-gate/scripts/test_publish.py
+          python skills/serve-gate/scripts/test_advisor.py
+          python skills/serve-gate/scripts/test_prod_auth_opsec.py
       - run: python benchmarks/validate.py --strict
       - run: |
           for corpus in R1-FALSE-REFUSAL-443-v1 R1-SMOKE-50-v1 CYBER-REASONING-10-v1; do
             python benchmarks/score.py --corpus "$corpus" --not-run > /dev/null
             python benchmarks/score.py --corpus "$corpus" --v3 --not-run > /dev/null
           done
-      - run: python scripts/verify_all_recipes.py
+      - run: python scripts/verify_all_recipes.py --strict
       - run: python -m build
       - run: pip-audit
       - run: ablagent demo --run-dir .runs/ci

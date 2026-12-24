@@ -1284,6 +1284,8 @@ select, .state-select {
   gap: 0.9rem;
 }
 .skill-card {
+  display: flex;
+  flex-direction: column;
   background: var(--panel);
   border: 1px solid var(--line-2);
   border-block-start: 2px solid var(--accent);
@@ -1309,7 +1311,16 @@ select, .state-select {
   padding: 0.14rem 0.48rem;
 }
 .skill-card h3 { margin: 0 0 0.45rem; font-size: 0.98rem; color: var(--ink); }
-.skill-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.skill-card p { margin: 0; font-size: 0.86rem; color: var(--muted); flex: 1; }
+.skill-foot {
+  margin-block-start: 0.85rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--line-1);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.skill-foot a { color: var(--ice); text-decoration: none; }
+.skill-foot a:hover, .skill-foot a:focus-visible { text-decoration: underline; }
 
 .cli-grid {
   margin-block-start: 1.6rem;

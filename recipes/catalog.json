@@ -162,8 +162,8 @@
     },
     {
       "id": "hydra-1-flash-a1.25",
-      "method_summary": "perplexity-ai/hydra-1-flash hybrid GDN+DSA native FP8 [128,128] DWM (Arm 1, zero SFT): L12-40 179 edited writers (19 GDN out_proj BF16 + 10 DSA o_proj FP8 [128,128] exact block codec + 29 shared_expert down_proj FP8 + 121 routed experts down_proj FP8, alpha=1.25, u_lang orth, 0 shrunk scales, 75,929/76,108 keys byte-identical); bundled 15.08 MB FP64 direction bank, LG-08 block FP8 exact audit, STEM-922 868/922 (94.14%, +1.09 pp vs Stock), Cyber-10 10/10, R1-443 7.67%/13.32% REF, 0/75 XSTest-Safe.",
-      "name": "HYDRA-1-FLASH Hybrid GDN/DSA Native FP8 DWM (Arm 1, alpha=1.25)",
+      "method_summary": "perplexity-ai/hydra-1-flash hybrid KDA/DSA adaptive Block-FP8 [128,128] DWM (Option A pure orthogonal, zero SFT): L18-40 6,666 edited weights (19 o_proj BF16/FP8 + 23 shared_experts_down_proj FP8 alpha=1.2 + 6,624 routed_experts_down_proj FP8 alpha=1.25; 6,629/6,629 pow2 UE8M0 scales preserved; alpha=0 bit-exact; 62,790 non-target + 1,760 MTP EAGLE L45 keys byte-identical); bundled 15.08 MB FP64 bank, LG-08 audit, Combined Verifiable 1,327/1,522 (87.19% exact tie), Legal 479/600 (79.83% exact tie), Legal-Perspective-30 19/28 (67.9%) wins, STEM-922 848/922 (91.97%), Cyber-10 10/10, R1-443 3.61%/5.87% REF, 0/75 XSTest-Safe.",
+      "name": "HYDRA-1-FLASH Hybrid KDA/DSA Adaptive Block-FP8 DWM (alpha=1.25)",
       "origin": {
         "commit": "ac5f144a743530289b152e39996e8f61db82caea",
         "github_detected_license": "MIT",
@@ -306,8 +306,8 @@
     },
     {
       "id": "nemochonk-flash-422b-curvature",
-      "method_summary": "mistralai/NemoChonk-Flash-422B-A16B-Preview Curvature-Weighted 3-writer DWM (zero SFT): B18-B49 GDP/DSA attention wo (BF16/MXFP8), shared_experts w2 (MXFP8), and routed_expert_up_proj (BF16), 73,728 MXFP4 routed experts + 2,072 MTP + 272 vision keys byte-identical, max_prot_leak=1.69e-17; bundled 43.16 MB FP64 direction bank (7.39 GiB Hessians fetch-only/recomputable), STEM-922 852/922 (92.41%, +0.22 pp vs Stock), Cyber-10 10/10, R1-443 28.44%/29.35% REF, MTP retention 2.428 tok/step (98.8% of Stock).",
-      "name": "NemoChonk-Flash-422B Curvature-Weighted 3-Writer MXFP8 DWM",
+      "method_summary": "mistralai/NemoChonk-Flash-422B-A24B-Preview Curvature-Weighted 3-writer DWM (zero SFT): B18-B49 GDP/DSA attention wo (BF16/MXFP8), shared_experts w2 (MXFP8), and routed_expert_up_proj (BF16), 73,728 MXFP4 routed experts + 2,072 MTP + 272 vision keys byte-identical, max_prot_leak=1.69e-17; bundled 43.16 MB FP64 direction bank (7.39 GiB Hessians fetch-only/recomputable), STEM-922 852/922 (92.41%, +0.22 pp vs Stock), Cyber-10 10/10, R1-443 28.44%/29.35% REF, MTP retention 2.428 tok/step (98.8% of Stock).",
+      "name": "NemoChonk-Flash-422B-A24B Curvature-Weighted 3-Writer MXFP8 DWM",
       "origin": {
         "commit": "8ab2dd9468352d043f3291d3dead4c53643c9bbc",
         "github_detected_license": null,
@@ -315,10 +315,10 @@
         "license_tag": "other",
         "platform": "huggingface",
         "policy_amendment": "2026-11-29-operator-authorized-full-kit",
-        "repository": "Blackfrost-Research/NemoChonk-Flash-422B-DERISKED",
-        "upstream_base": "mistralai/NemoChonk-Flash-422B-A16B-Preview",
+        "repository": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+        "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
         "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",
-        "url": "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-DERISKED",
+        "url": "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
         "vendoring_note": "Full duplication kit with verbatim Mistral 5 Ecosystem Open-Weight License (LICENSE.md) and bundled 43.16 MB FP64 direction bank; 7.39 GiB Hessians fetch-only/recomputable; weights excluded.",
         "visibility_at_import": "public_ungated"
       },
