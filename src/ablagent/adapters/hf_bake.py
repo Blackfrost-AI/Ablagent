@@ -24,7 +24,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from ablagent.artifacts import ArtifactStore, _tensor_digest, load_tensors
+from ablagent.artifacts import ArtifactStore, _per_tensor_digests, _tensor_digest, load_tensors
 from ablagent.errors import ValidationError
 from ablagent.identity import GraphSpec
 from ablagent.interventions import ArtifactReference, InterventionSpec
