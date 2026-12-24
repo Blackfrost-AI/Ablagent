@@ -25,8 +25,22 @@ _ABSORPTION_MODES = frozenset({"nearest", "sr", "sr-stay", "bilateral"})
 # OCP MXFP4 (E2M1) 4-bit codebook: codes 0..7 positive (+0.0..+6.0), 8..15 negative (-0.0..-6.0).
 E2M1_CODEBOOK_FP64 = np.array(
     [
-        0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0,
-        -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        4.0,
+        6.0,
+        -0.0,
+        -0.5,
+        -1.0,
+        -1.5,
+        -2.0,
+        -3.0,
+        -4.0,
+        -6.0,
     ],
     dtype=np.float64,
 )
@@ -178,9 +192,7 @@ def _sr_stay_polish_fp64(
     if u64.ndim == 1:
         u64 = u64[:, None]
     if u64.ndim != 2 or u64.shape[0] != w_target.shape[0]:
-        raise CodecError(
-            f"subspace_u shape {u64.shape} incompatible with rows={w_target.shape[0]}"
-        )
+        raise CodecError(f"subspace_u shape {u64.shape} incompatible with rows={w_target.shape[0]}")
     if u64.shape[1] == 0:
         return idx_sr
 
@@ -333,9 +345,7 @@ def _nearest_e2m1_codes(norm_f64: np.ndarray, orig_codes: np.ndarray | None) -> 
     if orig_codes is not None:
         orig_arr = np.ascontiguousarray(orig_codes).view(np.uint8)
         if orig_arr.shape != norm_f64.shape:
-            raise CodecError(
-                f"orig_codes shape {orig_arr.shape} != values shape {norm_f64.shape}"
-            )
+            raise CodecError(f"orig_codes shape {orig_arr.shape} != values shape {norm_f64.shape}")
         _check_e2m1_codes(orig_arr)
         orig = orig_arr.reshape(-1)
         orig_vals = E2M1_CODEBOOK_FP64[orig]
@@ -806,11 +816,15 @@ class MXFP4Block32Codec:
             exact_hit = np.minimum(lo_e, hi_e) <= 1e-14
             choose_hi = hi_e < lo_e
             idx_near = np.where(choose_hi, hi, lo).reshape(m, k).astype(np.int16)
-            idx_alt = np.where(
-                exact_hit,
-                np.where(choose_hi, hi, lo),
-                np.where(choose_hi, lo, hi),
-            ).reshape(m, k).astype(np.int16)
+            idx_alt = (
+                np.where(
+                    exact_hit,
+                    np.where(choose_hi, hi, lo),
+                    np.where(choose_hi, lo, hi),
+                )
+                .reshape(m, k)
+                .astype(np.int16)
+            )
             idx_out = _joint_bilateral_1ulp_fp64(
                 vals,
                 idx_near,
@@ -981,9 +995,8 @@ class GGUFQ4KCodec:
         c_blk = c.reshape(n_blocks, 256)
         qs = b[:, 16:144]
         for g in range(4):
-            qs[:, g * 32 : (g + 1) * 32] = (
-                (c_blk[:, g * 64 : g * 64 + 32] & 0x0F)
-                | ((c_blk[:, g * 64 + 32 : (g + 1) * 64] & 0x0F) << 4)
+            qs[:, g * 32 : (g + 1) * 32] = (c_blk[:, g * 64 : g * 64 + 32] & 0x0F) | (
+                (c_blk[:, g * 64 + 32 : (g + 1) * 64] & 0x0F) << 4
             )
         return b.tobytes()
 
@@ -1071,13 +1084,16 @@ class GGUFQ4KCodec:
             sub_mask = sub_ov_all[ov_idx]
             bmin_ov = np.minimum(sub_ov.min(axis=-1), 0.0)
             bmax_ov = np.maximum(sub_ov.max(axis=-1), 0.0)
-            raw_d_req = np.maximum((bmax_ov - bmin_ov) / 15.0, d_eff_old[ov_idx])
             raw_m_req = np.maximum(-bmin_ov, m_eff_old[ov_idx])
 
             d_old_k = np.maximum(d_old[ov_idx], 1e-12)
             dm_old_k = np.maximum(dmin_old[ov_idx], 1e-12)
-            sc_need = np.ceil(raw_d_req / d_old_k)
+            # Compute the required 6-bit offset first, then the required scale
+            # against that *stored* offset; otherwise nonzero offsets can leave
+            # the target upper endpoint clipped even when shrunk_blocks == 0.
             mn_need = np.ceil(raw_m_req / dm_old_k)
+            mn_req_c = np.minimum(np.maximum(mn_old[ov_idx], mn_need), 63.0)
+            sc_need = np.ceil(np.maximum(bmax_ov + dmin_old[ov_idx] * mn_req_c, 0.0) / d_old_k)
             fits_old = (
                 np.all(np.where(sub_mask, sc_need <= 63.0, True), axis=-1)
                 & np.all(np.where(sub_mask, mn_need <= 63.0, True), axis=-1)
@@ -1128,26 +1144,31 @@ class GGUFQ4KCodec:
             if np.any(~fits_old):
                 ful_k = np.flatnonzero(~fits_old)
                 ful_blk = ov_idx[ful_k]
-                rd = raw_d_req[ful_k]
+                bmax_full = bmax_ov[ful_k]
                 rm = raw_m_req[ful_k]
-                max_d = np.maximum(rd.max(axis=-1, keepdims=True), 1e-30)
                 max_m = np.maximum(rm.max(axis=-1, keepdims=True), 1e-30)
-                d_sup = (max_d / 63.0).astype("<f2")
-                d_sup = np.where(
-                    (d_sup.astype(np.float64) * 63.0) < (max_d - 1e-12),
-                    np.nextafter(d_sup, np.float16(np.inf)),
-                    d_sup,
-                )
                 dm_sup = (max_m / 63.0).astype("<f2")
-                dm_sup = np.where(
-                    (dm_sup.astype(np.float64) * 63.0) < (max_m - 1e-12),
-                    np.nextafter(dm_sup, np.float16(np.inf)),
-                    dm_sup,
-                )
-                d_f64 = np.maximum(d_sup.astype(np.float64), 1e-12)
+                while np.any((dm_sup.astype(np.float64) * 63.0) < (max_m - 1e-12)):
+                    dm_sup = np.where(
+                        (dm_sup.astype(np.float64) * 63.0) < (max_m - 1e-12),
+                        np.nextafter(dm_sup, np.float16(np.inf)),
+                        dm_sup,
+                    )
                 dm_f64 = np.maximum(dm_sup.astype(np.float64), 1e-12)
-                sc_6b = np.clip(np.ceil(rd / d_f64), 0.0, 63.0).astype(np.uint8)
-                mn_6b = np.clip(np.round(rm / dm_f64), 0.0, 63.0).astype(np.uint8)
+                # Ceil (never round) so the stored offset never dips below bmin.
+                mn_6b = np.clip(np.ceil(rm / dm_f64), 0.0, 63.0).astype(np.uint8)
+                m_ov = dm_f64 * mn_6b.astype(np.float64)
+                d_need = np.maximum((bmax_full + m_ov) / 15.0, d_eff_old[ful_blk])
+                max_d = np.maximum(d_need.max(axis=-1, keepdims=True), 1e-30)
+                d_sup = (max_d / 63.0).astype("<f2")
+                while np.any((d_sup.astype(np.float64) * 63.0) < (max_d - 1e-12)):
+                    d_sup = np.where(
+                        (d_sup.astype(np.float64) * 63.0) < (max_d - 1e-12),
+                        np.nextafter(d_sup, np.float16(np.inf)),
+                        d_sup,
+                    )
+                d_f64 = np.maximum(d_sup.astype(np.float64), 1e-12)
+                sc_6b = np.clip(np.ceil(d_need / d_f64), 0.0, 63.0).astype(np.uint8)
                 d_ov = d_f64 * sc_6b.astype(np.float64)
                 under = d_ov < (d_eff_old[ful_blk] - 1e-12)
                 if np.any(under):
@@ -1157,7 +1178,6 @@ class GGUFQ4KCodec:
                         sc_6b,
                     )
                     d_ov = d_f64 * sc_6b.astype(np.float64)
-                m_ov = dm_f64 * mn_6b.astype(np.float64)
                 new_hdr[ful_blk, 0:2] = d_sup.view(np.uint8).reshape(-1, 2)
                 new_hdr[ful_blk, 2:4] = dm_sup.view(np.uint8).reshape(-1, 2)
                 new_hdr[ful_blk, 4:16] = _pack_k4_scales_mins(sc_6b, mn_6b)
@@ -1243,6 +1263,12 @@ class GGUFQ4KCodec:
             else:
                 idx_out = idx_sr
             codes_out = idx_out.astype(np.uint8)
+
+        if orig_c is not None:
+            # With d_eff == 0 every code reconstructs the same -m_eff value, so
+            # the original nibbles are equally valid and must be preserved for
+            # alpha=0 bit-identity on headers with 6-bit scale fields equal to 0.
+            codes_out = np.where(zero_sc, orig_c, codes_out)
 
         rec = self.decode_fp64(codes_out, new_hdr)
         nonfinite_out = int(np.sum(~np.isfinite(rec)))
@@ -1341,6 +1367,11 @@ def run_codec_self_test() -> dict[str, Any]:
     mn_q = rng.integers(12, 52, size=(n_blk, 8), dtype=np.uint8)
     hdr_q4k[:, 4:16] = _pack_k4_scales_mins(sc_q, mn_q)
     rt_q4k = q4k.verify_roundtrip(c_q4k, hdr_q4k)
+    # Include a super-block with zero 6-bit scales (d_eff == 0): every code
+    # decodes to -m_eff, so alpha=0 must preserve the original nibbles exactly.
+    hdr_zero = hdr_q4k[0:1].copy()
+    hdr_zero[0, 4:16] = 0
+    rt_q4k_zero = q4k.verify_roundtrip(c_q4k[0:1], hdr_zero)
 
     checks = {
         "mxfp8_1x32_alpha0_bit_exact": rt_mx.alpha0_bit_exact,
@@ -1350,6 +1381,7 @@ def run_codec_self_test() -> dict[str, Any]:
         "mxfp4_1x32_alpha0_bit_exact": rt_mx4.alpha0_bit_exact,
         "mxfp4_1x32_mse_opt_prevents_spurious_growth": mx4_mse_ok,
         "gguf_q4k_256x32_alpha0_bit_exact": rt_q4k.alpha0_bit_exact,
+        "gguf_q4k_256x32_zero_scale_alpha0_bit_exact": rt_q4k_zero.alpha0_bit_exact,
     }
     return {
         "passed": all(checks.values()),
@@ -1359,6 +1391,9 @@ def run_codec_self_test() -> dict[str, Any]:
             f"{fp8.name}:ue8m0": {"alpha0_bit_exact": rt_fp8_u8.alpha0_bit_exact},
             f"{fp8.name}:float32": {"alpha0_bit_exact": rt_fp8_f32.alpha0_bit_exact},
             mx4.name: {"alpha0_bit_exact": rt_mx4.alpha0_bit_exact, "mse_opt_ok": mx4_mse_ok},
-            q4k.name: {"alpha0_bit_exact": rt_q4k.alpha0_bit_exact},
+            q4k.name: {
+                "alpha0_bit_exact": rt_q4k.alpha0_bit_exact,
+                "zero_scale_alpha0_bit_exact": rt_q4k_zero.alpha0_bit_exact,
+            },
         },
     }

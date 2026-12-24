@@ -287,6 +287,73 @@ def test_curvature_weighted_dwm_native_4bit_cures_snapback(codec_kind: str, alph
     assert spec.codec_id == codec.name
 
 
+@pytest.mark.parametrize("absorption", ["nearest", "sr", "sr-stay", "bilateral"])
+def test_q4k_zero_6bit_scale_preserves_original_nibbles(absorption: str):
+    """d_eff == 0 decodes every code to -m_eff; alpha=0 must keep original nibbles."""
+    codec = GGUFQ4KCodec()
+    hdr = np.zeros((1, 16), dtype=np.uint8)
+    hdr[0, 0:2] = np.frombuffer(np.float16(0.5).tobytes(), dtype=np.uint8).copy()
+    hdr[0, 2:4] = np.frombuffer(np.float16(0.5).tobytes(), dtype=np.uint8).copy()
+    sc = np.array([[10, 0, 10, 10, 10, 10, 10, 10]], dtype=np.uint8)
+    mn = np.full((1, 8), 5, dtype=np.uint8)
+    hdr[0, 4:16] = _pack_k4_scales_mins(sc, mn)[0]
+    codes = np.zeros((1, 256), dtype=np.uint8)
+    codes[0, 32:64] = 7
+    dec = codec.decode_fp64(codes, hdr)
+    c_out, h_out, audit = codec.encode(
+        dec,
+        hdr,
+        orig_codes=codes,
+        mse_opt=True,
+        absorption=absorption,  # type: ignore[arg-type]
+    )
+    assert audit.alpha0_bit_exact is True
+    assert audit.shrunk_blocks == 0
+    assert np.array_equal(c_out, codes)
+    assert np.array_equal(h_out, hdr)
+    assert codec.verify_roundtrip(codes, hdr).alpha0_bit_exact is True
+
+
+def test_q4k_offset_aware_scale_growth_and_path_b_ceiling():
+    """Scale growth must account for the stored offset so targets stay representable."""
+    codec = GGUFQ4KCodec()
+    d = np.frombuffer(np.float16(2.0**-10).tobytes(), dtype=np.uint8).copy()
+    hdr = np.zeros((1, 16), dtype=np.uint8)
+    hdr[0, 0:2] = d
+    hdr[0, 2:4] = d
+    hdr[0, 4:16] = np.array([1, 0, 0, 0, 63, 0, 0, 0, 0x30, 0x30, 0x30, 0x30], dtype=np.uint8)
+    orig_codes = np.full((1, 256), 15, dtype=np.uint8)
+    target = np.zeros((1, 256), dtype=np.float64)
+    _, h_out, audit = codec.encode(
+        target, hdr, orig_codes=orig_codes, mse_opt=False, absorption="nearest"
+    )
+    assert audit.shrunk_blocks == 0
+    assert audit.max_abs_error <= 1e-12
+    d_eff, m_eff = codec._decode_headers_fp64(h_out)
+    d_eff = np.repeat(d_eff, 32, axis=1)
+    m_eff = np.repeat(m_eff, 32, axis=1)
+    assert np.all(target >= -m_eff - 1e-12)
+    assert np.all(target <= 15.0 * d_eff - m_eff + 1e-12)
+
+    # Path B: stored offset must not round down below the target minimum.
+    dmin = np.frombuffer(np.float16(2.0**-10).tobytes(), dtype=np.uint8).copy()
+    hdr2 = np.zeros((1, 16), dtype=np.uint8)
+    hdr2[0, 0:2] = np.frombuffer(np.float16(0.001).tobytes(), dtype=np.uint8).copy()
+    hdr2[0, 2:4] = dmin
+    hdr2[0, 4:16] = np.full(12, 0x3F, dtype=np.uint8)
+    target2 = np.zeros((1, 256), dtype=np.float64)
+    target2[0, 0] = -0.0008
+    target2[0, 1] = 20.0
+    _, h2, a2 = codec.encode(target2, hdr2, mse_opt=False, absorption="nearest")
+    d_eff2, m_eff2 = codec._decode_headers_fp64(h2)
+    d_eff2 = np.repeat(d_eff2, 32, axis=1)
+    m_eff2 = np.repeat(m_eff2, 32, axis=1)
+    q = (target2 + m_eff2) / np.maximum(d_eff2, 1e-30)
+    assert a2.shrunk_blocks == 0
+    assert float(q.max()) <= 15.0 + 1e-9
+    assert float(q.min()) >= -1e-9
+
+
 def test_routed_diagonal_curvature_native_mxfp4_expert():
     """Proves routed MoE experts stored in native MXFP4 can be edited in-place directly."""
     rng = np.random.default_rng(505)
