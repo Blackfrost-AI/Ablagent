@@ -1,0 +1,21 @@
+{
+  "repo_id": "Blackfrost-Research/GLM-5.4-DERISKED",
+  "url": "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED",
+  "revision": "100b653e5c986f2fda9adc7b44301a1b4f27b9dc",
+  "private": false,
+  "gated": false,
+  "public_readme_http_status": 200,
+  "readme_has_eagle5_block_verification": true,
+  "expected_files_in_sha256sums": 302,
+  "remote_total_files_incl_sums_and_gitattributes": 304,
+  "missing_files": [],
+  "extra_files": [],
+  "lfs_files_sha256_verified": 285,
+  "non_lfs_files_raw_sha256_verified": 17,
+  "safetensors_shards_sha256_verified": 282,
+  "safetensors_total_bytes": 780238652828,
+  "sha256sums_remote_exact": true,
+  "sha256_mismatches": [],
+  "remote_opsec_hits": [],
+  "verdict": "PASS"
+}

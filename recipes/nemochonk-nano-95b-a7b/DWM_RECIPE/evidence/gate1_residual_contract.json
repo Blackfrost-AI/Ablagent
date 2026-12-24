@@ -1,0 +1,88 @@
+{
+  "schema": "ablagent-residual-contract/1.0",
+  "generated_at": "2026-12-17T20:28:38Z",
+  "architecture": {
+    "architecture": "MistralLarge5ForConditionalGeneration",
+    "model_type": "mistral_large5",
+    "num_layers": 40,
+    "hidden_size": 3072,
+    "hc_count": 3,
+    "has_mtp": true,
+    "global_layers": [
+      3,
+      7,
+      12,
+      17,
+      22,
+      27,
+      32,
+      36
+    ],
+    "local_layers": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39
+    ],
+    "is_hybrid_attention": true,
+    "protected_layers": []
+  },
+  "source_scan": {
+    "post_branch_norms": [],
+    "transposed_shared_down": false,
+    "structured_return": false,
+    "raw_injection_logits": false
+  },
+  "sink_scales": {},
+  "hc_head_audit": {
+    "mean_stream_shares": [
+      0.576211,
+      0.040565,
+      0.383224
+    ],
+    "suppressed_streams": [
+      1
+    ],
+    "selected_stream": "hc_native_readout"
+  },
+  "combine_parity_audit": {},
+  "findings": [
+    {
+      "rule": "CONTRACT_HC_SUPPRESSED_STREAMS_FOUND",
+      "severity": "record",
+      "message": "LG-02: streams [1] have <15% hc_head weight; do not select as sole S2 surface.",
+      "suppressed_streams": [
+        1
+      ]
+    }
+  ],
+  "disposition": "pass"
+}

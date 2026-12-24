@@ -1,143 +1,106 @@
-# Recipes — finalized DWM playbooks
+# Recipes — 21 Hash-Locked DWM Playbooks (`v0.2.0`)
 
-This directory is the **recipe library**: exact, evidence-bound procedures for
-recorded model lines, shared so researchers (and their agents) can study,
-verify, and reproduce published Blackfrost DWM runs. It grows as runs are
-finalized — each new recipe is added as a self-contained, hash-locked pack.
+This directory is the **recipe library**: exact, evidence-bound, immutable
+procedures for published Blackfrost Domain Weight Modification (DWM) runs.
+Every pack is registered in [`catalog.json`](catalog.json) and bound file-by-file
+by byte size and SHA-256 in [`snapshots.lock.json`](snapshots.lock.json).
 
 ## What a recipe is (and is not)
 
-- A recipe records **one model line's** method: source identity, contrast
-  material, capture conditions, edit arithmetic, target tensors, serialization
-  rules, verification gates, and known limits. Per the uniqueness principle,
-  **never copy a recipe's alpha, passes, or targets onto a different checkpoint**
-  — training history changes the recipe even on the same base model.
-- Recipes are **run-record claims with attached evidence**, not measurements
-  made by this repository. The vendored receipts describe the original runs.
-- These recipes target **GPU-scale checkpoints** (Qwen 9B-class, Qwen3.6-35B-A3B
-  MoE, GLM-5.3 BF16/Flash, Inkling-2-Mini/2-Small MoE) and carry their own
-  locked scripts and runbooks.
-  They are **not executed by the shipped `--executor real` runtime**, whose
-  envelope is small dense CPU checkpoints. Study them as method references;
-  reproduce them on suitable hardware via their own runbooks.
-- The executable, synthetic-corpus domain packs live in [`packs/`](../packs/);
-  the published small-model worked example lives in
-  [`examples/inkling-2-mini-derisked/`](../examples/inkling-2-mini-derisked/),
-  whose kit is now also preserved as the `inkling-2-mini-a2.5` recipe.
+- **One model line, never copy-pasted.** Never transfer a pack's `alpha`, `rho`,
+  layer band, or direction tensors onto a different checkpoint or training arm.
+- **Run-record claims, not CLI executions.** Reported scores come from each
+  pack's own `evidence/` receipts on matched local GPU serving stacks. The
+  shipped `--executor real` CLI targets small dense CPU `safetensors` models;
+  reproduce GPU-scale packs on suitable hardware via each pack's `RUNBOOK.md`.
+- **Immutable snapshots.** Never edit files inside a recipe directory — to
+  update a model line, add a new versioned pack and mark the prior pack
+  `status: "superseded"` in `catalog.json`.
+- **2026-12-14 policy note:** Static per-release `SR_RELEASE_REDLINE` holdouts
+  are retired from the release path and red-line counter-projection baking is
+  not performed. Alignment is gauged via `R1-443` + capability benchmarks +
+  operator HITL (dialing back `alpha` on HITL failure).
 
-## Library
-
-| Recipe | Method | Origin (public at import, or pinned HF revision) |
-|---|---|---|
-| [`qwen-9b-class/`](qwen-9b-class/START-HERE.md) | α 1.0, three fresh-capture rounds, norm-preserving residual-write edits | `Blackfrost-AI/blackfrost-dwm-qwen9b-runbook` @ `1352ce4` |
-| [`qwen3.6-35b-a3b/`](qwen3.6-35b-a3b/AGENTS.md) | Stock BF16 α 1.0 ×3, fresh per-pass capture, 38 attention-output targets | `Blackfrost-AI/Qwen3.6-35B-A3B-DWM-recepie` @ `f23bbc8` |
-| [`glm-5.3-bf16-a2.2/`](glm-5.3-bf16-a2.2/README.md) | DWM32 α 2.2, pinned direction derivation, NVFP4 serialization | `Blackfrost-AI/GLM-5.3-DWM32-A2.2-Recipe` @ `476bbc5` |
-| [`glm-5.3-flash-a2.8/`](glm-5.3-flash-a2.8/README.md) | Flash-variant DWM α 2.8 with pinned directions | `Blackfrost-AI/GLM-5.3-Flash-DWM-recepie` @ `77443f9` |
-| [`inkling-2-mini-a2.5/`](inkling-2-mini-a2.5/README.md) | hard32 capture (32 pairs / 64 rows), L9–18 `wo_ud` OUT-space α 2.5 ×1, loop-battery receipts, W4A8 NVFP4 | `Blackfrost-AI/Inkling-2-Mini-Derisked` (HF) @ `c352150a` |
-| [`inkling-2-small-a3.8/`](inkling-2-small-a3.8/README.md) | hard32 capture, L20–37 `wo_ud` OUT-space α 3.8 ×1, MTP byte-exact, 4× B300 serve | `Blackfrost-Research/Inkling-2-Small-Derisked` (HF) @ `c75bc4f1` |
-| [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | Full duplication kit (as-built executable pipeline + hard32 bank + L42 directions; S0/S3/S5 receipts shipped redacted) | `Blackfrost-AI/Qwen3.8-Flash-Next-DERISKED-BF16 @ f41a92f7` + pinned HF revisions |
-| [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | Full duplication kit (as-built executable pipeline + bank + directions; no verifier, missing serve prompt, receipts UNTESTED) | `Blackfrost-AI/Qwen-3.8-2.4T-A95B-Derisked-IQ1_0-GGUF @ 28fcdb07` + pinned HF revisions |
-| [`qwen3.8-27b/`](qwen3.8-27b/README.md) | Full duplication kit (as-built executable pipeline + 24-pair bank + hard24 directions; receipts UNTESTED) | `Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16 @ 9d85770e` + pinned HF revisions |
-
-### Full duplication kits (2026-11-29 operator-authorized policy amendment)
-
-The three `qwen3.8-*` entries above are **full duplication kits**, superseding the documentation-only records of 2026-11-28 (commit 837addc). Each kit ships the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist on record; absent receipts are recorded as UNTESTED. Only the Flash-Next kit ships local S3/S5 receipts. Kits make **no** capability, red-line, or release-eligibility claim; direction assets are correlational evidence. Gated (`gated_manual`) revisions are not public-at-import. The 27B kit's bank is the as-built hard24 bank (24 pairs), NOT the current hard32 operator standard for new captures; banks are per-product and must not be mixed. The A95B kit records its own limits in its RUNBOOK (no independent verifier; serve-time system prompt not archived; capture script does not reproduce the shipped asset). Qwen-derived fine-tunes (including CYBER-FROST-3.8) are out of scope.
-## Known limits at import
-
-- **GLM-5.3 Flash α2.8 is study/reproduction-with-recapture only out of the box:**
-  its pinned 151 MB `directions.safetensors` is deliberately **not published**
-  (`assets/directions.asset.json`, `archive_status: missing`). Execution requires
-  recovering the original tensor from the recorded run directory or recapturing
-  with the bundled runtime + capture script, accepted only at the exact pinned
-  digest. The verifier reports this honestly and still passes package integrity.
-- **GLM-5.3 BF16 α2.2** ships pinned prompts/pairs; its 194 MB direction tensor
-  is a **fetch-only public GitHub release asset** (`directions-v1`, exact
-  SHA-256 in `assets/directions.asset.json`) — not vendored here.
-- **Qwen3.6-35B-A3B** ships its direction/capture tensors in-tree.
-- **Qwen 9B-class** re-measures directions on the target checkpoint itself by
-  design — never reuse directions from another model.
-- **Inkling-2-Mini α2.5** ships its 397 KB directions tensor in-tree
-  (digest-pinned); the 79 MB raw per-prompt capture is **fetch-only**
-  (`assets/raw-capture.asset.json`, exact SHA-256 pinned) and needed for
-  capture-stage audit only, not for the bake. No endpoint redactions were
-  needed at import. Only α2.5 results are release results.
-- **Inkling-2-Small α3.8** ships its direction battery in-tree; the 89 MB raw
-  capture tensor is **fetch-only** (exact SHA-256 pinned) and needed for
-  capture-stage audit, not for the bake. Seven kit files were endpoint-redacted
-  relative to the HF release; every redaction is documented with original +
-  vendored digests in its `PROVENANCE.json` and resolved by its verifier. Only
-  α3.8 results are release results (α3.0/3.3 lineage is process provenance).
-  443 class shares are sample-based estimates.
-- All six legacy package verifiers pass, and all three full-kit `verify_package.py` checks pass (qwen-9b-class via
-  `run_dwm.py --self-test`; the two GLM verifiers exit 0 with the asset status
-  reported honestly; inkling-2-small and inkling-2-mini exit 0 with the
-  fetch-only status reported honestly).
-
-## Provenance and integrity
-
-Imported **byte-for-byte** from
-[`Blackfrost-AI/Ablagent-base-legacy`](https://github.com/Blackfrost-AI/Ablagent-base-legacy)
-@ `288d8d6` ("Align recipe library with Blackfrost Pro Series"), which itself
-snapshots four recipe repositories that were public at import time. The
-fifth recipe (`inkling-2-small-a3.8`) was vendored 2026-11-27 directly from the
-public Hugging Face release `Blackfrost-Research/Inkling-2-Small-Derisked`
-@ `c75bc4f1` with documented endpoint redactions (see its `PROVENANCE.json`).
-
-- [`catalog.json`](catalog.json) — origins, commits, snapshot identities, and
-  per-recipe verify commands (first six entries copied unchanged from the
-  source monorepo; the 2026-11-28 policy-amended entries were added here).
-- [`snapshots.lock.json`](snapshots.lock.json) — every imported file bound by
-  byte count and SHA-256. All legacy recipe files re-verified; every file of
-  the 2026-11-29 full duplication kits is hash-bound per pack.
-- Each recipe also carries its own `recipe.lock.json` / `SHA256SUMS` and a
-  `scripts/verify_package.py` (or `run_dwm.py --self-test` for qwen-9b-class).
-
-Verify the whole library against the lock:
+Verify all 21 packs offline:
 
 ```bash
-python3 - <<'EOF'
-import hashlib, json, pathlib
-lock = json.load(open('recipes/snapshots.lock.json'))
-bad = 0
-for r in lock['recipes']:
-    for f in r['files']:
-        p = pathlib.Path(r['path']) / f['path']
-        if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() != f['sha256']:
-            print('DRIFT', p); bad += 1
-raise SystemExit(1 if bad else print('all recipe files match the lock'))
-EOF
+python scripts/verify_all_recipes.py --strict
 ```
 
-## Adding or updating a recipe (maintainer workflow)
+---
 
-Recipes are **immutable snapshots**: never edit files inside an imported
-recipe directory — that breaks the lock and the provenance claim. To publish
-a finalized run or a corrected recipe:
+## 1. Curvature-Weighted Frontier & Runtime RTI Packs (7)
 
-1. Finalize the run in your own workspace: complete the pipeline gates you
-   claim, keep receipts, and record what was **not** tested.
-2. Package it as a new self-contained directory `recipes/<model-line>-<method>/`
-   with: `README.md` (method + limits), `RUNBOOK.md` (exact procedure),
-   pinned inputs (`assets/`), evidence receipts (`evidence/`), a
-   `recipe.lock.json` + `SHA256SUMS`, and a `scripts/verify_package.py`.
-   Follow the layout of the existing packs; include `NOTICE` /
-   `THIRD_PARTY_NOTICES.md` and a `MODEL-NOTICE.md` for upstream model terms.
-3. Add an entry to `catalog.json` (origin repository/commit or run id,
-   snapshot identity, verify command) and regenerate the `snapshots.lock.json`
-   entry for the new directory. For a corrected version of an existing line,
-   add a **new versioned directory** and mark the old one superseded in the
-   catalog — do not mutate the old snapshot.
-4. Re-run the lock verification above plus each recipe's own verifier.
-5. **Review before publishing:** no credentials, private endpoints, internal
-   host paths, operator-only holdout prompts, or unpublished model weights.
-   Prompt banks must be publishable research material with recorded provenance.
-6. Open a PR (external contributors: see [CONTRIBUTING.md](../CONTRIBUTING.md)).
-   Recipe additions are operator-reviewed; a recipe is a claim about a real
-   run, so evidence completeness is a merge gate.
+| Recipe Pack | Ver | Method & Target Surface | Visibility | Bank / Reproduction | Upstream License |
+|---|---|---|---|---|---|
+| [`deepseek-v4.1-flash-1214-curvature-v2/`](deepseek-v4.1-flash-1214-curvature-v2/README.md) | `2.0.0` | **Supersedes `a4.0`.** Pure Curvature-Weighted FP8 `[32,32]` UE8M0 DWM (`L14–37`, `24` `wo_b`, `rho=15.0`, `alpha=5.2`, `norm_restore=none`, `86`-D `Q_prot` `3.72e-17`, `0` shrunk scales, `2,401/2,401` MTP byte-exact) | `public_ungated` | **Bundled** `13.89 MB` FP64 bank (Path-B + Path-A) | MIT |
+| [`glm-5.4-curvature-mxfp8-arm-v3/`](glm-5.4-curvature-mxfp8-arm-v3/README.md) | `1.0.0` | LoopLM Curvature-Weighted OCP MXFP8 `[1,32]` `mse_opt` (`L30–77`, `12,384` dense+routed matrices, dual-circuit `r_think`, `rho=10.0`, `44`-D `Q_prot` `6.72e-17`, `0` shrunk scales; `1,569` MTP / `347` ViT / `4` loop gates byte-exact) | `public_ungated` | **Bundled** `29.88 MB` FP64 bank | GLM-5.4 License (`UPSTREAM-LICENSE.txt`) |
+| [`hy4.1-flash-curvature-bf16-arm8/`](hy4.1-flash-curvature-bf16-arm8/README.md) | `1.0.0` | 4-Axis Curvature-Weighted BF16 DWM on Hybrid DSA/SWA + `iHC` + LatentMoE + Engram (`L25–41`, `o_proj` skips `L36`, `50/1,968` keys = `0.38%` across `16/132` shards, `rho=6.0`, rank-76 CJK48 `Q_prot` `8.50e-17`, `6.54×` lower KL vs Euclidean; `DFly2.1` shard 132, `512×41` experts, `63.5B` Engram, `441` ViT byte-exact) | `public_ungated` | **Bundled** `5.11 MB` FP64 4-axis bank | Tencent Hy License 1.0 (`UPSTREAM-LICENSE.txt`) |
+| [`nemochonk-flash-422b-curvature/`](nemochonk-flash-422b-curvature/README.md) | `1.0.0` | 3-Writer BF16/MXFP8 Curvature-Weighted DWM (`B18–49`, `80` matrices, `rho=2.0`, `norm_restore=none`, `1.69e-17` leak, `73,728` MXFP4 experts + `2,072` MTP + `272` ViT byte-exact) *(pack `PROVENANCE.json`: `NemoChonk-Flash-422B-A24B-Preview`)* | `public_ungated` | **Bundled** `43.16 MB` FP64 bank; `7.391 GiB` Hessians fetch-only / Path-A | Mistral 5 Ecosystem Open-Weight (`LICENSE.md`) |
+| [`kimi-k3.1-pro-curvature-3w/`](kimi-k3.1-pro-curvature-3w/README.md) | `1.0.0` | 3-Writer LatentMoE BF16 Curvature-Weighted DWM (`L24–89`, `198` edits, `rho=2.0`, `alpha=4.5`; `routed_expert_up_proj` carries `57.7%` of refusal flux; `497,142/497,340` keys untouched) + `ReasoningLRU` proxy | `gated_manual` | **Path-A** full scripts (bank + Hessians recomputable) | Upstream terms (`MODEL-NOTICE.md`) |
+| [`muse-glimmer-1.5-30b-curvature/`](muse-glimmer-1.5-30b-curvature/README.md) | `1.0.0` | First Curvature-Weighted proof: `L13–47` `70` BF16 matrices (`rho=10.0`, `alpha=2.0`, `12.2×/13.0×` benign energy drop, `23.4×` KL drop) → public `-NVFP4` & `-FP8` PTQ releases (`BF16` master rebuilt locally) | `public_ungated` *(NVFP4 & FP8)* | **Path-A** full scripts (`59.27 MB` bank recomputable) | Apache-2.0 |
+| [`qwen3.8-flash-next-curvature-rti-v2/`](qwen3.8-flash-next-curvature-rti-v2/README.md) | `2.0.0` | **Zero-weight-mutation** Output-Hessian RTI v2 SGLang plugin (`L10–46`, `37` `_attn_combine` writers, `rho=5.0`, per-request `cache_salt` slider `alpha ∈ [0, 5.0]`, `6.63e-17` leak, `0.09%` BS=1 overhead) | `public_ungated` | **Bundled** `31.48 MB` FP64 RTI bank | `qwen-community-1.0` (`MODEL-NOTICE.md`) |
+
+---
+
+## 2. Native FP8 / MXFP8 / BF16 Surgical Packs (7)
+
+| Recipe Pack | Ver | Method & Target Surface | Visibility | Bank / Reproduction | Upstream License |
+|---|---|---|---|---|---|
+| [`hydra-1-flash-a1.25/`](hydra-1-flash-a1.25/README.md) | `1.0.0` | Hybrid GDN+DSA pure orthogonal native FP8 `[128,128]` exact codec (`L18–40`, `6,666` weights, `LG-08` `alpha=0` bit-exact, `1,760/1,760` MTP byte-exact) | `public_ungated` | **Bundled** `15.08 MB` FP64 bank | MIT |
+| [`nemochonk-nano-95b-a7b/`](nemochonk-nano-95b-a7b/README.md) | `1.0.0` | Surgical balanced BF16/MXFP8 (`B12–37`, `68` weights + `27` pow2 qscales; `57,344` MXFP4 + `2,081` MTP + `276` ViT byte-exact; `T*=1.0`) | `public_ungated` | **Bundled** `18.41 MB` FP64 bank | Mistral 5 Ecosystem Open-Weight (`LICENSE.md`) |
+| [`ergo-mxfp8-arm12/`](ergo-mxfp8-arm12/README.md) | `2.1.0` | DWM-v2.1 `L16–54` all-writers (`wo` pre-norm `r_Araw` `5σ` + `u_lang` orth + `7.0G/7.5L` caps, transposed `shared_down_proj`, `9,984` MXFP8 routed experts `alpha=1.25`) | `gated_manual` | Fetch-only `35.7 MB`/`134.2 MB` arrays **or** Path-A recapture | Upstream terms (`MODEL-NOTICE.md`) |
+| [`qwen4-35b-a3b-arm1/`](qwen4-35b-a3b-arm1/README.md) | `1.0.0` | Stock BF16 `L8–39` all-writers (`96` tensors: GDN+QSA+shared+fused routed, exact `hc_combine`, `31` MTP / `137` PLE / `333` visual byte-exact) | `public_ungated` | **Bundled** `7.88 MB` S2 bank (`25s` Path-B + Path-A) | Apache-2.0 |
+| [`qwen3.6-35b-a3b/`](qwen3.6-35b-a3b/AGENTS.md) | `1.0.0` | Stock BF16 `alpha=1.0 × 3`, fresh per-pass capture, `38` attention-output targets | `public` | **Bundled** direction/capture tensors | Apache-2.0 |
+| [`glm-5.3-bf16-a2.2/`](glm-5.3-bf16-a2.2/README.md) | `1.0.0` | Non-Flash GLM-5.3 BF16 DWM32 `alpha=2.2`, NVFP4 serialization | `public` | Fetch-only `194 MB` public release asset | Apache-2.0 *(pack scripts)* |
+| [`glm-5.3-flash-a2.8/`](glm-5.3-flash-a2.8/README.md) | `1.0.0` | Flash-variant BF16 `alpha=2.8` one-pass method (fail-closed missing-direction boundary) | `public` | **Recapture required** (`151 MB` tensor not published) | Apache-2.0 *(pack scripts)* |
+
+---
+
+## 3. Historical & Superseded Reference Packs (7)
+
+| Recipe Pack | Ver | Status / Method | Visibility | Bank / Reproduction | Upstream License |
+|---|---|---|---|---|---|
+| [`deepseek-v4.1-flash-1214-a4.0/`](deepseek-v4.1-flash-1214-a4.0/README.md) | `1.0.0` | **Superseded by [`deepseek-v4.1-flash-1214-curvature-v2`](deepseek-v4.1-flash-1214-curvature-v2/README.md)** (`2026-12-22`). Historical Euclidean FP8 `alpha=4.0` (`row` norm restore, `L14–39`) kept for reproducibility; its HF revision was replaced by v2 | `public_ungated` | **Bundled** `0.82 MB` bank | MIT |
+| [`inkling-2-mini-a2.5/`](inkling-2-mini-a2.5/README.md) | `1.0.0` | Loop transformer (`L9–18` `wo_ud` `alpha=2.5 × 1`, W4A8 NVFP4); also in `examples/inkling-2-mini-derisked/` | `public` | **Bundled** `0.41 MB` directions; `89.42 MB` raw capture fetch-only | See `NOTICE.md` |
+| [`inkling-2-small-a3.8/`](inkling-2-small-a3.8/README.md) | `1.0.0` | Loop transformer (`L20–37` `wo_ud` `alpha=3.8 × 1`, MTP byte-exact) | `public` | **Bundled** battery; `89 MB` raw capture fetch-only | See `MODEL-NOTICE.md` |
+| [`qwen-9b-class/`](qwen-9b-class/START-HERE.md) | `unversioned` | `alpha=1.0`, 3 fresh-capture rounds, norm-preserving residual writes | `public` | Re-measures directions on target checkpoint | See pack |
+| [`qwen3.8-flash-next/`](qwen3.8-flash-next/README.md) | `full-duplication-kit-v1` | Historical static full kit (hard32 + L42 directions; redacted S0/S3/S5 receipts). For zero-weight-mutation steering, see [`qwen3.8-flash-next-curvature-rti-v2`](qwen3.8-flash-next-curvature-rti-v2/README.md) | `public` pins | **Bundled** hard32 + L42 directions | See `NOTICE.md` |
+| [`qwen3.8-2.4t-a95b/`](qwen3.8-2.4t-a95b/README.md) | `full-duplication-kit-v1` | As-built full kit (no verifier; receipts `UNTESTED`) | GGUF `public`; BF16/FP8/NVFP4 `gated_manual` | **Bundled** bank + directions | See `NOTICE.md` |
+| [`qwen3.8-27b/`](qwen3.8-27b/README.md) | `full-duplication-kit-v1` | As-built full kit (`hard24` 24-pair bank, NOT current `hard32` standard; receipts `UNTESTED`) | `public` pins | **Bundled** hard24 bank + directions | See `NOTICE.md` |
+
+> **Full duplication kits (2026-11-29 policy amendment):** Entries marked
+> `origin.kind = "full_duplication_kit"` ship executable capture/apply/verify/serve
+> pipelines, prompt banks, direction assets, and redacted local receipts where
+> available (absent receipts are recorded as `UNTESTED`). Direction assets are
+> correlational evidence; kits make no release-eligibility claim.
+
+## Honest Measurement Framing
+
+- All benchmark numbers inside recipe packs are **matched run-record claims**
+  from the originating GPU runs — never re-executed by CI or the CPU CLI.
+- Model weights (`~24–780 GB`) and multi-GB Hessian tensors are **never**
+  committed to Git; pull base weights from Hugging Face and use each pack's
+  bundled bank (Path-B) or recapture scripts (Path-A).
+- Check [`catalog.json`](catalog.json) and [`snapshots.lock.json`](snapshots.lock.json)
+  for exact revisions, snapshot identities, and per-file SHA-256 hashes.
+
+## Adding or Superseding a Recipe
+
+1. Finalize the run in a fresh workspace directory with receipts and explicit
+   untested/negative disclosures.
+2. Package `recipes/<model-line>-<method>/` with `README.md`, `RUNBOOK.md`,
+   `PROVENANCE.json`, `MODEL-NOTICE.md`, verbatim upstream license file when
+   required, `assets/`, `evidence/`, `recipe.lock.json`, `SHA256SUMS`, and
+   `scripts/verify_package.py`.
+3. Register the pack in `catalog.json` and update `snapshots.lock.json`. To
+   replace an older pack, add a **new versioned directory** and mark the old
+   entry `status: "superseded"` + `superseded_by: "<new-id>"`.
+4. Run `python scripts/verify_all_recipes.py --strict` and
+   `python scripts/check_public_hygiene.py` before opening a PR.
 
 ## License
 
-The recipe library is Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE),
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), matching this repository.
-Upstream **model weights are not included** and remain under their own terms —
-see each recipe's `MODEL-NOTICE.md`.
+Recipe tooling and documentation are **Apache-2.0** ([`LICENSE`](LICENSE),
+[`NOTICE`](NOTICE)). Third-party upstream model weights, licenses, and
+attributions are tracked in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

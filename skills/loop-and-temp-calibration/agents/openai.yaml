@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ablagent Loop & Temperature Calibration"
+  short_description: "Calibrate post-DWM operating temperature, gate sidecars, and prevent agentic copy loops"
+  default_prompt: "Use $loop-and-temp-calibration to validate post-DWM temperature sweeps, sidecar A/B results, and KV-safe loop protection."
+
+policy:
+  allow_implicit_invocation: true

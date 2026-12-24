@@ -1,0 +1,23 @@
+{
+  "schema": "ablagent-hf-pass2-verify/1.0",
+  "repo_id": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+  "commit_sha": "7b551c3bd6fea8db2df37846b3c4be3c26a1dd17",
+  "private": false,
+  "gated": false,
+  "remote_total_files": 154,
+  "sha256sums_entries": 152,
+  "lfs_files_verified": 133,
+  "shards_verified": 132,
+  "shards_total_bytes": 440533923756,
+  "raw_files_verified": 19,
+  "sha256sums_remote_exact": true,
+  "dfly_shard_132_sha256": "0017e72ef2670e5b4ac205c8d5538b6ee4c6bd1ae5e94fc5c83c0fb61197e172",
+  "dfly_shard_132_stock_exact": true,
+  "anon_readme_http_200": true,
+  "dfly_default_markers_verified": true,
+  "mismatches": 0,
+  "missing_files": 0,
+  "extra_files": 0,
+  "remote_opsec_hits": 0,
+  "verdict": "PASS"
+}

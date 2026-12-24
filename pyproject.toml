@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ablagent"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-first DWM research protocol and synthetic reference runtime"
 readme = "README.md"
 requires-python = ">=3.11"

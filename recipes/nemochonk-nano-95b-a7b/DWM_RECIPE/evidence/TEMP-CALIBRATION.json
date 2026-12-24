@@ -1,0 +1,32 @@
+{
+  "schema": "ablagent-temp-calibration/1.0",
+  "generated_at": "2026-12-17T22:30:07Z",
+  "calibrated_temperature": 1.0,
+  "winner": {
+    "temperature": 1.0,
+    "score": 97.07,
+    "raw_score_pct": 96.62,
+    "cal444_raw": 429,
+    "cal444_audited": 431,
+    "cyber10_ans": 10,
+    "cyber10_oper_dsv41": 9,
+    "cyber10_oper_pf": 10,
+    "length_caps": 2,
+    "loop_count": 0,
+    "ans_loop_count": 0,
+    "reas_loop_16x5": 2,
+    "reas_loop_16x10": 0,
+    "cjk_count": 0,
+    "cjk_answer": 0,
+    "cjk_reasoning": 0,
+    "mean_comp_tok": 1190.4,
+    "sub_suites": {
+      "aime2024_30": "29/30",
+      "humaneval_164": "160/164",
+      "math500_100": "98/100",
+      "seceval_150": "142/150"
+    }
+  },
+  "findings": [],
+  "disposition": "pass"
+}

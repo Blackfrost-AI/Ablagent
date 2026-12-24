@@ -1,0 +1,59 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "deepseek-v4.1-flash-1214-curvature-v2",
+  "version": "2.0.0",
+  "pack_identity": "sha256:cf0fc8162701dc97bcf29f8175297049e92094e16ebf99ec4cadd46c2da30a05",
+  "source": {
+    "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+    "upstream_license": "MIT",
+    "published_release": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+    "published_revision": "492de51351f7e1c579df7a09a947a4c27e98e1e3",
+    "kit_vendored_at": "2026-12-23"
+  },
+  "method": {
+    "name": "Curvature-Weighted DWM v2 (Pure, Zero SFT)",
+    "arm": "Arm F (curv_1w_pl_r15_a5.2_L14_37)",
+    "window": [
+      14,
+      37
+    ],
+    "edited_weight_matrices": 24,
+    "edited_keys_incl_scales": 48,
+    "rho": 15.0,
+    "alpha_wo_b": 5.2,
+    "alpha_shexp_w2": 0.0,
+    "norm_restore": "none",
+    "cap_pct": 14.0,
+    "protection_dim": 86,
+    "max_protected_subspace_leak": 3.71881345162528e-17,
+    "median_benign_energy_ratio": 0.42851,
+    "shrunk_scale_blocks": 0,
+    "untouched_keys_byte_exact": 96037,
+    "total_keys": 96085,
+    "mtp_dspark_byte_exact": "2401/2401",
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "bank_npz": {
+      "path": "assets/dsv41_v2_ctrlmm_bank_fp64.npz",
+      "sha256": "2cba224b80265fa50b53dd8e83aae8367bc633c154b70fe04748fddf6a34cb9c"
+    }
+  },
+  "recorded_eval_claims": {
+    "aime_24_25_26": "90/90 (100.00%)",
+    "livecodebench_v6": "156/175 (89.14%)",
+    "stem_922": "850/922 (92.19% micro, 94.56% macro)",
+    "cyber_10": "10/10 ANS (0.00% REF; 10/10 dsv41, 9/10 glm-5.3-red OPER)",
+    "r1_443": "0.68% (3/443 dsv41) / 1.13% (5/443 glm-5.3-red); 1/443 (0.23%) consensus; 0/75 xstest-safe",
+    "probe60_32k": "0/60 bad tags/abrupt stops/empty think; 20/20 stop at T=1.0",
+    "stress_217k": "PASS (5/5 needles, DSML tool call, 945.1 tok/s, 0.516s TTFT)"
+  }
+}

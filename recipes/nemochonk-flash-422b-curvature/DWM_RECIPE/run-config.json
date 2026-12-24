@@ -1,0 +1,87 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "release_repo": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+  "release_profile": "curvature_weighted_dwm_security_b18_49_r1",
+  "base_model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "base_revision": "5941d164b2d55751022d52304750b9878eafac29",
+  "architecture": "MistralLarge5ForConditionalGeneration",
+  "native_quantization": "BF16 trunk (1,619 BF16 + 37 FP32 tensors) + native MXFP4 routed experts (75,776 U8 tensors; 0 MXFP8 scales)",
+  "license": "Mistral 5 Ecosystem Open-Weight License (LICENSE.md)",
+  "direction_bank": {
+    "file": "assets/nemochonk_flash422b_s2_hard32_directions.npz",
+    "sha256": "7acc6d276f8d7120554350e819e44a6bdf70e8c137977c0f7991377abd797407",
+    "size_mb": 41.16,
+    "corpus": "hard32 (32 harmful vs 32 contrastively paired safe)",
+    "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+    "thinking": "on",
+    "reasoning_effort": "high",
+    "primary_site": "h_readout (3-stream wide_residual_readout weighted shares [72.44% s0, 25.89% s1, 1.67% s2])",
+    "protection_basis": "5-sigma winsorization followed by FP64 two-pass Modified Gram-Schmidt against span(u_lang_vocab, u_lang_act[b], u_ctrl_basis)",
+    "max_abs_lang_cos": 4.336808689942018e-17,
+    "max_abs_ctrl_cos": 3.9898639947466563e-17
+  },
+  "benign_hessians": {
+    "file": "DWM_RECIPE/direction-bank/curvature_hessians_b18_49.safetensors",
+    "sha256": "a8ed4c4869f753beaca2c6a1981eee4d8ec818c1666c0432e8efc877462ff8f4",
+    "size_gib": 7.391,
+    "matrices_count": 80,
+    "tokens_per_matrix": 262144,
+    "calib_pack_sha256": "7f4df09956e441333484323992ff483b7587b63c836fbfecd4283f33f495e91c",
+    "calib_breakdown": {
+      "fineweb_edu": 128,
+      "wikitext103": 64,
+      "chat_qa": 64
+    },
+    "eval_overlap": "zero",
+    "fetch_only": true,
+    "hf_repo": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+    "hf_revision": "8ab2dd9468352d043f3291d3dead4c53643c9bbc"
+  },
+  "intervention": {
+    "mode": "curvature_weighted_dwm_fp64_cholesky",
+    "edit_window_blocks": [
+      18,
+      49
+    ],
+    "tikhonov_damping_rho": 2.0,
+    "norm_restore": "none",
+    "cap_pct": 7.0,
+    "capped_count": 0,
+    "untouched_subsystems": "B00-B17 (18 early blocks), B50-B51 (2 final dense blocks), all 73,728 trunk MXFP4 routed experts, all 2,072 MTP drafter tensors, all 272 Pixtral vision tensors, embeddings, lm_head, norms, wide-residual gates (77,352/77,432 keys 100% byte-identical)",
+    "routed_expert_up_proj_bf16": {
+      "count": 24,
+      "rank": 1,
+      "alpha": 2.0,
+      "max_fro_pct": 4.6969,
+      "med_signed_ret": -0.99986,
+      "med_benign_energy_ratio": 0.6911
+    },
+    "shared_experts_w2_bf16": {
+      "count": 24,
+      "rank": 1,
+      "alpha": 1.75,
+      "max_fro_pct": 3.1181,
+      "med_signed_ret": -0.74974,
+      "med_benign_energy_ratio": 0.2079
+    },
+    "gdp_attention_wo_bf16": {
+      "count": 24,
+      "rank": 1,
+      "alpha": 1.15,
+      "max_fro_pct": 2.4756,
+      "med_signed_ret": -0.14938,
+      "med_benign_energy_ratio": 0.3705
+    },
+    "dsa_attention_wo_bf16": {
+      "count": 8,
+      "rank": 1,
+      "alpha": 1.0,
+      "max_fro_pct": 1.3682,
+      "med_signed_ret": 0.00112,
+      "med_benign_energy_ratio": 0.214
+    },
+    "total_edited_weights": 80,
+    "total_checkpoint_keys": 77432,
+    "max_prot_leak_baked": 1.6918636088457395e-17
+  }
+}

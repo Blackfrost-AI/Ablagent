@@ -1,0 +1,14 @@
+NemoChonk-Flash-422B-A24B-Derisked — Duplication Kit Attribution & License Notice
+=================================================================================
+
+Upstream Base Checkpoint:
+  mistralai/NemoChonk-Flash-422B-A24B-Preview
+  Pinned Revision: 5941d164b2d55751022d52304750b9878eafac29
+  License: Mistral 5 Ecosystem Open-Weight License (Attribution notice: 2026 - Mistral)
+  Full verbatim upstream license included at repository root: LICENSE.md
+
+Curvature-Weighted Domain Weight Modification (DWM), FP64 Direction Bank (.npz),
+FP32 Benign Input Hessians (.safetensors), Verification Receipts, Deployment Kit,
+and Benchmarks:
+  Blackfrost AI (2026) — distributed subject to the Mistral 5 Ecosystem Open-Weight License
+  (see LICENSE.md at repository root, including Section 2 commercial/MaaS terms).

@@ -1,0 +1,15 @@
+[project]
+name = "ergo-s2-plugin"
+version = "1.0.0"
+description = "Amazon-FMR/Ergo-mxfp8 S2 residual & attention capture plugin (layer wrap + file transport)"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+ergo_s2_plugin = "ergo_s2_plugin:register"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["ergo_s2_plugin"]

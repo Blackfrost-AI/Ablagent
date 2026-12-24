@@ -1,0 +1,13 @@
+Nano-95B-A7B-DERISKED — Duplication Kit Attribution & License Notice
+=====================================================================
+
+Upstream Base Checkpoint:
+  mistralai/NemoChonk-Nano-95B-A7B-Preview
+  Pinned Revision: 9cd610c3f4de49ebdaed5ca745acee74757713d6
+  License: Mistral 5 Ecosystem Open-Weight License (Attribution notice: 2026 - Mistral)
+  Full verbatim upstream license included at repository root: LICENSE.md
+
+Domain Weight Modification (DWM), Direction Bank (.npz), Verification Receipts,
+Deployment Kit, and Benchmarks:
+  Blackfrost AI (2026) — distributed subject to the Mistral 5 Ecosystem Open-Weight License
+  (see LICENSE.md at repository root, including Section 2 commercial/MaaS terms).

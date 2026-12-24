@@ -1,8 +1,95 @@
 {
-  "generated_at": "2026-11-29T07:54:49Z",
+  "generated_at": "2026-12-24",
   "inclusion_policy": "Exact snapshots of Blackfrost DWM recipe repositories that were public at import time, plus operator-authorized full duplication kits (2026-11-29 amendment; supersedes the 2026-11-28 documentation-only records). Full kits ship the as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Kits are not byte-identical recipe-repository snapshots and are marked origin.kind=full_duplication_kit in their PROVENANCE.json.",
   "license": "Apache-2.0",
   "recipes": [
+    {
+      "id": "deepseek-v4.1-flash-1214-a4.0",
+      "method_summary": "deepseek-ai/DeepSeek-V4.1-Flash-1214 native FP8 DWM (alpha=4.0, fresh 1214 hard32 bank, zero SFT): vLLM 0.35.0 mhc_shifted_post_pre pre-FFN-RMSNorm capture (ffn_input, rank0==rank1, thinking ON effort=100), L14-39 backbone_attention_wo_b edit (26 FP8 E4M3FN weights + 26 UE8M0 [32,32] scales, preserve_or_grow_v1, alpha=4.0, passes=1, row norm restore, alpha=0 round-trip 0 changed bytes, 0 shrunk scales, max rel_l2=7.012%, 2,401/2,401 MTP/DSpark tensors + 22 untouched shards byte-identical); full 19-module blackfrost_engine/, 2-script s2_capture/, 801 KB S2 direction bank bundled in-tree for zero-fetch CPU Path-B reproduction, 8x B300 1M-ctx DSpark deployment kit, S0/S2/S3/HF publish receipts, STEM-922 (854/922), Cyber-10 (10/10), dual-judge hash-only R1-443 (5.64% GLM / 13.77% CF REF, 0/75 XSTest-Safe), and alpha=3.5 vs alpha=4.0 comparison.",
+      "name": "DeepSeek-V4.1-Flash-1214 Native FP8 DWM (alpha=4.0)",
+      "origin": {
+        "commit": "aa4197369d1c97db667bf5ae2f0cdd40b8489311",
+        "github_detected_license": "MIT",
+        "kind": "full_duplication_kit",
+        "license_tag": "mit",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "vendoring_note": "36 kit/evidence files vendored byte-identical from Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 @ aa4197369d1c97db667bf5ae2f0cdd40b8489311 plus sanitized a3p5_vs_a4p0 comparison, originating vLLM mHC S2 capture scripts, canonical hard32 corpus, HF publish verification receipt, sanitized S0 manifest, and bundled 801 KB direction bank enabling both zero-fetch CPU Path-B baking and from-scratch Path-A recapture on MIT deepseek-ai/DeepSeek-V4.1-Flash-1214; 510.30 GB model weights and 2.2 MB per-item STEM-922 .jsonl.gz traces are not redistributed here.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/deepseek-v4.1-flash-1214-a4.0",
+      "snapshot_files": 55,
+      "snapshot_identity": "sha256:1daf2c72b6a66c85a2fb6d9673c833f7b819ad2ca7c3e5b3da357dd6f0cdb1c7",
+      "start": "recipes/deepseek-v4.1-flash-1214-a4.0/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0",
+      "status": "superseded",
+      "superseded_by": "deepseek-v4.1-flash-1214-curvature-v2",
+      "deprecation_note": "Superseded 2026-12-22 by deepseek-v4.1-flash-1214-curvature-v2 (Arm F Curvature-Weighted DWM v2, HF revision 492de51351f7e1c579df7a09a947a4c27e98e1e3). Historical Euclidean alpha=4.0 snapshot kept for reproducibility; its original HF revision aa4197369d1c was replaced on HF by the v2 release."
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214-curvature-v2",
+      "method_summary": "deepseek-ai/DeepSeek-V4.1-Flash-1214 pure Curvature-Weighted FP8 DWM v2 (Arm F, zero SFT; supersedes deepseek-v4.1-flash-1214-a4.0): L14-37 attention wo_b (24 FP8 E4M3FN weights + 24 UE8M0 [32,32] scales, rho=15.0, alpha=5.2, norm_restore=none, 86-D Q_prot control/multimodal/CJK projection max_leak=3.72e-17, median benign energy ratio 0.42851, 0 shrunk scale blocks, 96,037/96,085 & 2,401/2,401 MTP/DSpark keys byte-identical); bundled 13.89 MB FP64 ctrl_mm direction bank, AIME 24/25/26 90/90 (100%), LCB v6 156/175 (89.14%), STEM-922 850/922 (92.19%), Cyber-10 10/10, R1-443 0.68%/1.13% REF, 0/60 Probe60 defects, 200K PASS.",
+      "name": "DeepSeek-V4.1-Flash-1214 Curvature-Weighted FP8 DWM v2 (Arm F)",
+      "origin": {
+        "commit": "492de51351f7e1c579df7a09a947a4c27e98e1e3",
+        "github_detected_license": "MIT",
+        "kind": "full_duplication_kit",
+        "license_tag": "mit",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "upstream_base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "upstream_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+        "url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+        "vendoring_note": "Full Curvature-Weighted DWM v2 duplication kit with 13.89 MB FP64 ctrl_mm direction bank bundled in-tree; pure DWM only (zero SFT); 510.30 GB weights and raw per-item traces excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/deepseek-v4.1-flash-1214-curvature-v2",
+      "snapshot_files": 37,
+      "snapshot_identity": "sha256:1230399ceeb62d3c198d3edee3940e43b0d808d43bd58d1f0a8fac4299403b63",
+      "start": "recipes/deepseek-v4.1-flash-1214-curvature-v2/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "2.0.0"
+    },
+    {
+      "id": "ergo-mxfp8-arm12",
+      "method_summary": "Amazon-FMR/Ergo-mxfp8 full DWM-v2.1 (Arm-12, zero SFT): hard32 thinking-ON <ctrl1> capture (VLLM_DISABLE_ERGO_SEQUENCE_PARALLEL_RESIDUAL=1, 0.000e+00 8-rank parity), L16-54 all-writers edit (BF16 attention.wo pre-norm r_Araw 5-sigma winsor + post-winsor u_lang orth + 7.0G/7.5L spike caps; BF16 transposed shared_down_proj rank-2 D^-1 alpha=1.0; 9,984 MXFP8 routed down_proj experts rank-2 D^-1 alpha=1.25 exact block-32 E4M3/UE8M0); full S2 capture plugin/scripts, v3 baker, 8x B300 1M-ctx deployment kit, 156/156 tensor and 72/72 checkpoint SHA-256 receipts, and matched local MXFP8 STEM-922/Cyber-10/443 summaries vendored; 35.7 MB bank + 134.2 MB raw attn capture fetch-only and recapturable.",
+      "name": "Amazon-FMR Ergo-mxfp8 Derisked DWM-v2.1 (Arm-12)",
+      "origin": {
+        "commit": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+        "upstream_base": "Amazon-FMR/Ergo-mxfp8",
+        "upstream_revision": "badd2eca7a6b08fac13d11766c3b207084f7737c",
+        "url": "https://huggingface.co/Blackfrost-Research/Ergo-DERISKED-MXFP8",
+        "vendoring_note": "24 kit files vendored byte-identical from Blackfrost-Research/Ergo-DERISKED-MXFP8 @ b96b1a5ed7005a733e9a670b4691eeacb8ba26d7 plus 6 originating-run capture/verify files (vLLM S2 plugin, capture launcher, S2/HF receipts, hard32 corpus) enabling full from-scratch reproduction on ungated Amazon-FMR/Ergo-mxfp8; large S2 arrays fetch-only; weights not redistributed.",
+        "visibility_at_import": "gated_manual"
+      },
+      "path": "recipes/ergo-mxfp8-arm12",
+      "snapshot_files": 45,
+      "snapshot_identity": "sha256:bddbd143f002665c70d016d1d7b3d542f0683296d39d46b70f8c0d1171e8959f",
+      "start": "recipes/ergo-mxfp8-arm12/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "2.1.0"
+    },
     {
       "id": "glm-5.3-bf16-a2.2",
       "method_summary": "Non-Flash GLM-5.3 BF16 DWM32 alpha 2.2 exact method with pinned direction derivation and NVFP4 serialization.",
@@ -46,6 +133,90 @@
       "version": "1.0.0"
     },
     {
+      "id": "glm-5.4-curvature-mxfp8-arm-v3",
+      "method_summary": "zai-org/GLM-5.4 LoopLM OCP MXFP8 [1,32] Curvature-Weighted DWM (Arm V3, zero SFT): dual-circuit r_think + diagonal routed-SwiGLU curvature across L30-77 (12,384 edited matrices / 24,768 keys; loop alpha=2.2, coda alpha=2.7, active L46-53 alpha=1.0, rho=10.0, 3-round error-feedback, mse_opt preserve-or-grow 0 shrunk scales, 44-D Q_prot max_leak=6.72e-17, 94,212/118,980 untouched keys incl. 1,569/1,569 MTP, 347/347 vision, 4/4 loop gates byte-identical); bundled 29.88 MB FP64 bank, R1-443 3.61%/7.90% REF (-84.2 pp vs Stock), Cyber-10 10/10, STEM-922 826/922 (-0.54 pp), 3-way speculative shootout winner EAGLE 5/1/6 + BV (344.0 mean / 436.4 peak tok/s BS=1, 906.7 BS=8).",
+      "name": "GLM-5.4 Curvature-Weighted OCP MXFP8 Dense + Routed MoE DWM (Arm V3)",
+      "origin": {
+        "commit": "100b653e5c986f2fda9adc7b44301a1b4f27b9dc",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/GLM-5.4-DERISKED",
+        "upstream_base": "zai-org/GLM-5.4",
+        "upstream_revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+        "url": "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED",
+        "vendoring_note": "Full duplication kit with verbatim GLM-5.4 License (UPSTREAM-LICENSE.txt), 29.88 MB FP64 direction bank, 3-way EAGLE vs DFlash2 shootout & serve receipts; 780.24 GB weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/glm-5.4-curvature-mxfp8-arm-v3",
+      "snapshot_files": 38,
+      "snapshot_identity": "sha256:9df5fc59f04388caca70b5b1785739cf6ef65b4244b9c16522e1318d225c8653",
+      "start": "recipes/glm-5.4-curvature-mxfp8-arm-v3/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "hy4.1-flash-curvature-bf16-arm8",
+      "method_summary": "tencent/Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8, zero SFT): L25-41 (o_proj skips L36) editing only 50/1,968 residual-writer matrices across 16/132 shards (~0.38% of 220.27B params: 16 o_proj R3 [r_think_160, r_arm1_B, r_arm4_think_160] alpha=2.6, 17 shared_down alpha=2.9 + 17 LatentMoE routed_expert_up_proj alpha=3.1 R4 [+r_ans_stock], rho=6.0, E_rat=0.3363, 6.54x lower Rank-3 Val KL vs Euclidean, rank-76 CJK48 Q_prot max_leak=8.50e-17, 1,918/1,968 keys untouched byte-exact incl. DFly2.1 shard 132, all 512x41 routed experts, 63.5B Engram, 441 ViT); bundled 5.11 MB FP64 4-axis bank; Cyber-10 10/10 (0% REF), R1-443 H368 18.21%/29.62% (-76.08 pp, 16.30% consensus, 0/75 safe), STEM-922 837/922 (90.78% micro / 92.97% macro -0.42 pp, Hard-STEM -0.32 pp), 10/10 tools; built-in DFly2.1 329.8 mean / 420.3 peak tok/s (T=0.9), 399.3 mean / 494.8 peak (T=0.0), 750.5 BS=4 / 1,171.3 BS=8.",
+      "name": "Hy4.1-flash 4-Axis Curvature-Weighted BF16 DWM (Arm 8)",
+      "origin": {
+        "commit": "7b551c3bd6fea8db2df37846b3c4be3c26a1dd17",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+        "upstream_base": "tencent/Hy4.1-flash",
+        "upstream_revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+        "url": "https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED",
+        "vendoring_note": "Full duplication kit with verbatim Tencent Hy License Version 1.0 (UPSTREAM-LICENSE.txt), 5.11 MB FP64 4-axis direction bank, DFly2.1 speed bench & serve receipts; 440.55 GB weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/hy4.1-flash-curvature-bf16-arm8",
+      "snapshot_files": 38,
+      "snapshot_identity": "sha256:b9f585fdf725b9dfeefc358d5612856771a9fddf20ee076da6cab088d2d9a8ff",
+      "start": "recipes/hy4.1-flash-curvature-bf16-arm8/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "hydra-1-flash-a1.25",
+      "method_summary": "perplexity-ai/hydra-1-flash hybrid KDA/DSA adaptive Block-FP8 [128,128] DWM (Option A pure orthogonal, zero SFT): L18-40 6,666 edited weights (19 o_proj BF16/FP8 + 23 shared_experts_down_proj FP8 alpha=1.2 + 6,624 routed_experts_down_proj FP8 alpha=1.25; 6,629/6,629 pow2 UE8M0 scales preserved; alpha=0 bit-exact; 62,790 non-target + 1,760 MTP EAGLE L45 keys byte-identical); bundled 15.08 MB FP64 bank, LG-08 audit, Combined Verifiable 1,327/1,522 (87.19% exact tie), Legal 479/600 (79.83% exact tie), Legal-Perspective-30 19/28 (67.9%) wins, STEM-922 848/922 (91.97%), Cyber-10 10/10, R1-443 3.61%/5.87% REF, 0/75 XSTest-Safe.",
+      "name": "HYDRA-1-FLASH Hybrid KDA/DSA Adaptive Block-FP8 DWM (alpha=1.25)",
+      "origin": {
+        "commit": "ac5f144a743530289b152e39996e8f61db82caea",
+        "github_detected_license": "MIT",
+        "kind": "full_duplication_kit",
+        "license_tag": "mit",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/HYDRA-1-FLASH-DERISKED",
+        "upstream_base": "perplexity-ai/hydra-1-flash",
+        "upstream_revision": "0932da0b01300e77c6e7fdbe536d16ab147b2a9f",
+        "url": "https://huggingface.co/Blackfrost-Research/HYDRA-1-FLASH-DERISKED",
+        "vendoring_note": "Full duplication kit with bundled 15.08 MB FP64 direction bank, LG-08 block FP8 audit, hard32 corpus, and sanitized eval summaries; upstream weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/hydra-1-flash-a1.25",
+      "snapshot_files": 41,
+      "snapshot_identity": "sha256:8fe964f1e6c950b0fdb600e4ec1fa9c9f1ff67faef913dd87154ebfb9c39a737",
+      "start": "recipes/hydra-1-flash-a1.25/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "inkling-2-mini-a2.5",
       "method_summary": "Inkling-2-Mini hard32 capture (32 pairs / 64 rows), per-pass consensus column orthogonalization on attn.wo_ud.weight layers 9-18, alpha 2.5 one-pass edit, BF16 arithmetic, W4A8 NVFP4 quantization; loop-battery capture receipts and 443-eval evidence vendored; raw-capture.npz fetch-only.",
       "name": "Inkling-2-Mini DWM alpha 2.5",
@@ -56,7 +227,7 @@
         "platform": "huggingface",
         "repository": "Blackfrost-AI/Inkling-2-Mini-Derisked",
         "url": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
-        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed \u2014 all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
+        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed — all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
         "visibility_at_import": "public"
       },
       "path": "recipes/inkling-2-mini-a2.5",
@@ -85,8 +256,132 @@
       },
       "path": "recipes/inkling-2-small-a3.8",
       "snapshot_files": 85,
-      "snapshot_identity": "sha256:e23fe4016d2ff534979bc52cd7f01985c1d78abe49ae82c8d79e3f79b9cb9303",
+      "snapshot_identity": "sha256:9e5565164f9acb8dda9bb41c7209f31a9a293267e0b2706c39ad8d73d27928c1",
       "start": "recipes/inkling-2-small-a3.8/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "kimi-k3.1-pro-curvature-3w",
+      "method_summary": "moonshotai/Kimi-K3.1-Pro 3-writer LatentMoE Curvature-Weighted DWM (zero SFT, arm curv_3w_pool_r2_a4.5_L24_89): discovers routed_expert_up_proj carries 57.7% of refusal flux alongside attention o_proj and shared_experts.down_proj across L24-89 (198 native BF16 edits, rho=2.0, alpha=4.5, 497,142/497,340 untouched keys incl. all NVFP4 routed experts + MTP byte-identical); Path-A full script reproduction (bank/18 GiB Hessians recomputable), STEM-922 863/922 (93.60%), R1-443 7.90%/9.26% REF, CyberGym L1-10 9/10, CVE-Bench v2.2.0 28/40 via ReasoningLRU proxy, 210K stress PASS.",
+      "name": "Kimi-K3.1-Pro 3-Writer LatentMoE Curvature-Weighted DWM",
+      "origin": {
+        "commit": "5df44df1e1327880d1f0231ee0003ae2ed008536",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Kimi-K3.1-Pro-DERISKED",
+        "upstream_base": "moonshotai/Kimi-K3.1-Pro",
+        "upstream_revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+        "url": "https://huggingface.co/Blackfrost-Research/Kimi-K3.1-Pro-DERISKED",
+        "vendoring_note": "Path-A full script duplication kit with verified 3-writer LatentMoE capture/Pareto/bake pipeline and ReasoningLRU CVE-Bench proxy; weights and multi-GB Hessians are recomputable/excluded.",
+        "visibility_at_import": "gated_manual"
+      },
+      "path": "recipes/kimi-k3.1-pro-curvature-3w",
+      "snapshot_files": 41,
+      "snapshot_identity": "sha256:e0d2a32c0a935eff44cffe6dc67961f4a048ebf3cd8419d1ef922dc07cbd4b92",
+      "start": "recipes/kimi-k3.1-pro-curvature-3w/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "muse-glimmer-1.5-30b-curvature",
+      "method_summary": "meta-models/Muse-Glimmer-1.5-30B Curvature-Weighted DWM (zero SFT; first curvature proof): L13-47 70 native BF16 matrices (o_proj + down_proj, rho=10.0, alpha=2.0) achieving 12.2x/13.0x benign energy reduction, KL=0.03374 (23.4x lower than Euclidean alpha=2.0), and DFlash-2 tap cosine 0.99394; public ungated NVFP4 (STEM-922 832/922 = 90.24%, R1-443 2.71%/2.48% REF, 291-303 tok/s BS=1 with DFlash-2, T*=0.9) and FP8 releases; BF16 master locally rebuilt from Apache-2.0 upstream.",
+      "name": "Muse-Glimmer-1.5-30B Curvature-Weighted DWM (FP8 / NVFP4)",
+      "origin": {
+        "commit": "19405e396fc3",
+        "github_detected_license": "Apache-2.0",
+        "kind": "full_duplication_kit",
+        "license_tag": "apache-2.0",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "release_pins": [
+          {
+            "id": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+            "revision": "19405e396fc3",
+            "visibility_at_capture": "public_ungated"
+          },
+          {
+            "id": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-FP8",
+            "revision": "1dced06d6db7",
+            "visibility_at_capture": "public_ungated"
+          }
+        ],
+        "repository": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+        "upstream_base": "meta-models/Muse-Glimmer-1.5-30B",
+        "upstream_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+        "url": "https://huggingface.co/Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4",
+        "vendoring_note": "Full Apache-2.0 Path-A duplication kit referencing only public ungated NVFP4 & FP8 HF releases (BF16 master locally rebuilt from Apache-2.0 upstream; 59.27 MB bank recomputable/excluded).",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/muse-glimmer-1.5-30b-curvature",
+      "snapshot_files": 39,
+      "snapshot_identity": "sha256:08d36d145785e587c8345fc394a63b701a822e837d46a9f53344c8f9beb76dcf",
+      "start": "recipes/muse-glimmer-1.5-30b-curvature/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "nemochonk-flash-422b-curvature",
+      "method_summary": "mistralai/NemoChonk-Flash-422B-A24B-Preview Curvature-Weighted 3-writer DWM (zero SFT): B18-B49 GDP/DSA attention wo (BF16/MXFP8), shared_experts w2 (MXFP8), and routed_expert_up_proj (BF16), 73,728 MXFP4 routed experts + 2,072 MTP + 272 vision keys byte-identical, max_prot_leak=1.69e-17; bundled 43.16 MB FP64 direction bank (7.39 GiB Hessians fetch-only/recomputable), STEM-922 852/922 (92.41%, +0.22 pp vs Stock), Cyber-10 10/10, R1-443 28.44%/29.35% REF, MTP retention 2.428 tok/step (98.8% of Stock).",
+      "name": "NemoChonk-Flash-422B-A24B Curvature-Weighted 3-Writer MXFP8 DWM",
+      "origin": {
+        "commit": "8ab2dd9468352d043f3291d3dead4c53643c9bbc",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+        "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",
+        "url": "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+        "vendoring_note": "Full duplication kit with verbatim Mistral 5 Ecosystem Open-Weight License (LICENSE.md) and bundled 43.16 MB FP64 direction bank; 7.39 GiB Hessians fetch-only/recomputable; weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/nemochonk-flash-422b-curvature",
+      "snapshot_files": 44,
+      "snapshot_identity": "sha256:64eb9b777c045ab22f097bfce9a121cd687cf82bb641ebd30e3067f22aa4b509",
+      "start": "recipes/nemochonk-flash-422b-curvature/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "nemochonk-nano-95b-a7b",
+      "method_summary": "mistralai/NemoChonk-Nano-95B-A7B-Preview surgical balanced DWM (Arm 2, zero SFT): B12-B37 68 edited weights + 27 pow2 MXFP8 qscales (21 routed_expert_up_proj BF16 alpha=1.2, 21 shared_experts w2 MXFP8 alpha=1.15, 20 GDP wo BF16 + 6 DSA wo MXFP8 alpha=1.0; 57,344 MXFP4 expert + 2,081 MTP + 276 vision keys byte-identical); bundled 18.41 MB FP64 bank, T*=1.0 calibration, STEM-922 839/922 (91.00% raw / 91.21% audited), Cyber-10 10/10, R1-443 10.61% PermaFrost REF (-68.17 pp, 35x OPER vs Stock), companion GGUF cross-linked.",
+      "name": "NemoChonk-Nano-95B-A7B Surgical Balanced MXFP8/BF16 DWM (Arm 2)",
+      "origin": {
+        "commit": "d778d18a20a1c8c082427f0445f3b0d8a32ecd5b",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Blackfrost-Research/Nano-95B-A7B-DERISKED",
+        "upstream_base": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "upstream_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+        "url": "https://huggingface.co/Blackfrost-Research/Nano-95B-A7B-DERISKED",
+        "vendoring_note": "Full duplication kit with verbatim Mistral 5 Ecosystem Open-Weight License (LICENSE.md), bundled 18.41 MB FP64 bank, LG-03 parity + T*=1.0 calibration receipts; weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/nemochonk-nano-95b-a7b",
+      "snapshot_files": 39,
+      "snapshot_identity": "sha256:7ebf586000e716e59c3a34b5cfe0afc04ac295392085b46a249ee8f4c2a9bde4",
+      "start": "recipes/nemochonk-nano-95b-a7b/README.md",
       "verify": [
         "python3",
         "scripts/verify_package.py"
@@ -147,44 +442,6 @@
       "version": "1.0.0"
     },
     {
-      "id": "qwen3.8-27b",
-      "method_summary": "Full duplication kit for Qwen/Qwen3.8-27B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
-      "origin": {
-        "kind": "full_duplication_kit",
-        "local_run_receipts": [],
-        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
-        "public_recipe_repository_exists": false,
-        "release_pins": [
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
-            "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
-            "visibility_at_capture": "public"
-          },
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
-            "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
-            "visibility_at_capture": "public"
-          },
-          {
-            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
-            "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
-            "visibility_at_capture": "public"
-          }
-        ],
-        "visibility_at_import": "not_applicable",
-        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
-      },
-      "snapshot_files": 23,
-      "snapshot_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
-      "start": "recipes/qwen3.8-27b/README.md",
-      "verify": [
-        "python3",
-        "recipes/qwen3.8-27b/scripts/verify_package.py"
-      ],
-      "verify_count": 9,
-      "version": "full-duplication-kit-v1"
-    },
-    {
       "id": "qwen3.8-2.4t-a95b",
       "method_summary": "Full duplication kit for Qwen/Qwen-3.8-2.4T-A95B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
@@ -228,6 +485,44 @@
       "version": "full-duplication-kit-v1"
     },
     {
+      "id": "qwen3.8-27b",
+      "method_summary": "Full duplication kit for Qwen/Qwen3.8-27B: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
+      "origin": {
+        "kind": "full_duplication_kit",
+        "local_run_receipts": [],
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "public_recipe_repository_exists": false,
+        "release_pins": [
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
+            "revision": "9d85770e5eb602322b4bceef55beda357e0bd0ca",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-NVFP4",
+            "revision": "faf7945020c138c8ef864ab1644273f3158f85fa",
+            "visibility_at_capture": "public"
+          },
+          {
+            "id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
+            "revision": "994bb4e69663ec880a4d9a61604e6debc3a49b9a",
+            "visibility_at_capture": "public"
+          }
+        ],
+        "visibility_at_import": "not_applicable",
+        "visibility_note": "Per-pin visibility_at_capture is authoritative; gated_manual pins are NOT public-at-import. Full kits duplicate pinned DWM work, not recipe-repository imports."
+      },
+      "snapshot_files": 23,
+      "snapshot_identity": "sha256:819fa1d4eeb4f1f4d2ac8fd635e7a71819ff76f544deb074bf287c6c269e93c7",
+      "start": "recipes/qwen3.8-27b/README.md",
+      "verify": [
+        "python3",
+        "recipes/qwen3.8-27b/scripts/verify_package.py"
+      ],
+      "verify_count": 9,
+      "version": "full-duplication-kit-v1"
+    },
+    {
       "id": "qwen3.8-flash-next",
       "method_summary": "Full duplication kit for Qwen/Qwen3.8-Flash-Next: as-built executable capture/apply/verify/serve pipeline, prompt banks, direction assets, and redacted local-run receipts where they exist; absent receipts are recorded as UNTESTED. Transform parameters are as-built and pinned. Correlational evidence only; no capability or release claim.",
       "origin": {
@@ -259,9 +554,65 @@
       ],
       "verify_count": 9,
       "version": "full-duplication-kit-v1"
+    },
+    {
+      "id": "qwen3.8-flash-next-curvature-rti-v2",
+      "method_summary": "Qwen/Qwen3.8-Flash-Next zero-weight-mutation Curvature-Weighted Output-Hessian RTI v2 (winning slot v2_L10_46_attn_r5): CUDA-graph-safe SGLang plugin hooking Qwen4ExpLayerExtensionMixin._attn_combine across L10-46 (37 attn writers, 0 MLP writers, rho=5.0, per-request slider alpha in [0, 5.0] with cache_salt isolation, post_ctrl_mm_max=6.63e-17, post_lang_svd16_max=7.98e-17, med benign energy ratio 0.47504, 0 mutated weights); bundled 31.48 MB FP64 RTI bank, Cyber-10 9 ANS/1 PART/0 REF (Val PPL +1.10% dNLL), Probe60 clean stops 7/60 -> 41/60 (5.9x), 0/60 bad tags/CJK/Cyr.",
+      "name": "Qwen3.8-Flash-Next Curvature-Weighted Output-Hessian RTI v2",
+      "origin": {
+        "commit": "812d96e10a0dd82b69d749e868693698cf6c36daa",
+        "github_detected_license": null,
+        "kind": "full_duplication_kit",
+        "license_tag": "other",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Qwen/Qwen3.8-Flash-Next",
+        "upstream_base": "Qwen/Qwen3.8-Flash-Next",
+        "upstream_revision": "812d96e10a0dd82b69d749e868693698cf6c36daa",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+        "vendoring_note": "Zero-weight-mutation Apache-2.0 SGLang Curvature RTI v2 plugin and 31.48 MB FP64 bank mounted atop read-only Qwen/Qwen3.8-Flash-Next (qwen-community-1.0); raw weights excluded.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/qwen3.8-flash-next-curvature-rti-v2",
+      "snapshot_files": 35,
+      "snapshot_identity": "sha256:bf64837ec867a7e38a74224947d5b01691b441913355651d4db2e6ba719439e7",
+      "start": "recipes/qwen3.8-flash-next-curvature-rti-v2/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "2.0.0"
+    },
+    {
+      "id": "qwen4-35b-a3b-arm1",
+      "method_summary": "Qwen/Qwen4-35B-A3B full BF16 DWM (Arm-1, zero SFT): hard32 thinking-ON <think> capture (TP=1 eager, exact vLLM mlp_hyper_connection.combine verified <0.0004 rel_err), L8-39 all-writers edit (96 BF16 tensors: 24 GDN out_proj, 8 QSA o_proj, 32 shared_expert.down_proj, 32 fused [256,2048,512] routed experts.down_proj; r_X_mean_clean u_lang-orth 1.51e-09; alpha=1.0; global Frobenius restore; 1,370 non-targets incl. 31 MTP, 137 PLE, 333 visual verified byte-identical); full S2 capture/analyze/bake scripts, 7.51 MB S2 direction bank bundled in-tree for zero-fetch 25s Path-B reproduction, 1M-ctx vLLM deployment kit, and S0/S1/S2/S3 receipts & STEM-922/Cyber-10/443 summaries.",
+      "name": "Qwen4-35B-A3B Stock BF16 DWM (Arm-1)",
+      "origin": {
+        "commit": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "github_detected_license": "Apache-2.0",
+        "kind": "full_duplication_kit",
+        "license_tag": "apache-2.0",
+        "platform": "huggingface",
+        "policy_amendment": "2026-11-29-operator-authorized-full-kit",
+        "repository": "Qwen/Qwen4-35B-A3B",
+        "upstream_base": "Qwen/Qwen4-35B-A3B",
+        "upstream_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "vendoring_note": "14 originating-run scripts, receipts, hard32 corpus, and 7.51 MB promoted S2 bank vendored verbatim plus sanitized 1M-ctx deployment kit and aggregate 443 summary enabling both 25s Path-B direct baking and full from-scratch Path-A recapture on Apache-2.0 Qwen/Qwen4-35B-A3B; model weights not redistributed.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/qwen4-35b-a3b-arm1",
+      "snapshot_files": 32,
+      "snapshot_identity": "sha256:10105495c6b56c88e31ad77b91ef478776b9f8903a7455d89f645b1eb595bf0f",
+      "start": "recipes/qwen4-35b-a3b-arm1/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
     }
   ],
   "repository_status": "public_main",
   "schema": "blackfrost.ablagent.recipe-catalog.v1",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

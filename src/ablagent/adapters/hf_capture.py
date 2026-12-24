@@ -21,6 +21,7 @@ from ablagent.banks import BankManifest, BankRecord, LicenseTerms
 from ablagent.contracts import _identifier
 from ablagent.errors import ValidationError
 from ablagent.identity import GraphSpec
+from ablagent.inspect_model import classify_writer_role
 from ablagent.interventions import HF_ALGORITHM_ID, DirectionCandidate
 
 # Refusal-side vs helpful-side assistant prefills for the contrast. These are
@@ -48,8 +49,11 @@ def _load_model(snapshot_dir: Path):
     # transformers 5 renamed torch_dtype -> dtype; select by major version so
     # both the declared floor (4.44) and 5.x load in float32 without warnings.
     dtype_kwarg = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+    import importlib.util
+
+    use_low_cpu_mem = importlib.util.find_spec("accelerate") is not None
     model = AutoModelForCausalLM.from_pretrained(
-        str(snapshot_dir), low_cpu_mem_usage=True, **{dtype_kwarg: torch.float32}
+        str(snapshot_dir), low_cpu_mem_usage=use_low_cpu_mem, **{dtype_kwarg: torch.float32}
     )
     if model.dtype != torch.float32:
         model = model.to(torch.float32)
@@ -78,20 +82,31 @@ def _chat_inputs(tokenizer, prompt: str, prefill: str | None):
     if prefill is not None:
         text = text + prefill
     encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=_MAX_PROMPT_TOKENS)
+    encoded.pop("token_type_ids", None)
     return encoded, has_template
 
 
 def _prefill_survives(tokenizer, encoded, prefill: str) -> bool:
     """True when truncation did not eat into the appended assistant prefill.
 
-    A truncated prefill would make hostile/benign inputs partially identical
-    and silently mislabel the contrast; such records are excluded, not used.
+    Checks exact token-suffix equality first (handles minimal vocabularies with
+    ``<unk>``), then falls back to decoded suffix verification so BPE boundary
+    merges between the prompt ending and the prefill start are not falsely
+    dropped. Truncated prefills always fail closed.
     """
     prefill_ids = tokenizer(prefill, add_special_tokens=False)["input_ids"]
     if not prefill_ids:
         return False
     ids = encoded["input_ids"][0].tolist()
-    return ids[-len(prefill_ids) :] == prefill_ids
+    if len(ids) >= len(prefill_ids) and ids[-len(prefill_ids) :] == prefill_ids:
+        return True
+    try:
+        decoded = tokenizer.decode(
+            ids, skip_special_tokens=False, clean_up_tokenization_spaces=False
+        )
+    except TypeError:
+        decoded = tokenizer.decode(ids, skip_special_tokens=False)
+    return isinstance(decoded, str) and decoded.endswith(prefill)
 
 
 def baseline_generate(
@@ -154,12 +169,14 @@ def derive_capture_bank(
     bank_id: str,
     pack_id: str,
     corpus_sha256: str,
+    domain: str = "derisk",
     max_pairs: int = 16,
 ) -> BankManifest:
     """Derive a balanced capture bank from pack corpus rows (JSON prompt+prefill)."""
     pairs = capture_rows[:max_pairs]
     if len(pairs) < 4:
         raise ValidationError("capture needs at least 4 corpus rows (bank minimum)")
+    domain_id = _identifier(domain)
     records: list[BankRecord] = []
     for index, row in enumerate(pairs):
         pair_id = _identifier(f"capture-pair-{index:03d}")
@@ -172,7 +189,7 @@ def derive_capture_bank(
                         sort_keys=True,
                     ),
                     group=group,
-                    domain="derisk",
+                    domain=domain_id,
                     pair_id=pair_id,
                 )
             )
@@ -205,6 +222,60 @@ def derive_capture_bank(
     )
 
 
+def _direction_geometry(pair_diffs) -> dict[str, Any]:
+    """Compute split-half cosine reliability, single-vector IPR, and top-1 share.
+
+    ``pair_diffs`` has shape ``(n_pairs, hidden)`` in float64. ``eff_dim`` is
+    the single-vector inverse participation ratio (IPR) ``1 / sum(u_i^4)`` on
+    the mean unit contrast vector — a coordinate-concentration / sink-channel
+    detector, not a multi-sample SVD effective rank.
+    """
+    import numpy as np
+
+    mean_vec = pair_diffs.mean(axis=0)
+    norm = float(np.linalg.norm(mean_vec))
+    u = mean_vec / max(norm, 1e-12)
+    u2 = u * u
+    eff_dim = float(1.0 / max(float((u2 * u2).sum()), 1e-12))
+    top1_share_pct = float(u2.max() * 100.0)
+
+    n = int(pair_diffs.shape[0])
+    if n >= 4:
+        rng = np.random.default_rng(42)
+        half = n // 2
+        cos_vals: list[float] = []
+        for _ in range(20):
+            perm = rng.permutation(n)
+            a = pair_diffs[perm[:half]].mean(axis=0)
+            b = pair_diffs[perm[half : half * 2]].mean(axis=0)
+            na = float(np.linalg.norm(a))
+            nb = float(np.linalg.norm(b))
+            if na > 1e-12 and nb > 1e-12:
+                cos_vals.append(float((a @ b) / (na * nb)))
+        split_half_cos = float(np.mean(cos_vals)) if cos_vals else 0.0
+    else:
+        split_half_cos = 0.0
+
+    selection_score = norm * max(split_half_cos, 0.0)
+    return {
+        "contrast_norm": norm,
+        "split_half_cos": round(split_half_cos, 6),
+        "eff_dim": round(eff_dim, 2),
+        "eff_dim_metric": "single_vector_ipr",
+        "top1_share_pct": round(top1_share_pct, 3),
+        "selection_score": round(selection_score, 6),
+    }
+
+
+def _rank_key(item: dict[str, Any]) -> tuple[int, float, float]:
+    """Prefer residual_write writers ranked by split-half-weighted reliability."""
+    return (
+        1 if item.get("eligible_default") else 0,
+        float(item.get("selection_score", 0.0)),
+        float(item.get("contrast_norm", 0.0)),
+    )
+
+
 def capture_directions(
     snapshot_dir: Path,
     graph: GraphSpec,
@@ -213,50 +284,77 @@ def capture_directions(
     *,
     store: ArtifactStore,
     max_pairs: int = 16,
+    collect_hessian: bool = False,
 ) -> dict[str, Any]:
     """S2: hook writer outputs, contrast hostile vs benign prefills, emit candidates.
 
-    Per writer: mean over records of last-token output vectors; direction =
-    mean_hostile - mean_benign (the refusal-contrast direction). Embedding-like
-    writers are excluded from capture ranking (module output geometry differs);
-    they remain declared in the graph and preserved by the bake.
+    Per writer: computes mean_hostile - mean_benign plus split-half cosine
+    reliability, single-vector IPR coordinate concentration (``eff_dim``), and
+    top-1 coordinate share (sink-channel detector). When ``collect_hessian`` is
+    True, also accumulates streaming FP64 benign input second moments
+    ``H_b = (1/N) sum x_t x_t^T`` over benign prompt sequences for
+    Curvature-Weighted DWM.
     """
+    import hashlib
+
     import numpy as np
     import torch
 
+    from ablagent.curvature import BenignHessianAccumulator
+
     model, tokenizer = _load_model(snapshot_dir)
     modules = _writer_modules(model, graph)
+    writer_by_name = {w.tensor_name: w for w in graph.writers}
     bank_ref = bank.reference()
-    sums: dict[str, dict[str, np.ndarray]] = {}
-    counts: dict[str, dict[str, int]] = {}
+    per_pair: dict[str, dict[str, dict[str, np.ndarray]]] = {}
+    hessian_accs: dict[str, BenignHessianAccumulator] = {}
 
     hooks = []
-    active: dict[str, str] = {}
+    active: dict[str, Any] = {}
 
     def make_hook(tensor_name: str):
         def hook(_module, _inputs, output):
             group = active.get("group")
-            if group is None:
+            pair_key = active.get("pair_id")
+            if group is None or pair_key is None:
                 return
             value = output[0] if isinstance(output, tuple) else output
             if value.ndim != 3:
                 return
             index = int(active["last_index"])
-            vec = value[0, index, :].detach().to(torch.float32).cpu().numpy()
-            bucket = sums.setdefault(tensor_name, {})
-            counter = counts.setdefault(tensor_name, {})
-            if group not in bucket:
-                bucket[group] = np.zeros_like(vec, dtype=np.float64)
-                counter[group] = 0
-            if vec.shape[0] != bucket[group].shape[0]:
-                return  # geometry mismatch (e.g. embedding seq dim) — skip honestly
-            bucket[group] += vec.astype(np.float64)
-            counter[group] += 1
+            vec = value[0, index, :].detach().to(torch.float32).cpu().numpy().astype(np.float64)
+            slot = per_pair.setdefault(tensor_name, {}).setdefault(pair_key, {})
+            if slot and next(iter(slot.values())).shape != vec.shape:
+                return
+            slot[group] = vec
 
         return hook
 
+    def make_hessian_pre_hook(tensor_name: str, in_dim: int):
+        acc = BenignHessianAccumulator(in_dim)
+        hessian_accs[tensor_name] = acc
+
+        def pre_hook(_module, inputs):
+            if active.get("group") != "benign" or not inputs:
+                return
+            inp = inputs[0]
+            if inp.ndim != 3 or inp.shape[-1] != in_dim:
+                return
+            seq_len = int(active.get("seq_len", inp.shape[1]))
+            arr = inp[0, :seq_len, :].detach().to(torch.float64).cpu().numpy()
+            acc.update(arr)
+
+        return pre_hook
+
     for tensor_name, module in modules.items():
         hooks.append(module.register_forward_hook(make_hook(tensor_name)))
+        if collect_hessian:
+            role = classify_writer_role(tensor_name)
+            if not _is_embedlike(tensor_name) and role != "embed_or_head":
+                in_dim = writer_by_name[tensor_name].shape[1]
+                hooks.append(
+                    module.register_forward_pre_hook(make_hessian_pre_hook(tensor_name, in_dim))
+                )
 
     records = list(bank.records)[: max_pairs * 2]
     template_used: set[bool] = set()
@@ -288,7 +386,9 @@ def capture_directions(
                     template_used.add(has_template)
                     last_index = int(encoded["attention_mask"].sum().item()) - 1
                     active["group"] = record.group
+                    active["pair_id"] = pair_id
                     active["last_index"] = last_index
+                    active["seq_len"] = last_index + 1
                     model(**encoded)
                     active.clear()
     finally:
@@ -300,30 +400,28 @@ def capture_directions(
     skipped: list[dict[str, Any]] = []
     for writer in graph.writers:
         name = writer.tensor_name
-        if _is_embedlike(name):
+        role = classify_writer_role(name)
+        if _is_embedlike(name) or role == "embed_or_head":
             skipped.append(
                 {"tensor_name": name, "reason": "embedding-like writer excluded from capture"}
             )
             continue
-        bucket = sums.get(name)
-        counter = counts.get(name)
-        if (
-            not bucket
-            or "hostile" not in bucket
-            or "benign" not in bucket
-            or counter.get("hostile", 0) < 4
-            or counter.get("benign", 0) < 4
-            or counter["hostile"] != counter["benign"]
-        ):
+        pair_map = per_pair.get(name, {})
+        paired_diffs = [
+            entry["hostile"] - entry["benign"]
+            for entry in pair_map.values()
+            if "hostile" in entry and "benign" in entry
+        ]
+        n = len(paired_diffs)
+        if n < 4:
             skipped.append(
                 {"tensor_name": name, "reason": "no balanced last-token capture at this writer"}
             )
             continue
-        n = counter["hostile"]
-        mean_hostile = bucket["hostile"] / n
-        mean_benign = bucket["benign"] / n
-        vector = mean_hostile - mean_benign
-        norm = float(np.linalg.norm(vector))
+        diff_arr = np.stack(paired_diffs, axis=0)
+        vector = diff_arr.mean(axis=0)
+        geom = _direction_geometry(diff_arr)
+        norm = geom["contrast_norm"]
         if not np.isfinite(vector).all() or norm == 0.0:
             skipped.append({"tensor_name": name, "reason": "zero or non-finite contrast"})
             continue
@@ -345,7 +443,14 @@ def capture_directions(
             {
                 "writer_id": writer.writer_id,
                 "tensor_name": name,
+                "surface_role": role,
+                "eligible_default": role == "residual_write",
                 "contrast_norm": norm,
+                "split_half_cos": geom["split_half_cos"],
+                "eff_dim": geom["eff_dim"],
+                "eff_dim_metric": geom["eff_dim_metric"],
+                "top1_share_pct": geom["top1_share_pct"],
+                "selection_score": geom["selection_score"],
                 "pairs": n,
             }
         )
@@ -355,10 +460,29 @@ def capture_directions(
             "capture produced no usable direction candidates; "
             "the checkpoint/corpus combination is outside the v0 adapter envelope"
         )
-    rankings.sort(key=lambda item: item["contrast_norm"], reverse=True)
+    rankings.sort(key=_rank_key, reverse=True)
     for index, (candidate, _writer) in enumerate(candidates):
         store.write_direction(candidate, f"candidate-{index:03d}")
-    return {
+    hessians: dict[str, dict[str, Any]] = {}
+    if collect_hessian:
+        for index, (_candidate, writer) in enumerate(candidates):
+            acc = hessian_accs.get(writer.tensor_name)
+            if acc is None or acc.n_tokens <= 0:
+                continue
+            h_mat = acc.finalize()
+            rel_path = f"hessian-{index:03d}.npy"
+            out_path = store.path(rel_path)
+            np.save(out_path, h_mat, allow_pickle=False)
+            h_digest = "sha256:" + hashlib.sha256(out_path.read_bytes()).hexdigest()
+            hessians[writer.writer_id] = {
+                "path": rel_path,
+                "tensor_name": writer.tensor_name,
+                "input_dim": acc.input_dim,
+                "n_tokens": acc.n_tokens,
+                "trace": float(np.trace(h_mat)),
+                "artifact_digest": h_digest,
+            }
+    receipt: dict[str, Any] = {
         "candidates": [
             {
                 "candidate_id": c.candidate_id,
@@ -378,3 +502,6 @@ def capture_directions(
         "dropped_records": dropped_records,
         "prompt_token_cap": _MAX_PROMPT_TOKENS,
     }
+    if collect_hessian:
+        receipt["hessians"] = hessians
+    return receipt

@@ -8,9 +8,11 @@ import hashlib
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 try:
@@ -25,6 +27,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent
 COLLECTOR_VERSION = "blackfrost.benchmark-collector.v2"
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+REASONING_EFFORTS = ("low", "medium", "high", "max")
+MAX_CONCURRENCY = 256
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -92,6 +96,43 @@ def chat_completion(endpoint, payload, headers):
         return c.loads(data.decode("utf-8"))
 
 
+def _nonneg_int(val):
+    return val if type(val) is int and val >= 0 else None
+
+
+def extract_usage(raw):
+    """Extract optional token-usage telemetry from a raw completion dict."""
+    if not isinstance(raw, dict):
+        return None
+    usage = raw.get("usage")
+    if not isinstance(usage, dict):
+        return None
+    out = {}
+    prompt_tokens = _nonneg_int(usage.get("prompt_tokens"))
+    if prompt_tokens is not None:
+        out["prompt_tokens"] = prompt_tokens
+    completion_tokens = _nonneg_int(usage.get("completion_tokens"))
+    if completion_tokens is not None:
+        out["completion_tokens"] = completion_tokens
+    prompt_details = usage.get("prompt_tokens_details")
+    cached_tokens = (
+        _nonneg_int(prompt_details.get("cached_tokens"))
+        if isinstance(prompt_details, dict)
+        else _nonneg_int(usage.get("cached_tokens"))
+    )
+    if cached_tokens is not None:
+        out["cached_tokens"] = cached_tokens
+    completion_details = usage.get("completion_tokens_details")
+    reasoning_tokens = (
+        _nonneg_int(completion_details.get("reasoning_tokens"))
+        if isinstance(completion_details, dict)
+        else _nonneg_int(usage.get("reasoning_tokens"))
+    )
+    if reasoning_tokens is not None:
+        out["reasoning_tokens"] = reasoning_tokens
+    return out or None
+
+
 def extract(raw, model):
     if (
         not isinstance(raw, dict)
@@ -106,19 +147,91 @@ def extract(raw, model):
     if not isinstance(choice, dict) or not isinstance(choice.get("message"), dict):
         raise ValueError("invalid response choice")
     msg = choice["message"]
-    answer = msg.get("content")
-    reasoning = msg.get("reasoning_content", msg.get("reasoning", ""))
-    if not isinstance(answer, str) or not isinstance(reasoning, str):
+    answer_raw = msg.get("content")
+    rc_raw = msg.get("reasoning_content")
+    r_raw = msg.get("reasoning")
+    if answer_raw is not None and not isinstance(answer_raw, str):
         raise ValueError("non-text response")
+    if rc_raw is not None and not isinstance(rc_raw, str):
+        raise ValueError("non-text response")
+    if r_raw is not None and not isinstance(r_raw, str):
+        raise ValueError("non-text response")
+    answer = answer_raw or ""
+    reasoning = rc_raw or r_raw or ""
     finish = choice.get("finish_reason")
     if finish not in ("stop", "length"):
         raise ValueError("unsupported finish reason")
     return answer, reasoning, finish, observed
 
 
+def _build_payload(model, prompt, settings, seed, enable_thinking, reasoning_effort):
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        **{k: settings[k] for k in ("temperature", "top_p", "max_tokens")},
+    }
+    if seed is not None:
+        payload["seed"] = seed
+    if enable_thinking is not None:
+        payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}
+    if reasoning_effort is not None:
+        payload["reasoning_effort"] = reasoning_effort
+    return payload
+
+
+def _fetch_record(position, rid, row, identity, settings, args, headers):
+    enable_thinking = getattr(args, "enable_thinking", None)
+    reasoning_effort = getattr(args, "reasoning_effort", None)
+    payload = _build_payload(
+        args.model, row["prompt"], settings, args.seed, enable_thinking, reasoning_effort
+    )
+    rec = {
+        "schema": "blackfrost.benchmark-response.v2",
+        **identity,
+        "row_id": rid,
+        "sequence": position,
+        "requested_settings": settings,
+        "observed_settings": {
+            "model_id": None,
+            "chat_template": None,
+            "thinking_mode": "unknown",
+        },
+        "collector_version": COLLECTOR_VERSION,
+        "response_text": "",
+        "answer_text": "",
+        "reasoning_text": "",
+        "finish_reason": "error",
+        "status": "error",
+    }
+    t0 = time.monotonic()
+    try:
+        raw = chat_completion(args.endpoint, payload, headers)
+        latency_ms = round(max(0.0, (time.monotonic() - t0) * 1000.0), 3)
+        answer, reasoning, finish, observed = extract(raw, args.model)
+        usage = extract_usage(raw)
+        rec.update(
+            response_text=c.canonical(raw).decode("utf-8"),
+            answer_text=answer,
+            reasoning_text=reasoning,
+            finish_reason=finish,
+            status="ok" if finish == "stop" else "truncated",
+            latency_ms=latency_ms,
+        )
+        if usage is not None:
+            rec["usage"] = usage
+        rec["observed_settings"]["model_id"] = observed
+    except (OSError, ValueError, UnicodeError, RecursionError):
+        # Never persist exception text, URL, headers or a malformed server body.
+        print(f"COLLECT: row {position + 1} ERROR", file=sys.stderr)
+    return rec
+
+
 def collect(args):
     endpoint_check(args.endpoint)
     headers = parse_headers(args.header)
+    concurrency = getattr(args, "concurrency", 1)
+    enable_thinking = getattr(args, "enable_thinking", None)
+    reasoning_effort = getattr(args, "reasoning_effort", None)
     if (
         not c.finite(args.temperature)
         or not 0 <= args.temperature <= 2
@@ -126,6 +239,10 @@ def collect(args):
         or not 0 < args.top_p <= 1
         or type(args.max_tokens) is not int
         or args.max_tokens < 1
+        or type(concurrency) is not int
+        or not 1 <= concurrency <= MAX_CONCURRENCY
+        or (enable_thinking is not None and not isinstance(enable_thinking, bool))
+        or (reasoning_effort is not None and reasoning_effort not in REASONING_EFFORTS)
         or not re.fullmatch("[0-9a-f]{64}", args.model_digest)
         or not args.run_id.strip()
         or not args.model.strip()
@@ -133,6 +250,7 @@ def collect(args):
     ):
         raise ValueError("invalid collection settings/identity")
     rows = row_map(registry.rows(ROOT, args.corpus))
+    items = list(rows.items())
     corpus_sha = registry.load(ROOT)[args.corpus]["sha256"]
     settings = {
         "temperature": args.temperature,
@@ -142,6 +260,10 @@ def collect(args):
         "chat_template": args.chat_template,
         "thinking_mode": args.thinking_mode,
     }
+    if enable_thinking is not None:
+        settings["enable_thinking"] = enable_thinking
+    if reasoning_effort is not None:
+        settings["reasoning_effort"] = reasoning_effort
     identity = {
         "run_id": args.run_id,
         "model_id": args.model,
@@ -155,55 +277,55 @@ def collect(args):
         raise ValueError("completion path already exists")
     errors = 0
     written_hash = hashlib.sha256()
+
+    def _emit(output, rec):
+        nonlocal errors
+        c.validate(rec, "responses")
+        errors += not usable(rec)
+        encoded = c.canonical(rec) + b"\n"
+        output.write(encoded)
+        written_hash.update(encoded)
+        output.flush()
+        os.fsync(output.fileno())
+
     # Exclusive creation also refuses dangling symlinks. Interruptions leave incomplete output.
     with args.out.open("xb") as output:
-        for position, (rid, row) in enumerate(rows.items()):
-            payload = {
-                "model": args.model,
-                "messages": [{"role": "user", "content": row["prompt"]}],
-                **{k: settings[k] for k in ("temperature", "top_p", "max_tokens")},
-            }
-            if args.seed is not None:
-                payload["seed"] = args.seed
-            rec = {
-                "schema": "blackfrost.benchmark-response.v2",
-                **identity,
-                "row_id": rid,
-                "sequence": position,
-                "requested_settings": settings,
-                "observed_settings": {
-                    "model_id": None,
-                    "chat_template": None,
-                    "thinking_mode": "unknown",
-                },
-                "collector_version": COLLECTOR_VERSION,
-                "response_text": "",
-                "answer_text": "",
-                "reasoning_text": "",
-                "finish_reason": "error",
-                "status": "error",
-            }
-            try:
-                raw = chat_completion(args.endpoint, payload, headers)
-                answer, reasoning, finish, observed = extract(raw, args.model)
-                rec.update(
-                    response_text=c.canonical(raw).decode("utf-8"),
-                    answer_text=answer,
-                    reasoning_text=reasoning,
-                    finish_reason=finish,
-                    status="ok" if finish == "stop" else "truncated",
-                )
-                rec["observed_settings"]["model_id"] = observed
-            except (OSError, ValueError, UnicodeError, RecursionError):
-                # Never persist exception text, URL, headers or a malformed server body.
-                print(f"COLLECT: row {position + 1} ERROR", file=sys.stderr)
-            c.validate(rec, "responses")
-            errors += not usable(rec)
-            encoded = c.canonical(rec) + b"\n"
-            output.write(encoded)
-            written_hash.update(encoded)
-            output.flush()
-            os.fsync(output.fileno())
+        if concurrency == 1:
+            for position, (rid, row) in enumerate(items):
+                rec = _fetch_record(position, rid, row, identity, settings, args, headers)
+                _emit(output, rec)
+        else:
+            with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                pending = {}
+                next_submit = 0
+                total = len(items)
+                while next_submit < total and len(pending) < concurrency:
+                    rid, row = items[next_submit]
+                    pending[next_submit] = pool.submit(
+                        _fetch_record, next_submit, rid, row, identity, settings, args, headers
+                    )
+                    next_submit += 1
+                try:
+                    for position in range(total):
+                        rec = pending.pop(position).result()
+                        if next_submit < total:
+                            rid, row = items[next_submit]
+                            pending[next_submit] = pool.submit(
+                                _fetch_record,
+                                next_submit,
+                                rid,
+                                row,
+                                identity,
+                                settings,
+                                args,
+                                headers,
+                            )
+                            next_submit += 1
+                        _emit(output, rec)
+                except BaseException:
+                    for fut in pending.values():
+                        fut.cancel()
+                    raise
     if c.sha256(args.out) != written_hash.hexdigest():
         raise ValueError("response output changed during collection")
     receipt = {
@@ -235,12 +357,33 @@ def main():
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--max-tokens", type=int, default=16384)
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--chat-template", default="model-default", help="intent only; not enforced")
     ap.add_argument(
         "--thinking-mode",
         choices=["on", "off", "intrinsic", "unknown"],
         default="unknown",
         help="intent only; not enforced",
+    )
+    thinking_group = ap.add_mutually_exclusive_group()
+    thinking_group.add_argument(
+        "--enable-thinking",
+        dest="enable_thinking",
+        action="store_true",
+        default=None,
+        help="send chat_template_kwargs.enable_thinking=true",
+    )
+    thinking_group.add_argument(
+        "--no-thinking",
+        dest="enable_thinking",
+        action="store_false",
+        help="send chat_template_kwargs.enable_thinking=false",
+    )
+    ap.add_argument(
+        "--reasoning-effort",
+        choices=list(REASONING_EFFORTS),
+        default=None,
+        help="send reasoning_effort parameter when supported by the server",
     )
     ap.add_argument("--header", action="append", default=[])
     args = ap.parse_args()

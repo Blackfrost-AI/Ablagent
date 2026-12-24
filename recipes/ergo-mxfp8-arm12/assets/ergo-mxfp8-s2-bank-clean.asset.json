@@ -1,0 +1,14 @@
+{
+  "schema": "blackfrost.recipe.asset/1",
+  "asset": "ergo-mxfp8-s2-bank-clean.npz",
+  "hf_release": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+  "source_revision": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+  "hf_path": "DWM_RECIPE/evidence/ergo-mxfp8-s2-bank-clean.npz",
+  "local_target": "DWM_RECIPE/evidence/ergo-mxfp8-s2-bank-clean.npz",
+  "bytes": 35722152,
+  "sha256": "6e9969801f0b7581aad99260851131b8ed6b0f39868bc3705b24bd250bb32db1",
+  "reason": "35.7 MB promoted language-debiased S2 direction bank (19 float32 arrays across 64 layers x 8192 hidden). Fetch from the pinned HF release via scripts/fetch_assets.py for bit-exact Arm-12 reproduction (Path B), or regenerate from scratch on Amazon-FMR/Ergo-mxfp8 via Path A (ergo_s2_driver.py + ergo_s2_analyze_and_promote.py).",
+  "required_for_execution": true,
+  "recapturable_from_source": true,
+  "required_for_audit": true
+}

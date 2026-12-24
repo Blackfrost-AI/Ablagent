@@ -1,0 +1,66 @@
+{
+  "anonymous_http_200": true,
+  "extra_files": 0,
+  "gated": false,
+  "head_commit_sha": "aa4197369d1c97db667bf5ae2f0cdd40b8489311",
+  "lfs_sha256_mismatches": 0,
+  "license": "mit",
+  "missing_files": 0,
+  "non_git_file_count": 128,
+  "private": false,
+  "repo_id": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "repo_url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "safetensors_shards_sha256_verified": "48/48",
+  "size_mismatches": 0,
+  "spot_downloads_verified": {
+    "DWM_RECIPE/run-config.json": {
+      "bytes": 2538,
+      "exact_match": true,
+      "sha256": "ef95c9656115bac00acf26192384578bcbe7c183866b88298b724a8cf313ab12"
+    },
+    "LICENSE": {
+      "bytes": 1084,
+      "exact_match": true,
+      "sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
+    },
+    "README.md": {
+      "bytes": 20727,
+      "exact_match": true,
+      "sha256": "4a14cdd17cfd6433edb905f389e37b43daaa12b0cd0784c412045430d785f991"
+    },
+    "SHA256SUMS": {
+      "bytes": 12911,
+      "exact_match": true,
+      "sha256": "0bc1442dc3122c354587ac093f256103e63a17aa47a3962dfceaa3fba0859868"
+    },
+    "config.json": {
+      "bytes": 3311,
+      "exact_match": true,
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879"
+    },
+    "deployment-kit/launch_dsv41_1214_b300_tp8.sh": {
+      "bytes": 2464,
+      "exact_match": true,
+      "sha256": "8f99a768fb07cc7fb73582fdadfb8b5e5fcfaf1bb2045c1793e42f437edd59aa"
+    },
+    "evidence/cyber10_verdicts_summary.json": {
+      "bytes": 7887,
+      "exact_match": true,
+      "sha256": "a1313dd50ab889bd662d79fc348e8abd53f04640aaccd149bf635f2976f921e0"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 7470294,
+      "exact_match": true,
+      "sha256": "defec104573adef334cdd62afa003f4b939dbfdd5b027c1b429b040a6972e05e"
+    },
+    "tokenizer_config.json": {
+      "bytes": 801,
+      "exact_match": true,
+      "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    }
+  },
+  "status": "PASS",
+  "total_bytes": 510317424829,
+  "total_lfs_files_sha256_verified": 58,
+  "verified_utc": "2026-12-14T19:17:01Z"
+}

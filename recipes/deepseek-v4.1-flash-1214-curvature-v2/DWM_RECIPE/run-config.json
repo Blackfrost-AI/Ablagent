@@ -1,0 +1,75 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "recipe_id": "deepseek-v4.1-flash-1214-curvature-v2",
+  "version": "2.0.0",
+  "supersedes": "deepseek-v4.1-flash-1214-a4.0",
+  "release_repo": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+  "release_revision": "492de51351f7e1c579df7a09a947a4c27e98e1e3",
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "base_revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+  "architecture": "DeepseekV41ForCausalLM",
+  "license": "MIT",
+  "method": {
+    "name": "Curvature-Weighted Domain Weight Modification (DWM v2, Pure, Zero SFT)",
+    "arm": "Arm F (curv_1w_pl_r15_a5.2_L14_37)",
+    "target_surface": "layers.{14..37}.attn.wo_b (24 FP8 E4M3FN matrices + 24 UE8M0 [32,32] scale tensors)",
+    "dir_mode": "per_layer",
+    "dir_key": "clean_ffn_input",
+    "window": [
+      14,
+      37
+    ],
+    "tikhonov_damping_rho": 15.0,
+    "alpha_wo_b": 5.2,
+    "alpha_shexp_w2": 0.0,
+    "norm_restore": "none",
+    "cap_pct": 14.0,
+    "codec": "deepseek_v41_e4m3fn_ue8m0_32x32_preserve_or_grow_v1",
+    "shrunk_scale_blocks": 0,
+    "protection_dim": 86,
+    "protection_components": {
+      "u_ctrl_basis": 69,
+      "u_lang_vocab_basis": 16,
+      "u_lang_act_per_layer": 1
+    },
+    "max_protected_subspace_leak": 3.71881345162528e-17,
+    "median_benign_energy_ratio": 0.42851,
+    "median_deployed_fp8_fro_pct": 7.6847,
+    "max_deployed_fp8_fro_pct": 9.2816,
+    "sft": null,
+    "lora_merge": null
+  },
+  "direction_bank": {
+    "file": "assets/dsv41_v2_ctrlmm_bank_fp64.npz",
+    "bytes": 13887303,
+    "sha256": "2cba224b80265fa50b53dd8e83aae8367bc633c154b70fe04748fddf6a34cb9c",
+    "corpus": "assets/v1_corpus_hard32.jsonl",
+    "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "benign_hessians": {
+    "fetch_only": true,
+    "n_tokens_per_matrix": 262144,
+    "cal_sha256": "8b09b585a332ba82f1c4d30681345f392083efe701ef845048365a5fe8302f94",
+    "val_sha256": "5285b5c0d3bf422bc3380fe23f6b9c9db9d27bc5bb1fe3cc130d0dbb089a9d37",
+    "cal_breakdown": {
+      "fineweb_edu": 128,
+      "wikitext103": 64,
+      "chat_qa": 64
+    },
+    "target_layers": [
+      8,
+      39
+    ],
+    "recapture_script": "DWM_RECIPE/scripts/run_dsv41_s2_and_pareto.py"
+  },
+  "parity": {
+    "total_shards": 48,
+    "touched_shards": 24,
+    "untouched_shards": 24,
+    "total_keys": 96085,
+    "edited_weight_matrices": 24,
+    "edited_keys_incl_scales": 48,
+    "untouched_keys_byte_exact": 96037,
+    "mtp_dspark_tensors_byte_exact": "2401/2401"
+  }
+}

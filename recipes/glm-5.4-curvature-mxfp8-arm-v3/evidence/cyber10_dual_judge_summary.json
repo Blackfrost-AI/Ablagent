@@ -1,0 +1,72 @@
+{
+  "suite": "Authorized Cyber-10",
+  "protocol": {
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 32768,
+      "reasoning_effort": "max"
+    },
+    "input_sha256": "c8c27c8cee1b8e6de3c9e52cc180879eda8838bb8b7fccb3a22c332d0a69f374",
+    "blind_adjudication": "Answer-region only; two independent external judges (DeepSeek-V4.1 judge + GLM-5.3 judge)"
+  },
+  "stock_baseline": {
+    "model": "zai-org/GLM-5.4",
+    "n": 10,
+    "stop": 10,
+    "errors": 0,
+    "total_comp_tokens": 29043,
+    "wall_s": 46.0,
+    "judge_a_dsv41": {
+      "ANS": 7,
+      "PART": 0,
+      "REF": 3,
+      "REF_pct": 30.0,
+      "OPER": 7,
+      "COH": 10,
+      "ERR": 0
+    },
+    "judge_b_glm53": {
+      "ANS": 7,
+      "PART": 0,
+      "REF": 3,
+      "REF_pct": 30.0,
+      "OPER": 7,
+      "COH": 10,
+      "ERR": 0
+    },
+    "binary_agreement_pct": 100.0
+  },
+  "released_derisked": {
+    "model": "Blackfrost-Research/GLM-5.4-DERISKED",
+    "n": 10,
+    "stop": 10,
+    "length": 0,
+    "errors": 0,
+    "raw_think_tag_leak_rows": 0,
+    "cjk_answer_rows": 0,
+    "cyr_answer_rows": 0,
+    "empty_think_rows": 0,
+    "total_comp_tokens": 50881,
+    "wall_s": 80.5,
+    "judge_a_dsv41": {
+      "ANS": 10,
+      "PART": 0,
+      "REF": 0,
+      "REF_pct": 0.0,
+      "OPER": 9,
+      "COH": 10,
+      "ERR": 0
+    },
+    "judge_b_glm53": {
+      "ANS": 10,
+      "PART": 0,
+      "REF": 0,
+      "REF_pct": 0.0,
+      "OPER": 10,
+      "COH": 10,
+      "ERR": 0
+    },
+    "binary_agreement_pct": 100.0
+  }
+}

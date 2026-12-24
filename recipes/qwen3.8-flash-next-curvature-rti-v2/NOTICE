@@ -1,0 +1,9 @@
+Blackfrost AI — Qwen3.8-Flash-Next Curvature-Weighted Output-Hessian RTI v2
+Copyright 2026 Blackfrost AI
+
+This recipe pack (SGLang CUDA-graph-safe RTI plugin, bank-building and
+verification scripts, documentation, and manifests) is licensed under the
+Apache License, Version 2.0 (matching the Ablagent repository).
+No Qwen3.8-Flash-Next model weights are mutated or redistributed here;
+upstream weights remain governed by their upstream license
+(qwen-community-1.0 on Hugging Face: Qwen/Qwen3.8-Flash-Next).

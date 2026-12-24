@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ablagent Serve Gate"
+  short_description: "Prove every model load and every HF upload before it ships"
+  default_prompt: "Use $serve-gate to resolve a serve plan, run the readiness ladder, and gate the publish."
+
+policy:
+  allow_implicit_invocation: true

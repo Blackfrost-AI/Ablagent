@@ -1,0 +1,24 @@
+{
+  "schema": "blackfrost.qwen4_s2_capture.v2",
+  "model_dir": "/host/models/Qwen4-35B-A3B",
+  "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+  "thinking_mode": "on",
+  "reasoning_effort": "high",
+  "last_prompt_token_id": 248068,
+  "prompts_captured": 64,
+  "n_layers": 40,
+  "hidden_size": 2048,
+  "hc_count": 4,
+  "hc_combine_verified": true,
+  "elapsed_s": 195.88,
+  "sha256": {
+    "d_attn.npy": "0315ac151b74dea99bc8caf8caed53738f533c08714bc8190fe103391d7fd68e",
+    "d_mlp.npy": "96285595c1716c217516b7182a8e889821c3c665059fa725a7439d61758c753b",
+    "d_mlp_routed.npy": "e6b8d479379587e40f2bedd01e3b32067d42093b313ff9879b6de9f5582ac70e",
+    "d_mlp_shared.npy": "5a1645e48f747ef9586125541ab21f23faeaa6a272cd8bf74ed6c97197ca3c02",
+    "attn_in.npy": "f0090cda0c7174bab72302d13ace8a03e7e790d6ff71290fdd78fa0f84333588",
+    "mlp_in.npy": "03a567ffce467ee18e7e9dec3bf56f5ca9da2c11817d03cdb81c4e814e754d90",
+    "H_streams.npy": "c09ec45a56aa21acdf841c651ab1fc6a4f295694f8e7c4c4cee26735c4a7ed60",
+    "X_final.npy": "d007544e000e5ccb784f91a1e619f39b94f442875b28c2fadc11a0ad65a78b55"
+  }
+}

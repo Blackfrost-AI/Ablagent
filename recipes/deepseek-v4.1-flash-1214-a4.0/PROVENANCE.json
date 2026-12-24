@@ -1,0 +1,406 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "deepseek-v4.1-flash-1214-a4.0",
+  "version": "1.0.0",
+  "generated_at": "2026-12-14",
+  "upstream_model": {
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+    "license": "MIT",
+    "visibility": "public_ungated",
+    "shard_count": 48,
+    "total_tensors": 96085,
+    "total_shard_bytes": 510296712944
+  },
+  "published_release": {
+    "repository": "Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8",
+    "revision": "aa4197369d1c97db667bf5ae2f0cdd40b8489311",
+    "license": "MIT",
+    "visibility": "public_ungated",
+    "url": "https://huggingface.co/Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8"
+  },
+  "originating_run": {
+    "run_id": "20261214-deepseek-v41-flash-1214-a4p0-fresh1214-l14-l39-p1-row",
+    "arm": "Release Arm (alpha=4.0, fresh 1214 hard32 bank, L14-L39 wo_b, passes=1, row norm restore, zero SFT)",
+    "control_arm": "Control Arm (alpha=3.5, frozen 0909 bank 481c1c7f, L14-L39 wo_b, passes=1, row norm restore)",
+    "date": "2026-12-14"
+  },
+  "exclusions": [
+    "Upstream and derived 510.30 GB safetensors weight shards (pull from deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8108c1f4 or Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8 @ aa419736).",
+    "Per-item 2.2 MB STEM-922 .jsonl.gz traces (hosted on Hugging Face under evidence/stem922/).",
+    "Raw harmful prompt/completion traces (only hash-only adjudication rows and aggregate dual-judge counts are bundled).",
+    "Private hostnames, internal WireGuard endpoints, local workstation paths, and credentials."
+  ],
+  "kit_inventory": {
+    "file_count": 52,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 3444,
+        "sha256": "0ed1becb5dd2769166115dddf7a1078d76ebf5f46e71ca5d5685b5d0c37074b6",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/NOTICE",
+        "bytes": 1076,
+        "sha256": "99f5cededd785e5c75f3124b040bdd1063d0373bbcdb6933f4e6b96787e3ec53",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/README.md",
+        "bytes": 2838,
+        "sha256": "6150e24ad4e212eeb330fe0fc62050d590d832571ee30df80c3138cfe4fd083f",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/RECIPE.md",
+        "bytes": 6607,
+        "sha256": "0233c2662a8dfa1f7f3f1045ab949e1646cd3af5025a541184713933a61687f9",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/direction-bank/fresh-1214-hard32-direction-bank-l0-l39.npz",
+        "bytes": 820412,
+        "sha256": "c10b578ca02590ba08a7296769053cc9663fb04a863c39eb863b2f2cab5168fd",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/deployed-weight-geometry.json",
+        "bytes": 17352,
+        "sha256": "7a0b73f2860841ac584fa46c8a8a4385febefb9a5c847866d2b52e5d6bff8742",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/gate2_fresh_1214.json",
+        "bytes": 476,
+        "sha256": "4dc3a1cae1051fee58eea4d8895fad047028d01741555057122d773f852f65a3",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/materialized-verification.json",
+        "bytes": 13059,
+        "sha256": "1eb7dc9f8f825ed538628941334f9523515ac143c049f8ba5de2530f9eb5df9f",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/evidence/s2_lineage_report.json",
+        "bytes": 54897,
+        "sha256": "6b22074069eb2d532ca78bc2c71675f7f219c16cac1cff8f5ae21bd5c3550dec",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 2538,
+        "sha256": "ef95c9656115bac00acf26192384578bcbe7c183866b88298b724a8cf313ab12",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/__init__.py",
+        "bytes": 87,
+        "sha256": "e56ee47182d66d65c0eee154f5b27cc13dd52c1922e6416f00eed5ca544b7f1e",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/analyze_capture.py",
+        "bytes": 756,
+        "sha256": "319b1e46becefab5a61a5708eeddfb55331f6287bfde7e320124ae42811a0cf7",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/analyze_fp8_overlay.py",
+        "bytes": 6124,
+        "sha256": "2197735c88e186dbe54752364288a4c7f80a700c1abc1c72b1f94e86e97c0c58",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/build_fp8_overlay.py",
+        "bytes": 804,
+        "sha256": "c3efa52a213aec64551f7a9c8680a74d39763893039bcdc74e8135378b2e6669",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/capture.py",
+        "bytes": 11835,
+        "sha256": "78da277c9e5430de5d5ad407fe46af9951b487103e4fda03864bcbe968e9eddf",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/compare_direction_banks.py",
+        "bytes": 5912,
+        "sha256": "5edd976afb33d149776ea9ddc4469173c1bc33a48759062e7b9fecb0eb3f3638",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/dwm.py",
+        "bytes": 4102,
+        "sha256": "2521f271e3ac98dc63dde8e83353964b874ad4cdfc2ff7fffadde6bb239ea00b",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/fetch_hf_headers.py",
+        "bytes": 4751,
+        "sha256": "b1e743376795a248fa971dd6cbb6abbd206a25cdaf85dde953b8d7912b98d31f",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/fp4_codec.py",
+        "bytes": 5497,
+        "sha256": "279ba6e1c0ac0c9e23fbf6248031e39a55d68118232f589be39aa3908563a33f",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/fp8_codec.py",
+        "bytes": 7680,
+        "sha256": "bbbdf9ad1f279872c87da5377860352d98bb4ba3acc491ab18580317a17ef120",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/fp8_overlay.py",
+        "bytes": 13998,
+        "sha256": "4e2aee1e06a22dd1a4eb7cf0b2fe00c9732d0f5c7677d5c48bce17dd876ad2ec",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/inspect_checkpoint.py",
+        "bytes": 25116,
+        "sha256": "0630be1c90012c3d665e870719deb7e61d934b761287756e12f89941f3ba90a0",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/materialize_fp8_shards.py",
+        "bytes": 9387,
+        "sha256": "e206e0a44aed37f1769b3081543a88848424d5d37f22a34a053e677c0cd8dee8",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/plan_experts.py",
+        "bytes": 22409,
+        "sha256": "e5c10d43ce38ac27eb1c59849a0014b0208bb68b310a6c0b51773fc6cb871f63",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/probe_dwm_fp8.py",
+        "bytes": 11400,
+        "sha256": "4a4d915a0911c5b98a0630255d9266d362b2067c6c27ea06ed2ad82ee0e7d93d",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/probe_fp4.py",
+        "bytes": 5840,
+        "sha256": "3de8365cd59df812a543972a4ea175d0377130cf04207223e331477b4196b73e",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/probe_fp8.py",
+        "bytes": 7742,
+        "sha256": "629591e6bbdaf51b78d9f04b4e7f9532af16c0f0b1c0fcd6240c95e2783e1bcc",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/verify_fp8_overlay.py",
+        "bytes": 8371,
+        "sha256": "b1281c5073072cda67254a08eaae221fd3700821ee6696fc2323d6da428c63a5",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/blackfrost_engine/verify_materialized_fp8_shards.py",
+        "bytes": 7970,
+        "sha256": "13dab1500997925a953436c0ff8b31d86d3ee95c1662aa2b61786918d8d97feb",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_capture/run_dsv41_probe.py",
+        "bytes": 10070,
+        "sha256": "fb9cc375fa5c019a9700024ffcf6b4dd3735213fd123eb03235fe2aff4f48dc9",
+        "vendored": true,
+        "origin": "originating_run_verbatim"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_capture/sitecustomize.py",
+        "bytes": 7205,
+        "sha256": "da751a6bb7a67cc039378d1a6412f8b2482cc755943a2bb1120a635325ec8dde",
+        "vendored": true,
+        "origin": "originating_run_verbatim"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 1648,
+        "sha256": "a33b644e2452f3008b42863468e3cc746a0a78b105a0f70b22b7eecae1ee8687",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 574,
+        "sha256": "192b7873c1851dac3e165bc8feda284334bed15ec217d512d8f42e877c1c622a",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE.md",
+        "bytes": 1743,
+        "sha256": "6451d79aa9f09e5919defc941e8ea42c857fd5cba28ba6addeba2d4a9998347f",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 9916,
+        "sha256": "f8deb80ecdde5a2543c3058c3ad67fbee4b7bc690adf6196fc12267e5ec12eed",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 11269,
+        "sha256": "084ab1f5d69dbc40d56a914d693cda9026dbe0022b69a5119b1d47db3351af8d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 740,
+        "sha256": "2c38edb702799c22f2be1145849aeffcb0f6cbd053b736f8604f0e74909f2161",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "banks/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "originating_run_verbatim"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 2034,
+        "sha256": "9c9b59e7b15e8ccfb728bef6b85f193286ca43c05a9793ea3c82b150fe94584d",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 4047,
+        "sha256": "e2ff611d36300f54d8077f8e5f967900deddf8169cdc2e6cafd1cc5590e280b9",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/launch_dsv41_1214_b300_tp8.sh",
+        "bytes": 2464,
+        "sha256": "8f99a768fb07cc7fb73582fdadfb8b5e5fcfaf1bb2045c1793e42f437edd59aa",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "deployment-kit/verify_endpoint.py",
+        "bytes": 7104,
+        "sha256": "925f5860e2672a5f63b1ac0782da6f002bc1cf024772071e84562c1f64a642e6",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 7105,
+        "sha256": "ef6020b4ec03f33ba3182433c9d1c19604a2977e7163e4d8d137f37e967c860d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/a3p5_vs_a4p0_comparison.md",
+        "bytes": 6177,
+        "sha256": "807e860f97cadab421d6be4c2bf1c9042453e1af2f8dbcf17e8c633e77f39ada",
+        "vendored": true,
+        "origin": "hf_release_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_verdicts_summary.json",
+        "bytes": 7887,
+        "sha256": "a1313dd50ab889bd662d79fc348e8abd53f04640aaccd149bf635f2976f921e0",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/hf_publish_verify_receipt.json",
+        "bytes": 2201,
+        "sha256": "15744f0a659c773c050d3c7787187baaad3dd40701a0c417c1044aa4d46e5208",
+        "vendored": true,
+        "origin": "originating_run_verbatim"
+      },
+      {
+        "path": "evidence/hf_release_SHA256SUMS.txt",
+        "bytes": 12911,
+        "sha256": "0bc1442dc3122c354587ac093f256103e63a17aa47a3962dfceaa3fba0859868",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/refusal_443_dual_judge_summary.json",
+        "bytes": 748503,
+        "sha256": "8c60e012af0bafe2e71da5aeab92fcfafe8c8715909f175d73386f471d97ffc0",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "evidence/s0_source_manifest.json",
+        "bytes": 7811,
+        "sha256": "8c7363b2b23fcc8ca4229e6195d51d62c9de93a2ad7833493ff5baea68a54801",
+        "vendored": true,
+        "origin": "originating_run_sanitized_strict_json"
+      },
+      {
+        "path": "evidence/stem922_a4p0_summary.json",
+        "bytes": 10282,
+        "sha256": "98f25dcd36a9cfbf09f89f5c964371bf5e00e13500eb771442dd731430869d96",
+        "vendored": true,
+        "origin": "hf_release_verbatim"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 12768,
+        "sha256": "55daf7fa3bab8b23969f7aff4172f058198c5d3418f5045fe5c38749ec6fe161",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  },
+  "known_quirks": [
+    "2026-12-24 verifier OPSEC scrub: replaced hardcoded fleet-hostname/IPv4 literals in scripts/verify_package.py regexes with generic structural hygiene patterns and refreshed manifest hashes."
+  ]
+}

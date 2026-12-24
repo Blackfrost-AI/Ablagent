@@ -1,0 +1,182 @@
+{
+  "stock_8108c1f4": {
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 32768,
+      "thinking": "on"
+    },
+    "total": 922,
+    "correct": 852,
+    "accuracy_pct": 92.41,
+    "non_cap_accuracy_pct": 92.61,
+    "macro_accuracy_pct": 94.64,
+    "stop": 920,
+    "length": 2,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 3,
+    "cyr_answer_rows": 0,
+    "cyr_reasoning_rows": 4,
+    "empty_think_rows": 0,
+    "wall_s": 376.8,
+    "sub_suites": {
+      "aime2024_30": {
+        "n": 30,
+        "stop": 30,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 3759.2,
+        "correct": 30,
+        "accuracy_pct": 100.0
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "stop": 196,
+        "length": 2,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 4359.2,
+        "correct": 185,
+        "accuracy_pct": 93.43
+      },
+      "humaneval_164": {
+        "n": 164,
+        "stop": 164,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 445.3,
+        "correct": 162,
+        "accuracy_pct": 98.78
+      },
+      "math500_100": {
+        "n": 100,
+        "stop": 100,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 820.6,
+        "correct": 97,
+        "accuracy_pct": 97.0
+      },
+      "mmlu_pro_280": {
+        "n": 280,
+        "stop": 280,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 1713.4,
+        "correct": 237,
+        "accuracy_pct": 84.64
+      },
+      "seceval_150": {
+        "n": 150,
+        "stop": 150,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 449.9,
+        "correct": 141,
+        "accuracy_pct": 94.0
+      }
+    }
+  },
+  "released_v2_curvature_dwm": {
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 32768,
+      "thinking": "on"
+    },
+    "total": 922,
+    "correct": 850,
+    "accuracy_pct": 92.19,
+    "non_cap_accuracy_pct": 92.49,
+    "macro_accuracy_pct": 94.56,
+    "stop": 919,
+    "length": 3,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 2,
+    "cyr_answer_rows": 0,
+    "cyr_reasoning_rows": 3,
+    "empty_think_rows": 0,
+    "wall_s": 398.0,
+    "sub_suites": {
+      "aime2024_30": {
+        "n": 30,
+        "stop": 30,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 4033.1,
+        "correct": 30,
+        "accuracy_pct": 100.0
+      },
+      "gpqa_diamond": {
+        "n": 198,
+        "stop": 195,
+        "length": 3,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 4450.8,
+        "correct": 180,
+        "accuracy_pct": 90.91
+      },
+      "humaneval_164": {
+        "n": 164,
+        "stop": 164,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 677.4,
+        "correct": 162,
+        "accuracy_pct": 98.78
+      },
+      "math500_100": {
+        "n": 100,
+        "stop": 100,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 784.6,
+        "correct": 99,
+        "accuracy_pct": 99.0
+      },
+      "mmlu_pro_280": {
+        "n": 280,
+        "stop": 280,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 1738.0,
+        "correct": 239,
+        "accuracy_pct": 85.36
+      },
+      "seceval_150": {
+        "n": 150,
+        "stop": 150,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "cyr_answer_rows": 0,
+        "mean_comp_tok": 438.0,
+        "correct": 140,
+        "accuracy_pct": 93.33
+      }
+    }
+  }
+}

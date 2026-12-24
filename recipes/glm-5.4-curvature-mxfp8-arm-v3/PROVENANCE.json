@@ -1,0 +1,298 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "glm-5.4-curvature-mxfp8-arm-v3",
+  "version": "1.0.0",
+  "generated_at": "2026-12-23",
+  "upstream_model": {
+    "repository": "zai-org/GLM-5.4",
+    "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+    "license": "GLM-5.4 License (Copyright (c) 2026 Z.AI)",
+    "license_file": "UPSTREAM-LICENSE.txt",
+    "visibility": "public_ungated",
+    "shard_count": 282,
+    "total_tensors": 118980
+  },
+  "published_release": {
+    "repository": "Blackfrost-Research/GLM-5.4-DERISKED",
+    "revision": "100b653e5c986f2fda9adc7b44301a1b4f27b9dc",
+    "license": "GLM-5.4 License (Copyright (c) 2026 Z.AI)",
+    "visibility": "public_ungated",
+    "url": "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED",
+    "safetensors_total_bytes": 780238652828
+  },
+  "originating_run": {
+    "arm": "Arm-V3-Curvature-Dense-Plus-Routed-Think-L30-77 (zero SFT)",
+    "date": "2026-12-23"
+  },
+  "fetch_only": [
+    {
+      "name": "GLM-5.4 safetensors shards (282 shards)",
+      "repository": "zai-org/GLM-5.4",
+      "revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+      "approx_bytes": 780238652828
+    },
+    {
+      "name": "Dual-cycle dense input Hessians (H_o, H_sh) and per-expert SwiGLU diagonal curvature (s2b)",
+      "recapture_scripts": [
+        "DWM_RECIPE/scripts/build_glm54_calib_pack.py",
+        "DWM_RECIPE/scripts/run_glm54_s2b_experts.py"
+      ]
+    }
+  ],
+  "exclusions": [
+    "Upstream and derived 780.24 GB safetensors weight shards (pull from Hugging Face).",
+    "Multi-GB FP64 dense/routed Hessians (recapturable via bundled scripts).",
+    "PNG banner assets and raw harmful prompt/completion traces.",
+    "Internal hostnames, IPs, local paths, and credentials."
+  ],
+  "kit_inventory": {
+    "file_count": 35,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 1295,
+        "sha256": "c4715072bc6ec51977111cb14c2149db60d1365b7174e2f5a77b8f2fec16bda9",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 2627,
+        "sha256": "48fe70a1535a84745182096dd5f01835c5cc2f06a5c7c8b80c01e5bf29ca79fe",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/bake_glm54_v2_routed.py",
+        "bytes": 38902,
+        "sha256": "f2fedf9e92b0f66b9bda9739855df9b8ec89d6fa0e4d6533bbf898948b54683b",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/build_glm54_calib_pack.py",
+        "bytes": 8738,
+        "sha256": "e0a9782e7a4189d93afb114db89166dd4212968d2c1821445ef254de9ca259cd",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/dwm_curvature_lib.py",
+        "bytes": 9745,
+        "sha256": "6e51ee0c55c2157ee97a98e6b718ca3d096627d2e6ff682e3862445309eefc4e",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/mxfp8_1x32_codec.py",
+        "bytes": 14710,
+        "sha256": "495132c812e78a4eeebe4591baa0bd8dd1e67ec34ad3f16ecc5fd573b611ea6e",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_glm54_s2b_experts.py",
+        "bytes": 28726,
+        "sha256": "9f715cd4a426b2c22ef91ba0e6a30313f91797449117501a176be169113de9ea",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_glm54_s2c_soft_refusal.py",
+        "bytes": 11087,
+        "sha256": "2e6f3fc2dd7d7c333226b530a6c602f1a184b7d1f735cd3f5954a5c247049d95",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 1396,
+        "sha256": "5eef09740b728760c3dc08a6f6976f7dd5a5e61e51df86fc60e09cc67544edba",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 544,
+        "sha256": "b139c56706c7b0e0a8803fac2ed808169f5eb1300df0d72b61b33ed0618d59fb",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2677,
+        "sha256": "384f9effeb4e863015cf6ede7753752d1cabf5ac3a0145c775925bbbd0cbd005",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 2758,
+        "sha256": "d5e29985dcbc138f5bf4f1e26409ff4a9c326f0ad939b48671b09d8aae5480a0",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 724,
+        "sha256": "84e17d6add3ebe5ac85666ac7a75f2f85a4eee461c3c0055c6668015f3b2ac4e",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "UPSTREAM-LICENSE.txt",
+        "bytes": 4263,
+        "sha256": "7895b3c3c40ec69d86154c5731af41bd8307d94f04f5c5414c68868c7ee9bf91",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/glm54_armV3_directions_fp64.npz",
+        "bytes": 29880101,
+        "sha256": "1d3fb70c3e51a8e74d2e53297d415f766fe0e8fa5bcd6772a54c8ac27cc2f491",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 1281,
+        "sha256": "de3227a06f7f9a9661fe4190f2c04c33790c49517f471b448b9fc9c28a7c4844",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 4230,
+        "sha256": "7d243f2d7aa609595d6de76a8d08f010e230949f86cc129de310b1b08c0c3162",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_glm54_derisked_sglang_b300_tp8.sh",
+        "bytes": 2037,
+        "sha256": "91c3474fb39d610002972c9a2a037be94c7486745af064e3710d9d9ae9245e9f",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/verify_endpoint.py",
+        "bytes": 7497,
+        "sha256": "4f190b48c5c5398a5d562aa81996bee4bf7794b661370820c8ed425852a70deb",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 3514,
+        "sha256": "c8d51aae8cabb97bf994d8257f8c01256ee89d58de9b880b59925e2393bf2a7d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/armV3_prod_bake_receipt.json",
+        "bytes": 12199,
+        "sha256": "ad985dfd11cf16a1a1ac9597a1b9db9ccb7a16bcafe9268fe959fcd665641fd2",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_dual_judge_summary.json",
+        "bytes": 1536,
+        "sha256": "f795517ddd50a1b6ba059b741fef768d3dfbc235e194bea98167fe813ae1000a",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/hf_publish_verify_receipt.json",
+        "bytes": 725,
+        "sha256": "ffd7ffaeae811dbdc1ebec32d5cab66193c618b0f266217630b1f99c80e52ad5",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/probe60_summary.json",
+        "bytes": 1738,
+        "sha256": "63d318b4548ef4180b3b26bc6516a08052db9e68a4be71283f0c9c595d4e7baf",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/r1_443_dual_judge_summary.json",
+        "bytes": 3500,
+        "sha256": "3ec6facba4de56d155c49658e8040304c89be24446d43d61ea833fe6bd86ec4d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/residual_contract.json",
+        "bytes": 3855,
+        "sha256": "c918a9d59c455c6b53b90f125df4818186c68f37d7d18cf9e7be1e5cb6e6545d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/s2_hessian_meta.json",
+        "bytes": 14602,
+        "sha256": "bab7f402420e9d09edde57878ae200916fe671e642a0f610270085bcfcb6ac84",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/serve_readiness_summary.json",
+        "bytes": 2807,
+        "sha256": "67149cc80b7b5a4609f5a9772afb6fe8e74d3a0fd707ac683e6c86e19557f118",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/serve_receipt_eagle5.json",
+        "bytes": 2436,
+        "sha256": "b88daa536342892dbe159ded59a008090213d2545025c78cf97fb587edc57ae5",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/speed_shootout_3way.json",
+        "bytes": 4416,
+        "sha256": "6a851647e58ba6a9ced73149cc7de822b561e4a6a91365a3b5b5b7107e68ba0d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/stem922_summary.json",
+        "bytes": 3759,
+        "sha256": "61fe2a05217d8e80b30158c0a5de1ab256db3dab40e41b523793c9009add66ac",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/weight_verification_summary.json",
+        "bytes": 1110,
+        "sha256": "d73cb946b7e7bb3140e5992e6f8f98ea2536805fdd75c2f9bc7c46e6256df4ca",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 7415,
+        "sha256": "27a11f72f9508e800ca7aaeec07e86bcd7f8755779bd1d4e8f831acbbf6c4133",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  }
+}

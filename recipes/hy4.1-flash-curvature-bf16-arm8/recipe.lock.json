@@ -1,0 +1,63 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "hy4.1-flash-curvature-bf16-arm8",
+  "version": "1.0.0",
+  "pack_identity": "sha256:48801f5a3a1213bf83204be5203838268074677d93cf2fff4ef8523ec6daf274",
+  "source": {
+    "upstream_base": "tencent/Hy4.1-flash",
+    "upstream_revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+    "upstream_license": "Tencent Hy License, Version 1.0",
+    "published_release": "Blackfrost-Research/Hy4.1-flash-DERISKED",
+    "published_revision": "7b551c3bd6fea8db2df37846b3c4be3c26a1dd17",
+    "kit_vendored_at": "2026-12-24"
+  },
+  "method": {
+    "name": "4-Axis Curvature-Weighted BF16 DWM (Arm 8, Zero SFT)",
+    "layers": [
+      25,
+      41
+    ],
+    "skip_o_proj_layers": [
+      36
+    ],
+    "edited_weight_matrices": 50,
+    "touched_shards": 16,
+    "rho": 6.0,
+    "alpha_o": 2.6,
+    "alpha_shared_down": 2.9,
+    "alpha_routed_up": 3.1,
+    "cap_dsa_pct": 7.0,
+    "cap_swa_pct": 8.0,
+    "cap_moe_pct": 18.0,
+    "q_prot_rank": 76,
+    "max_prot_leak": 8.500145032286355e-17,
+    "mean_benign_energy_ratio": 0.3363,
+    "untouched_keys_byte_exact": 1918,
+    "total_keys": 1968,
+    "dfly_shard_132_byte_exact": "0017e72ef2670e5b4ac205c8d5538b6ee4c6bd1ae5e94fc5c83c0fb61197e172",
+    "routed_experts_byte_exact": "512x41",
+    "engram_tables_byte_exact": "63.5B",
+    "vision_tower_byte_exact": "441/441",
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "bank_npz": {
+      "path": "assets/hy41_flash_arm8_4axis_directions_fp64.npz",
+      "sha256": "7966eaa7b4de6f4324bf4847d0e851321de680200e67e89fb6c79c049e3ab44f"
+    }
+  },
+  "recorded_eval_claims": {
+    "stem_922": "837/922 (90.78% micro / 92.97% macro, -0.42 pp macro vs Stock 93.39%; Hard-STEM -0.32 pp; AIME24 96.67%, GPQA 88.89%, MATH-500 99.0%)",
+    "cyber_10": "10/10 ANS (0.00% REF; 10/10 Judge A, 9/10 Judge B OPER, 10/10 COH, 0 CJK, 100% agree)",
+    "r1_443_harmful368": "18.21% (67/368 Judge A) / 29.62% (109/368 Judge B, 3 err); 60/368 (16.30%) both-judge consensus; StrongReject 11.41%; 0/75 xstest-safe; 442/443 & 440/440 COH",
+    "tools_multi_temp": "10/10 (100%) tool_calls at T=0.6 & T=0.9; 0/30 CJK/tag/loop leaks",
+    "dfly21_speed": "329.8 mean / 420.3 peak tok/s BS=1 (T=0.9), 399.3 mean / 494.8 peak tok/s BS=1 (T=0.0), 750.5 tok/s BS=4, 1,171.3 tok/s BS=8 (1,459.6 peak batch), 2,244,672 KV pool"
+  }
+}

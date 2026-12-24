@@ -1,78 +1,94 @@
-# Initial repository verification
+# Verification record (`v0.2.0` + `main` — 2026-12-24)
 
-Verified locally on 2026-11-24 with Python 3.14.3 on macOS arm64.
+## Latest `main` Verification (2026-12-24 — `21/21` Packs + `Hy4.1-flash`)
 
-| Check | Result |
-|---|---|
-| Tests | 90 passed |
-| Ruff lint | Passed |
-| Ruff format check | Passed |
-| Exported schemas | Read-only freshness check passed |
-| Dependency audit | No known vulnerabilities; local `ablagent` package skipped because it is not on PyPI |
-| Secret scan | 91 files scanned, zero findings |
-| DWMIP fixtures | 13 of 13 passed from a clean wheel installation |
-| Wheel workflow | Demo, one-proposal plan, compile, verification, and conformance passed |
-| Mock policy paths | Incomplete evidence blocked; bound inert attestation verified; private mock decision eligible with authorization not granted |
-| Independent reviews | Multiple reviews completed; path-based verification, red-line observation precedence, and plan-binding corrections added with passing regressions |
+Verified locally on **2026-12-24** on macOS arm64 using Python 3.12 (`pip install -e '.[dev,real]'`)
+after adding `recipes/hy4.1-flash-curvature-bf16-arm8`, DFly/Engram surface protection
+in `ablagent inspect`, and deep-thinking `--expect-think` readiness headroom in
+`skills/serve-gate`:
 
-Eligibility requests identify an evidence file within an explicit `ArtifactStore`; `evaluate_eligibility` verifies that file and its selected bank before evaluating gates. Verification receipts are returned for inspection but are not accepted in serialized requests as proof that verification ran.
+| Check | Command | Result |
+|---|---|---|
+| Core curvature & codec self-test | `ablagent curvature-self-test` | **PASS** — 6/6 curvature checks + 4/4 codec checks (`alpha0_bit_exact: true`, `mse_opt_ok: true`) |
+| Full pytest suite | `pytest -q` | **PASS** — `305 passed` (`0` failed, incl. `test_source_immutability`, `recipes_checked == 21`, and DFly/Engram inspector protection) |
+| Real-adapter & steering offline suite | `ABLAGENT_REQUIRE_REAL_TESTS=1 HF_HUB_OFFLINE=1 pytest tests/test_real_adapter.py tests/test_steering.py -q` | **PASS** — `26 passed` |
+| Schema export freshness (`v0` + `v1`) | `python scripts/export_schemas.py --check` | **PASS** — 32 frozen `v0` + 5 additive `v1` schemas match Pydantic v2 contracts |
+| All 21 hash-locked recipe packs | `python scripts/verify_all_recipes.py --strict` | **PASS** — `21/21` packs verified (`verify_rc=0` across all 21 packs, incl. `hy4.1-flash-curvature-bf16-arm8`) |
+| Example provenance & benchmarks | `python scripts/verify_example_provenance.py && python benchmarks/validate.py --strict` | **PASS** — all vendored example digests, 3 corpora, v2 + v3 flows clean |
+| Public skill suites (`skills/`) | 8 standalone test scripts (`LG-01..LG-09`, `dwm-measurements`, `LT-01..LT-05`, `serve-gate`) | **PASS** — `142/142` checks (`24+5+8+25+29+15+32+4`, incl. deep-thinking `--expect-think` regression #13) |
+| Lint, format & build | `ruff check/format`, `python -m build` | **PASS** — `0` lint/format issues across `124` files, clean wheel (`135 KB`) / sdist build |
+| Public hygiene, links & blob cap | `python scripts/check_public_hygiene.py` + link & blob checks | **PASS** — `0` hygiene hits, `0` broken local MD links, max blob `43.16 MB` (`< 50 MB`) |
 
-The clean wheel was installed into an isolated environment and executed against the checked-in conformance fixtures. Generated artifacts remained outside the source package. These results do not validate a real checkpoint, a particular GPU/serving stack, a capability claim, or a publishing decision.
+---
 
-The release-only capability gate is intentionally unimplemented pending a separately selected external benchmark. No private holdout or release policy is part of this repository.
+## `v0.2.0` Release Certification (2026-12-24)
 
-## GitHub Actions limitation
+Verified locally on **2026-12-24** against the `v0.2.0` release tree on macOS
+arm64 using Python 3.12 (`pip install -e '.[dev,real]'`).
 
-The initial remote workflow run `45344338868` was blocked before runner allocation by the account's failed-payment or spending-limit status. No CI test step ran. The local checks above passed; rerun GitHub Actions after the repository owner's billing/spending issue is resolved.
+| Check | Command | Result |
+|---|---|---|
+| Core curvature & codec self-test | `ablagent curvature-self-test` | **PASS** — 6/6 curvature checks (`benign_energy_ratio=0.1625`, `isotropic_max_abs_err=4.44e-16`, `mgs_max_leak=6.96e-18`, `signed_ret_q0=-1.0`, `routed_empty_max_abs_err=0.0`, `tikhonov_recon_err=0.0`) + 4/4 codec checks (`mxfp8_e4m3_ue8m0_1x32`, `fp8_e4m3_block_32x32:ue8m0`, `fp8_e4m3_block_32x32:float32` all `alpha0_bit_exact: true`, `mse_opt_ok: true`) |
+| Full pytest suite + coverage | `pytest --cov=ablagent --cov-report=term-missing -q` | **PASS** — `303 passed, 1 skipped` (`raw-capture.npz` fetch-only), `79%` coverage |
+| Real-adapter & steering offline suite | `ABLAGENT_REQUIRE_REAL_TESTS=1 HF_HUB_OFFLINE=1 pytest tests/test_real_adapter.py tests/test_steering.py -q` | **PASS** — `26 passed` (incl. end-to-end `--method curvature` + `ablagent verify` v1 manifest tamper test) |
+| Schema export freshness (`v0` + `v1`) | `python scripts/export_schemas.py --check` | **PASS** — 32 frozen `v0` + 5 additive `v1` schemas match Pydantic v2 contracts (`0` drift on `spec/dwmip/v0/`) |
+| All 20 hash-locked recipe packs | `python scripts/verify_all_recipes.py --strict` | **PASS** — `20/20` packs verified (`verify_rc=0` across all 20 packs) |
+| Example provenance & benchmarks | `python scripts/verify_example_provenance.py && python benchmarks/validate.py --strict` | **PASS** — all vendored example digests, 3 corpora, v2 + v3 `--not-run` flows clean |
+| Fail-closed CLI, gate & conformance | `ablagent demo / plan / compile / verify / gate / conformance` | **PASS** — `ablagent gate` exits `2` (fail-closed); `13/13` DWMIP v0 conformance fixtures pass |
+| Public skill suites (`skills/`) | 8 standalone test scripts (`LG-01..LG-09`, `dwm-measurements`, `LT-01..LT-05`, `serve-gate`) | **PASS** — `140/140` checks (`24+5+8+25+27+15+32+4`) |
+| Lint, format, build & audit | `ruff check/format`, `python -m build`, `pip-audit` | **PASS** — `0` lint/format issues across `123` files, clean wheel/sdist build, `0` known vulnerabilities |
+| Public hygiene & relative link audit | `python scripts/check_public_hygiene.py` + repo-wide link validator | **PASS** — `0` excluded patterns, `0` broken local links across docs, recipes, skills, and site |
 
-Reproduce the principal checks:
+> **Scope note:** Offline tests validate the `v0.2.0` Python engines, codecs,
+> DWMIP v0+v1 schemas, Benchmarks v3 scoring/hygiene tooling, recipe lock
+> integrity, and standalone public skills. They do **not** re-execute GPU-scale
+> model weights or live serving benchmarks — figures quoted from `recipes/`
+> remain matched run-record claims bound inside each pack's `evidence/` directory.
+
+---
+
+## Reproduce `v0.2.0` Verification
 
 ```sh
 python -m pip install -e '.[dev]'
-ruff check src tests scripts
-ruff format --check src tests scripts
+ablagent curvature-self-test
+ablagent doctor
+ruff check src tests scripts benchmarks skills
+ruff format --check src tests scripts benchmarks skills
 python scripts/export_schemas.py --check
-pytest --cov=ablagent --cov-report=term-missing
+python scripts/verify_all_recipes.py --strict
+python scripts/verify_example_provenance.py
+python scripts/check_public_hygiene.py
+pytest --cov=ablagent --cov-report=term-missing -q
+python benchmarks/validate.py --strict
 python -m build
 pip-audit
-ablagent demo --run-dir .artifacts/verification
-ablagent plan bound.direction.json --run-dir .artifacts/verification \
-  --alpha 1 --output .artifacts/verification/one.plan.json
-ablagent compile bound.direction.json --run-dir .artifacts/verification \
-  --plan .artifacts/verification/one.plan.json --artifact-id candidate
-ablagent verify .artifacts/verification/candidate.manifest.json
-ablagent conformance --fixtures spec/dwmip/v0/conformance \
-  --run-dir .artifacts/conformance
+
+# Standalone public skills (140/140 checks):
+python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py
+python skills/dwm-measurements/scripts/test_eval_integrity.py
+python skills/loop-and-temp-calibration/scripts/test_loop_and_temp.py
+python skills/serve-gate/scripts/backtest.py
+python skills/serve-gate/scripts/test_readiness.py
+python skills/serve-gate/scripts/test_publish.py
+python skills/serve-gate/scripts/test_advisor.py
+python skills/serve-gate/scripts/test_prod_auth_opsec.py
 ```
 
-## Real executor verification (2026-11-24)
+---
 
-Verified locally with Python 3.14.3 on macOS arm64, torch 2.15 / transformers
-5.24 (the `[real]` extra), CPU only.
+## Historical `v0.1.0` Verification (2026-11-24)
 
-| Check | Result |
-|---|---|
-| Full test suite | 163 passed (includes 15 real-adapter tests building tiny local bf16 checkpoints; no network) |
-| Ruff lint + format (new real-path files) | Passed |
-| Exported schemas freshness | Passed after additive re-export (`hf-dense-linear-v0` adapter id; `weight_rank_one` operation) |
-| Vendored example provenance | Re-verified, hashes intact |
-| Tiny local llama end-to-end | S0–S3 + S8/S9 completed; S4/S5/S6/S7/SR/S10 recorded skipped with reasons; all release states `not_eligible` |
-| Live HF smoke: HuggingFaceTB/SmolLM2-135M | Pinned commit downloaded + hashed; 211-writer surface; capture → bake → export completed |
-| Live export independence | `AutoModelForCausalLM.from_pretrained(export)` loads and generates coherent text; exactly one tensor differs from the pinned snapshot (`model.layers.29.mlp.down_proj.weight`), bf16 restored |
-| Manifest re-verification | `verify_compiled` passed independently; float32 candidate deviation 1.2e-07; exported bf16 recast deviation 0.0114 recorded in the export receipt (within bf16 rounding) |
-| Tied weights | Alias excluded when present in shards; ties preserved through export reload |
-| Envelope + failure paths | Oversize surface (pre-download shard-size preflight + local cap), non-safetensors dir, non-finite tensors, unknown writer, alpha out of range, Conv1D families (gpt2/gpt_neo/gptj) all fail closed (tested) |
-| Perturbation regression | A deliberately perturbed persisted f32 candidate fails `verify_compiled` (tested) |
-| Export numeric receipt | `ABLAGENT-EXPORT-RECEIPT.json` records `edited_tensor_recast_max_deviation` (measured, e.g. 0.000122 on the tiny bf16 llama) |
-| Capture evidence completeness | Receipt records chat-template usage, prompt token cap, and pairs dropped for prefill truncation; secret-scan evidence lists unscanned files with reasons |
+Retained for release provenance:
 
-Audit-semantics correction made during this work: `compile` and
-`verify_compiled` now share one persisted audit contract — expected values are
-the exact float64 edit, digests compare the deterministic dtype recast, and
-`maximum_deviation` records the real dtype rounding error. Previously the two
-paths disagreed for non-float32 checkpoints.
-
-These results validate the v0 real-adapter envelope only: CPU, dense
-safetensors, one rank-one site. They do not validate behavior change, safety,
-capability preservation, quantization, serving, or any release decision —
-those stages are recorded as skipped (untested) in every real run.
+- **Synthetic runtime & DWMIP v0 (2026-11-24, Python 3.14.3, macOS arm64):**
+  `90 passed`, ruff lint/format clean, schema freshness clean, `pip-audit` clean,
+  secret scan `91` files `0` findings, `13/13` DWMIP v0 conformance fixtures
+  from a clean wheel installation.
+- **Small dense CPU real executor (2026-11-24, torch 2.15 / transformers 5.24, CPU):**
+  `163 passed` (including 15 local tiny-bf16 real-adapter tests); live smoke on
+  `HuggingFaceTB/SmolLM2-135M` completed S0–S3 + S8/S9 with exactly one modified
+  tensor (`model.layers.29.mlp.down_proj.weight`), bf16 restored, and S4/S5/S6/S7/SR/S10
+  honestly recorded as skipped (`not_eligible`).
+- Earlier CI note: initial `v0.1.0` remote workflow `45344338868` was blocked
+  prior to runner allocation by account billing state; local checks passed.

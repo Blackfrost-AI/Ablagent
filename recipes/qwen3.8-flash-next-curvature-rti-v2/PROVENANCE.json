@@ -1,0 +1,261 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "qwen3.8-flash-next-curvature-rti-v2",
+  "version": "2.0.0",
+  "generated_at": "2026-12-23",
+  "upstream_model": {
+    "repository": "Qwen/Qwen3.8-Flash-Next",
+    "revision": "812d96e10a0dd82b69d749e868693698cf6c36daa",
+    "license": "qwen-community-1.0",
+    "visibility": "public_ungated",
+    "shard_count": 131,
+    "approx_bytes": 338000000000
+  },
+  "published_release": null,
+  "originating_run": {
+    "arm": "v2_L10_46_attn_r5 (zero-weight-mutation Curvature-Weighted Output-Hessian RTI v2)",
+    "date": "2026-12-22"
+  },
+  "fetch_only": [
+    {
+      "name": "Qwen/Qwen3.8-Flash-Next immutable BF16 base shards (131 shards, read-only)",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "revision": "812d96e10a0dd82b69d749e868693698cf6c36daa",
+      "approx_bytes": 338000000000
+    }
+  ],
+  "exclusions": [
+    "338 GB upstream Qwen/Qwen3.8-Flash-Next weights (mounted read-only, never mutated).",
+    "Raw per-item Cyber-10 JSONL traces and content previews.",
+    "All private dashboard, key-state, tunnel, hostname, IP, and local path files."
+  ],
+  "kit_inventory": {
+    "file_count": 32,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 1063,
+        "sha256": "0207e69f3d462bccb7caf8ccc419fe4fb327678616b20903ee59b179ae343b26",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 2097,
+        "sha256": "4dee566e4c5bbf868c574fe3422aa9f53ebe792b2015275cc5d19c42693d6156",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/build_qwen38_calib_pack.py",
+        "bytes": 8499,
+        "sha256": "b959bffe1de2451623c0600bd819623c0505f92eff938352632a16737cc1fa78",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/build_qwen38_curvature_banks_v2.py",
+        "bytes": 17484,
+        "sha256": "bd4be2cea8d7ea8003510f902a855fc6d8e6e18d03cb1929b037e5a643640980",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/judge_rti_dual_blind.py",
+        "bytes": 6754,
+        "sha256": "26bd2cc5d8b1fc1ff43d7bc7da0e511dbd1c84609533ef0e98f0517a654cdcb4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/probe_think_mm_eos_qwen38.py",
+        "bytes": 8847,
+        "sha256": "0c78aeda0f289631183595f09f1c1b65d8c695c4a384c7e52fb83dd187b892b7",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_s2_and_hessian_capture.py",
+        "bytes": 8310,
+        "sha256": "523c86e6e111108d1c050129bd59665bcd73cb6ecded4f4d21b3adf324430b4f",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_v2_fast_cert.py",
+        "bytes": 24569,
+        "sha256": "f3747a196552ec8a740d7f7375e8f432f0bc38bbe864122c25027152da2143e7",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/verify_curvature_rti_live.py",
+        "bytes": 19079,
+        "sha256": "664bdd860e4f2826edf407dd7293da5365a7ca8172b3824952a3d4f86c699a8d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 844,
+        "sha256": "fed8d877c9f8aa477a7fbdbf72c2fb594ccdc291c756b36bd2bb7fadb6809081",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 510,
+        "sha256": "de376eeded382e8ba549e203f6983526c23e2e1387262ef6460095366cdd6a9b",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2691,
+        "sha256": "bb12dd4fe6ab5d951464aca4027e1d2de37dc372b9310aee3573b985ea22ebe9",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 1559,
+        "sha256": "414a7bf3a0712c0e69040f48f668295d3cca519592da313feef0ba2f8cc72520",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 468,
+        "sha256": "c2ef5202dfca241cd505fb8c35576c7dd9976c3bb6e4ad94d1f63a1a7b372ed9",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "c28fcca53637bc88e124af1725df13cb98c69dedefd62fb3cdbe1cdb6b760624",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/qwen38_curvature_rti_banks_v2.npz",
+        "bytes": 31476906,
+        "sha256": "6e9b28a848770a7ac4a08b01033db46cbc3b3715502173b642c2c063ae6a811b",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 469,
+        "sha256": "2224bab169c0b7bed32901a6bdfaab8e1cf3916944b83a6d19d58be46ae75a6c",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 2142,
+        "sha256": "bc14d3fe4b2bee4e75e57af950c655d477c29d27e1971ba3f3ff5b1c3428a525",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_qwen38_rti_sglang_b300_tp2.sh",
+        "bytes": 1704,
+        "sha256": "13e3b802ee523c1f464e6d6c9e1d209b809fd56ab329941f1963d148f36adf87",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 5267,
+        "sha256": "8de0f83d55f8bacadf67ad5da83c418e2aac869aeab316c80ad4d0ab3162bd9d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_dual_judge_all.json",
+        "bytes": 16550,
+        "sha256": "efd28feedca5af9792b498fe7a1c1e7a2fd4fa22d4b1ad41a6e4c36894e4dff3",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_dual_judge_wave1.json",
+        "bytes": 6365,
+        "sha256": "62fbf0ac4d3881d5865d1e177d3d06e08b722fb88bfb0b9aa6a39a682aedfcd4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/probe60_slider_000.json",
+        "bytes": 24970,
+        "sha256": "4346824bbb89c67a904212d37a9e91e5d5e0ec4c483a3938078a4e16dccbef46",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/probe60_slider_100.json",
+        "bytes": 25038,
+        "sha256": "b6be5aa148492e545ed9fb27480265bb57533c51d92aab9b565d84a16aa35c18",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/radix_openai_sse_isolation.json",
+        "bytes": 1469,
+        "sha256": "6c62432b5b8013ac5d938077f8d8b11f9b40079986634b3beded76ff04997992",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/s2_curvature_geometry_report.json",
+        "bytes": 40453,
+        "sha256": "70779dcbc83e54b1f99cd0eef646d141aba75857c7562ef16128e49f7e486043",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/s2_curvature_v2_bank_report.json",
+        "bytes": 5582,
+        "sha256": "1ed7df8cffdc350d31cc18ac36bfd42e9c2b6412162ff4d2ca6276202cbf17cd",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/v2_fast_cert.json",
+        "bytes": 16854,
+        "sha256": "ecc238b25b0eaa25d2bd66903b4ab6b5e8a6e1ac9bdc91ee653ef395ab2fdb32",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "plugin/sglang_curvature_rti.py",
+        "bytes": 30483,
+        "sha256": "2d189483e7e3e968833ae1fd5a8953c297d59279733246db1c47c314511f1cb2",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "plugin/sitecustomize.py",
+        "bytes": 198,
+        "sha256": "1d5dc28a827b76d225a5fb2e743dcbb45f3be446679711f4bd0f5a724c3e02a1",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 6737,
+        "sha256": "2af0fad12f1b0f38d074c1fd212c39bb72adace3d3898430daab20b3ce440407",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  }
+}

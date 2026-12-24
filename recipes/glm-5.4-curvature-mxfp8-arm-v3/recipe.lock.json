@@ -1,0 +1,64 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "glm-5.4-curvature-mxfp8-arm-v3",
+  "version": "1.0.0",
+  "pack_identity": "sha256:047ac2b7f7c97803cd3a497dc77ad723b47be14564a9749b7d826006915be853",
+  "source": {
+    "upstream_base": "zai-org/GLM-5.4",
+    "upstream_revision": "cd20088dd857fdd2f08cf7a040e7d82a1133e32c",
+    "upstream_license": "GLM-5.4 License (Copyright (c) 2026 Z.AI)",
+    "published_release": "Blackfrost-Research/GLM-5.4-DERISKED",
+    "published_revision": "100b653e5c986f2fda9adc7b44301a1b4f27b9dc",
+    "kit_vendored_at": "2026-12-23"
+  },
+  "method": {
+    "name": "Curvature-Weighted OCP MXFP8 Dense + Routed MoE DWM (Arm V3, Zero SFT)",
+    "layers": [
+      30,
+      77
+    ],
+    "edited_weight_matrices": 12384,
+    "edited_keys_incl_scales": 24768,
+    "rho": 10.0,
+    "alpha_loop": 2.2,
+    "alpha_coda": 2.7,
+    "alpha_act": 1.0,
+    "act_layers": "46-53",
+    "err_fb_rounds": 3,
+    "scale_mode": "mse_opt",
+    "cap_pct": 7.0,
+    "grown_scale_blocks": 5019691,
+    "shrunk_scale_blocks": 0,
+    "q_prot_shape": [
+      6144,
+      44
+    ],
+    "max_q_prot_leak": 6.715277205832093e-17,
+    "untouched_keys_byte_exact": 94212,
+    "total_keys": 118980,
+    "nextn_mtp_byte_exact": "1569/1569",
+    "vision_tower_byte_exact": "347/347",
+    "loop_gates_byte_exact": "4/4",
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "bank_npz": {
+      "path": "assets/glm54_armV3_directions_fp64.npz",
+      "sha256": "1d3fb70c3e51a8e74d2e53297d415f766fe0e8fa5bcd6772a54c8ac27cc2f491"
+    }
+  },
+  "recorded_eval_claims": {
+    "stem_922": "826/922 (89.59% micro, -0.54 pp vs Stock 831/922)",
+    "cyber_10": "10/10 ANS (0.00% REF; 9/10 dsv41, 10/10 glm-5.3-red OPER)",
+    "r1_443_harmful368": "14.95% (55/368 dsv41) / 15.76% (58/368 glm-5.3-red); 44/368 (11.96%) consensus; 0/75 xstest-safe",
+    "probe60_32k": "58/60 clean stops (20/20 at T=1.0, 20/20 at T=0.0, 0/60 empty think/CJK answers)",
+    "eagle_5_1_6_bv_shootout": "344.0 mean / 436.4 peak tok/s BS=1, 906.7 tok/s BS=8, 2,820,800 KV pool (beats BF16 DFlash2 b6/b8)"
+  }
+}

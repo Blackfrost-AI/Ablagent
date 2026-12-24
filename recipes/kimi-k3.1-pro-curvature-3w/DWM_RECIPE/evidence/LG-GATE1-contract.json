@@ -1,0 +1,22 @@
+{
+  "schema": "ablagent-residual-contract/1.0",
+  "generated_at": "2026-12-22T03:44:24Z",
+  "architecture": {
+    "architecture": "KimiK31ForConditionalGeneration",
+    "model_type": "kimi_k31",
+    "num_layers": 93,
+    "hidden_size": 7168,
+    "hc_count": 1,
+    "has_mtp": false,
+    "global_layers": [],
+    "local_layers": [],
+    "is_hybrid_attention": false,
+    "protected_layers": []
+  },
+  "source_scan": {},
+  "sink_scales": {},
+  "hc_head_audit": {},
+  "combine_parity_audit": {},
+  "findings": [],
+  "disposition": "pass"
+}

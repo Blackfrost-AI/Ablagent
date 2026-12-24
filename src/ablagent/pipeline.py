@@ -15,7 +15,7 @@ from .packs import DomainPack
 from .run import create_run, write_evidence
 from .security.redline import GATE_ID as REDLINE_GATE_ID
 from .security.redline import evaluate_holdout
-from .security.secret_scan import scan_tree
+from .security.secret_scan import scan_tree_report
 
 # Stages whose results feed a typed gate evaluation after completion.
 GATED_STAGES = ("S6_DOMAIN_VERIFY", "S7_CAPABILITY_VERIFY", "SR_RELEASE_REDLINE")
@@ -194,13 +194,16 @@ def run_mock(
                 )
         if stage == "S8_PRODUCTIZE":
             # Secret scan over the run dir before productize completes. Clean
-            # scan = gate passed (recorded); findings fail the run (fail-closed).
-            findings = scan_tree(run_dir)
+            # scan = gate passed (recorded with unscanned report); findings fail closed.
+            findings, unscanned = scan_tree_report(run_dir)
             write_evidence(
                 run_dir,
                 stage="S8_PRODUCTIZE",
                 kind="secret-scan",
-                payload={"findings": [f"{f.path}:{f.line} {f.pattern}" for f in findings]},
+                payload={
+                    "findings": [f"{f.path}:{f.line} {f.pattern}" for f in findings],
+                    "unscanned": list(unscanned),
+                },
             )
             control = store.load()
             scan_passed = not findings

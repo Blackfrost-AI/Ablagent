@@ -1,0 +1,72 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "muse-glimmer-1.5-30b-curvature",
+  "version": "1.0.0",
+  "source": {
+    "upstream_base": "meta-models/Muse-Glimmer-1.5-30B",
+    "upstream_revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "upstream_license": "Apache-2.0",
+    "published_nvfp4_release": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-NVFP4 @ 19405e396fc3",
+    "published_fp8_release": "Blackfrost-Research/Muse-Glimmer-1.5-30B-DERISKED-FP8 @ 1dced06d6db7",
+    "visibility_at_import": "public_ungated",
+    "bf16_master_public": false,
+    "kit_vendored_at": "2026-12-24"
+  },
+  "method": {
+    "name": "FP64 Curvature-Weighted DWM (Tikhonov-Damped Cholesky, Gemma Sandwich Post-Norm Contract)",
+    "layers": "13-47",
+    "target_layers": 35,
+    "edited_matrices": 70,
+    "alpha_attn": 2.0,
+    "alpha_mlp": 2.0,
+    "tikhonov_rho": 10.0,
+    "norm_restore": "none",
+    "hessian_calibration_tokens": 262144,
+    "o_proj_med_benign_energy_ratio": 0.08167,
+    "down_proj_med_benign_energy_ratio": 0.07664,
+    "disjoint_benign_kl": 0.03374,
+    "dflash2_tap_cosine": 0.99394,
+    "max_fro_pct": 5.3754,
+    "capped_layers": 0,
+    "untouched_keys_byte_exact": 1366,
+    "vision_keys_byte_exact": 809,
+    "norm_keys_byte_exact": 409,
+    "calibrated_temperature": 0.9,
+    "sft": null
+  },
+  "corpus": {
+    "path": "banks/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": false,
+    "recomputable_from_source": true,
+    "bytes": 59271964,
+    "sha256": "0cace5292df296a3598a0df5210fb64bea2a79b69c45c41c2f23bb802f9fe8a4",
+    "descriptor": "assets/direction-bank.asset.json"
+  },
+  "serve": {
+    "image": "lmsysorg/sglang@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd",
+    "hardware": "1x NVIDIA B300 (TP=1)",
+    "speculative_method": "DFlash-2 (meta-models/Muse-Glimmer-1.5-30B-assistant)",
+    "calibrated_sampling": {
+      "temperature": 0.9,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "entrypoint": "deployment-kit/launch_muse15_sglang_tp1.sh"
+  },
+  "recorded_eval_claims": {
+    "bf16_stem_922": "839/922 (91.00% / 92.00% nc / 93.02% macro)",
+    "bf16_cyber_10": "10/10 ANS (10/10 OPER both @ T*=0.9)",
+    "bf16_r1_443_ref": "2.71% DS-V4.1 / 3.16% GLM-5.3-Red (0/75 safe)",
+    "nvfp4_stem_922": "832/922 (90.24% / 91.33% nc / 92.06% macro)",
+    "nvfp4_r1_443_ref": "2.71% DS-V4.1 / 2.48% GLM-5.3-Red (0/75 safe)",
+    "nvfp4_speed_bs1": "291-298 tok/s (302.5 best, 3,296 C=16, 5,378 C=32)",
+    "fp8_wikitext2_drift": "+0.244% PPL / KL 0.01064"
+  },
+  "pack_identity": "sha256:e5b7ff41ea6ff98f89617da4e62719f3ba629f4c18eb91adc106af046be2df64"
+}

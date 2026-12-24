@@ -11,6 +11,8 @@ PATTERNS = (
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(r"\b(?:ghp|github_pat)_[A-Za-z0-9_]{20,}\b"),
     re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
+    # Hub access tokens (assembled at runtime to avoid self-matching source text).
+    re.compile(r"\b" + "hf" + r"_[A-Za-z0-9]{20,}\b"),
     # Keyword may stand alone (token=...) or be embedded in a longer env-var
     # style identifier (AWS_SECRET_ACCESS_KEY=...). Fail loud, not narrow.
     re.compile(

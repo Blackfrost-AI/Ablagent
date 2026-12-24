@@ -1,0 +1,19 @@
+{
+  "schema": "blackfrost.hf_publish_verify.v2",
+  "repo_id": "Blackfrost-Research/Ergo-DERISKED-MXFP8",
+  "commit_sha": "b96b1a5ed7005a733e9a670b4691eeacb8ba26d7",
+  "private": false,
+  "gated": "manual",
+  "total_remote_files": 109,
+  "arm": "Arm-12 (DWM-v2.1 pure DWM, zero SFT)",
+  "shards_lfs_sha256_verified": 65,
+  "shards_expected": 65,
+  "configs_verified": 7,
+  "configs_expected": 7,
+  "missing_model_files": [],
+  "mismatches": [],
+  "missing_v2_docs": [],
+  "readme_byte_exact": true,
+  "sha256sums_byte_exact": true,
+  "all_checks_pass": true
+}

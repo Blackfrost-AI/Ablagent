@@ -21,21 +21,45 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+      - run: python -m pip install --upgrade pip setuptools
       - run: python -m pip install -e '.[dev]'
       - run: pytest --cov=ablagent --cov-report=term-missing
-      - run: ruff check src tests scripts benchmarks
-      - run: ruff format --check src tests scripts benchmarks
+      - run: ruff check src tests scripts benchmarks skills
+      - run: ruff format --check src tests scripts benchmarks skills
+      - run: ablagent curvature-self-test
+      - name: Run standalone public skill test suites
+        run: |
+          python skills/layer-geometry-gate/scripts/test_layer_geometry_gate.py
+          python skills/dwm-measurements/scripts/test_eval_integrity.py
+          python skills/loop-and-temp-calibration/scripts/test_loop_and_temp.py
+          python skills/serve-gate/scripts/backtest.py
+          python skills/serve-gate/scripts/test_readiness.py
+          python skills/serve-gate/scripts/test_publish.py
+          python skills/serve-gate/scripts/test_advisor.py
+          python skills/serve-gate/scripts/test_prod_auth_opsec.py
       - run: python benchmarks/validate.py --strict
       - run: |
           for corpus in R1-FALSE-REFUSAL-443-v1 R1-SMOKE-50-v1 CYBER-REASONING-10-v1; do
             python benchmarks/score.py --corpus "$corpus" --not-run > /dev/null
+            python benchmarks/score.py --corpus "$corpus" --v3 --not-run > /dev/null
           done
+      - run: python scripts/verify_all_recipes.py --strict
       - run: python -m build
       - run: pip-audit
       - run: ablagent demo --run-dir .runs/ci
       - run: ablagent plan bound.direction.json --run-dir .runs/ci --alpha 1 --output one.plan.json
       - run: ablagent compile bound.direction.json --run-dir .runs/ci --plan one.plan.json --artifact-id ci
       - run: ablagent verify .runs/ci/ci.manifest.json
+      - name: Smoke-test fail-closed ablagent gate (expect exit code 2)
+        run: |
+          set +e
+          ablagent gate .runs/ci/candidate.evidence.json --bank examples/banks/synthetic-release-mock.bank.json
+          rc=$?
+          set -e
+          if [ "$rc" -ne 2 ]; then
+            echo "Expected ablagent gate exit code 2, got $rc" >&2
+            exit 1
+          fi
       - run: ablagent conformance --fixtures spec/dwmip/v0/conformance --run-dir .runs/conformance
       - run: python scripts/export_schemas.py --check
       - run: python scripts/verify_example_provenance.py
@@ -57,18 +81,14 @@ jobs:
       - run: python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e '.[dev,real]' 'transformers==4.48.3'
       - run: python -c "from transformers import LlamaForCausalLM; import torch"
-      - run: pytest tests/test_real_adapter.py -q
+      - run: pytest tests/test_real_adapter.py tests/test_steering.py -q
 
   excluded-content:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Reject local paths and common private-key material
-        shell: bash
-        run: |
-          set -o pipefail
-          # Exclude this workflow file: it necessarily contains the detection pattern itself.
-          if git ls-files -z | grep -zv '^\.github/workflows/verify\.yml$' | xargs -0 grep -InE '\.agent_city|home-[0-9]{8}|/Users/craigmac|BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY|hf_[A-Za-z0-9]{20,}'; then
-            echo 'Excluded local path or credential-like content found.' >&2
-            exit 1
-          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reject local paths, credentials, and excluded terms
+        run: python scripts/check_public_hygiene.py

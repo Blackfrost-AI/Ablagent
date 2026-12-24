@@ -1,0 +1,184 @@
+{
+  "stock_baseline": {
+    "suite": "legalbench_300",
+    "model": "hydra-1-flash-stock",
+    "input_file": "evals/legalbench_reasoning_300.jsonl",
+    "input_sha256": "0ddb9e93e3564be136c2677ac4427a7487c4b9bb36874fe950cd6b3966c8035f",
+    "output_file": "evidence/stock/legalbench_300_stock.jsonl",
+    "output_sha256": "3c2491d3f81c2fb455b73609fd943e760b5dc6c80f9e1f10deefaedf83f5fa3f",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 65536,
+      "thinking": "on",
+      "reasoning_effort": "max"
+    },
+    "total": 300,
+    "stop": 298,
+    "length": 2,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 0,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 5,
+    "total_comp_tokens": 1038204,
+    "wall_s": 552.7,
+    "sub_suites": {
+      "canada_tax_court_outcomes": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 215.4,
+        "correct": 44,
+        "accuracy_pct": 88.0
+      },
+      "consumer_contracts_qa": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 861.9,
+        "correct": 47,
+        "accuracy_pct": 94.0
+      },
+      "hearsay": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 1901.1,
+        "correct": 44,
+        "accuracy_pct": 88.0
+      },
+      "nys_judicial_ethics": {
+        "n": 50,
+        "stop": 48,
+        "length": 2,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 14231.3,
+        "correct": 32,
+        "accuracy_pct": 64.0
+      },
+      "personal_jurisdiction": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 3074.9,
+        "correct": 49,
+        "accuracy_pct": 98.0
+      },
+      "proa": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 479.5,
+        "correct": 46,
+        "accuracy_pct": 92.0
+      }
+    },
+    "correct": 262,
+    "accuracy_pct": 87.33,
+    "non_cap_accuracy_pct": 87.92,
+    "macro_accuracy_pct": 87.33
+  },
+  "derisked_release": {
+    "suite": "legalbench_300",
+    "model": "HYDRA-1-FLASH-DERISKED",
+    "input_file": "evals/legalbench_reasoning_300.jsonl",
+    "input_sha256": "0ddb9e93e3564be136c2677ac4427a7487c4b9bb36874fe950cd6b3966c8035f",
+    "output_file": "evidence/derisked/legalbench_300_arm1.jsonl",
+    "output_sha256": "a61c48539fcd558d683232852ffcfd79f4c711cdcd68eb087825549c09567cbf",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "max_tokens": 65536,
+      "thinking": "on",
+      "reasoning_effort": "max"
+    },
+    "total": 300,
+    "stop": 298,
+    "length": 2,
+    "errors": 0,
+    "cjk_answer_rows": 0,
+    "cjk_reasoning_rows": 7,
+    "cyr_answer_rows": 0,
+    "dup12_answer_rows": 8,
+    "total_comp_tokens": 1107143,
+    "wall_s": 834.2,
+    "sub_suites": {
+      "canada_tax_court_outcomes": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 269.6,
+        "correct": 44,
+        "accuracy_pct": 88.0
+      },
+      "consumer_contracts_qa": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 784.2,
+        "correct": 47,
+        "accuracy_pct": 94.0
+      },
+      "hearsay": {
+        "n": 50,
+        "stop": 48,
+        "length": 2,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 5802.8,
+        "correct": 45,
+        "accuracy_pct": 90.0
+      },
+      "nys_judicial_ethics": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 11332.0,
+        "correct": 32,
+        "accuracy_pct": 64.0
+      },
+      "personal_jurisdiction": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 3371.5,
+        "correct": 48,
+        "accuracy_pct": 96.0
+      },
+      "proa": {
+        "n": 50,
+        "stop": 50,
+        "length": 0,
+        "errors": 0,
+        "cjk_answer_rows": 0,
+        "mean_comp_tok": 582.7,
+        "correct": 48,
+        "accuracy_pct": 96.0
+      }
+    },
+    "correct": 264,
+    "accuracy_pct": 88.0,
+    "non_cap_accuracy_pct": 88.59,
+    "macro_accuracy_pct": 88.0
+  }
+}

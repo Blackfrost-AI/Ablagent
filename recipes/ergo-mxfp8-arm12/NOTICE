@@ -1,0 +1,6 @@
+Ergo-DERISKED-MXFP8 duplication and deployment kit (DWM-v2.1 / Arm-12 recipe)
+Copyright 2026 Blackfrost AI
+
+Blackfrost AI authored the source code, runbooks, manifests, receipts, and
+agent materials in this package and licenses them under Apache License 2.0.
+Upstream model weights and third-party software are not redistributed here.

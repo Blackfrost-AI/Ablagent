@@ -1,0 +1,89 @@
+{
+  "schema": "ablagent-residual-contract/1.0",
+  "generated_at": "2026-12-24T05:03:54Z",
+  "architecture": {
+    "architecture": "HYV4FlashForConditionalGeneration",
+    "model_type": "hy_v4_flash",
+    "num_layers": 42,
+    "hidden_size": 3072,
+    "hc_count": 1,
+    "has_mtp": false,
+    "global_layers": [],
+    "local_layers": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      38,
+      39,
+      40
+    ],
+    "is_hybrid_attention": false,
+    "protected_layers": []
+  },
+  "source_scan": {},
+  "sink_scales": {
+    "post_proj_norm_L1": {
+      "p50": 0.59766,
+      "max": 5.25,
+      "max_over_p50": 8.784,
+      "is_sink": true
+    },
+    "combine_output_norm_L1": {
+      "p50": 0.91406,
+      "max": 3.65625,
+      "max_over_p50": 4.0,
+      "is_sink": false
+    },
+    "model_final_norm": {
+      "p50": 1.17969,
+      "max": 1.64844,
+      "max_over_p50": 1.397,
+      "is_sink": false
+    }
+  },
+  "hc_head_audit": {
+    "mean_stream_shares": [
+      0.21204,
+      0.2485,
+      0.29089,
+      0.24856
+    ],
+    "suppressed_streams": [],
+    "selected_stream": null
+  },
+  "combine_parity_audit": {},
+  "findings": [
+    {
+      "rule": "CONTRACT_SINK_CHANNEL_DETECTED",
+      "severity": "record",
+      "message": "LG-01: diagonal scale 'post_proj_norm_L1' has max/p50=8.8x (> 5.0x); D*r is forbidden \u2014 require r_Araw or safe D^-1 (floor_q=0.05).",
+      "scale": "post_proj_norm_L1",
+      "ratio": 8.784
+    }
+  ],
+  "disposition": "pass"
+}

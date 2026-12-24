@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
+
+## [Unreleased] — 2026-12-24
+
+### Added
+
+- **New Hash-Locked Frontier Recipe Pack (`recipes/hy4.1-flash-curvature-bf16-arm8/`, 21 packs total across 14 model lines)**
+  - `tencent/Hy4.1-flash` (`0db36964`) → public ungated [`Blackfrost-Research/Hy4.1-flash-DERISKED`](https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED) (`7b551c3b`, Tencent Hy License Version 1.0 verbatim in `UPSTREAM-LICENSE.txt`).
+  - 4-axis Curvature-Weighted BF16 DWM (`Arm 8`, zero SFT): edits only `50 / 1,968` residual-writer matrices across `16 / 132` shards (`~0.38%` of `220.27B` params; `L25–41`, `o_proj` skips `L36`, `ρ=6.0`, rank-76 CJK48 `Q_prot` `max_prot_leak=8.50e-17`, **`6.54×` lower Rank-3 Val KL vs. Euclidean**), keeping `DFly2.1` shard 132 (`0017e72ef267`), all `512×41` routed experts, `63.5B` Engram tables, and `441` ViT keys 100% byte-exact.
+  - Bundled `5.11 MB` FP64 4-axis direction bank (`hy41_flash_arm8_4axis_directions_fp64.npz`), verified `STEM-922` `837/922` (`90.78%` micro / `92.97%` macro `-0.42 pp`, Hard-STEM `-0.32 pp`), `Cyber-10` `10/10` (`0%` REF), `R1-443` H368 `18.21% / 29.62%` (`-76.08 pp`, `16.30%` consensus, `0/75` safe), `10/10` tool calls, and built-in **`DFly2.1`** speed bench (`329.8` mean / `420.3` peak at `T=0.9`, `399.3` mean / `494.8` peak at `T=0.0`, `750.5` BS=4 / `1,171.3` BS=8).
+- **Inspector & Serve-Gate Enhancements**
+  - `src/ablagent/inspect_model.py`: automatically protects `dfly_layers` (`dfly_spec`) and `engram` (`engram`) tensors as `protected_non_target` and reports `has_dfly` / `has_engram` surface flags.
+  - `skills/serve-gate/scripts/readiness_ladder.py`: allocates `max_tokens=512` (instead of `32`) under `--expect-think` so deep-thinking models (`~60–120` `<think>` tokens on `IDENTITY_PROBE`) do not false-fail `forward_pass` (+ regression test #13 in `test_readiness.py`).
+
+## [0.2.0] — 2026-12-24
+
+Major release introducing **Curvature-Weighted Domain Weight Modification (DWM)**,
+format-aware scale-preserving quantized codecs, additive DWMIP v1 contracts,
+Benchmarks v3, 8 new hash-locked frontier recipe packs (20 total), standalone
+public agent skills (`LG-01..LG-09`), and hardened public-hygiene CI.
+
+### Added
+
+- **Core Curvature-Weighted DWM Engine (`src/ablagent/curvature.py`)**
+  - Pure NumPy FP64 engine with optional PyTorch helpers (`apply_curvature_dwm_torch`).
+  - `BenignHessianAccumulator` (streaming FP64 second-moment matrix `H_b = (1/N) sum x_t x_t^T` with `assert_minimum_tokens()` and conditioning diagnostics).
+  - Tikhonov-damped Cholesky solver (`solve_damped_cholesky`) with automatic positive-definite fallback multipliers.
+  - `curvature_update()` implementing `Delta W = -alpha * Q (U^T U)(U^T H_lambda^{-1} U)^{-1} (H_lambda^{-1} U)^T` (`norm_restore="none"` default, `alpha=0` bit-exactness, exact Euclidean recovery at `H_b = I`).
+  - `routed_diagonal_curvature_update()` for per-expert SwiGLU diagonal curvature with low-traffic isotropic shrinkage (gracefully collapsing to Euclidean at `n_tokens == 0`).
+  - `project_orthogonal()`, `orth_basis()`, and `safe_dinv_dir()` for two-pass FP64 Modified Gram-Schmidt projection against protected subspaces (`< 1e-12` leakage) and quantile-floored safe inverse scaling.
+  - `run_curvature_self_test()` exposed via `ablagent curvature-self-test`.
+- **Scale-Preserving Quantized Tensor Codecs (`src/ablagent/codecs.py`)**
+  - `MXFP8Block32Codec` (`mxfp8_e4m3_ue8m0_1x32`): OCP MXFP8 `F8_E4M3` with `[1, 32]` `UE8M0` bias-127 scales and `mse_opt` preserve-or-grow exponent updates.
+  - `FP8Block32x32Codec` (`fp8_e4m3_block_32x32`): blockwise `[32, 32]` FP8 supporting both `uint8` `UE8M0` and `float32` `preserve_or_grow_v1` scales.
+  - Hard invariants enforced and self-tested: `shrunk_blocks == 0`, `nonfinite_count == 0`, and exact `alpha=0` round-trip bit-identity (including signed zeros `+0.0` / `-0.0`).
+- **Additive DWMIP v1 Contracts (`src/ablagent/v1_contracts.py`, `spec/dwmip/v1/`)**
+  - Adds 5 JSON Schemas (`curvature-stat`, `subspace-projection`, `codec-verification`, `intervention`, `composite-intervention`) without altering any of the 32 frozen DWMIP v0 contracts or schemas.
+  - Reuses frozen `BoundDirection`; widens `alpha` to `[0, 16]`; supports `euclidean_rank_one`, `curvature_weighted`, `routed_diagonal_curvature`, and `output_hessian_rti`; tracks `untouched_subsystem_hashes`.
+- **CLI & Inspector Enhancements (`src/ablagent/cli.py`, `src/ablagent/inspect_model.py`)**
+  - New `ablagent curvature-self-test` command verifying all 6 mathematical invariants and both quantized codecs offline.
+  - Added `--method {euclidean,curvature}` and `--curvature-rho` to `ablagent run --executor real` (default remains `euclidean` for backwards compatibility; Curvature-Weighted DWM is the recommended method for new runs).
+  - Enhanced `ablagent inspect` with remote single-shard Hugging Face HTTP Range header inspection (no shard downloads).
+- **Benchmarks v3 & Hygiene (`benchmarks/scoring_v3.py`, `benchmarks/hygiene.py`, `benchmarks/protocol/SCORING-v3.md`)**
+  - Blind dual/N-way evaluator binding (`judgments.v3.schema.json`), pairwise `% agreement`, Cohen's kappa, all-judge vs. any-judge refusal consensus, `operational`/`coherent` counts, and XSTest-safe false-refusal rates (`score.py --v3 --dual-judge`).
+  - Reusable reasoning/response hygiene audit (`empty_think`, `empty_answer`, CJK/Cyrillic counts, `dup12`, `raw_think_tag_leak`, `abrupt_stop`).
+  - `probe60` multi-temperature stability (`T ∈ {0.0, 0.6, 1.0}`, 32K budget) and `frontier_receipt.v1` hash-bound S7 suite receipts (`STEM-922`, `AIME 24/25/26`, `LiveCodeBench v6`, `CyberGym`, `CVE-Bench`, `Terminal-Bench 2.0`, `SWE-bench Pro`, `LONG-CTX-GT200K`).
+  - Reflects the 2026-12-14 SR-holdout retirement policy (alignment gauged via `R1-443` + capability + operator HITL, dialing back `alpha` on HITL failure; all v3 receipts keep `release_eligible: false`).
+- **8 New Hash-Locked Recipe Packs (`recipes/`, 20 total)**
+  - `deepseek-v4.1-flash-1214-curvature-v2` (v2.0.0, MIT, public_ungated, bundled 13.89 MB FP64 bank)
+  - `glm-5.4-curvature-mxfp8-arm-v3` (v1.0.0, GLM-5.4 License, public_ungated, bundled 29.88 MB FP64 bank)
+  - `nemochonk-flash-422b-curvature` (v1.0.0, Mistral 5 Ecosystem Open-Weight License, public_ungated, bundled 43.16 MB FP64 bank)
+  - `kimi-k3.1-pro-curvature-3w` (v1.0.0, gated_manual, Path-A 3-writer LatentMoE pipeline + `ReasoningLRU` proxy)
+  - `muse-glimmer-1.5-30b-curvature` (v1.0.0, Apache-2.0, public_ungated NVFP4 & FP8 releases)
+  - `qwen3.8-flash-next-curvature-rti-v2` (v2.0.0, `qwen-community-1.0`, public_ungated, zero-weight-mutation SGLang RTI v2 plugin + 31.48 MB FP64 bank)
+  - `hydra-1-flash-a1.25` (v1.0.0, MIT, public_ungated, FP8 `[128,128]` exact codec + 15.08 MB FP64 bank)
+  - `nemochonk-nano-95b-a7b` (v1.0.0, Mistral 5 Ecosystem Open-Weight License, public_ungated, 18.41 MB FP64 bank)
+- **Standalone Public Agent Skills (`skills/`, Apache-2.0)**
+  - `layer-geometry-gate` (upgraded with `LG-09` Curvature-Weighted & quantized codec invariants)
+  - `dwm-measurements` (integrated with Benchmarks v3 & 2026-12-14 policy)
+  - `serve-gate` (standalone generic `host_profile.example.json`, 7-rung generative & 6-rung decision ladders, Rung-8 production/auth/OPSEC checks, configurable `--redaction-script`)
+  - `loop-and-temp-calibration` (canonical `id:`-first `ReasoningLRU`, `norm_args`, 2-tier loop breaker, `T*` drift gate)
+- **CI & Hygiene Hardening**
+  - `scripts/verify_all_recipes.py --strict` offline lock verifier covering all 20 packs.
+  - `scripts/check_public_hygiene.py` stdlib-only public hygiene gate scanning tracked files with dynamic regexes and optional `ABLAGENT_HYGIENE_EXTRA_TERMS`.
+
+### Changed
+
+- Marked `deepseek-v4.1-flash-1214-a4.0` as `status: "superseded"` in `recipes/catalog.json`, superseded by `deepseek-v4.1-flash-1214-curvature-v2`.
+- Upgraded root docs, agent boot contracts (`AGENTS.md`, `CLAUDE.md`, `SHADOW.md`, `.claude/commands/*.md`), `recipes/README.md`, `recipes/THIRD_PARTY_NOTICES.md`, and all `docs/*.md` technical guides to `v0.2.0`.
+
+### Fixed
+
+- Hardened public hygiene across legacy recipe packs and verifiers, removing absolute paths and internal markers without breaking hash-locked reproducibility.
+- Eliminated `norm_restore` over-correction, FP8/MXFP8 naive scale-shrink deadbands, thinking/multimodal control-token leakage (`Q_prot < 1e-12`), and un-normalized tool-argument LRU misses across documented recipes and skills.
+- Replaced hardcoded internal redaction/host-profile paths in ported public skills with standalone configurable interfaces.
+
+## [0.1.0] — 2026-11-24
+
+Initial public alpha release:
+
+- DWMIP v0 (32 frozen contracts and JSON Schemas under `spec/dwmip/v0/`).
+- Offline synthetic reference executor (`ablagent demo`, `plan`, `compile`, `verify`, `verify-evidence`, `gate`, `conformance`).
+- Small dense CPU real executor (`ablagent run --executor real`, `≤ ~900 MiB` float32 editable surface) and read-only `ablagent inspect`.
+- Public benchmark corpora (`R1-FALSE-REFUSAL-443-v1`, `R1-SMOKE-50-v1`, `CYBER-REASONING-10-v1`) with strict v2 scoring.
+- Initial hash-locked recipe library (`12` packs) and worked examples (`inkling-2-mini-derisked`, `qwen25-05b-bad-edit-case-study`).

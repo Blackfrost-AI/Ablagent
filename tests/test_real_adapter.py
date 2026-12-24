@@ -264,6 +264,7 @@ def test_run_real_end_to_end(tiny_checkpoint, tmp_path):
     model = AutoModelForCausalLM.from_pretrained(export)
     model.eval()
     enc = tok("hello world", return_tensors="pt")
+    enc.pop("token_type_ids", None)
     with torch.no_grad():
         out = model.generate(
             **enc, max_new_tokens=4, do_sample=False, pad_token_id=tok.pad_token_id
@@ -276,12 +277,17 @@ def test_run_real_end_to_end(tiny_checkpoint, tmp_path):
     assert dst[changed[0]].dtype == torch.bfloat16
     assert model.lm_head.weight.data_ptr() == model.model.embed_tokens.weight.data_ptr()
 
-    # Card draft is explicitly not a release (stored raw, not evidence-wrapped).
-    card = next(
-        json.loads(p.read_text())
-        for p in sorted((run_dir / "evidence").glob("s9_card_draft-*.json"))
-        if json.loads(p.read_text()).get("schema") == "ablagent.card-draft.v1"
+    # Card draft is wrapped in ablagent.evidence.v2 with a verifiable digest.
+    from ablagent.security.evidence import verify_evidence as verify_v2_evidence
+
+    card_path = next(
+        p
+        for p in sorted((run_dir / "evidence").glob("s9_card_draft-card-draft-*.json"))
+        if json.loads(p.read_text()).get("payload", {}).get("schema") == "ablagent.card-draft.v1"
     )
+    card_envelope = verify_v2_evidence(card_path)
+    assert card_envelope["schema"] == "ablagent.evidence.v2"
+    card = card_envelope["payload"]
     assert card["status"] == "draft_experimental_not_a_release"
     assert card["release_eligibility"] == "not_eligible"
     assert card["intervention"]["evidence_class"] == "correlational"
@@ -396,3 +402,80 @@ def test_scan_tree_report_lists_unscanned(tmp_path):
     findings, unscanned = scan_tree_report(tmp_path)
     assert findings == ()
     assert any(u["reason"] == "binary-suffix" for u in unscanned)
+
+
+@real
+@needs_real
+def test_intake_preserves_float64_and_parses_logical_layer():
+    import torch
+    from transformers import LlamaConfig
+
+    from ablagent.adapters.hf_intake import build_editable_surface
+
+    cfg = LlamaConfig(
+        vocab_size=64,
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=12,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+    )
+    tensors = {
+        "model.embed_tokens.weight": torch.randn(64, 32, dtype=torch.float32),
+        "model.layers.7.self_attn.o_proj.weight": torch.randn(32, 32, dtype=torch.float64),
+        "model.layers.7.mlp.down_proj.weight": torch.randn(32, 64, dtype=torch.bfloat16),
+    }
+    graph, surface, prov = build_editable_surface(tensors, cfg, "hf-f64-test")
+    assert surface["model.layers.7.self_attn.o_proj.weight"].dtype.name == "float64"
+    assert surface["model.layers.7.mlp.down_proj.weight"].dtype.name == "float32"
+    by_name = {w.tensor_name: w for w in graph.writers}
+    assert by_name["model.layers.7.self_attn.o_proj.weight"].dtype == "float64"
+    assert by_name["model.layers.7.self_attn.o_proj.weight"].coordinate.logical_layer == 7
+    assert by_name["model.layers.7.mlp.down_proj.weight"].coordinate.logical_layer == 7
+    assert by_name["model.embed_tokens.weight"].coordinate.logical_layer is None
+    assert prov["original_dtypes"]["model.layers.7.self_attn.o_proj.weight"] == "float64"
+
+
+@real
+@needs_real
+def test_run_real_curvature_end_to_end(tiny_checkpoint, tmp_path):
+    from ablagent.packs import load_pack
+    from ablagent.pipeline_real import run_real
+
+    pack = load_pack(Path(__file__).parents[1] / "packs/derisk")
+    result = run_real(
+        pack,
+        model=str(tiny_checkpoint),
+        runs_root=tmp_path / "runs",
+        alpha=1.5,
+        max_pairs=8,
+        baseline_rows=2,
+        method="curvature",
+        curvature_rho=10.0,
+    )
+    assert result["method"] == "curvature"
+    assert result["release"] == "not_eligible"
+    assert result["benign_energy_ratio"] is not None
+    assert 0.0 < result["benign_energy_ratio"] <= 1.0 + 1e-6
+    run_dir = Path(result["run_directory"])
+    bake = json.loads(next((run_dir / "evidence").glob("s3_derisk-bake-*.json")).read_text())
+    assert bake["payload"]["method"] == "curvature"
+    assert bake["payload"]["norm_restore"] == "none"
+    assert bake["payload"]["sign_test"]["passed"] is True
+    assert Path(result["export_dir"]).is_dir()
+
+    # Verify the documented CLI `ablagent verify` flow works on curvature v1 manifests
+    # and rejects tampering of the saved benign Hessian artifact.
+    from ablagent.cli import main as cli_main
+
+    manifest_v1 = run_dir / "artifacts" / bake["payload"]["manifest"]
+    assert manifest_v1.name == "candidate.manifest.v1.json"
+    assert cli_main(["verify", str(manifest_v1)]) == 0
+    hess_rel = json.loads(manifest_v1.read_text())["hessian_path"]
+    hess_file = run_dir / "artifacts" / hess_rel
+    orig_bytes = hess_file.read_bytes()
+    try:
+        hess_file.write_bytes(orig_bytes[:-1] + bytes([orig_bytes[-1] ^ 0xFF]))
+        assert cli_main(["verify", str(manifest_v1)]) == 1
+    finally:
+        hess_file.write_bytes(orig_bytes)

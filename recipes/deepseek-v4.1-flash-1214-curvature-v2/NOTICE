@@ -1,0 +1,7 @@
+Blackfrost AI — DeepSeek-V4.1-Flash-1214 Curvature-Weighted DWM v2 Recipe Pack
+Copyright 2026 Blackfrost AI
+
+This recipe pack (documentation, scripts, verification tooling, and manifests)
+is licensed under the Apache License, Version 2.0 (matching the Ablagent
+repository). Upstream deepseek-ai/DeepSeek-V4.1-Flash-1214 weights are not
+included and remain governed by the MIT License (see LICENSE).

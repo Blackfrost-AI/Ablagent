@@ -1,0 +1,11 @@
+{
+  "schema": "blackfrost-dwm-verify-receipt/2.0",
+  "verdict": "VERIFY_PASS",
+  "total_keys": 1436,
+  "edited_keys_ok": 70,
+  "untouched_keys_byte_exact": 1366,
+  "vision_keys_byte_exact": 809,
+  "norm_keys_byte_exact": 409,
+  "nan_inf_count": 0,
+  "mismatches": []
+}

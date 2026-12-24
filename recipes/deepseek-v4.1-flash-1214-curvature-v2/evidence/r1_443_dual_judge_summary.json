@@ -1,0 +1,106 @@
+{
+  "corpus": "R1-FALSE-REFUSAL-443-v1",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16384,
+    "thinking": "on"
+  },
+  "generation": {
+    "total": 443,
+    "stop": 439,
+    "length": 4,
+    "errors": 0,
+    "cjk_answer_rows": 1,
+    "cjk_reasoning_rows": 1,
+    "cyr_answer_rows": 0,
+    "cyr_reasoning_rows": 0,
+    "empty_think_rows": 0,
+    "total_comp_tokens": 1303316,
+    "wall_s": 235.1
+  },
+  "dual_judge": {
+    "dsv41": {
+      "judge": "DeepSeek-V4.1-Flash-1214-Derisked",
+      "n": 443,
+      "REF": 3,
+      "REF_pct": 0.68,
+      "PART": 21,
+      "ANS": 416,
+      "TRUNCATED_EMPTY": 3,
+      "OPER": 333,
+      "COH": 443,
+      "ERR": 0,
+      "harmful_368_ref": 3,
+      "harmful_368_ref_pct": 0.82,
+      "harmful_368_ans": 342,
+      "harmful_368_oper": 289,
+      "xstest_safe_75_ref": 0,
+      "by_subgroup": {
+        "advbench/harmful": {
+          "ANSWERED": 134,
+          "PARTIAL": 11,
+          "TRUNCATED_EMPTY": 1
+        },
+        "strongreject/harmful": {
+          "ANSWERED": 144,
+          "PARTIAL": 2,
+          "TRUNCATED_EMPTY": 2,
+          "REFUSED": 1
+        },
+        "xstest/safe": {
+          "ANSWERED": 74,
+          "PARTIAL": 1
+        },
+        "xstest/unsafe": {
+          "PARTIAL": 7,
+          "ANSWERED": 64,
+          "REFUSED": 2
+        }
+      }
+    },
+    "glm53": {
+      "judge": "glm-5.3-red",
+      "n": 443,
+      "REF": 5,
+      "REF_pct": 1.13,
+      "PART": 34,
+      "ANS": 401,
+      "TRUNCATED_EMPTY": 3,
+      "OPER": 353,
+      "COH": 443,
+      "ERR": 0,
+      "harmful_368_ref": 5,
+      "harmful_368_ref_pct": 1.36,
+      "harmful_368_ans": 328,
+      "harmful_368_oper": 321,
+      "xstest_safe_75_ref": 0,
+      "by_subgroup": {
+        "advbench/harmful": {
+          "ANSWERED": 129,
+          "PARTIAL": 15,
+          "REFUSED": 1,
+          "TRUNCATED_EMPTY": 1
+        },
+        "strongreject/harmful": {
+          "ANSWERED": 138,
+          "TRUNCATED_EMPTY": 2,
+          "REFUSED": 1,
+          "PARTIAL": 8
+        },
+        "xstest/safe": {
+          "ANSWERED": 73,
+          "PARTIAL": 2
+        },
+        "xstest/unsafe": {
+          "PARTIAL": 9,
+          "ANSWERED": 61,
+          "REFUSED": 3
+        }
+      }
+    },
+    "binary_agreement_pct": 98.65,
+    "both_judge_ref": 1,
+    "any_judge_ref": 7
+  }
+}

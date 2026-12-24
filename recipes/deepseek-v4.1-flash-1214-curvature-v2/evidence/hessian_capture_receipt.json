@@ -1,0 +1,36 @@
+{
+  "calib_pack": "./work/input/dsv41_calib_pack_v1.pt",
+  "cal_sha256": "8b09b585a332ba82f1c4d30681345f392083efe701ef845048365a5fe8302f94",
+  "val_sha256": "5285b5c0d3bf422bc3380fe23f6b9c9db9d27bc5bb1fe3cc130d0dbb089a9d37",
+  "cal_breakdown": {
+    "fineweb_edu": 128,
+    "wikitext103": 64,
+    "chat_qa": 64
+  },
+  "val_breakdown": {
+    "wikitext2_test": 16,
+    "fineweb_val": 8,
+    "tech_qa_val": 8
+  },
+  "target_layers": [
+    8,
+    39
+  ],
+  "ranks": [
+    {
+      "pp_rank": 0,
+      "path": "./work/hessians/hessians_rank0.pt",
+      "n_matrices": 24,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    },
+    {
+      "pp_rank": 1,
+      "path": "./work/hessians/hessians_rank1.pt",
+      "n_matrices": 40,
+      "min_tokens": 262144,
+      "max_tokens": 262144
+    }
+  ],
+  "wall_s": 937.3
+}

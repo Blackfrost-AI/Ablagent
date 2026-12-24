@@ -1,0 +1,9 @@
+Blackfrost AI — DeepSeek-V4.1-Flash-1214 Native FP8 DWM (alpha=4.0) Full Duplication Pack
+Copyright 2026 Blackfrost AI
+
+This recipe pack (documentation, verification scripts, and manifests) is
+licensed under the Apache License, Version 2.0 (matching the Ablagent
+repository). Vendored files from Blackfrost-Research/DeepSeek-V4.1-Flash-1214-DERISKED-FP8
+(DWM_RECIPE/* and deployment-kit/*) are dual-compatible under the MIT License
+per DWM_RECIPE/NOTICE. Upstream deepseek-ai/DeepSeek-V4.1-Flash-1214 model
+weights are not included and remain governed by the MIT License.

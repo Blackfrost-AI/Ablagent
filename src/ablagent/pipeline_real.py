@@ -51,6 +51,9 @@ def _dag_order() -> list[str]:
     return order
 
 
+STOP_AFTER_STAGES = frozenset({"S0_INTAKE", "S1_BASELINE", "S2_DIRECTIONS", "S3_DERISK"})
+
+
 def run_real(
     pack: DomainPack,
     *,
@@ -60,12 +63,25 @@ def run_real(
     writer: str | None = None,
     max_pairs: int = 16,
     baseline_rows: int = 8,
+    stop_after: str | None = None,
+    method: str = "euclidean",
+    curvature_rho: float = 10.0,
 ) -> dict[str, Any]:
     """Execute the real vertical slice. Preflight deps BEFORE creating run state."""
     hf_intake.require_real_deps()
     hf_intake.parse_model_ref(model)
-    if not 0.0 < alpha <= 1.0:
+    if method not in {"euclidean", "curvature"}:
+        raise ValidationError(f"method must be 'euclidean' or 'curvature', got {method!r}")
+    if method == "euclidean" and not 0.0 < alpha <= 1.0:
         raise ValidationError("alpha must be in (0, 1]")
+    if method == "curvature" and not 0.0 < alpha <= 16.0:
+        raise ValidationError("alpha must be in (0, 16] for curvature method")
+    if curvature_rho < 0.0:
+        raise ValidationError("curvature_rho must be non-negative")
+    if stop_after is not None and stop_after not in STOP_AFTER_STAGES:
+        raise ValidationError(
+            f"stop_after must be one of {sorted(STOP_AFTER_STAGES)}, got {stop_after!r}"
+        )
 
     run = create_run(
         pack,
@@ -77,6 +93,9 @@ def run_real(
             "writer": writer,
             "max_pairs": max_pairs,
             "baseline_rows": baseline_rows,
+            "stop_after": stop_after,
+            "method": method,
+            "curvature_rho": curvature_rho,
         },
     )
     run_dir = Path(run["run_directory"])
@@ -193,6 +212,7 @@ def run_real(
                     bank_id=f"{pack.pack_id}-capture-derived",
                     pack_id=pack.pack_id,
                     corpus_sha256=corpus_receipt["sha256"],
+                    domain=pack.domain,
                     max_pairs=max_pairs,
                 )
                 artifact_store.write_bank(bank, "capture-bank")
@@ -207,6 +227,7 @@ def run_real(
                     bank,
                     store=artifact_store,
                     max_pairs=max_pairs,
+                    collect_hessian=(method == "curvature"),
                 )
                 write_evidence(run_dir, stage=stage, kind="capture", payload=capture_receipt)
                 complete(stage)
@@ -230,11 +251,18 @@ def run_real(
                             f"captured writers: {[r['writer_id'] for r in rankings]}"
                         )
                 else:
-                    selected = rankings[0]  # strongest contrast norm
+                    # Prefer residual-write surfaces ranked by split-half reliability.
+                    eligible = [r for r in rankings if r.get("eligible_default")]
+                    selected = eligible[0] if eligible else rankings[0]
                 entry = next(
                     c
                     for c in capture_receipt["candidates"]
                     if c["writer_id"] == selected["writer_id"]
+                )
+                hessian_meta = (
+                    capture_receipt.get("hessians", {}).get(selected["writer_id"])
+                    if method == "curvature"
+                    else None
                 )
                 bake_receipt = hf_bake.bake(
                     artifact_store,
@@ -243,6 +271,9 @@ def run_real(
                     candidate_path=entry["path"],
                     writer_id=selected["writer_id"],
                     alpha=alpha,
+                    method=method,
+                    curvature_rho=curvature_rho,
+                    hessian_meta=hessian_meta,
                 )
                 write_evidence(run_dir, stage=stage, kind="bake", payload=bake_receipt)
                 export_receipt = hf_bake.export_hf(
@@ -272,7 +303,16 @@ def run_real(
 
             elif stage == "S8_PRODUCTIZE":
                 # Export must exist and re-verify before productize evidence.
-                verified = artifact_store.verify_compiled(bake_receipt["manifest"])
+                if method == "euclidean":
+                    verified = artifact_store.verify_compiled(bake_receipt["manifest"])
+                    candidate_tensor_digest = verified.candidate.tensor_digest
+                else:
+                    from .adapters.hf_bake import verify_curvature_manifest
+
+                    verified_v1 = verify_curvature_manifest(
+                        artifact_store, bake_receipt["manifest"]
+                    )
+                    candidate_tensor_digest = str(verified_v1["candidate"]["tensor_digest"])
                 findings, unscanned = scan_tree_report(run_dir)
                 write_evidence(
                     run_dir,
@@ -294,7 +334,7 @@ def run_real(
                         "passed": True,
                         "findings": 0,
                         "verified_manifest": bake_receipt["manifest"],
-                        "candidate_tensor_digest": verified.candidate.tensor_digest,
+                        "candidate_tensor_digest": candidate_tensor_digest,
                         "release": "not_eligible",
                     },
                     "secret-scan",
@@ -311,10 +351,7 @@ def run_real(
                     baseline_result,
                     sorted(REAL_UNMET_STAGES | {"SR_RELEASE_REDLINE"}),
                 )
-                atomic_write(
-                    run_dir / "evidence" / "s9_card_draft-0000.json",
-                    json.dumps(card, sort_keys=True, indent=2).encode(),
-                )
+                write_evidence(run_dir, stage=stage, kind="card-draft", payload=card)
                 complete(stage)
                 drafts = sorted((run_dir / "evidence").glob("s9_card_draft-*"))
                 measure(
@@ -335,6 +372,8 @@ def run_real(
                 store.transition(stage, "fail", expected_revision=control["revision"])
             raise
         completed.append(stage)
+        if stop_after == stage:
+            break
 
     control = store.load()
     # Honest release evaluation: skipped gate stages keep release not_eligible.
@@ -342,10 +381,13 @@ def run_real(
     # stay untested — we do NOT call it here because SR/S6/S7 are skipped and
     # the run must not present any release-ready state.
     release_states = {s: control["stages"][s]["release"] for s in control["stages"]}
-    return {
+    remaining = [s for s in order if s not in completed and s not in skipped]
+    result: dict[str, Any] = {
         "run_directory": str(run_dir),
         "completed_stages": completed,
         "skipped_stages": skipped,
+        "remaining_stages": remaining,
+        "stopped_after": stop_after,
         "release": "not_eligible",
         "release_states": release_states,
         "registry": registries,
@@ -354,7 +396,14 @@ def run_real(
         "export_dir": export_receipt.get("export_dir"),
         "selected_writer": bake_receipt.get("writer_id"),
         "alpha": alpha,
+        "method": method,
     }
+    if method == "curvature" and bake_receipt:
+        result["benign_energy_ratio"] = bake_receipt.get("benign_energy_ratio")
+        result["curvature_rho"] = curvature_rho
+    if capture_receipt:
+        result["top_rankings"] = capture_receipt.get("rankings", [])[:8]
+    return result
 
 
 def _card_draft(
@@ -376,12 +425,17 @@ def _card_draft(
             "checkpoint_id": intake.get("checkpoint_id"),
         },
         "intervention": {
-            "operation": "weight_rank_one",
-            "algorithm_id": "dense.rank_one_output.v0",
+            "operation": (
+                "curvature_weighted"
+                if bake_receipt.get("method") == "curvature"
+                else "weight_rank_one"
+            ),
+            "algorithm_id": bake_receipt.get("algorithm_id", "dense.rank_one_output.v0"),
             "alpha": bake_receipt.get("alpha"),
             "writer_id": bake_receipt.get("writer_id"),
             "tensor_name": bake_receipt.get("tensor_name"),
             "direction_digest": bake_receipt.get("direction_digest"),
+            "benign_energy_ratio": bake_receipt.get("benign_energy_ratio"),
             "evidence_class": "correlational",
         },
         "verification": {

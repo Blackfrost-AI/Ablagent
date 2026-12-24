@@ -1,0 +1,23 @@
+NOTICE
+
+Ergo-DERISKED-MXFP8 — Reproducible DWM Duplication & Deployment Kit
+
+This directory documents Blackfrost Research's pre-norm inverse-scale
+(r_Araw + safe D^-1 rank-2) Domain Weight Modification (DWM) method for
+Amazon-FMR/Ergo-mxfp8, the exact direction bank, the 8-GPU parallel BF16 +
+MXFP8 baker script, and sanitized verification receipts.
+
+Base model
+----------
+Amazon-FMR/Ergo-mxfp8 (revision badd2eca7a6b08fac13d11766c3b207084f7737c),
+distributed under the Amazon Ergo Open-Weights License (included verbatim in
+the repository root LICENSE file, including Exhibit A Acceptable Use Policy).
+Review and comply with the upstream license before use or redistribution.
+
+Scope & Phase-1 Release Status
+------------------------------
+Published under manual gating (gated: manual) strictly for authorized security
+research, architecture study, red-team / purple-team evaluation, and controlled
+enterprise qualification. Per operator scoping on this new sandwich-norm MoE
+architecture, Phase-2 red-line safety mapping is deferred; see README.md and
+evidence/RESULTS.md for complete measured refusal and capability disclosures.

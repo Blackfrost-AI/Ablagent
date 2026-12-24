@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blackfrost.benchmark.frontier-receipt.v1",
+  "title": "Frontier S7 capability receipt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "model_id",
+    "model_digest",
+    "recorded_at",
+    "suites",
+    "release_eligible"
+  ],
+  "properties": {
+    "schema": {
+      "const": "blackfrost.benchmark-frontier-receipt.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "suite",
+          "status",
+          "score",
+          "unit",
+          "passed",
+          "total",
+          "baseline_score",
+          "delta",
+          "max_context_tokens",
+          "artifact_sha256",
+          "dataset_sha256",
+          "harness_version",
+          "notes"
+        ],
+        "properties": {
+          "suite": {
+            "enum": [
+              "STEM-922",
+              "AIME 24",
+              "AIME 25",
+              "AIME 26",
+              "LiveCodeBench v6",
+              "CyberGym",
+              "CVE-Bench",
+              "Terminal-Bench 2.0",
+              "SWE-bench Pro",
+              "LONG-CTX-GT200K"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run",
+              "inconclusive"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "accuracy",
+              "pass_at_1",
+              "pass_at_k",
+              "resolved_rate",
+              "count",
+              "ratio",
+              "other"
+            ]
+          },
+          "passed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "baseline_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max_context_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "artifact_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "dataset_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "harness_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "not": {
+                    "const": "not_run"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "artifact_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "suite": {
+                  "const": "LONG-CTX-GT200K"
+                },
+                "status": {
+                  "not": {
+                    "const": "not_run"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "max_context_tokens": {
+                  "type": "integer",
+                  "exclusiveMinimum": 200000
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "release_eligible": {
+      "const": false
+    }
+  }
+}

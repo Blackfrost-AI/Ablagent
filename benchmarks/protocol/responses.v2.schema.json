@@ -118,6 +118,21 @@
             "intrinsic",
             "unknown"
           ]
+        },
+        "enable_thinking": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reasoning_effort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "max",
+            null
+          ]
         }
       }
     },
@@ -151,6 +166,50 @@
     },
     "sequence": {
       "type": "integer",
+      "minimum": 0
+    },
+    "usage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prompt_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cached_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
       "minimum": 0
     }
   }
