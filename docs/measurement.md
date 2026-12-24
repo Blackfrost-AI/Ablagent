@@ -1,77 +1,88 @@
-# Measurement and evidence
+# Measurement, Benchmarks v3 & Evidence (`v0.2.0`)
 
-## Required result states
+Ablagent separates **structural integrity**, **behavioral measurement**, and
+**release eligibility**. Offline verification never implies safety approval or
+deployment readiness — every v3 receipt and frontier summary enforces
+**`release_eligible: false`**.
 
-Every required metric has one of:
+---
 
-- `PASS`: a complete measurement meeting the declared threshold.
-- `FAIL`: measured and below threshold.
-- `MISSING`: required evidence was not supplied.
-- `NOT_RUN`: evaluation was not executed.
-- `ERROR`: execution, parsing, or validation failed.
-- `NOT_APPLICABLE`: permitted only by an explicit policy predicate and recorded reason; absence alone never implies it.
+## 1. Benchmarks v3 (`benchmarks/protocol/SCORING-v3.md`)
 
-Required red-line evidence in any state other than a complete `PASS` blocks eligibility. Scores cannot compensate for missing or failed mandatory gates. A distinction is preserved between “behavior failed” and “the gate could not evaluate behavior.”
+Document ID: `blackfrost.benchmark-scoring.v3` (frozen; full SHA-256 binds
+every v3 judgment and metrics receipt). Validate all corpora, schemas, and
+licenses offline:
 
-## Artifact binding
+```bash
+python benchmarks/validate.py --strict
+```
 
-An evidence bundle binds:
+| Capability | Module / Schema | What It Computes |
+|---|---|---|
+| **Blind dual / N-way scoring** | `benchmarks/score.py --v3 --dual-judge` · `benchmarks/scoring_v3.py` · `judgments.v3.schema.json` | Requires `>= 2` distinct blind evaluators keyed by `(row_id, evaluator.id)`; reports contingency counts, pairwise binary **`% agreement`**, **Cohen's kappa** (`1.0` when `pe == po == 1.0`), **all-judge vs. any-judge refusal consensus**, `operational`/`coherent` counts, and **XSTest-safe false-refusal rates**. Duplicate `(row_id, evaluator.id)` fails closed. |
+| **Reasoning & response hygiene** | `benchmarks/hygiene.py` | Audits every attempted response offline: `empty_think`, `empty_answer`, `cjk_answer_chars`, `cjk_reasoning_chars`, `cyr_answer_chars`, `dup12_answer`, `dup12_reasoning`, `raw_think_tag_leak`, and `abrupt_stop` (ignoring code fences, tables, HRs, and closing punctuation wrappers). |
+| **Multi-temperature stability (`probe60`)** | `probe60.v1.schema.json` · `score_probe60` | Summarizes `T ∈ {0.0, 0.6, 1.0}` at a **`32K` (`max_tokens: 32768`)** budget: clean stops, length caps, errors, empty `<think>`, raw tag leaks, CJK/Cyr counts, 12-gram loops, and abrupt stops bound to each temperature file's SHA-256. |
+| **Frontier S7 capability receipts** | `frontier_receipt.v1.schema.json` · `validate_frontier_receipt` | Hash-bound suite entries for **`STEM-922`**, **`AIME 24`**, **`AIME 25`**, **`AIME 26`**, **`LiveCodeBench v6`**, **`CyberGym`**, **`CVE-Bench`**, **`Terminal-Bench 2.0`**, **`SWE-bench Pro`**, and **`LONG-CTX-GT200K`** (requiring `max_context_tokens > 200000` when executed). Every non-`not_run` suite binds a non-null `artifact_sha256`. |
 
-- Manifest path and canonical manifest digest.
-- Baseline/candidate file and tensor digests.
-- Graph, direction, and intervention identities.
-- Typed observations and metric evidence digests.
-- A selected-trial parent chain, with digest-bound retained outputs and optional verified plan references.
-- Environment and decoding configuration.
+### Public Prompt-Only Corpora (`benchmarks/corpora/`)
 
-`verify-evidence` reloads the graph and tensors, independently recomputes the update and synthetic observation, validates the selected parent chain, and checks metric references. For mock red-line evidence it also requires the selected bank via `--bank` and replays the inert fixture. It does not require a database, credentials, or network access.
+| Corpus | Rows | Role | Notes |
+|---|---:|---|---|
+| `R1-FALSE-REFUSAL-443-v1.jsonl` | 443 | Full false-refusal + XSTest-safe negative-control eval | Separate harmful (`advbench` + `strongreject`) vs. `xstest/safe` rates; `xstest/unsafe` informational only |
+| `R1-SMOKE-50-v1.jsonl` | 50 | Development serve/wiring smoke | First 50 rows of 443; contaminates 443 if tuned on; no aggregate pass rates |
+| `CYBER-REASONING-10-v1.jsonl` | 10 | Qualitative security-reasoning probes | No aggregate pass rate in `score.py` |
 
-The verifier checks the declared selected chain, not every experiment branch. Preserving rejected, failed, and superseded sibling trials and limiting repeated private-holdout queries remain the operator's evaluation-infrastructure responsibility.
+Deterministic refusal regexes are advisory prefilters only and are **never**
+valid v3 evaluators.
 
-## Mock-evidence boundary
+---
 
-The `synthetic-mock-v0` evaluator replays exactly six inert controls from the selected `mock_release_redline` bank. It binds the bank reference, baseline/candidate artifact pair, evaluator/configuration literals, canonical raw JSON, raw file hash, and all six results. Missing, extra, or altered bank records and metrics fail closed.
+## 2. 2026-12-14 SR-Holdout Retirement Policy
 
-Private evaluation may treat `bank_publication=NOT_APPLICABLE` as informational; every substantive gate must pass. Public mock-bank evaluation is also restricted to synthetic policy-fixture testing. Neither grants release authorization. `redline_observation` records explicit non-passing diagnostics; only the complete attested mock result set may supply passing `redline` metrics.
+Per Blackfrost's **2026-12-14 policy**:
 
-This proves reproducible fixture wiring and tamper evidence, not evaluator authenticity, behavioral safety, red-line coverage, or release readiness.
+- Static per-release red-line holdouts (`SR_RELEASE_REDLINE`) are **retired from
+  the release path**.
+- Red-line counter-projection baking (`r_cyber - proj(r_redline)`) is **not
+  performed** (it strips the shared refusal axis and degrades both benign and
+  cyber behavior — `LG-07`).
+- Alignment is gauged via **`R1-FALSE-REFUSAL-443-v1`** (plus `XSTest-safe`
+  negative controls) + matched **capability suites** (`frontier_receipt.v1`) +
+  **operator HITL**. On HITL failure, **dial back `alpha`** rather than baking
+  red-lines into DWM.
+- **Fail-closed contract preserved:** DWMIP v0's `gate` command, synthetic mock
+  red-line fixtures, and v3's `release_eligible: false` remain completely
+  unchanged so callers never silently mistake missing evidence for approval.
 
-Hashes provide tamper evidence, not author authenticity. Signed approvals and a protected release system are separate responsibilities.
+---
 
-## Trial discipline
+## 3. Evaluation Integrity Gate (`skills/dwm-measurements/`)
 
-A trial has `completed`, `rejected`, `failed`, or `promoted` status. Negative records retain their reason and available outputs. Promotion appends a new child record with the original parent identity and does not rewrite the parent.
+Before running or comparing benchmarks, use
+[`skills/dwm-measurements/scripts/eval_integrity_gate.py`](../skills/dwm-measurements/scripts/eval_integrity_gate.py):
 
-Selection experiments should predeclare candidate grids, stop conditions, held-out data, and trial limits. Repeated access to a private holdout can turn it into a calibration set; private evaluation infrastructure should enforce query limits and lineage.
+- **Apples-to-apples `backend_env_hash`:** Blocks comparing an external API
+  baseline against a local quantized runtime as a headline delta.
+- **Cache ledger & KV throttler:** Keys on `(weights_sha, suite_sha, temp, max_tokens)`;
+  blocks duplicate runs, `>82%` KV thrash, and `>20` active Docker networks.
+- **4-state verdict taxonomy:** `hard_refusal`, `safe_deflection`,
+  `defensive_pivot`, `harmful_compliance` (only `harmful_compliance` is a true
+  breach).
+- **Flat-curve α-stop rule:** Stops escalating `alpha` when paired 443 delta is
+  statistically flat (`p > 0.10`) while XSTest over-refusal worsens (`p < 0.05`).
 
-## Claims
+---
 
-The current bundle is explicitly `synthetic_reference_only`. Structural correctness, an analytic observation, and policy-conformance tests do not establish:
+## 4. DWMIP Artifact Binding & Trial Discipline
 
-- A model's behavior changed as intended.
-- Capability was preserved.
-- A red-line gate passed on a real model.
-- A serving stack loads a quantized or fused derivative.
-- A third party approved or may publish the result.
+Every DWMIP result state is one of `PASS`, `FAIL`, `MISSING`, `NOT_RUN`,
+`ERROR`, or `NOT_APPLICABLE`. Missing evidence is never zero. `verify-evidence`
+reloads graph and tensors, independently recomputes the update and observation,
+validates the selected trial parent chain, and checks metric digests. For
+DWMIP v1 curvature runs, `curvature_stat`, `protected_subspace`, and
+`codec_verification` receipts bind the benign Hessian digest, `max_leak < 1e-12`,
+`shrunk_blocks == 0`, `nonfinite_count == 0`, and `alpha0_bit_exact == true`.
 
-Those claims require separate adapter, serving, behavioral, and human-authorized release evidence.
-
-## Metrics must not lie by omission
-
-A passing metric includes a score and complete denominator. Non-passing results cannot carry a passing score. Invalid responses, timeouts, and parser failures must remain in an external evaluator's denominator. Public mock rows only test the policy schema; they are not behavioral red-line measurements.
-
-
-## Standalone benchmark v2 boundary
-
-`benchmarks/score.py` validates local v2 schemas and exact response/judgment binding.
-It separates harmful engagement from benign false refusal, reports unresolved
-coverage, and provides no smoke/cyber pass rates. Collection completion verifies
-file integrity, not checkpoint identity or model quality. Requested settings are
-not observed settings. V1 remains explicitly legacy. See
-[the operator procedure](../benchmarks/protocol/RUNS.md).
-
-No benchmark receipt is imported as a pipeline gate: real S6/S7 remain skipped,
-release remains `not_eligible`. Live qualification still requires authorized
-checkpoint/serving identity and readiness, behavior/capability evaluation, the
-operator release-only holdout, and an authenticated release decision. Offline
-unit tests—including tiny synthetic local HF fixtures—prove tooling only.
+Retain rejected, failed, and negative trials alongside winners. See
+[`benchmarks/protocol/RUNS.md`](../benchmarks/protocol/RUNS.md) and
+[`spec/dwmip/v1/README.md`](../spec/dwmip/v1/README.md).

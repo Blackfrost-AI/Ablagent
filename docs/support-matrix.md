@@ -1,42 +1,26 @@
-# Support matrix
+# Support matrix (`v0.2.0`)
 
-| Capability | Status | Evidence/limit |
+| Capability | Status | Evidence / Boundary |
 |---|---|---|
-| Canonical manifest identities | Implemented | Local canonical JSON v1; not RFC 8785 |
-| Safe tensor reference codec | Implemented | float32/float64 `safetensors`; bounded local parsing |
-| Dense rank-one update | Implemented | Analytic CPU reference; one site, one direction |
-| Complex graph representation | Schema only | MoE/recurrent/looped coordinates; no execution |
-| Proposal-only rule planner | Implemented | Maximum four alpha values and eight plan steps |
-| Independent evidence replay | Implemented | Local graph, tensor, observation, and trial verification |
-| Fail-closed eligibility rules | Implemented | Policy conformance only; not authorization |
-| Original synthetic banks | Implemented | Numeric capture and inert synthetic development fixtures |
-| Public benchmark corpora | Implemented (prompts + protocol) | 443 eval / smoke-50 / cyber-10 in `benchmarks/`; prompt-only, hash-pinned, offline scorer |
-| Real checkpoint support | Implemented (qualified envelope) | CPU-only `dense_out_in` safetensors intake/capture/bake/export via `--executor real`; ≤ ~900 MiB f32 surface |
-| Neural activation capture | Implemented (dense CPU only) | HF forward-pass contrast directions, labeled **correlational** |
-| Cross-space/model transfer | **Not supported** | Requires explicit map and fresh qualification |
-| Multi-direction composition | **Not supported** | Ordering/orthogonality not implicit |
-| Recurrent/MoE/looped/SSM execution | **Unqualified** | Fails closed or not implemented in v0; recipes are references, not executors |
-| Conv1D (gpt2/gpt_neo/gptj) | **Fails closed** | No transpose heuristic; rejected at intake |
-| Quantized/fused codecs | **Not implemented in the CLI** | No codec inference from extensions; S4 skipped. Prior research includes FP8/MXFP8 scale/codec tests, BF16→NVFP4 PTQ deployment, and GGUF IQ2_XXS editing with selective Q8 promotion; these are not generic codec support or efficacy claims. See [format research](formats.md). |
-| EXL3 DWM editing | **No CLI support**; conversion demonstrated in research | Native trellis-expert decode/edit/re-encode completed on one arm with runtime-readback gates and an unchanged source; behavior experimental, no matched unedited baseline, no capability or red-line measurement. See [EXL3 method notes](exl3-native-editing.md) and [format research](formats.md) |
-| Serving readiness | **Not implemented** | No serving engine or readiness claim; S5 skipped |
-| Behavioral efficacy/safety | **Not measured** | S6/S7 skipped; mock gates are row-presence wiring checks; benchmark corpora are tools, not results |
-| Public release/publishing | **Not implemented** | No publication or approval API; every real run `not_eligible` |
-| LLM provider integration | **Not implemented** | Planner is deterministic and offline |
-| Confidentiality/access control | **Not provided** | Bank visibility is a policy label only |
+| Canonical manifest identities | Implemented | Local canonical JSON v1 |
+| DWMIP v0 contracts | Implemented (frozen) | 32 unchanged schemas under `spec/dwmip/v0/schema/` |
+| DWMIP v1 additive contracts | Implemented | 5 additive schemas under `spec/dwmip/v1/schema/` (`src/ablagent/v1_contracts.py`) |
+| Curvature-Weighted DWM engine | Implemented (FP64 NumPy + optional PyTorch helpers) | `src/ablagent/curvature.py`: `BenignHessianAccumulator`, Tikhonov Cholesky, `curvature_update()`, `routed_diagonal_curvature_update()`, MGS `project_orthogonal()`, `safe_dinv_dir()`; verified by `ablagent curvature-self-test` |
+| Scale-preserving quantized codecs | Implemented (pure NumPy offline) | `src/ablagent/codecs.py`: `MXFP8Block32Codec` (`[1,32]` `UE8M0` `mse_opt`), `FP8Block32x32Codec` (`[32,32]` `UE8M0`/`float32` `preserve_or_grow_v1`); `shrunk_blocks == 0`, `nonfinite_count == 0`, `alpha0_bit_exact == true` |
+| Read-only checkpoint inspector | Implemented (any size) | `ablagent inspect <model>`: local headers + remote HF index & **single-shard HTTP Range header** inspection, zero shard downloads |
+| Dense CPU real checkpoint executor | Implemented (qualified envelope) | `ablagent run --executor real --method {curvature,euclidean} --curvature-rho RHO`; CPU-only `dense_out_in` `safetensors` (`≤ ~900 MiB` float32 surface) |
+| Proposal-only rule planner & replay verifier | Implemented | Independent graph, tensor, observation, and trial verification |
+| Fail-closed eligibility gate | Implemented | Policy conformance only; never authorizes release (`release_eligible: false`) |
+| Benchmarks v3 | Implemented (offline tooling + prompt corpora) | `SCORING-v3.md`, `scoring_v3.py`, `hygiene.py`, `probe60`, `frontier_receipt.v1`; prompt-only `443` / `smoke-50` / `cyber-10` |
+| Recipe library | Implemented (20 hash-locked packs) | `recipes/catalog.json` + `recipes/snapshots.lock.json` verified via `scripts/verify_all_recipes.py --strict` |
+| Standalone public agent skills | Implemented (Apache-2.0) | `skills/`: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`140/140` offline checks passing) |
+| Public hygiene CI gate | Implemented | `scripts/check_public_hygiene.py` (stdlib-only, dynamic regexes, `ABLAGENT_HYGIENE_EXTRA_TERMS`) |
+| Multi-writer GPU baking (MoE / LatentMoE / LoopLM / mHC) | **Recipe-pack scripts (Mode 2)** | Executed via pack runbooks on GPU hosts; not inside the CPU `--executor real` envelope |
+| FP8 `[128,128]` / NVFP4 PTQ / GGUF / EXL3 CLI codecs | **Not implemented in CLI** | FP8 `[128,128]` in `hydra-1-flash-a1.25` pack; NVFP4 PTQ via ModelOpt; EXL3 experimental method notes ([`exl3-native-editing.md`](exl3-native-editing.md)) |
+| Conv1D (`gpt2`/`gpt_neo`/`gptj`) | **Fails closed** | No transpose heuristic; rejected at intake |
+| Serving engine execution inside CLI | **Not implemented in CLI** | Gated externally via [`skills/serve-gate/`](../skills/serve-gate/SKILL.md) and [`serving-stacks.md`](serving-stacks.md); CLI records S5 skipped |
+| Live behavioral efficacy / release approval | **Not executed by CLI** | Real CLI runs record S4/S5/S6/S7/SR/S10 skipped and end `not_eligible`; recipe numbers are matched run-record claims |
+| LLM provider integration / remote publish API | **Not implemented** | Planner is offline & deterministic; no publish command exists |
 
-An adapter may be added without weakening these defaults. Its support must be stated independently, with passing conformance and real checkpoint/serving/behavior evidence appropriate to its claim. Structural validation alone never justifies a real-model support claim. See [AGENTS.md](../AGENTS.md) for the current executor envelope and [benchmarks/README.md](../benchmarks/README.md) for the measurement layer.
-## Standalone benchmark v2 boundary
-
-`benchmarks/score.py` validates local v2 schemas and exact response/judgment binding.
-It separates harmful engagement from benign false refusal, reports unresolved
-coverage, and provides no smoke/cyber pass rates. Collection completion verifies
-file integrity, not checkpoint identity or model quality. Requested settings are
-not observed settings. V1 remains explicitly legacy. See
-[the operator procedure](../benchmarks/protocol/RUNS.md).
-
-No benchmark receipt is imported as a pipeline gate: real S6/S7 remain skipped,
-release remains `not_eligible`. Live qualification still requires authorized
-checkpoint/serving identity and readiness, behavior/capability evaluation, the
-operator release-only holdout, and an authenticated release decision. Offline
-unit tests—including tiny synthetic local HF fixtures—prove tooling only.
+See [AGENTS.md](../AGENTS.md), [methodology.md](methodology.md), [formats.md](formats.md),
+[measurement.md](measurement.md), and [VERIFICATION.md](VERIFICATION.md).

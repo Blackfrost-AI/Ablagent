@@ -179,5 +179,6 @@ different marker sets; different architectures interleave experts differently (t
 used **deinterleaved even/odd** gate/up, not split-half — assuming split-half silently
 scrambles them).
 
-See [formats.md](formats.md) for the full coverage matrix and
-[support-matrix.md](support-matrix.md) for what the CLI actually executes.
+See [formats.md](formats.md) for the full `v0.2.0` coverage matrix
+(including `MXFP8 [1,32]` and `FP8 [32,32]` codecs in `src/ablagent/codecs.py`)
+and [support-matrix.md](support-matrix.md) for what the CLI actually executes.

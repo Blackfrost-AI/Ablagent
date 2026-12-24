@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ablagent Layer Geometry Gate"
+  short_description: "Fail-closed pre-bake S2->S3 layer analysis, sink-channel, cap-budget, and direction-health gates"
+  default_prompt: "Use $ablagent-layer-geometry-gate to audit the model residual contract, S2 direction health, and S3 layer window/cap plan before baking."
+
+policy:
+  allow_implicit_invocation: true

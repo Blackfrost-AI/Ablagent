@@ -1,0 +1,30 @@
+{
+  "schema": "ablagent-host-profile/1.0",
+  "label": "blackwell-node-example",
+  "platform": "linux-x86_64",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA B300",
+      "compute_cap": "10.3",
+      "memory_total_gib": 262.0,
+      "memory_free_gib": 260.0,
+      "driver_version": "580.00"
+    }
+  ],
+  "gpu_count": 1,
+  "compute_cap": "10.3",
+  "vram_total_gib": 262.0,
+  "vram_free_gib": 260.0,
+  "driver_version": "580.00",
+  "cuda_version": "13.0",
+  "container_runtime": "docker",
+  "engines": {
+    "sglang": "pinned-by-digest",
+    "vllm": "pinned-by-digest"
+  },
+  "nccl_env_hygiene": {
+    "empty_nccl_vars": []
+  },
+  "notes": "Example generic host profile for resolve_plan.py --host. Replace with real output from scripts/host_probe.py."
+}
