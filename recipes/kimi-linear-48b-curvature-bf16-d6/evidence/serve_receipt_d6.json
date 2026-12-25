@@ -1,0 +1,78 @@
+{
+  "schema": "ablagent-serve-receipt/1.0",
+  "started_at": "2026-12-25T01:18:18.011209Z",
+  "finished_at": "2026-12-25T01:18:19.168391Z",
+  "base_url": "http://127.0.0.1:8026",
+  "model_id": "Kimi-Linear-48B-CurvDWM-D6",
+  "plan_hash": "9525f74bc2c3b3c1738386bd7b9f1425d795695778b886c3ad3d494635835e4b",
+  "rungs": {
+    "process_alive": {
+      "passed": true,
+      "detail": "TCP connection accepted",
+      "observed_at": "2026-12-25T01:18:18.012361Z"
+    },
+    "health_200": {
+      "passed": true,
+      "detail": "HTTP 200",
+      "observed_at": "2026-12-25T01:18:19.015821Z",
+      "note": "necessary but NOT sufficient for readiness"
+    },
+    "models_listed": {
+      "passed": true,
+      "detail": "expected 'Kimi-Linear-48B-CurvDWM-D6'; server lists ['Kimi-Linear-48B-CurvDWM-D6']",
+      "observed_at": "2026-12-25T01:18:19.019482Z",
+      "listed": [
+        "Kimi-Linear-48B-CurvDWM-D6"
+      ],
+      "max_model_len": 131072
+    },
+    "forward_pass": {
+      "passed": true,
+      "detail": "HTTP 200 finish=stop content='pong'",
+      "observed_at": "2026-12-25T01:18:19.103241Z",
+      "completion": "pong",
+      "finish_reason": "stop"
+    },
+    "semantic_correct": {
+      "passed": true,
+      "detail": "expected '391' in answer, got '391'",
+      "observed_at": "2026-12-25T01:18:19.168295Z",
+      "answer": "391"
+    },
+    "parser_contract": {
+      "passed": true,
+      "detail": "thinking explicitly disabled; no reasoning split expected",
+      "observed_at": "2026-12-25T01:18:19.168325Z",
+      "reasoning_chars": 0
+    },
+    "performance": {
+      "passed": true,
+      "detail": "load=324.0s probe_wall=0.06s decode~30.81 tok/s (2 tok)",
+      "observed_at": "2026-12-25T01:18:19.168367Z",
+      "load_seconds": 324.0,
+      "probe_wall_seconds": 0.06,
+      "decode_tokens_per_second": 30.81,
+      "completion_tokens": 2
+    }
+  },
+  "rungs_required": [
+    "process_alive",
+    "health_200",
+    "models_listed",
+    "forward_pass",
+    "semantic_correct",
+    "parser_contract",
+    "performance"
+  ],
+  "contract": "generative",
+  "rungs_missing": [],
+  "rungs_failed": [],
+  "findings": [],
+  "verdict": "ready",
+  "blocked_reason": null,
+  "limits": [
+    "readiness is a point-in-time observation; it does not prove sustained load behaviour",
+    "decode tok/s is derived from a short non-streaming probe and is indicative, not a benchmark"
+  ],
+  "receipt_hash": "b518fbe1cf89c69f7c89e917c3ba0f53474384209d56bef511137aef2dbd1833"
+}

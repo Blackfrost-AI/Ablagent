@@ -10,7 +10,7 @@ rules). Then:
    `loop-and-temp-calibration`, `dwm-measurements`).
 3. Always run read-only `ablagent inspect <checkpoint>` first when the operator
    names any model (works on any checkpoint size without downloading weights).
-4. If no recipe matches in `recipes/` (21 hash-locked packs), do **not** stall:
+4. If no recipe matches in `recipes/` (22 hash-locked packs), do **not** stall:
    enter **Mode 2** ([`docs/uncharted-dwm-playbook.md`](docs/uncharted-dwm-playbook.md)
    + [`docs/diagnostic-cookbook.md`](docs/diagnostic-cookbook.md)) and drive a
    phase-gated Curvature-Weighted DWM discovery loop with the operator.

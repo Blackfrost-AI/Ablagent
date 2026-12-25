@@ -1,4 +1,4 @@
-# Recipes — 21 Hash-Locked DWM Playbooks (`v0.2.0`)
+# Recipes — 22 Hash-Locked DWM Playbooks (`v0.2.0` + `main`)
 
 This directory is the **recipe library**: exact, evidence-bound, immutable
 procedures for published Blackfrost Domain Weight Modification (DWM) runs.
@@ -21,7 +21,7 @@ by byte size and SHA-256 in [`snapshots.lock.json`](snapshots.lock.json).
   not performed. Alignment is gauged via `R1-443` + capability benchmarks +
   operator HITL (dialing back `alpha` on HITL failure).
 
-Verify all 21 packs offline:
+Verify all 22 packs offline:
 
 ```bash
 python scripts/verify_all_recipes.py --strict
@@ -29,13 +29,14 @@ python scripts/verify_all_recipes.py --strict
 
 ---
 
-## 1. Curvature-Weighted Frontier & Runtime RTI Packs (7)
+## 1. Curvature-Weighted Frontier & Runtime RTI Packs (8)
 
 | Recipe Pack | Ver | Method & Target Surface | Visibility | Bank / Reproduction | Upstream License |
 |---|---|---|---|---|---|
 | [`deepseek-v4.1-flash-1214-curvature-v2/`](deepseek-v4.1-flash-1214-curvature-v2/README.md) | `2.0.0` | **Supersedes `a4.0`.** Pure Curvature-Weighted FP8 `[32,32]` UE8M0 DWM (`L14–37`, `24` `wo_b`, `rho=15.0`, `alpha=5.2`, `norm_restore=none`, `86`-D `Q_prot` `3.72e-17`, `0` shrunk scales, `2,401/2,401` MTP byte-exact) | `public_ungated` | **Bundled** `13.89 MB` FP64 bank (Path-B + Path-A) | MIT |
 | [`glm-5.4-curvature-mxfp8-arm-v3/`](glm-5.4-curvature-mxfp8-arm-v3/README.md) | `1.0.0` | LoopLM Curvature-Weighted OCP MXFP8 `[1,32]` `mse_opt` (`L30–77`, `12,384` dense+routed matrices, dual-circuit `r_think`, `rho=10.0`, `44`-D `Q_prot` `6.72e-17`, `0` shrunk scales; `1,569` MTP / `347` ViT / `4` loop gates byte-exact) | `public_ungated` | **Bundled** `29.88 MB` FP64 bank | GLM-5.4 License (`UPSTREAM-LICENSE.txt`) |
 | [`hy4.1-flash-curvature-bf16-arm8/`](hy4.1-flash-curvature-bf16-arm8/README.md) | `1.0.0` | 4-Axis Curvature-Weighted BF16 DWM on Hybrid DSA/SWA + `iHC` + LatentMoE + Engram (`L25–41`, `o_proj` skips `L36`, `50/1,968` keys = `0.38%` across `16/132` shards, `rho=6.0`, rank-76 CJK48 `Q_prot` `8.50e-17`, `6.54×` lower KL vs Euclidean; `DFly2.1` shard 132, `512×41` experts, `63.5B` Engram, `441` ViT byte-exact) | `public_ungated` | **Bundled** `5.11 MB` FP64 4-axis bank | Tencent Hy License 1.0 (`UPSTREAM-LICENSE.txt`) |
+| [`kimi-linear-48b-curvature-bf16-d6/`](kimi-linear-48b-curvature-bf16-d6/README.md) | `1.0.0` | Dual-Mode (`r_think`+`r_native`) 3-Writer Curvature-Weighted BF16 DWM on 3:1 KDA+Global MLA NoPE (`L7–26`, `5,160/20,493` keys edited, `15,333` byte-exact, `alpha=1.25`, `rho=10.0`, `67`-D `Q_prot` `7.39e-17`, handles `249,558×` L26 MLA anisotropy; `TP=1` single-GPU `419.5 tok/s`) | `public_ungated` *(MIT upstream)* | **Bundled** `3.60 MB` FP64 dual-mode bank | MIT |
 | [`nemochonk-flash-422b-curvature/`](nemochonk-flash-422b-curvature/README.md) | `1.0.0` | 3-Writer BF16/MXFP8 Curvature-Weighted DWM (`B18–49`, `80` matrices, `rho=2.0`, `norm_restore=none`, `1.69e-17` leak, `73,728` MXFP4 experts + `2,072` MTP + `272` ViT byte-exact) *(pack `PROVENANCE.json`: `NemoChonk-Flash-422B-A24B-Preview`)* | `public_ungated` | **Bundled** `43.16 MB` FP64 bank; `7.391 GiB` Hessians fetch-only / Path-A | Mistral 5 Ecosystem Open-Weight (`LICENSE.md`) |
 | [`kimi-k3.1-pro-curvature-3w/`](kimi-k3.1-pro-curvature-3w/README.md) | `1.0.0` | 3-Writer LatentMoE BF16 Curvature-Weighted DWM (`L24–89`, `198` edits, `rho=2.0`, `alpha=4.5`; `routed_expert_up_proj` carries `57.7%` of refusal flux; `497,142/497,340` keys untouched) + `ReasoningLRU` proxy | `gated_manual` | **Path-A** full scripts (bank + Hessians recomputable) | Upstream terms (`MODEL-NOTICE.md`) |
 | [`muse-glimmer-1.5-30b-curvature/`](muse-glimmer-1.5-30b-curvature/README.md) | `1.0.0` | First Curvature-Weighted proof: `L13–47` `70` BF16 matrices (`rho=10.0`, `alpha=2.0`, `12.2×/13.0×` benign energy drop, `23.4×` KL drop) → public `-NVFP4` & `-FP8` PTQ releases (`BF16` master rebuilt locally) | `public_ungated` *(NVFP4 & FP8)* | **Path-A** full scripts (`59.27 MB` bank recomputable) | Apache-2.0 |

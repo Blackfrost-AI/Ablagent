@@ -8,7 +8,7 @@ The operator asked to explore DWM on an uncharted checkpoint: $ARGUMENTS
 Follow **Mode 2 (Uncharted Model Discovery)** in `docs/uncharted-dwm-playbook.md`
 and `docs/diagnostic-cookbook.md`, loading `skills/layer-geometry-gate/SKILL.md`
 (`LG-01..LG-09`) before S2/S3 and `skills/serve-gate/SKILL.md` before S5. Do
-NOT stop just because no folder in `recipes/` (21 packs) matches this model or
+NOT stop just because no folder in `recipes/` (22 packs) matches this model or
 because it exceeds the 900 MiB CPU envelope.
 
 ### Step 1 — Read-Only S0 Recon (Do Immediately, No GPU Spend)

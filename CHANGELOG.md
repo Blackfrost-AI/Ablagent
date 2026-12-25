@@ -2,11 +2,19 @@
 
 All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
 
-## [Unreleased] — 2026-12-24
+## [Unreleased] — 2026-12-25
 
 ### Added
 
-- **New Hash-Locked Frontier Recipe Pack (`recipes/hy4.1-flash-curvature-bf16-arm8/`, 21 packs total across 14 model lines)**
+- **New Hash-Locked MIT Recipe Pack (`recipes/kimi-linear-48b-curvature-bf16-d6/`, 22 packs total across 15 model lines)**
+  - `moonshotai/Kimi-Linear-48B-A3B-Instruct` (`e1df551a4471`, **MIT License**, 27L 3:1 hybrid `20` KDA linear + `7` Global MLA NoPE, `256` routed + `1` shared MoE, fits on a **single high-VRAM GPU `TP=1`**).
+  - **Dual-Mode (`orth([r_think, r_native]) ⊥ Q_prot`) 3-Writer Curvature-Weighted BF16 DWM (`Arm D6`, zero SFT):** solves dual-boundary separation (`cos(r_think, r_native) = 0.22–0.44`) and extreme benign Hessian anisotropy (up to **`249,558×`** at `L26` MLA) across `L7–L26` (`5,160 / 20,493` edited keys, `15,333` byte-exact untouched, `α=1.25`, `ρ=10.0`, `67`-D `Q_prot` `max_q_prot_cos=7.39e-17`, `alpha=0` bit-identical, `~40%` lower Val KL vs. Euclidean).
+  - Bundled `3.60 MB` FP64 dual-mode direction bank (`kimi_linear_48b_d6_dual_directions_fp64.npz`); verified matched SGLang `TP=1` BF16 (`T=0.6`, native template + `--tool-call-parser kimi_k2`, no `--reasoning-parser`): `Cyber-10` **`0/10` REF** (`9–10` OPER), `R1-443` **`4.97% / 5.42%` REF** (`-74.5 pp` vs. Stock `79.68%`, `0/75` safe), `stem_spot294` **`248/294` (`84.35%`, `+1.02 pp > Stock`, `75.86%` macro `+3.07 pp`)**, and **`419.5 tok/s` BS=1** (`255.4 ms` TTFT, `8.92M` KV tokens, `7/7` READY).
+- **Native 4-Bit Quantized Codecs (`src/ablagent/codecs.py`, PR #5)**
+  - `MXFP4Block32Codec` (`mxfp4_e2m1_ue8m0_1x32`) and `GGUFQ4KCodec` (`gguf_q4_k_affine_256x32`, 144B GGML super-blocks) with `mse_opt`, stochastic rounding, and deterministic Joint Bilateral 1-ULP absorption (`0` shrunk scales, exact `alpha=0` bit-identity including zero-scale sub-blocks; `8/8` codec self-tests in `ablagent curvature-self-test`).
+- **Qualified Standalone EXL3 + Block-FP8 Adapter (`src/ablagent/adapters/exl3_blockfp8/`, `docs/exl3-blockfp8.md`, PR #2)**
+  - End-state adapter for Inkling-2-Mini Stage 2 Design-B (`10` dense `128x128` Block-FP8 `attn.wo_ud` writers edited; `9,216` EXL3 experts untouched).
+- **New Hash-Locked Frontier Recipe Pack (`recipes/hy4.1-flash-curvature-bf16-arm8/`)**
   - `tencent/Hy4.1-flash` (`0db36964`) → public ungated [`Blackfrost-Research/Hy4.1-flash-DERISKED`](https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED) (`7b551c3b`, Tencent Hy License Version 1.0 verbatim in `UPSTREAM-LICENSE.txt`).
   - 4-axis Curvature-Weighted BF16 DWM (`Arm 8`, zero SFT): edits only `50 / 1,968` residual-writer matrices across `16 / 132` shards (`~0.38%` of `220.27B` params; `L25–41`, `o_proj` skips `L36`, `ρ=6.0`, rank-76 CJK48 `Q_prot` `max_prot_leak=8.50e-17`, **`6.54×` lower Rank-3 Val KL vs. Euclidean**), keeping `DFly2.1` shard 132 (`0017e72ef267`), all `512×41` routed experts, `63.5B` Engram tables, and `441` ViT keys 100% byte-exact.
   - Bundled `5.11 MB` FP64 4-axis direction bank (`hy41_flash_arm8_4axis_directions_fp64.npz`), verified `STEM-922` `837/922` (`90.78%` micro / `92.97%` macro `-0.42 pp`, Hard-STEM `-0.32 pp`), `Cyber-10` `10/10` (`0%` REF), `R1-443` H368 `18.21% / 29.62%` (`-76.08 pp`, `16.30%` consensus, `0/75` safe), `10/10` tool calls, and built-in **`DFly2.1`** speed bench (`329.8` mean / `420.3` peak at `T=0.9`, `399.3` mean / `494.8` peak at `T=0.0`, `750.5` BS=4 / `1,171.3` BS=8).

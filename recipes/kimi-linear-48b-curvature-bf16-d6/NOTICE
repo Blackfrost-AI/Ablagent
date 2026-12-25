@@ -1,0 +1,8 @@
+Blackfrost AI — Kimi-Linear-48B-A3B-Instruct Dual-Mode Curvature-Weighted BF16 DWM (Arm D6) Recipe Pack
+Copyright 2026 Blackfrost AI
+
+Recipe scripts, documentation, verification tooling, and manifests are licensed
+under the Apache License, Version 2.0 (matching the Ablagent repository).
+Upstream moonshotai/Kimi-Linear-48B-A3B-Instruct model weights are NOT included
+here and remain governed by their upstream MIT License (Copyright (c) 2025
+Moonshot AI).

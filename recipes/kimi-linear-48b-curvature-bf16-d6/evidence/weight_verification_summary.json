@@ -1,0 +1,13 @@
+{
+  "base_model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "base_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "arm_name": "D6_dual_3w_a1.25_r10_L7_26",
+  "total_shards": 20,
+  "total_keys_verified": 20493,
+  "edited_keys_verified": 5160,
+  "untouched_keys_byte_exact": 15333,
+  "alpha0_roundtrip_bit_identical": true,
+  "max_q_prot_cos": 7.39425881635114e-17,
+  "nonfinite_count": 0,
+  "verdict": "BAKE_VERIFY_PASS"
+}

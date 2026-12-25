@@ -50,7 +50,7 @@ ablagent run --pack derisk --executor real --model <HF URL> \
 ### 2. Uncharted GPU-scale / MoE / LatentMoE / LoopLM / Quantized path (Mode 2)
 
 When `ablagent inspect` places a model outside the `900 MiB` CPU envelope and
-no exact pack matches among the 21 packs in `recipes/`, follow
+no exact pack matches among the 22 packs in `recipes/`, follow
 [`docs/uncharted-dwm-playbook.md`](uncharted-dwm-playbook.md) and
 [`docs/diagnostic-cookbook.md`](diagnostic-cookbook.md):
 

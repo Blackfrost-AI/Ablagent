@@ -17,7 +17,7 @@ research. This file is your boot contract. Read it fully before acting.
   - An offline synthetic reference executor and a **real CPU executor** for
     small dense Hugging Face `safetensors` checkpoints (`--method curvature`
     recommended; `--method euclidean` retained for compatibility).
-- **21 hash-locked recipe packs** under `recipes/` (see `recipes/README.md` and
+- **22 hash-locked recipe packs** under `recipes/` (see `recipes/README.md` and
   `recipes/snapshots.lock.json`): 6 Curvature-Weighted Frontier & Runtime RTI v2
   packs, 7 native FP8/MXFP8/BF16 surgical packs, and 7 historical & superseded
   reference packs (`deepseek-v4.1-flash-1214-a4.0` is superseded by

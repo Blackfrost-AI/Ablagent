@@ -1,0 +1,27 @@
+{
+  "schema": "ablagent-residual-contract/1.0",
+  "generated_at": "2026-12-25T00:02:56Z",
+  "architecture": {
+    "architecture": "KimiLinearForCausalLM",
+    "model_type": "kimi_linear",
+    "num_layers": 27,
+    "hidden_size": 2304,
+    "hc_count": 1,
+    "has_mtp": false,
+    "global_layers": [],
+    "local_layers": [],
+    "is_hybrid_attention": false,
+    "protected_layers": []
+  },
+  "source_scan": {
+    "post_branch_norms": [],
+    "transposed_shared_down": false,
+    "structured_return": false,
+    "raw_injection_logits": false
+  },
+  "sink_scales": {},
+  "hc_head_audit": {},
+  "combine_parity_audit": {},
+  "findings": [],
+  "disposition": "pass"
+}

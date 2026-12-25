@@ -89,14 +89,18 @@ identity, and serving identity. Missing semantics fail closed (`UNSUPPORTED`).
 - **Reference packs:** [`qwen4-35b-a3b-arm1`](../recipes/qwen4-35b-a3b-arm1/README.md),
   [`deepseek-v4.1-flash-1214-curvature-v2`](../recipes/deepseek-v4.1-flash-1214-curvature-v2/README.md).
 
-### 4. GDN + DSA / SWA + Global-NoPE Hybrids (`HYDRA-1-FLASH`, `NemoChonk`, `Muse-Glimmer-1.5`)
+### 4. GDN + DSA / KDA + Global MLA / SWA + Global-NoPE Hybrids (`HYDRA-1-FLASH`, `Kimi-Linear-48B`, `NemoChonk`, `Muse-Glimmer-1.5`)
 
 - Hybrids alternate fast linear/sliding-window layers (GDN, KDA, SWA) with
-  sparse/full global attention layers (DSA, QSA, Global-NoPE).
-- Global layers carry long-context prompt attention across `<think>` chains:
+  sparse/full global attention layers (DSA, QSA, Global MLA, Global-NoPE).
+- Global layers carry long-context prompt attention across `<think>` chains and
+  can exhibit extreme benign input Hessian anisotropy (up to **`249,558×`** at
+  `L26` Global MLA on [`kimi-linear-48b-curvature-bf16-d6`](../recipes/kimi-linear-48b-curvature-bf16-d6/README.md)):
   **never over-cap Global layers** (`alpha_eff < 0.80` chokes derefusal, `LG-06`),
-  and protect draft-model tap layers (e.g., `L48–51` incl. `DFlash-2` tap `L49`
-  on [`muse-glimmer-1.5-30b-curvature`](../recipes/muse-glimmer-1.5-30b-curvature/README.md)).
+  use FP64 Curvature-Weighted DWM (`rho=10.0`) with dual-boundary
+  `orth([r_think, r_native]) ⊥ Q_prot` when a model supports both thinking and
+  native-Instruct boundaries, and protect draft-model tap layers (e.g., `L48–51`
+  incl. `DFlash-2` tap `L49` on [`muse-glimmer-1.5-30b-curvature`](../recipes/muse-glimmer-1.5-30b-curvature/README.md)).
 - Note mixed codecs across branches in the same model (e.g.,
   [`hydra-1-flash-a1.25`](../recipes/hydra-1-flash-a1.25/README.md): BF16 GDN
   `out_proj` + FP8 `[128,128]` DSA `o_proj` + FP8 shared & routed `down_proj`).
@@ -113,9 +117,10 @@ identity, and serving identity. Missing semantics fail closed (`UNSUPPORTED`).
 ### 6. Quantized & Fused Formats
 
 Do not infer codec semantics from file extensions. Use `src/ablagent/codecs.py`
-(`MXFP8Block32Codec`, `FP8Block32x32Codec`) or pack-verified codecs with
-`shrunk_blocks == 0`, `nonfinite_count == 0`, and `alpha0_bit_exact == true`.
-See [DWM across precision and quantization formats](formats.md) and
+(`MXFP8Block32Codec`, `FP8Block32x32Codec`, `MXFP4Block32Codec`, `GGUFQ4KCodec`)
+or pack-verified codecs with `shrunk_blocks == 0`, `nonfinite_count == 0`, and
+`alpha0_bit_exact == true`. See [DWM across precision and quantization formats](formats.md),
+[EXL3 + Block-FP8 adapter](exl3-blockfp8.md), and
 [EXL3 native editing](exl3-native-editing.md).
 
 ## Negative results to retain

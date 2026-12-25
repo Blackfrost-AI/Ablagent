@@ -1,0 +1,50 @@
+{
+  "keys": [
+    "H_mlp0",
+    "H_o",
+    "H_routed_diag",
+    "H_sh",
+    "N_routed",
+    "n_tokens"
+  ],
+  "n_tokens": 262144,
+  "source_file": "kimi_linear_benign_hessians.pt",
+  "tensor_H_mlp0": {
+    "dtype": "torch.float32",
+    "shape": [
+      9216,
+      9216
+    ]
+  },
+  "tensor_H_o": {
+    "dtype": "torch.float32",
+    "shape": [
+      27,
+      4096,
+      4096
+    ]
+  },
+  "tensor_H_routed_diag": {
+    "dtype": "torch.float32",
+    "shape": [
+      27,
+      256,
+      1024
+    ]
+  },
+  "tensor_H_sh": {
+    "dtype": "torch.float32",
+    "shape": [
+      26,
+      1024,
+      1024
+    ]
+  },
+  "tensor_N_routed": {
+    "dtype": "torch.int64",
+    "shape": [
+      27,
+      256
+    ]
+  }
+}

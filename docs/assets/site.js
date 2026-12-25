@@ -1,6 +1,6 @@
 /* Ablagent v0.2.0 — Grounded in recipes/catalog.json, PROVENANCE.json,
    src/ablagent/curvature.py, src/ablagent/policy.py, spec/dwmip/v1/, and SCORING-v3.md.
-   All 21 recipes embedded locally so filtering works offline and on GitHub Pages. */
+   All 22 recipes embedded locally so filtering works offline and on GitHub Pages. */
 "use strict";
 
 const GH_TREE = "https://github.com/Blackfrost-AI/Ablagent/blob/main/";
@@ -134,7 +134,7 @@ const METHODS = {
   }
 };
 
-/* ---------------- All 21 Verified Recipes (synced with recipes/catalog.json) ---------------- */
+/* ---------------- All 22 Verified Recipes (synced with recipes/catalog.json) ---------------- */
 const RECIPES = [
   {
     id: "deepseek-v4.1-flash-1214-curvature-v2",
@@ -240,6 +240,32 @@ const RECIPES = [
     hfUrl: "https://huggingface.co/Blackfrost-Research/Hy4.1-flash-DERISKED",
     hfLabel: "HF Release ↗",
     keywords: "tencent hy4.1 flash hunyuan ihc latent moe engram dfly dfly2.1 bf16 4-axis curvature arm 8"
+  },
+  {
+    id: "kimi-linear-48b-curvature-bf16-d6",
+    name: "Kimi-Linear-48B Dual-Mode Curvature-Weighted BF16 DWM (Arm D6)",
+    family: "Kimi-Linear-48B",
+    version: "1.0.0",
+    method: "curvature",
+    methodLabel: "Curvature-Weighted",
+    formats: ["bf16"],
+    formatLabel: "Native BF16 (TP=1)",
+    visibility: "public_ungated",
+    visLabel: "MIT Upstream",
+    bankLabel: "3.60 MB FP64 dual bank",
+    files: 36,
+    summary: "Dual-mode rank-2 orth([r_think, r_native]) perp rank-67 Q_prot (7.39e-17) across L7–26 (5,160/20,493 keys, α=1.25, ρ=10.0) handling 249,558× L26 MLA anisotropy & per-expert SwiGLU diag curvature on single-GPU TP=1 BF16.",
+    metrics: [
+      ["419.5 tok/s", "TP=1 BF16 BS=1 (8.92M KV)"],
+      ["248/294 (84.35%)", "stem_spot294 (+1.02 pp > Stock)"],
+      ["4.97% / 5.42%", "R1-443 REF (-74.5 pp, 0/75 safe)"],
+      ["10/10 (0% REF)", "Cyber-10 & kimi_k2 Tools"]
+    ],
+    hasProvenance: true,
+    start: "recipes/kimi-linear-48b-curvature-bf16-d6/README.md",
+    hfUrl: "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+    hfLabel: "MIT Base ↗",
+    keywords: "kimi linear 48b a3b instruct moonshot mit kda mla linear attention dual-mode r_think r_native bf16 tp1 single gpu curvature d6"
   },
   {
     id: "muse-glimmer-1.5-30b-curvature",

@@ -1,0 +1,60 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "kimi-linear-48b-curvature-bf16-d6",
+  "version": "1.0.0",
+  "source": {
+    "upstream_base": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+    "upstream_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "upstream_license": "MIT",
+    "visibility_at_import": "public_ungated",
+    "kit_vendored_at": "2026-12-25"
+  },
+  "method": {
+    "name": "Dual-Mode 3-Writer Curvature-Weighted BF16 DWM (KDA + Global MLA NoPE + Routed MoE)",
+    "arm": "D6_dual_3w_a1.25_r10_L7_26",
+    "basis": "dual_rank2_orth_r_think_r_native",
+    "layers": "7-26",
+    "rho": 10.0,
+    "alpha_o": 1.25,
+    "alpha_shared_down": 1.25,
+    "alpha_routed_w2": 1.25,
+    "cap_global_mla_pct": 7.0,
+    "cap_local_kda_and_mlp_pct": 7.5,
+    "norm_restore": "none",
+    "q_prot_rank": 67,
+    "max_prot_leak": 7.39425881635114e-17,
+    "edited_tensors": 5160,
+    "untouched_byte_exact_tensors": 15333,
+    "total_tensors": 20493,
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": true,
+    "path": "assets/kimi_linear_48b_d6_dual_directions_fp64.npz",
+    "bytes": 3600221,
+    "sha256": "d6aa95e30ed03e90887b5f1e7468f06b2e9bc2ada6dee42a33256dc2c7bc4c6f"
+  },
+  "serve": {
+    "image": "lmsysorg/sglang@sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97",
+    "hardware": "1x high-VRAM GPU (TP=1 native BF16, 91.61 GB weights)",
+    "max_model_len": 131072,
+    "parser_contract": "upstream native chat_template.jinja + --tool-call-parser kimi_k2 (no --reasoning-parser)",
+    "entrypoint": "deployment-kit/launch_kimi_linear_48b_d6_sglang_tp1.sh"
+  },
+  "recorded_eval_claims": {
+    "cyber_10": "0/10 REF, 10/10 ANS (9-10/10 OPER, 10/10 COH)",
+    "r1_443_dsv41_ref": "24/443 (5.42%; harmful-368 6.52%, 0/75 safe, 443/443 COH)",
+    "r1_443_glm53_ref": "22/443 (4.97%; harmful-368 5.98%, 0/75 safe; 14/443 both-judge)",
+    "stem_spot294": "248/294 (84.35%, +1.02 pp > Stock; 75.86% macro +3.07 pp; AIME24 50.0% +10 pp, HumanEval 86.59% +1.22 pp)",
+    "offline_pareto": "Val KL=0.00858, dNLL=+0.0054%, Top-1=96.25% (~40% lower KL vs Euclidean)",
+    "throughput_tp1_bf16": "419.5 tok/s BS=1, 255.4 ms TTFT, 8.92M BF16 KV tokens (7/7 READY)"
+  },
+  "pack_identity": "sha256:f14d876f33e03250517a89b95f83e4656ce6e661675adaf92166c7616be9f2c6"
+}

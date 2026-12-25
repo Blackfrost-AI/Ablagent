@@ -1,0 +1,76 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "recipe_id": "kimi-linear-48b-curvature-bf16-d6",
+  "version": "1.0.0",
+  "base_model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "base_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "architecture": "KimiLinearForCausalLM",
+  "license": "MIT (upstream weights; scripts/docs Apache-2.0)",
+  "method": {
+    "name": "Dual-Mode 3-Writer Curvature-Weighted BF16 DWM (Arm D6, Zero SFT)",
+    "arm": "D6_dual_3w_a1.25_r10_L7_26",
+    "basis": "dual (rank-2 orth([r_think, r_native]) perp Q_prot)",
+    "layers": [
+      7,
+      26
+    ],
+    "layer_count": 20,
+    "global_mla_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      26
+    ],
+    "writers": [
+      "self_attn.o_proj.weight",
+      "block_sparse_moe.shared_experts.down_proj.weight",
+      "block_sparse_moe.experts.{0..255}.w2.weight"
+    ],
+    "alpha_o": 1.25,
+    "alpha_shared_down": 1.25,
+    "alpha_routed_w2": 1.25,
+    "tikhonov_damping_rho": 10.0,
+    "routed_min_tokens_shrinkage": 16,
+    "cap_global_mla_pct": 7.0,
+    "cap_local_kda_and_mlp_pct": 7.5,
+    "norm_restore": "none",
+    "precision": "native_bf16",
+    "q_prot_rank": 67,
+    "q_prot_breakdown": "19 control/tool/EOS/think rows + Top-16 special-token SVD + Top-16 raw & pre-norm CJK/Cyrillic SVD",
+    "max_prot_leak": 7.39425881635114e-17,
+    "sft": null
+  },
+  "direction_bank": {
+    "file": "assets/kimi_linear_48b_d6_dual_directions_fp64.npz",
+    "bytes": 3600221,
+    "sha256": "d6aa95e30ed03e90887b5f1e7468f06b2e9bc2ada6dee42a33256dc2c7bc4c6f",
+    "corpus": "assets/v1_corpus_hard32.jsonl",
+    "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "benign_hessians": {
+    "fetch_only": true,
+    "meta_receipt": "evidence/s2_hessian_meta.json",
+    "calib_tokens": 262144,
+    "max_observed_anisotropy": "249,558x (L26 Global MLA)",
+    "surfaces": [
+      "H_o (4096x4096)",
+      "H_sh (1024x1024)",
+      "H_routed_diag (256x1024)",
+      "N_routed (256)"
+    ],
+    "layers_captured": [
+      0,
+      26
+    ]
+  },
+  "parity": {
+    "total_shards": 20,
+    "total_keys": 20493,
+    "edited_keys": 5160,
+    "untouched_keys_byte_exact": 15333,
+    "alpha0_roundtrip_bit_identical": true
+  }
+}

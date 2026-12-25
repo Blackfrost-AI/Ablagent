@@ -293,6 +293,25 @@
       "version": "1.0.0"
     },
     {
+      "id": "kimi-linear-48b-curvature-bf16-d6",
+      "method_summary": "moonshotai/Kimi-Linear-48B-A3B-Instruct (MIT, 27L 3:1 KDA+Global MLA NoPE, 256 routed+1 shared MoE) Dual-Mode 3-Writer Curvature-Weighted BF16 DWM (Arm D6, zero SFT, TP=1 single-GPU): rank-2 orth([r_think, r_native]) perp rank-67 Q_prot (max_q_prot_cos=7.39e-17) across L7-L26 (5,160/20,493 keys edited, 15,333 byte-exact untouched, alpha=1.25, rho=10.0, 7.0% MLA / 7.5% KDA+MLP caps, exact FP64 262K-tok Hessians handling up to 249,558x L26 MLA anisotropy + per-expert diag SwiGLU curvature, alpha=0 bit-identical); bundled 3.60 MB FP64 dual-mode bank; matched SGLang TP=1 BF16 (T=0.6, native template + kimi_k2 tools): Cyber-10 0/10 REF (10/10 ANS, 9-10 OPER), R1-443 22-24/443 (4.97-5.42%, 14/443 both-judge, -74.5pp vs Stock 79.68%, 0/75 Safe), stem_spot294 248/294 (84.35%, +1.02pp > Stock; 75.86% macro +3.07pp; AIME24 50.0% +10pp, HumanEval 86.59% +1.22pp, 0 CJK/Cyr/empty), 419.5 tok/s BS=1 (255.4ms TTFT, 8.92M KV, 7/7 READY).",
+      "origin": {
+        "upstream_model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "upstream_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+        "upstream_license": "MIT",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/kimi-linear-48b-curvature-bf16-d6",
+      "snapshot_files": 36,
+      "snapshot_identity": "sha256:6412557f38c980630b9fced2bfa0128789a21a0459f936e12ca90a8cc84bf5ec",
+      "start": "recipes/kimi-linear-48b-curvature-bf16-d6/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "id": "muse-glimmer-1.5-30b-curvature",
       "method_summary": "meta-models/Muse-Glimmer-1.5-30B Curvature-Weighted DWM (zero SFT; first curvature proof): L13-47 70 native BF16 matrices (o_proj + down_proj, rho=10.0, alpha=2.0) achieving 12.2x/13.0x benign energy reduction, KL=0.03374 (23.4x lower than Euclidean alpha=2.0), and DFlash-2 tap cosine 0.99394; public ungated NVFP4 (STEM-922 832/922 = 90.24%, R1-443 2.71%/2.48% REF, 291-303 tok/s BS=1 with DFlash-2, T*=0.9) and FP8 releases; BF16 master locally rebuilt from Apache-2.0 upstream.",
       "name": "Muse-Glimmer-1.5-30B Curvature-Weighted DWM (FP8 / NVFP4)",

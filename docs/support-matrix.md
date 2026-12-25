@@ -12,7 +12,7 @@
 | Proposal-only rule planner & replay verifier | Implemented | Independent graph, tensor, observation, and trial verification |
 | Fail-closed eligibility gate | Implemented | Policy conformance only; never authorizes release (`release_eligible: false`) |
 | Benchmarks v3 | Implemented (offline tooling + prompt corpora) | `SCORING-v3.md`, `scoring_v3.py`, `hygiene.py`, `probe60`, `frontier_receipt.v1`; prompt-only `443` / `smoke-50` / `cyber-10` |
-| Recipe library | Implemented (21 hash-locked packs) | `recipes/catalog.json` + `recipes/snapshots.lock.json` verified via `scripts/verify_all_recipes.py --strict` |
+| Recipe library | Implemented (22 hash-locked packs) | `recipes/catalog.json` + `recipes/snapshots.lock.json` verified via `scripts/verify_all_recipes.py --strict` |
 | Standalone public agent skills | Implemented (Apache-2.0) | `skills/`: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`142/142` offline checks passing) |
 | EXL3 + Block-FP8 DWM adapter | Qualified (Inkling-2-Mini Design-B only) | Standalone adapter (`src/ablagent/adapters/exl3_blockfp8/`, [`exl3-blockfp8.md`](exl3-blockfp8.md)) for dense `128x128` Block-FP8 `attn.wo_ud` writers with EXL3 experts untouched; general EXL3 trellis editing remains unqualified and core CLI stays fail-closed |
 | Public hygiene CI gate | Implemented | `scripts/check_public_hygiene.py` (stdlib-only, dynamic regexes, `ABLAGENT_HYGIENE_EXTRA_TERMS`) |
