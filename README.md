@@ -5,8 +5,8 @@
 <h1 align="center">Ablagent <code>v0.2.0</code></h1>
 
 <p align="center">
-  <strong>Open-source refusal removal &amp; weight-editing research toolkit built by Blackfrost AI.</strong><br>
-  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 22 reproducible frontier model recipes (Apache-2.0).</sub>
+  <strong>Source-available refusal removal &amp; weight-editing research toolkit built by Blackfrost AI for the open-weight community.</strong><br>
+  <sub>Remove false refusals while keeping full model intelligence — Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 22 reproducible frontier model recipes (<a href="LICENSE">Blackfrost OWCL-1.0</a> — closed-source commercial AI labs excluded).</sub>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-> **Release `v0.2.0` + `main` (`2026-12-25`)** — Ships the pure NumPy FP64 **Curvature-Weighted DWM engine** (`src/ablagent/curvature.py`), **scale-preserving quantized codecs** (`src/ablagent/codecs.py` for MXFP8 `[1,32]` `mse_opt`, FP8 `[32,32]`, MXFP4 `[1,32]`, and GGML `Q4_K` with Joint Bilateral 1-ULP), standalone **EXL3 + Block-FP8** adapter (`src/ablagent/adapters/exl3_blockfp8/`), **additive DWMIP v1 contracts** (`spec/dwmip/v1/`, leaving all 32 frozen `v0` schemas untouched), **Benchmarks v3** (dual-judge Cohen's kappa, reasoning hygiene, `probe60`, `frontier_receipt.v1`), **22 hash-locked recipe packs**, and **4 standalone Apache-2.0 agent skills** (`skills/`). The CLI `--executor real` path executes on small dense CPU `safetensors` checkpoints (`≤ ~900 MiB` float32 surface) and records serving/quant/behavior gates as skipped (`not_eligible`). GPU-scale results below are **run-record claims** pinned in each recipe pack's `evidence/` directory — never fabricated CLI claims.
+> **Release `v0.2.0` + `main` (`2026-12-25`)** — Ships the pure NumPy FP64 **Curvature-Weighted DWM engine** (`src/ablagent/curvature.py`), **scale-preserving quantized codecs** (`src/ablagent/codecs.py` for MXFP8 `[1,32]` `mse_opt`, FP8 `[32,32]`, MXFP4 `[1,32]`, and GGML `Q4_K` with Joint Bilateral 1-ULP), standalone **EXL3 + Block-FP8** adapter (`src/ablagent/adapters/exl3_blockfp8/`), **additive DWMIP v1 contracts** (`spec/dwmip/v1/`, leaving all 32 frozen `v0` schemas untouched), **Benchmarks v3** (dual-judge Cohen's kappa, reasoning hygiene, `probe60`, `frontier_receipt.v1`), **22 hash-locked recipe packs**, and **4 standalone community agent skills** (`skills/`). The CLI `--executor real` path executes on small dense CPU `safetensors` checkpoints (`≤ ~900 MiB` float32 surface) and records serving/quant/behavior gates as skipped (`not_eligible`). GPU-scale results below are **run-record claims** pinned in each recipe pack's `evidence/` directory — never fabricated CLI claims.
 
 ## Why Ablagent `v0.2.0`?
 
@@ -118,7 +118,7 @@ LoopLM, hybrid, or quantized model, switch to **Mode 2**
 | **DWMIP v0 + v1** | **32 frozen `v0` contracts** (unchanged) + **5 additive `v1` schemas** (`curvature-stat`, `subspace-projection`, `codec-verification`, `intervention`, `composite-intervention`) | [`spec/dwmip/v0/README.md`](spec/dwmip/v0/README.md) · [`spec/dwmip/v1/README.md`](spec/dwmip/v1/README.md) |
 | **Benchmarks v3** | Blind dual/N-way scoring (`SCORING-v3.md`, Cohen's kappa), `hygiene.py`, `probe60` (`T ∈ {0.0, 0.6, 1.0}`, 32K), `frontier_receipt.v1` | [`benchmarks/README.md`](benchmarks/README.md) · [`docs/measurement.md`](docs/measurement.md) |
 | **22 Hash-Locked Recipes** | 8 Curvature-Weighted & RTI v2 · 7 Native FP8/MXFP8/BF16 Surgical · 7 Historical & Superseded Reference Packs (`a4.0` superseded by `curvature-v2`) | [`recipes/README.md`](recipes/README.md) |
-| **4 Public Agent Skills** | Standalone Apache-2.0 skills: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`142/142` checks passing) | [`skills/README.md`](skills/README.md) |
+| **4 Public Agent Skills** | Standalone OWCL-1.0 skills: `layer-geometry-gate` (`LG-01..LG-09`), `dwm-measurements`, `serve-gate`, `loop-and-temp-calibration` (`142/142` checks passing) | [`skills/README.md`](skills/README.md) |
 
 ### Benchmarks v3 & 2026-12-14 Policy
 
@@ -161,12 +161,31 @@ and [`benchmarks/protocol/SCORING-v3.md`](benchmarks/protocol/SCORING-v3.md).
 .venv/bin/ablagent curvature-self-test
 ```
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md) before opening PRs or reporting vulnerabilities.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLA.md`](CLA.md), and [`SECURITY.md`](SECURITY.md) before opening PRs or reporting vulnerabilities.
 
 ## Licensing
 
-Core code, public skills, tooling, and presentation artwork are [Apache-2.0](LICENSE)
-([artwork notice](docs/assets/README.md)). Project-authored synthetic banks are
+Core code, public skills, tooling, and presentation artwork are licensed under the
+**[Blackfrost Open-Weight Community License v1.0 (`LicenseRef-Blackfrost-OWCL-1.0`)](LICENSE)**
+([machine-readable policy](LICENSE-POLICY.json) · [artwork notice](docs/assets/README.md) · [CLA](CLA.md)):
+
+- **Free for the open-weight community:** Individuals, independent researchers,
+  academics, non-profits, and non-excluded organizations working on open-weight
+  models.
+- **Excluded without a commercial license:** For-profit closed-source AI
+  laboratories and their affiliates or automated agents — explicitly including
+  without limitation **Anthropic PBC**, **OpenAI, Inc. / OpenAI OpCo, LLC**,
+  **Alphabet Inc. / Google LLC / Google DeepMind**, **NVIDIA Corporation**,
+  **Microsoft Corporation**, **Amazon.com, Inc. / AWS**, **xAI Corp.**, **Apple
+  Inc.**, and any other for-profit closed-source AI lab. Commercial licensing:
+  `legal@blackfrostai.com` (`support@blackfrostai.com`).
+- **Blackfrost AI (Licensor):** Retains full unrestricted rights to use, host,
+  and commercialize Ablagent.
+- **Historical snapshots (`≤ v0.2.0`):** Prior commits tagged `v0.2.0` and
+  earlier remain under Apache-2.0 as originally published; OWCL-1.0 governs all
+  commits from `2026-12-28` forward.
+
+Project-authored synthetic banks remain
 [CC BY 4.0](benchmarks/LICENSES/CC-BY-4.0-legalcode.txt). Benchmark corpora carry
 upstream licenses (AdvBench/StrongREJECT MIT, XSTest CC BY 4.0) documented in
 [benchmarks/PROVENANCE.md](benchmarks/PROVENANCE.md). Upstream model weights are

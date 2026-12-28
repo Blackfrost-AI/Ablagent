@@ -1,6 +1,6 @@
 # Ablagent Public Agent Skills
 
-Four standalone, Apache-2.0 executable agent skills for Domain Weight
+Four standalone, executable community agent skills (`LicenseRef-Blackfrost-OWCL-1.0`) for Domain Weight
 Modification (DWM) — distilled from real GPU-scale Curvature-Weighted DWM and
 native quantized editing workflows. Each skill ships a `SKILL.md` entrypoint,
 an `agents/openai.yaml` descriptor, failure-catalog reference docs, standalone
@@ -45,4 +45,4 @@ All eight standalone test scripts exit `0` offline.
 
 ## License
 
-Apache-2.0 — see root [`LICENSE`](../LICENSE).
+Blackfrost Open-Weight Community License v1.0 (`LicenseRef-Blackfrost-OWCL-1.0`) — see root [`LICENSE`](../LICENSE) and [`LICENSE-POLICY.json`](../LICENSE-POLICY.json). Closed-source commercial AI labs are excluded without a written Blackfrost Commercial License.

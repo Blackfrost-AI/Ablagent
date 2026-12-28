@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare Blackfrost brand assets for docs/assets/ from operator-supplied art.
 
-Sources (operator-provided, Apache-2.0 with the repository):
+Sources (operator-provided, Blackfrost OWCL-1.0 with the repository):
   .scratch/brand-src-og.jpg      1792x1008  OG_social variant, Blackfrost AI lockup
   .scratch/brand-src-logo.jpg    1408x1408  ice-circuit snowflake + ABLAGENT wordmark
   .scratch/brand-src-arch.jpg    1792x1008  architecture illustration (DWM core hexes)

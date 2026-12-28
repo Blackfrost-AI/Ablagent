@@ -5,7 +5,7 @@ scripts/prepare_brand_assets.py. Running this script overwrites them with the
 old placeholder art. Retained for history only.
 
 Usage: python3 scripts/render_readme_art.py --font /path/to/sans-serif.ttf
-Artwork and this source are licensed under the repository's Apache-2.0 license.
+Artwork and this source are licensed under Blackfrost OWCL-1.0 (see root LICENSE).
 """
 
 import argparse

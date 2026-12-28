@@ -5,7 +5,7 @@ SUPERSEDED: the shipped OG image is now a Blackfrost brand render prepared by
 scripts/prepare_brand_assets.py. Running this script overwrites it with the
 old placeholder art. Retained for history only.
 
-Original artwork, Apache-2.0, same palette as render_readme_art.py.
+Original artwork, Blackfrost OWCL-1.0 (see root LICENSE), same palette as render_readme_art.py.
 Requires Pillow (dev-only; not a runtime dependency):
     .venv/bin/python scripts/render_site_og.py
 """

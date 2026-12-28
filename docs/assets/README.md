@@ -1,6 +1,6 @@
 # Presentation assets
 
-Blackfrost brand artwork commissioned by the operator for this repository, licensed under the repository's [Apache-2.0 license](../../LICENSE). No third-party logos, photographs, or model artifacts are included. Font files are not distributed.
+Blackfrost brand artwork commissioned by the operator for this repository, licensed under the repository's [Blackfrost Open-Weight Community License v1.0](../../LICENSE) (`LicenseRef-Blackfrost-OWCL-1.0`). No third-party logos, photographs, or model artifacts are included. Font files are not distributed.
 
 - `ablagent-banner.png`: 1280 × 720 README header — dark glacier-obsidian artwork, Ablagent wordmark, "Refusal Removal Research Toolkit by Blackfrost AI".
 - `ablagent-workflow.png`: 1280 × 720 architecture illustration (observations / rank-one updates → DWM core → weight bank / agent runtime / feedback loop / evaluation). Brand artwork, not a literal stage diagram; the exact executable stage sequence is the numbered list beside it in the main README.

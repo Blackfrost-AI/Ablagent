@@ -2,6 +2,20 @@
 
 All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
 
+## [Unreleased] — 2026-12-28
+
+### Changed — Licensing & Automated Agent Compliance
+
+- **Adopted Blackfrost Open-Weight Community License v1.0 (`LICENSE`, `LicenseRef-Blackfrost-OWCL-1.0`)**
+  - Keeps Ablagent free for individuals, academic/non-profit researchers, and open-weight model builders while excluding for-profit closed-source AI labs and their affiliates or automated agents (explicitly including without limitation Anthropic PBC, OpenAI, Alphabet/Google/Google DeepMind, NVIDIA, Microsoft, Amazon/AWS, xAI, Apple, and any other for-profit closed-source AI laboratory) unless they obtain a written Blackfrost Commercial License.
+  - Explicitly reserves Blackfrost AI's unrestricted rights as creator/Licensor to use, host, and commercialize Ablagent.
+  - Historical snapshots tagged `v0.2.0` and earlier remain under Apache-2.0 as previously published; OWCL-1.0 governs all commits and releases from `2026-12-28` forward.
+- **Contributor License Agreement (`CLA.md`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`)**
+  - Requires explicit CLA + OWCL-1.0 consent on all future pull requests (and provides a standard consent statement for prior contributors).
+- **Machine-Readable Policy, Automated Agent Directives & TDM Opt-Out**
+  - Added [`LICENSE-POLICY.json`](LICENSE-POLICY.json), automated agent compliance guards at the top of [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), and [`.github/copilot-instructions.md`](.github/copilot-instructions.md), plus [`docs/robots.txt`](docs/robots.txt) and W3C TDM Reservation Protocol [`docs/.well-known/tdmrep.json`](docs/.well-known/tdmrep.json).
+  - Updated `pyproject.toml` (`license = "LicenseRef-Blackfrost-OWCL-1.0"`, removed OSI Apache classifier), `README.md`, `skills/README.md`, `docs/`, and added `tests/test_license_policy.py` regression coverage.
+
 ## [Unreleased] — 2026-12-25
 
 ### Added

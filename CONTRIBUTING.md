@@ -1,5 +1,22 @@
 # Contributing
 
+## Contributor License Agreement (CLA) & Consent (Required)
+
+Every pull request and contribution to **Blackfrost-AI/Ablagent** requires
+explicit consent to the [**Blackfrost AI Contributor License Agreement (`CLA.md`)**](CLA.md)
+and the [**Blackfrost Open-Weight Community License v1.0 (`LICENSE`)**](LICENSE).
+
+- Check all required CLA & OWCL-1.0 consent checkboxes in
+  [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
+- Contributions grant Blackfrost AI a perpetual, irrevocable copyright and
+  patent license to use, redistribute, relicense, and commercialize the
+  contribution alongside Ablagent while keeping Ablagent free for the
+  open-weight community and excluding commercial closed-source AI labs.
+- Contributors with commits merged prior to `2026-12-28` can record retroactive
+  relicensing consent as described in [`CLA.md`](CLA.md#prior-contributors-relicensing-consent-for-pre-owcl-commits).
+- Do not submit contributions created on behalf of, or containing proprietary
+  material from, an Excluded Entity without written authorization.
+
 ## Project boundary
 
 Contribute reusable protocol semantics, architecture adapters, codecs, tests, evidence validation, and clean licensed banks. Do not contribute prior model weights, captured directions, model-specific parameters, model generations, run results, private prompts, credentials, operational endpoints, or partner material.

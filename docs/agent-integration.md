@@ -5,7 +5,7 @@ never hand-edit `CONTROL.json`, manifests, or evidence) from **research agency**
 (agents inspect uncharted models, audit geometry with `LG-01..LG-09`, run
 Curvature-Weighted DWM, and steer phase-gated GPU runs when no recipe exists).
 
-## Standalone Public Skills (`skills/`, Apache-2.0)
+## Standalone Public Skills (`skills/`, Blackfrost OWCL-1.0)
 
 Load the matching `SKILL.md` before executing its pipeline stage:
 
