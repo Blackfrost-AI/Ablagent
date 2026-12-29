@@ -32,6 +32,7 @@ their respective upstream licenses and acceptable-use terms:
 | `Amazon-FMR/Ergo-mxfp8` | `ergo-mxfp8-arm12` | **Upstream checkpoint license (`other`)** — see [`ergo-mxfp8-arm12/MODEL-NOTICE.md`](ergo-mxfp8-arm12/MODEL-NOTICE.md) |
 | `zai-org/GLM-5.3` / `GLM-5.3-Flash` | `glm-5.3-bf16-a2.2`, `glm-5.3-flash-a2.8` | Pack scripts **Apache-2.0**; upstream GLM weights under Z.AI upstream terms (see each pack's `MODEL-NOTICE.md`) |
 | `thinkingmachines/Inkling-2-Mini` / `Inkling-2-Small` | `inkling-2-mini-a2.5`, `inkling-2-small-a3.8` | Upstream Inkling terms (`other`) — see [`inkling-2-mini-a2.5/NOTICE.md`](inkling-2-mini-a2.5/NOTICE.md) and [`inkling-2-small-a3.8/MODEL-NOTICE.md`](inkling-2-small-a3.8/MODEL-NOTICE.md) |
+| `sandai-magi-2-qwen35-27b-l61-curvature` | `sand-ai/MAGI-2` under MAGI Model Community License v1.0 ([`UPSTREAM-LICENSE.txt`](sandai-magi-2-qwen35-27b-l61-curvature/UPSTREAM-LICENSE.txt)); `Qwen/Qwen3.5-27B` under Apache-2.0 (scripts & FP64 bank only; zero weights redistributed) |
 
 ## Runtimes & dependencies
 

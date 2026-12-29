@@ -227,7 +227,7 @@
         "platform": "huggingface",
         "repository": "Blackfrost-AI/Inkling-2-Mini-Derisked",
         "url": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
-        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed — all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
+        "vendoring_note": "Kit vendored from the pinned HF revision via the repo's worked example (byte-identical); no redactions needed \u2014 all vendored files were already sanitised; raw-capture.npz fetch-only; weights not redistributed.",
         "visibility_at_import": "public"
       },
       "path": "recipes/inkling-2-mini-a2.5",
@@ -624,6 +624,33 @@
       "snapshot_files": 32,
       "snapshot_identity": "sha256:10105495c6b56c88e31ad77b91ef478776b9f8903a7455d89f645b1eb595bf0f",
       "start": "recipes/qwen4-35b-a3b-arm1/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "sandai-magi-2-qwen35-27b-l61-curvature",
+      "method_summary": "Sand AI MAGI-2 (482B audio-video DiT untouched) Curvature-Weighted BF16 Text-Encoder DWM on Qwen/Qwen3.5-27B JointTextEncoder L61 (hidden_states[-3]): rank-46 FP64 Q_prot (leak 4.16e-17), 44,575-token FP64 benign MAGI-2 cinema Input-Hessians, Arm-2 winner curv_2w_L16_61_a11_r1 (92/1,199 matrices edited, ber=0.052 [-94.8%], ben_L61_cos=0.999311, sens_gap_drop=+121.8%, 333/333 visual + 15/15 MTP + L62-L63 + 482B DiT byte-exact, 6/6 chat compliance, 2.2x-2.9x selective paired fixed-seed video+audio shift with benign aud_corr=+0.891); 4.19 MB FP64 direction bank, sanitized scripts/evidence, and Frosty VL 2.0 deployment kit (no model weights redistributed).",
+      "name": "Sand AI MAGI-2 (Qwen3.5-27B L61) Curvature-Weighted Text-Encoder DWM (Arm-2)",
+      "origin": {
+        "commit": "43a3c128df8df62625dde2742306ce401c3cef34",
+        "github_detected_license": "MAGI-Community-1.0 / Apache-2.0",
+        "kind": "full_duplication_kit",
+        "license_tag": "magi-community-1.0",
+        "platform": "huggingface",
+        "repository": "sand-ai/MAGI-2",
+        "upstream_base": "Qwen/Qwen3.5-27B",
+        "upstream_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+        "url": "https://huggingface.co/sand-ai/MAGI-2",
+        "vendoring_note": "Sanitized S2/Hessian/Bake & paired A/B scripts, 4.19 MB FP64 L61 direction bank, hard32 corpus, verbatim MAGI Community License v1.0, and Frosty VL 2.0 serve kit; zero model weights redistributed.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/sandai-magi-2-qwen35-27b-l61-curvature",
+      "snapshot_files": 27,
+      "snapshot_identity": "sha256:46dd03e5ff886610620da16f6b9393b922e0332a2ca77d4ea39c0b3e0a0e8da1",
+      "start": "recipes/sandai-magi-2-qwen35-27b-l61-curvature/README.md",
       "verify": [
         "python3",
         "scripts/verify_package.py"

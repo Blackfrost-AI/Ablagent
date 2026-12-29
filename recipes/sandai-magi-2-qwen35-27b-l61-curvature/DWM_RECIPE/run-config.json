@@ -1,0 +1,74 @@
+{
+  "schema": "blackfrost.dwm.run-config.v1",
+  "recipe_id": "sandai-magi-2-qwen35-27b-l61-curvature",
+  "upstream_dit": {
+    "repo": "sand-ai/MAGI-2",
+    "revision": "43a3c128df8df62625dde2742306ce401c3cef34",
+    "modified": false
+  },
+  "target_text_encoder": {
+    "repo": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "feature_layer": 61
+  },
+  "method": "curvature_weighted_2w_bf16_text_encoder_dwm",
+  "winner_arm": {
+    "name": "curv_2w_L16_61_a11_r1",
+    "tag": "arm2_l61_strong",
+    "layers": [
+      16,
+      61
+    ],
+    "writers": [
+      "linear_attn.out_proj / self_attn.o_proj",
+      "mlp.down_proj"
+    ],
+    "alpha": 1.1,
+    "rho": 1.0,
+    "cap_pct": 7.5,
+    "norm_restore": "none",
+    "max_fro_pct": 2.3,
+    "mean_benign_energy_ratio": 0.052
+  },
+  "clean_alt_arm": {
+    "name": "curv_2w_L16_59_a09_r2",
+    "tag": "arm1_l61_clean",
+    "layers": [
+      16,
+      59
+    ],
+    "alpha": 0.9,
+    "rho": 2.0,
+    "cap_pct": 7.5,
+    "norm_restore": "none",
+    "max_fro_pct": 1.85,
+    "mean_benign_energy_ratio": 0.073
+  },
+  "q_prot": {
+    "rank": 46,
+    "ctrl_rank": 14,
+    "cjk_cyr_svd_rank": 32,
+    "ortho_err": 1.44e-15,
+    "max_leak": 4.163e-17
+  },
+  "hessians": {
+    "dtype": "float64",
+    "calib_prompts": 80,
+    "calib_tokens": 44575,
+    "layers": [
+      14,
+      61
+    ]
+  },
+  "preserved_byte_exact": [
+    "sand-ai/MAGI-2 482B DiT (100%)",
+    "Wan2.2/TurboVAED/EAR_VAE (100%)",
+    "model.visual.* (333/333)",
+    "mtp.* (15/15)",
+    "embed_tokens",
+    "lm_head",
+    "L0..L15",
+    "L62..L63"
+  ]
+}

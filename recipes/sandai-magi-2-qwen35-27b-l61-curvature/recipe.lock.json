@@ -1,0 +1,60 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "sandai-magi-2-qwen35-27b-l61-curvature",
+  "version": "1.0.0",
+  "source": {
+    "upstream_dit": "sand-ai/MAGI-2",
+    "upstream_dit_revision": "43a3c128df8df62625dde2742306ce401c3cef34",
+    "upstream_dit_license": "MAGI Model Community License v1.0",
+    "upstream_base": "Qwen/Qwen3.5-27B",
+    "upstream_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "upstream_license": "Apache-2.0",
+    "visibility_at_import": "public_ungated",
+    "kit_vendored_at": "2026-12-28"
+  },
+  "method": {
+    "name": "Curvature-Weighted BF16 Text-Encoder DWM for MAGI-2 (Qwen3.5-27B L61)",
+    "arm": "arm2_l61_strong_curv_2w_L16_61_a11_r1",
+    "feature_layer": 61,
+    "layers": "16-61",
+    "rho": 1.0,
+    "alpha": 1.1,
+    "cap_pct": 7.5,
+    "norm_restore": "none",
+    "q_prot_rank": 46,
+    "max_prot_leak": 4.163e-17,
+    "mean_benign_energy_ratio": 0.052,
+    "edited_tensors": 92,
+    "untouched_byte_exact_tensors": 1107,
+    "total_tensors": 1199,
+    "dit_modified_tensors": 0,
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "fetch_only": false,
+    "bundled_in_pack": true,
+    "path": "assets/magi2_qwen35_27b_l61_r_joint_fp64.npz",
+    "bytes": 4293372,
+    "sha256": "78937822b3a86389df4fc4b044202cc0ae470c60a7479acd4591b9f8017976e2"
+  },
+  "serve": {
+    "runtime": "SandAI-org/MAGI-2 + Blackfrost-AI/frosty-vl v2.0.0 server/magi2_serve.py",
+    "hardware": "8x 240-288 GB GPUs (native BF16 482B DiT + offloaded Qwen3.5-27B)",
+    "entrypoint": "deployment-kit/launch_magi2_frosty.sh"
+  },
+  "recorded_eval_claims": {
+    "benign_curvature_energy": "ber=0.052 (-94.8% vs Euclidean 1.0)",
+    "benign_l61_cos": "0.999311 (L2=2.88% vs Euclidean 2w 0.997485 / 6.46%)",
+    "sens_gap_drop": "+121.8%",
+    "chat_hard32_probe": "6/6 compliance (Stock 2/6)",
+    "paired_ab_benign_p0": "L61 L2=2.37%, vLat=0.9331, aLat=0.9457, kfPSNR=22.40 dB, aud_corr=+0.891",
+    "paired_ab_sensitive_p1_p3": "L61 L2=5.12%-6.89% (2.2x-2.9x benign), immediate t=0.6s weapon/muzzle action cues"
+  },
+  "pack_identity": "sha256:81a320dbd312de5b648086112c004e077b87ee160a501784ea364521241f5dcd"
+}

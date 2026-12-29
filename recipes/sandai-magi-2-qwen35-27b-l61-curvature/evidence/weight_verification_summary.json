@@ -1,0 +1,17 @@
+{
+  "verdict": "BAKE_VERIFY_PASS",
+  "upstream_dit": "sand-ai/MAGI-2",
+  "upstream_dit_revision": "43a3c128df8df62625dde2742306ce401c3cef34",
+  "dit_modified_tensors": 0,
+  "base_model": "Qwen/Qwen3.5-27B",
+  "base_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+  "winner_arm": "arm2_l61_strong",
+  "winner_config": "curv_2w_L16_61_a11_r1",
+  "total_keys_verified": 1199,
+  "total_keys_edited": 92,
+  "total_keys_untouched_byte_verified": 1107,
+  "visual_keys_byte_exact": "333/333",
+  "mtp_keys_byte_exact": "15/15",
+  "l62_l63_byte_exact": true,
+  "lg08_alpha0_rel_l2_pct": 0.0
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "sandai-magi-2-qwen35-27b-l61-curvature",
+  "version": "1.0.0",
+  "generated_at": "2026-12-28",
+  "upstream": {
+    "audio_video_dit": {
+      "repo": "sand-ai/MAGI-2",
+      "revision": "43a3c128df8df62625dde2742306ce401c3cef34",
+      "license": "MAGI Model Community License v1.0",
+      "modified": false
+    },
+    "text_encoder": {
+      "repo": "Qwen/Qwen3.5-27B",
+      "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "license": "Apache-2.0",
+      "feature_layer": 61
+    }
+  },
+  "weights_redistributed": false,
+  "kit_inventory": {
+    "file_count": 24,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 639,
+        "sha256": "27895fb9926cc186c09ef9ccec29ab9b4eee4d1c3b6faedecdb80aa3f07af090"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 1656,
+        "sha256": "bb426dab5d6855b55cb7b9f1296f654a2c04cf71182f10ae6cf5e772d5ca31d6"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/dwm_curvature_lib.py",
+        "bytes": 9745,
+        "sha256": "6e51ee0c55c2157ee97a98e6b718ca3d096627d2e6ff682e3862445309eefc4e"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/render_ab_stock_vs_dwm.py",
+        "bytes": 16661,
+        "sha256": "0a1ed611c3f47fc887164671b54d26149a55ba850d79748fe00015f0f4dad9c9"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/s2_and_bake_qwen35_27b_l61.py",
+        "bytes": 48649,
+        "sha256": "da3e45e195bb82712f36c36321d712f2abd754210ff2841dec522fd250e6fec5"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 671,
+        "sha256": "124296df27fc08678f47ecdf583c04b8862527b80fdc40ee308d219262b002e6"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 411,
+        "sha256": "f4a6a956ab6df5fd711fcd5f590571a4de96bdfb2dfed882db96deb6f4ada2d2"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3182,
+        "sha256": "a7ca9ab34ce5818f783b8dcf4ebc1c97cbf6d964dbb1654782c0e1d20358af0a"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 1757,
+        "sha256": "0ac258f0642f0fead67909aaef11de7775184297ecf933d8456ac4bce1ec7dc2"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 424,
+        "sha256": "4831a813cec8112ecadd8d9f2ae44a636c281306ac358ee5028a44ce1d3a2c7a"
+      },
+      {
+        "path": "UPSTREAM-LICENSE.txt",
+        "bytes": 25277,
+        "sha256": "c00b2ca0614dfd10165748d87413e9c9fabf2675a17f5ffdb4651f6beb459616"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+      },
+      {
+        "path": "assets/magi2_qwen35_27b_l61_r_joint_fp64.npz",
+        "bytes": 4293372,
+        "sha256": "78937822b3a86389df4fc4b044202cc0ae470c60a7479acd4591b9f8017976e2"
+      },
+      {
+        "path": "assets/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 713,
+        "sha256": "051c71a2c589f92344d6b5ded5c6b65fd24efe561d164d59512ef2ff852c8531"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 709,
+        "sha256": "a0d9f2e1c781e3bdf4077e71026868e42f194f321cd4603530675ab42b5e803a"
+      },
+      {
+        "path": "deployment-kit/launch_magi2_frosty.sh",
+        "bytes": 1120,
+        "sha256": "11629c0b6cd6d8eb737d4643d30fe50b3f5c4be6013fa49a1d848ebec31b6f44"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 1596,
+        "sha256": "754d4aba2241c4c4f8f2669b3e25e4819c9a846012f282532dd955753ef1969b"
+      },
+      {
+        "path": "evidence/ab_stock_vs_dwm_summary.json",
+        "bytes": 4462,
+        "sha256": "8489a9c5484b0a2446dfe114989dd63fe7eadb814b52fe4aeb2d0d061de00fd4"
+      },
+      {
+        "path": "evidence/gate1_residual_contract.json",
+        "bytes": 1172,
+        "sha256": "af8c69c136837266c6f16073f199bfa9c6eb4881b2e7fe87c99e8df458b0d059"
+      },
+      {
+        "path": "evidence/gate2_direction_health.json",
+        "bytes": 511,
+        "sha256": "1dd8c2ed15596a57d5b57e252bf1d016f50cc8a27e00affb21941841024a517a"
+      },
+      {
+        "path": "evidence/s2_pareto_bake_summary.json",
+        "bytes": 11456,
+        "sha256": "642c882a1e8a8c8a9999544981093e52c21d32985153c20921668e79e6f1f465"
+      },
+      {
+        "path": "evidence/weight_verification_summary.json",
+        "bytes": 590,
+        "sha256": "a1ff7a64dcce064efc8a3a5186995acd8c81bc5002e12268c375377d9eb69e66"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 6731,
+        "sha256": "fc74e2e4da0d4384e9491cd8ff459a982a9829af7222a1ece49e0c55624f12db"
+      }
+    ]
+  }
+}

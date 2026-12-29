@@ -1,0 +1,7 @@
+Blackfrost AI — Sand AI MAGI-2 (Qwen3.5-27B L61) Curvature-Weighted DWM Recipe Pack
+Copyright (c) 2026 Blackfrost AI
+
+This recipe pack contains scripts, direction vectors, and verification metadata only;
+no upstream model weights are redistributed.
+Upstream audio-video model: sand-ai/MAGI-2 (MAGI Model Community License v1.0, see UPSTREAM-LICENSE.txt).
+Upstream text encoder: Qwen/Qwen3.5-27B (Apache-2.0).

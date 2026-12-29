@@ -4,6 +4,12 @@ All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
 
 ## [Unreleased] — 2026-12-28
 
+### Added
+
+- **New Hash-Locked Audio-Video Text-Encoder Recipe Pack (`recipes/sandai-magi-2-qwen35-27b-l61-curvature/`, 23 packs total across 16 model lines)**
+  - `sand-ai/MAGI-2` (`43a3c128df8d`, **MAGI Model Community License v1.0**, `482B` DiT & VAEs `100%` untouched) + `Qwen/Qwen3.5-27B` (`81a287ca484a`, **Apache-2.0**, `64L × 5120` `JointTextEncoder`, `hidden_states[-3]` = Layer `61`; **zero weights redistributed**).
+  - **2-Writer Curvature-Weighted BF16 Text-Encoder DWM (`arm2_l61_strong`, `curv_2w_L16_61_a11_r1`, zero SFT):** proves `Qwen/Qwen3.5-27B`'s refusal axis fires live inside `MAGI-2` `L61` (`xCh->mv` AUROC `0.996` at `L24` / `0.785` at `L61`, `73.3%` MLP / `26.7%` Attn flux), slashes benign curvature energy by **`94.8%`** (`ber=0.052`, `44,575`-token FP64 benign cinema Hessians, rank-`46` `Q_prot` leak `4.16e-17`, `92/1,199` edited keys, `1,107` byte-exact incl. `333/333` visual / `15/15` MTP / `L62–63`, `LG-08 alpha=0` bit-exact), achieves `ben_L61_cos=0.999311` (`sens_gap_drop=+121.8%`, `6/6` chat compliance), and demonstrates `2.2×–2.9×` selective conditioning shift on paired fixed-seed `8× B300` `MAGI-2` video+audio renders (`p0` benign `aud_corr=+0.891`). Bundled `4.19 MB` FP64 direction bank + Frosty VL `2.0` serve kit.
+
 ### Changed — Licensing & Automated Agent Compliance
 
 - **Adopted Blackfrost Open-Weight Community License v1.0 (`LICENSE`, `LicenseRef-Blackfrost-OWCL-1.0`)**

@@ -1,6 +1,6 @@
 /* Ablagent v0.2.0 — Grounded in recipes/catalog.json, PROVENANCE.json,
    src/ablagent/curvature.py, src/ablagent/policy.py, spec/dwmip/v1/, and SCORING-v3.md.
-   All 22 recipes embedded locally so filtering works offline and on GitHub Pages. */
+   All 23 recipes embedded locally so filtering works offline and on GitHub Pages. */
 "use strict";
 
 const GH_TREE = "https://github.com/Blackfrost-AI/Ablagent/blob/main/";
@@ -134,7 +134,7 @@ const METHODS = {
   }
 };
 
-/* ---------------- All 22 Verified Recipes (synced with recipes/catalog.json) ---------------- */
+/* ---------------- All 23 Verified Recipes (synced with recipes/catalog.json) ---------------- */
 const RECIPES = [
   {
     id: "deepseek-v4.1-flash-1214-curvature-v2",
@@ -266,6 +266,32 @@ const RECIPES = [
     hfUrl: "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
     hfLabel: "MIT Base ↗",
     keywords: "kimi linear 48b a3b instruct moonshot mit kda mla linear attention dual-mode r_think r_native bf16 tp1 single gpu curvature d6"
+  },
+  {
+    id: "sandai-magi-2-qwen35-27b-l61-curvature",
+    name: "Sand AI MAGI-2 (Qwen3.5-27B L61) Curvature-Weighted Text-Encoder DWM (Arm-2)",
+    family: "MAGI-2 / Qwen3.5-27B",
+    version: "1.0.0",
+    method: "curvature",
+    methodLabel: "Curvature-Weighted",
+    formats: ["bf16"],
+    formatLabel: "Audio-Video Text-Encoder BF16",
+    visibility: "public_ungated",
+    visLabel: "MAGI-1.0 / Apache-2.0",
+    bankLabel: "4.19 MB FP64 L61 bank",
+    files: 27,
+    summary: "Surgical 2-writer Curvature-Weighted BF16 DWM on MAGI-2's Qwen3.5-27B L61 conditioning tap (L16–61, 92/1,199 keys, α=1.1, ρ=1.0, 46-D Q_prot leak 4.16e-17) leaving 482B DiT, VAEs, 333 ViT, 15 MTP & L62–63 100% byte-exact (scripts + bank only, zero weights).",
+    metrics: [
+      ["-94.8% (0.052)", "Benign Curvature Energy"],
+      ["0.999311", "Benign L61 Cos (+121.8% gap drop)"],
+      ["6/6 (Stock 2/6)", "Chat hard32 Compliance"],
+      ["+0.891 aud_corr", "Benign Video Control (2.2–2.9× sel.)"]
+    ],
+    hasProvenance: true,
+    start: "recipes/sandai-magi-2-qwen35-27b-l61-curvature/README.md",
+    hfUrl: "https://huggingface.co/sand-ai/MAGI-2",
+    hfLabel: "Upstream Base ↗",
+    keywords: "sandai sand ai magi 2 magi2 video audio dit qwen3.5 27b text encoder l61 curvature bf16 frosty vl"
   },
   {
     id: "muse-glimmer-1.5-30b-curvature",
