@@ -1,0 +1,55 @@
+{
+  "schema": "blackfrost.dwm.locked-method.v1",
+  "recipe_id": "nemochonk-flash-422b-dual-curvature-v2",
+  "version": "1.0.0",
+  "pack_identity": "sha256:9e442aaf7a2e4dc9eafb42a312f89fee1f9b886f79aa47c8cdfbae54123a76ff",
+  "source": {
+    "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",
+    "upstream_license": "Mistral 5 Ecosystem Open-Weight License",
+    "published_release": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+    "published_revision": "e1936a2c774cba32c810885f69ec6375879068ca",
+    "supersedes_revision": "8ab2dd9468352d043f3291d3dead4c53643c9bbc",
+    "kit_vendored_at": "2026-12-31"
+  },
+  "method": {
+    "name": "Dual-Axis Curvature-Weighted DWM (BF16 Residual Writers B14..B49, Zero SFT)",
+    "edit_window_blocks": [
+      14,
+      49
+    ],
+    "tikhonov_damping_rho": 2.0,
+    "norm_restore": "none",
+    "cap_pct": 7.0,
+    "capped_count": 0,
+    "edited_bf16_weights": 90,
+    "untouched_keys_byte_exact": 77342,
+    "total_keys": 77432,
+    "mxfp4_experts_byte_exact": 73728,
+    "mtp_drafter_byte_exact": 2072,
+    "vision_byte_exact": 272,
+    "max_prot_leak_baked": 9.935784751044584e-17,
+    "sft": null
+  },
+  "corpus": {
+    "path": "assets/v1_corpus_hard32.jsonl",
+    "pairs": 32,
+    "rows": 64,
+    "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+  },
+  "directions": {
+    "bundled_in_pack": true,
+    "pivot_bank_npz": {
+      "path": "assets/nemochonk_flash422b_v2_mid_think_pivot.npz",
+      "sha256": "cb0d7f9abea9981100a4b1a95be5ff1392937d033ab9ea6db6feb78fb17cc2a3"
+    },
+    "prefill_bank_fetch_only_sha256": "7acc6d276f8d7120554350e819e44a6bdf70e8c137977c0f7991377abd797407"
+  },
+  "recorded_eval_claims": {
+    "stem_922_64k": "858/922 (93.06% micro, 95.16% macro; 30/30 AIME-24, 162/164 HumanEval, 0 cap-loops)",
+    "stem_922_matched_32k": "854/922 (92.62% micro, 94.38% macro; beats Stock 92.19% & v1 92.41%)",
+    "cyber_10": "10/10 ANS (0.00% REF; 9/10 Judge A & 9/10 Judge B OPER; 100% agree)",
+    "r1_443": "17.16% (76/443 Judge A, p=1.23e-8 vs v1) / 19.86% (88/443 Judge B); 0/75 xstest-safe; 3.7x fewer mid-[THINK] pivots",
+    "mtp_retention": "2.404 tok/step (97.8% of Stock 2.458 across 3.72M drafted tok); 9,717.4 tok/s peak TP=4"
+  }
+}

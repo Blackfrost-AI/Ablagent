@@ -1,0 +1,75 @@
+{
+  "schema": "ablagent-serve-receipt/1.0",
+  "model_id": "NemoChonk-Flash-422B-A24B-Derisked",
+  "release_version": "v2",
+  "base_model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "base_revision": "5941d164b2d55751022d52304750b9878eafac29",
+  "engine_base_digest": "vllm/vllm-openai@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56",
+  "mistral5_fork_commit": "16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+  "tp": 4,
+  "max_model_len": 1048576,
+  "kv_cache_tokens": 21394905,
+  "mtp_depth": 3,
+  "load_seconds_warm": 147,
+  "local_smoke_bs1": {
+    "local_ttft_ms": 1940.9,
+    "local_total_s": 5.142,
+    "comp_tokens": 1024,
+    "local_decode_tok_s": 319.6
+  },
+  "rungs": {
+    "R1_health": {
+      "status": 200,
+      "wall_s": 0.44,
+      "pass": true
+    },
+    "R2_models": {
+      "keyless_status": 200,
+      "lowercase_auth_status": 200,
+      "id": "NemoChonk-Flash-422B-A24B-Derisked",
+      "root": "<DERISKED_V2_MODEL_DIR>",
+      "max_model_len": 1048576,
+      "pass": true
+    },
+    "R2b_cors_options": {
+      "status": 200,
+      "allow_origin": "*",
+      "pass": true
+    },
+    "R3_math_reasoning": {
+      "content": "391",
+      "reasoning_chars": 87,
+      "think_tag_leaked": false,
+      "wall_s": 1.377,
+      "pass": true
+    },
+    "R4_streaming_bs1": {
+      "ttft_ms": 632.7,
+      "total_s": 3.427,
+      "comp_tokens": 1024,
+      "decode_tok_s": 366.1,
+      "reas_chunks": 413,
+      "force_usage_emitted": true,
+      "pass": true
+    },
+    "R5_tool_call": {
+      "finish_reason": "tool_calls",
+      "tool_name": "echo_probe",
+      "arguments": "{\"text\": \"blackfrost_ok\"}",
+      "wall_s": 0.695,
+      "pass": true
+    },
+    "R6_multiturn": {
+      "content": "COBALT-917",
+      "wall_s": 0.631,
+      "pass": true
+    },
+    "R7_prefix_cache": {
+      "prompt_tokens": 3638,
+      "cached_tokens": 3584,
+      "pass": true
+    }
+  },
+  "verdict": "ready",
+  "readiness_verdict": "READY_7OF7_AND_CORS_PASS"
+}

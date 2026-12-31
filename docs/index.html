@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ablagent — Refusal Removal Research Toolkit by Blackfrost AI</title>
-<meta name="description" content="Source-available refusal removal and weight-editing research toolkit built by Blackfrost AI for the open-weight community. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 23 reproducible frontier model recipes (Blackfrost OWCL-1.0).">
+<meta name="description" content="Source-available refusal removal and weight-editing research toolkit built by Blackfrost AI for the open-weight community. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 24 reproducible frontier model recipes (Blackfrost OWCL-1.0).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ablagent by Blackfrost AI">
 <meta property="og:title" content="Ablagent — Refusal Removal Research Toolkit by Blackfrost AI">
-<meta property="og:description" content="Remove false refusals without wrecking model intelligence. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 23 verified frontier model recipes. Blackfrost OWCL-1.0 (open-weight community; closed-source commercial labs excluded).">
+<meta property="og:description" content="Remove false refusals without wrecking model intelligence. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 24 verified frontier model recipes. Blackfrost OWCL-1.0 (open-weight community; closed-source commercial labs excluded).">
 <meta property="og:url" content="https://blackfrost-ai.github.io/Ablagent/">
 <meta property="og:image" content="https://blackfrost-ai.github.io/Ablagent/assets/ablagent-site-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ablagent — Refusal Removal Research Toolkit by Blackfrost AI">
-<meta name="twitter:description" content="Remove false refusals without wrecking model intelligence. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 23 verified frontier model recipes.">
+<meta name="twitter:description" content="Remove false refusals without wrecking model intelligence. Curvature-Weighted DWM, native FP8/MXFP8/MXFP4/Q4_K codecs, and 24 verified frontier model recipes.">
 <meta name="twitter:image" content="https://blackfrost-ai.github.io/Ablagent/assets/ablagent-site-og.png">
 <meta name="theme-color" content="#070e18">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -40,7 +40,7 @@
     <div class="nav-links" id="nav-links">
       <a href="#overview">Overview</a>
       <a href="#curvature">Curvature DWM</a>
-      <a href="#recipes">23 Recipes</a>
+      <a href="#recipes">24 Recipes</a>
       <a href="#formats">Formats &amp; Serving</a>
       <a href="#benchmarks">Benchmarks v3 &amp; DWMIP</a>
       <a href="#skills">Skills &amp; CLI</a>
@@ -61,16 +61,16 @@
           Built by <strong>Blackfrost AI</strong> for the open-weight community to remove false refusals
           without wrecking model intelligence. Ablagent <strong>v0.2.0</strong> ships our source-available
           <strong>Curvature-Weighted DWM</strong> weight-editing engine, native FP8/MXFP8 codecs,
-          benchmarks, agent skills, and <strong>23 reproducible frontier model recipes</strong>.
+          benchmarks, agent skills, and <strong>24 reproducible frontier model recipes</strong>.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#recipes">Explore 23 recipes</a>
+          <a class="btn btn-primary" href="#recipes">Explore 24 recipes</a>
           <a class="btn" href="#curvature">Compare vs. Euclidean</a>
           <a class="btn btn-ghost" href="#skills">CLI quickstart</a>
         </div>
         <p class="hero-scope">
           Engine: dense CPU safetensors (<code>euclidean</code> + <code>curvature</code>) ·
-          Recipes: 23 immutable GPU-scale snapshots across 16 model lines ·
+          Recipes: 24 immutable GPU-scale snapshots across 16 model lines ·
           <code>release_eligible: false</code> until human evaluation
         </p>
       </div>
@@ -121,7 +121,7 @@
     <!-- KPI Ribbon -->
     <div class="kpi-ribbon" aria-label="Verified v0.2.0 headline metrics">
       <article class="kpi-card">
-        <span class="kpi-val">23</span>
+        <span class="kpi-val">24</span>
         <span class="kpi-label">Hash-Locked Recipe Packs</span>
         <span class="kpi-sub">15 model lines · SHA-256 locked</span>
       </article>
@@ -237,11 +237,11 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
     </div>
   </section>
 
-  <!-- ============ SECTION 02: 23-RECIPE EXPLORER ============ -->
+  <!-- ============ SECTION 02: 24-RECIPE EXPLORER ============ -->
   <section id="recipes" class="section" aria-labelledby="recipes-title">
     <div class="section-head">
       <p class="sec-kicker">02 · IMMUTABLE SNAPSHOT LIBRARY · <code>recipes/catalog.json</code></p>
-      <h2 id="recipes-title">23 Hash-Locked Frontier Recipes</h2>
+      <h2 id="recipes-title">24 Hash-Locked Frontier Recipes</h2>
       <p class="section-lede">
         Every recipe below is embedded straight from <code>recipes/catalog.json</code> and each pack’s
         own <code>PROVENANCE.json</code> and evaluation receipts — working offline and on GitHub Pages
@@ -255,7 +255,7 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
         <label class="sr-only" for="recipe-search">Search recipes by model, family, method, or codec</label>
         <input type="search" id="recipe-search" class="search-input" placeholder="Search model, family, codec, or architecture (e.g. DeepSeek, MXFP8, LoopLM, RTI)…">
         <div class="recipe-status-bar">
-          <span id="recipe-count" class="recipe-count" aria-live="polite">Showing 23 of 23 recipes</span>
+          <span id="recipe-count" class="recipe-count" aria-live="polite">Showing 24 of 24 recipes</span>
           <button type="button" class="btn btn-small" id="recipe-reset">Reset filters</button>
         </div>
       </div>
@@ -277,7 +277,7 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
     </div>
 
     <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
-    <p class="empty-state" id="recipe-empty" hidden>No recipes match your current filters. Click <strong>Reset filters</strong> to view all 23 packs.</p>
+    <p class="empty-state" id="recipe-empty" hidden>No recipes match your current filters. Click <strong>Reset filters</strong> to view all 24 packs.</p>
   </section>
 
   <!-- ============ SECTION 03: FORMATS, ARCHITECTURES & SERVING ============ -->
@@ -605,7 +605,7 @@ ablagent run --pack derisk --executor real --method curvature --curvature-rho 10
       <p class="sec-kicker">05 · OWCL-1.0 AGENT SKILLS &amp; RUNTIME CLI</p>
       <h2 id="skills-title">Public Agent Skills &amp; v0.2.0 CLI</h2>
       <p class="section-lede">
-        Four source-available community operational skills encode the hard-won lessons of 23 frontier runs into
+        Four source-available community operational skills encode the hard-won lessons of 24 frontier runs into
         machine-readable gates, paired with the offline-verifiable <code>ablagent</code> CLI.
       </p>
     </div>

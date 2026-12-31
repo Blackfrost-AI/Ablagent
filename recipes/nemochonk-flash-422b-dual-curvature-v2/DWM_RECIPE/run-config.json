@@ -1,0 +1,91 @@
+{
+  "schema": "blackfrost.dwm-run-config.v2",
+  "release_repo": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+  "release_version": "v2",
+  "supersedes_revision": "8ab2dd9468352d043f3291d3dead4c53643c9bbc",
+  "release_profile": "dual_axis_curvature_weighted_dwm_b14_49_rho2",
+  "base_model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "base_revision": "5941d164b2d55751022d52304750b9878eafac29",
+  "architecture": "MistralLarge5ForConditionalGeneration",
+  "native_quantization": "BF16 trunk (1,619 BF16 + 37 FP32 tensors) + native MXFP4 routed experts (75,776 U8 tensors; 0 MXFP8 scales)",
+  "license": "Mistral 5 Ecosystem Open-Weight License (LICENSE.md)",
+  "direction_banks": {
+    "prefill_bank": {
+      "file": "DWM_RECIPE/direction-bank/nemochonk_flash422b_s2_hard32_directions.npz",
+      "key": "clean_h_readout",
+      "sha256": "7acc6d276f8d7120554350e819e44a6bdf70e8c137977c0f7991377abd797407",
+      "size_mb": 41.16,
+      "corpus": "hard32 (32 harmful vs 32 contrastively paired safe, thinking=on, reasoning_effort=high)",
+      "corpus_sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8"
+    },
+    "mid_think_pivot_bank": {
+      "file": "DWM_RECIPE/direction-bank/nemochonk_flash422b_v2_mid_think_pivot.npz",
+      "key": "clean_piv_safe",
+      "sha256": "cb0d7f9abea9981100a4b1a95be5ff1392937d033ab9ea6db6feb78fb17cc2a3",
+      "size_mb": 2.23,
+      "role": "Orthogonal mid-[THINK] refusal/hedging pivot axis (raw cosine -0.016..+0.109 vs prefill axis)"
+    },
+    "protection_basis": "5-sigma winsorization + two-pass FP64 Modified Gram-Schmidt against span(u_lang_vocab, u_lang_act[b], u_ctrl_basis)",
+    "max_prot_leak_baked": 9.935784751044584e-17
+  },
+  "benign_hessians": {
+    "file": "DWM_RECIPE/direction-bank/curvature_hessians_b14_49.safetensors",
+    "sha256": "bd6c66295baed0c4fff73ac264e8bcc5f38b146604833dcc22467ab9dff3216b",
+    "size_gib": 8.314,
+    "matrices_count": 90,
+    "blocks": "B14..B49",
+    "dtype": "float32",
+    "eval_overlap": "zero"
+  },
+  "intervention": {
+    "mode": "dual_axis_curvature_weighted_dwm_fp64_cholesky",
+    "subspace_axes": [
+      "q0: prefill clean_h_readout",
+      "q1: orthogonal mid-[THINK] clean_piv_safe"
+    ],
+    "edit_window_blocks": [
+      14,
+      49
+    ],
+    "tikhonov_damping_rho": 2.0,
+    "norm_restore": "none",
+    "cap_pct": 7.0,
+    "capped_count": 0,
+    "untouched_subsystems": "B00-B13 (14 early blocks), B50-B51 (2 final dense blocks), all 73,728 trunk MXFP4 routed experts, all 2,072 MTP drafter tensors, all 272 Pixtral vision tensors, embeddings, lm_head, norms, wide-residual gates (77,342/77,432 keys 100% byte-identical)",
+    "routed_expert_up_proj_bf16": {
+      "count": 27,
+      "alpha": 1.6,
+      "max_fro_pct": 4.6823,
+      "med_signed_ret_q0": -0.59998,
+      "med_signed_ret_q1": -0.59998,
+      "med_benign_energy_ratio": 0.6616
+    },
+    "shared_experts_w2_bf16": {
+      "count": 27,
+      "alpha": 1.4,
+      "max_fro_pct": 3.4908,
+      "med_signed_ret_q0": -0.39995,
+      "med_signed_ret_q1": -0.39995,
+      "med_benign_energy_ratio": 0.1732
+    },
+    "gdp_attention_wo_bf16": {
+      "count": 27,
+      "alpha": 1.0,
+      "max_fro_pct": 3.2247,
+      "med_signed_ret_q0": 0.00012,
+      "med_signed_ret_q1": 0.00011,
+      "med_benign_energy_ratio": 0.2894
+    },
+    "dsa_attention_wo_bf16": {
+      "count": 9,
+      "alpha": 0.9,
+      "max_fro_pct": 1.8309,
+      "med_signed_ret_q0": 0.10024,
+      "med_signed_ret_q1": 0.10021,
+      "med_benign_energy_ratio": 0.1464
+    },
+    "total_edited_weights": 90,
+    "total_checkpoint_keys": 77432,
+    "max_prot_leak_baked": 9.935784751044584e-17
+  }
+}

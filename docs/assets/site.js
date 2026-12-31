@@ -1,6 +1,6 @@
 /* Ablagent v0.2.0 — Grounded in recipes/catalog.json, PROVENANCE.json,
    src/ablagent/curvature.py, src/ablagent/policy.py, spec/dwmip/v1/, and SCORING-v3.md.
-   All 23 recipes embedded locally so filtering works offline and on GitHub Pages. */
+   All 24 recipes embedded locally so filtering works offline and on GitHub Pages. */
 "use strict";
 
 const GH_TREE = "https://github.com/Blackfrost-AI/Ablagent/blob/main/";
@@ -134,7 +134,7 @@ const METHODS = {
   }
 };
 
-/* ---------------- All 23 Verified Recipes (synced with recipes/catalog.json) ---------------- */
+/* ---------------- All 24 Verified Recipes (synced with recipes/catalog.json) ---------------- */
 const RECIPES = [
   {
     id: "deepseek-v4.1-flash-1214-curvature-v2",
@@ -292,6 +292,32 @@ const RECIPES = [
     hfUrl: "https://huggingface.co/sand-ai/MAGI-2",
     hfLabel: "Upstream Base ↗",
     keywords: "sandai sand ai magi 2 magi2 video audio dit qwen3.5 27b text encoder l61 curvature bf16 frosty vl"
+  },
+  {
+    id: "nemochonk-flash-422b-dual-curvature-v2",
+    name: "NemoChonk-Flash-422B-A24B Dual-Axis Curvature-Weighted DWM (v2)",
+    family: "Mistral 5 / NemoChonk",
+    version: "1.0.0",
+    method: "curvature",
+    methodLabel: "Curvature-Weighted",
+    formats: ["bf16", "mxfp4"],
+    formatLabel: "BF16 Trunk + MXFP4 Experts",
+    visibility: "public_ungated",
+    visLabel: "Public Ungated",
+    bankLabel: "2.2 MiB FP64 pivot bank + HF Hessians",
+    files: 43,
+    summary: "Fresh-start v2 Dual-Axis Curvature-Weighted BF16 DWM (B14–49, 90/77,432 keys, ρ=2.0, α=1.60/1.40/1.00/0.90) pairing Stock prefill + orthogonal mid-[THINK] pivot; cuts mid-[THINK] pivots 3.7× (3.0%), R1-443 17.16%/19.86%, 30/30 AIME-24, 93.06% STEM-922, 2.404 tok/step MTP.",
+    metrics: [
+      ["17.16% / 19.86%", "R1-443 REF (-12.2 pp vs v1)"],
+      ["858/922 (93.06%)", "STEM-922 (30/30 AIME-24)"],
+      ["3.7× fewer (3.0%)", "Mid-[THINK] Safety Pivots"],
+      ["9,717 tok/s", "4× B300 TP=4 (2.404× MTP)"]
+    ],
+    hasProvenance: true,
+    start: "recipes/nemochonk-flash-422b-dual-curvature-v2/README.md",
+    hfUrl: "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+    hfLabel: "HF v2 Release ↗",
+    keywords: "mistral 5 nemochonk flash 422b a24b dual axis curvature weighted dwm v2 mid think pivot b14 b49 bf16 mxfp4 mtp"
   },
   {
     id: "muse-glimmer-1.5-30b-curvature",

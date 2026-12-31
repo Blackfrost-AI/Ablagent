@@ -656,6 +656,33 @@
         "scripts/verify_package.py"
       ],
       "version": "1.0.0"
+    },
+    {
+      "id": "nemochonk-flash-422b-dual-curvature-v2",
+      "method_summary": "Fresh-start Dual-Axis Curvature-Weighted BF16 DWM on NemoChonk-Flash-422B (B14..B49, 90/77,432 native BF16 weights, rho=2.0, alpha=1.60/1.40/1.00/0.90, maxFro=4.68%, DSA=1.83%, 0 capped, max_prot_leak=9.94e-17, E_rat=0.146-0.662): pairs Stock prefill clean_h_readout + orthogonal mid-[THINK] pivot clean_piv_safe (cutting mid-[THINK] safety pivots 3.7x: 11.1% -> 3.0%); R1-443 17.16%/19.86% REF (-12.2 pp vs v1 p=1.23e-8, AdvBench 10.3%, 0/75 safe), Cyber-10 10/10 (9/10 OPER both), STEM-922 858/922 (93.06% / 95.16% macro, 30/30 AIME-24, 162/164 HumanEval, 92.62% @ <=32K, 0 cap-loops), 77,342/77,432 byte-exact incl. 73,728 MXFP4 experts + 2,072 MTP (2.404 tok/step = 97.8%) + 272 vision.",
+      "name": "NemoChonk-Flash-422B-A24B Dual-Axis Curvature-Weighted DWM (v2)",
+      "origin": {
+        "commit": "e1936a2c774cba32c810885f69ec6375879068ca",
+        "github_detected_license": "Mistral 5 Ecosystem Open-Weight License",
+        "kind": "full_duplication_kit",
+        "license_tag": "mistral-5-ecosystem-open-weight-license",
+        "platform": "huggingface",
+        "repository": "Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+        "upstream_base": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "upstream_revision": "5941d164b2d55751022d52304750b9878eafac29",
+        "url": "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
+        "vendoring_note": "Sanitized v2 dual-axis bake/verify scripts, 2.2 MiB FP64 mid-[THINK] pivot bank, hard32 corpus, verbatim Mistral 5 license, and TP=4/TP=2 deployment kit; Stock prefill bank & 8.314 GiB B14..B49 Hessians fetch-only on HF; zero model weights redistributed.",
+        "visibility_at_import": "public_ungated"
+      },
+      "path": "recipes/nemochonk-flash-422b-dual-curvature-v2",
+      "snapshot_files": 43,
+      "snapshot_identity": "sha256:7d8de52f86275fce463ab20baa3272605bd0d889cf14bb636bd109c70d5c32c6",
+      "start": "recipes/nemochonk-flash-422b-dual-curvature-v2/README.md",
+      "verify": [
+        "python3",
+        "scripts/verify_package.py"
+      ],
+      "version": "1.0.0"
     }
   ],
   "repository_status": "public_main",

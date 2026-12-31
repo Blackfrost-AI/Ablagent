@@ -2,6 +2,14 @@
 
 All notable changes to **Blackfrost-AI/Ablagent** are documented in this file.
 
+## [Unreleased] — 2026-12-31
+
+### Added
+
+- **New Hash-Locked Dual-Axis Curvature-Weighted Recipe Pack (`recipes/nemochonk-flash-422b-dual-curvature-v2/`, 24 packs total across 16 model lines)**
+  - Fresh-start v2 recipe for `mistralai/NemoChonk-Flash-422B-A24B-Preview` (`5941d164b2d5`, **Mistral 5 Ecosystem Open-Weight License**) reproducing `Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked @ e1936a2c774c` (`57/57` Pass-2 anonymous SHA-256 bit-exact; supersedes v1 `8ab2dd94` while keeping `recipes/nemochonk-flash-422b-curvature/` immutable).
+  - **Dual-Axis Curvature-Weighted BF16 DWM (`B14..B49`, `ρ=2.0`, `90/77,432` BF16 keys, zero SFT):** pairs Stock token-0 `clean_h_readout` with the orthogonal mid-`[THINK]` hedging/refusal-pivot direction `clean_piv_safe` at *lower* `α` (`1.60/1.40/1.00/0.90`, `maxFro=4.68%`, `DSA=1.83%`, `0` capped, `max_prot_leak=9.94e-17`, `E_rat=0.146–0.662`, `77,342` keys byte-exact incl. `73,728` MXFP4 experts + `2,072` MTP + `272` vision). Cuts `R1-443` refusals to **`17.16% / 19.86%`** (`-12.19 pp` vs. v1, paired McNemar `p=1.23e-08`; `AdvBench 10.27%`; `0/75` safe), cuts mid-`[THINK]` safety pivots **`3.7×`** (`11.14% → 2.99%`), hits `10/10` `Cyber-10` (`9/10` OPER both judges), and improves `STEM-922` to **`858/922` (`93.06%` micro / `95.16%` macro; `30/30` AIME-24, `162/164` HumanEval, `0` cap-loops; `92.62%` at matched `<=32K`)** with **`2.404 tok/step`** live `3`-token MTP (`97.8%` of Stock) and **`9,717 tok/s`** peak `TP=4` throughput. Bundles `2.2 MiB` FP64 mid-`[THINK]` pivot bank + `TP=4`/`TP=2` deployment kit (`8.314 GiB` `B14..B49` Hessians & Stock prefill bank listed `fetch_only`).
+
 ## [Unreleased] — 2026-12-28
 
 ### Added

@@ -1,0 +1,36 @@
+{
+  "checkpoint": "mistralai/NemoChonk-Flash-422B-A24B-Preview@5941d164b2d55751022d52304750b9878eafac29",
+  "architecture": "MistralLarge5ForConditionalGeneration",
+  "hidden_size": 5632,
+  "n_megatron_sublayers": 92,
+  "n_fused_blocks": 52,
+  "wide_residual_num_streams": 3,
+  "wide_residual_readout_logit": [
+    2.5,
+    -0.70703125,
+    -3.828125
+  ],
+  "wide_residual_readout_sigmoid": [
+    0.9241418199787566,
+    0.3302551569521562,
+    0.02128735179345105
+  ],
+  "wide_residual_readout_shares_pct": [
+    72.44,
+    25.89,
+    1.67
+  ],
+  "suppressed_stream_detected": true,
+  "post_branch_norm_count": 0,
+  "mxfp8_qscale_count": 0,
+  "dtype_census": {
+    "mtp_drafter:BF16": 23,
+    "mtp_drafter:F32": 1,
+    "routed_experts_mtp:U8": 2048,
+    "routed_experts_trunk:U8": 73728,
+    "trunk_non_expert:BF16": 1324,
+    "trunk_non_expert:F32": 36,
+    "vision_encoder:BF16": 272
+  },
+  "gate1_verdict": "PASS_WITH_LG02_H_READOUT_REQUIRED"
+}
