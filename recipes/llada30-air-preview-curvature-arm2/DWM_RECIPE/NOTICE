@@ -1,0 +1,8 @@
+Blackfrost AI — LLaDA3.0-Air-Preview Curvature-Weighted DWM Recipe Assets
+Copyright 2026 Blackfrost AI
+
+Upstream base: inclusionAI/LLaDA3.0-Air-Preview @ 153b6250295304060e8cd0087d092165ed7e0101 (MIT License).
+No upstream or modified model weight shards are redistributed in this git repository.
+Large FP32 benign Input-Hessians (curvature_hessians_L10_37.safetensors, 1.81 GiB) and
+routed expert curvature (routed_expert_curvature_L12_37.safetensors, 39.47 MiB) are hosted
+publicly on Hugging Face under Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked (fetch_only).

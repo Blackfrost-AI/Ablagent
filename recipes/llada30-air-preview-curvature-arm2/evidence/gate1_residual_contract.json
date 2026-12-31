@@ -1,0 +1,33 @@
+{
+  "schema": "blackfrost-residual-contract/1.0",
+  "generated_at": "2026-12-31T08:14:51Z",
+  "architecture": {
+    "architecture": "LLaDA3MoeVLModelLM",
+    "model_type": "llada3_moe_vl",
+    "num_layers": 42,
+    "hidden_size": 2560,
+    "hc_count": 1,
+    "has_mtp": false,
+    "global_layers": [],
+    "local_layers": [],
+    "is_hybrid_attention": false,
+    "protected_layers": []
+  },
+  "source_scan": {
+    "post_branch_norms": [],
+    "transposed_shared_down": false,
+    "structured_return": true,
+    "raw_injection_logits": false
+  },
+  "sink_scales": {},
+  "hc_head_audit": {},
+  "combine_parity_audit": {},
+  "findings": [
+    {
+      "rule": "CONTRACT_STRUCTURED_LAYER_RETURN",
+      "severity": "record",
+      "message": "decoder layer returns a dataclass/NamedTuple; S2 hooks must unpack fields explicitly instead of assuming Tensor"
+    }
+  ],
+  "disposition": "pass"
+}

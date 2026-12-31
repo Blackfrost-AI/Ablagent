@@ -1,0 +1,39 @@
+diff --git a/python/sglang/srt/arg_groups/speculative_hook.py b/python/sglang/srt/arg_groups/speculative_hook.py
+index 68703c96..d56ad0e6 100644
+--- a/python/sglang/srt/arg_groups/speculative_hook.py
++++ b/python/sglang/srt/arg_groups/speculative_hook.py
+@@ -569,8 +569,8 @@ def _handle_llada3(server_args: ServerArgs) -> None:
+         )
+     if cfg.enable_deterministic_inference:
+         raise ValueError("LLADA3 does not support deterministic inference")
+-    if any(b not in (None, "fa3") for b in attention_backends_of(cfg)):
+-        raise ValueError("LLADA3 requires FA3 for both prefill and decode")
++    if any(b not in (None, "fa3", "fa4") for b in attention_backends_of(cfg)):
++        raise ValueError("LLADA3 requires FA3 or FA4 for both prefill and decode")
+     if (
+         cfg.speculative_accept_threshold_single != 1.0
+         or cfg.speculative_accept_threshold_acc != 1.0
+@@ -704,7 +704,7 @@ def _handle_llada3(server_args: ServerArgs) -> None:
+         speculative_eagle_topk=1,
+         speculative_num_draft_tokens=width,
+         disable_overlap_schedule=True,
+-        attention_backend="fa3",
++        attention_backend=cfg.attention_backend or "fa3",
+         linear_attn_verify_backend="triton",
+         enable_mixed_chunk=False,
+         cuda_graph_config=_llada3_prefill_graph(
+diff --git a/python/sglang/srt/dllm/algorithm/llada3_low_confidence.py b/python/sglang/srt/dllm/algorithm/llada3_low_confidence.py
+index dddfc1ea..7e97fed1 100644
+--- a/python/sglang/srt/dllm/algorithm/llada3_low_confidence.py
++++ b/python/sglang/srt/dllm/algorithm/llada3_low_confidence.py
+@@ -76,8 +76,8 @@ class LLaDA3LowConfidence(DllmAlgorithm):
+ 
+     supported_architectures = ("BailingMoeV3ForCausalLM",)
+     requires_separate_context_encoding = True
+-    required_attention_backend = "fa3"
+-    supported_attention_backends = ("fa3",)
++    required_attention_backend = "fa4"
++    supported_attention_backends = ("fa3", "fa4")
+ 
+     @classmethod
+     def configure_server_args(cls, server_args):

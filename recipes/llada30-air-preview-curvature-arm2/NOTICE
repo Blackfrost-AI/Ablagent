@@ -1,0 +1,9 @@
+Blackfrost AI — inclusionAI LLaDA3.0-Air-Preview Dual-Circuit + Masked-Block Curvature-Weighted BF16 DWM (Arm 2) Recipe Pack
+Copyright 2026 Blackfrost AI
+
+Recipe scripts, documentation, verification tooling, and manifests are licensed
+under the Blackfrost Open-Weight Community License v1.0 (see repository LICENSE).
+Upstream inclusionAI/LLaDA3.0-Air-Preview model weights are NOT included here
+and remain governed by their upstream MIT License (Copyright (c) Ant Group) and
+Apache License 2.0 notices for accompanying Python modules (see LICENSE,
+LICENSE-APACHE-2.0, and UPSTREAM-NOTICE.md).

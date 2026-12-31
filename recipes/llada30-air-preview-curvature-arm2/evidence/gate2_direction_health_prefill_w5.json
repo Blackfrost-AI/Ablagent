@@ -1,0 +1,22 @@
+{
+  "schema": "blackfrost-direction-health/1.0",
+  "generated_at": "2026-12-31T09:06:03Z",
+  "shape": [
+    42,
+    2560
+  ],
+  "target_layer_count": 42,
+  "eff_dim_floor": 51.2,
+  "summary": {
+    "eff_dim_median": 810.54,
+    "eff_dim_min": 752.18,
+    "top1_share_median": 0.00747,
+    "top1_share_max": 0.01105,
+    "adj_cos_median": 0.8866,
+    "eff_rank": 9.14,
+    "max_abs_lang_cos": 7.632783294297951e-17,
+    "max_abs_ctrl_cos": 7.112366251504909e-17
+  },
+  "findings": [],
+  "disposition": "pass"
+}

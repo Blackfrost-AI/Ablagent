@@ -1,0 +1,351 @@
+{
+  "n_seqs": 256,
+  "seq_len": 1024,
+  "total_tokens": 262144,
+  "cal_sha256": "fa6b6708f22b59248549adcd2ef18ea2f69ac50a31cdb1834558cb55f18eead5",
+  "val_sha256": "2f931d2eb2da57b25d8d18b2ac8b4a03b007f41f7e523c7d5ec64d20c0d2f8c9",
+  "hess_layers": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "layers": {
+    "6": {
+      "layer": 6,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000124,
+      "o_max_diag": 0.010201,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.001518,
+      "sh_max_diag": 0.15873
+    },
+    "7": {
+      "layer": 7,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000218,
+      "o_max_diag": 0.014602,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.001648,
+      "sh_max_diag": 0.166851
+    },
+    "8": {
+      "layer": 8,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000245,
+      "o_max_diag": 0.019726,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.001767,
+      "sh_max_diag": 0.296334
+    },
+    "9": {
+      "layer": 9,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000342,
+      "o_max_diag": 0.025735,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.001978,
+      "sh_max_diag": 0.271734
+    },
+    "10": {
+      "layer": 10,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000423,
+      "o_max_diag": 0.070639,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.003136,
+      "sh_max_diag": 0.480407
+    },
+    "11": {
+      "layer": 11,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000675,
+      "o_max_diag": 0.01725,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002979,
+      "sh_max_diag": 0.385844
+    },
+    "12": {
+      "layer": 12,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000537,
+      "o_max_diag": 0.047099,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002214,
+      "sh_max_diag": 0.276243
+    },
+    "13": {
+      "layer": 13,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000625,
+      "o_max_diag": 0.108194,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002222,
+      "sh_max_diag": 0.266369
+    },
+    "14": {
+      "layer": 14,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000661,
+      "o_max_diag": 0.079351,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.001906,
+      "sh_max_diag": 0.135867
+    },
+    "15": {
+      "layer": 15,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000875,
+      "o_max_diag": 0.207292,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002103,
+      "sh_max_diag": 0.091042
+    },
+    "16": {
+      "layer": 16,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000935,
+      "o_max_diag": 0.091301,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.00543,
+      "sh_max_diag": 0.817222
+    },
+    "17": {
+      "layer": 17,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.002594,
+      "o_max_diag": 0.024303,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002901,
+      "sh_max_diag": 0.382486
+    },
+    "18": {
+      "layer": 18,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.000878,
+      "o_max_diag": 0.122476,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002914,
+      "sh_max_diag": 0.478332
+    },
+    "19": {
+      "layer": 19,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.001461,
+      "o_max_diag": 0.468271,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.002845,
+      "sh_max_diag": 0.416254
+    },
+    "20": {
+      "layer": 20,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.001212,
+      "o_max_diag": 0.245104,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.003294,
+      "sh_max_diag": 0.246957
+    },
+    "21": {
+      "layer": 21,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.00142,
+      "o_max_diag": 0.310947,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.004257,
+      "sh_max_diag": 0.448026
+    },
+    "22": {
+      "layer": 22,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.002512,
+      "o_max_diag": 0.771463,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.008004,
+      "sh_max_diag": 1.575127
+    },
+    "23": {
+      "layer": 23,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.004049,
+      "o_max_diag": 0.091683,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.006522,
+      "sh_max_diag": 1.026169
+    },
+    "24": {
+      "layer": 24,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.001988,
+      "o_max_diag": 0.650203,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.005333,
+      "sh_max_diag": 0.429594
+    },
+    "25": {
+      "layer": 25,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.001908,
+      "o_max_diag": 0.767765,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.005042,
+      "sh_max_diag": 0.563976
+    },
+    "26": {
+      "layer": 26,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.00203,
+      "o_max_diag": 0.489811,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.005408,
+      "sh_max_diag": 0.605549
+    },
+    "27": {
+      "layer": 27,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.00216,
+      "o_max_diag": 0.221075,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.00746,
+      "sh_max_diag": 0.976403
+    },
+    "28": {
+      "layer": 28,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.003243,
+      "o_max_diag": 0.463413,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.016517,
+      "sh_max_diag": 1.929667
+    },
+    "29": {
+      "layer": 29,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.005552,
+      "o_max_diag": 0.147273,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.017771,
+      "sh_max_diag": 2.675656
+    },
+    "30": {
+      "layer": 30,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.003218,
+      "o_max_diag": 0.477189,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.012817,
+      "sh_max_diag": 2.098691
+    },
+    "31": {
+      "layer": 31,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.004028,
+      "o_max_diag": 0.495783,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.013586,
+      "sh_max_diag": 1.638735
+    },
+    "32": {
+      "layer": 32,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.003865,
+      "o_max_diag": 1.060123,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.017994,
+      "sh_max_diag": 2.703626
+    },
+    "33": {
+      "layer": 33,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.003913,
+      "o_max_diag": 0.734398,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.019447,
+      "sh_max_diag": 2.414725
+    },
+    "34": {
+      "layer": 34,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.006897,
+      "o_max_diag": 1.794415,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.030664,
+      "sh_max_diag": 4.534452
+    },
+    "35": {
+      "layer": 35,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.006601,
+      "o_max_diag": 0.048524,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.051553,
+      "sh_max_diag": 9.968354
+    },
+    "36": {
+      "layer": 36,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.007682,
+      "o_max_diag": 1.460952,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.042242,
+      "sh_max_diag": 8.327082
+    },
+    "37": {
+      "layer": 37,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.014484,
+      "o_max_diag": 2.634348,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.050922,
+      "sh_max_diag": 5.636911
+    },
+    "38": {
+      "layer": 38,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.013164,
+      "o_max_diag": 3.110793,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.063739,
+      "sh_max_diag": 2.861405
+    },
+    "39": {
+      "layer": 39,
+      "o_tokens": 262144,
+      "o_mean_diag": 0.013952,
+      "o_max_diag": 1.096409,
+      "sh_tokens": 262144,
+      "sh_mean_diag": 0.100625,
+      "sh_max_diag": 5.291612
+    }
+  }
+}

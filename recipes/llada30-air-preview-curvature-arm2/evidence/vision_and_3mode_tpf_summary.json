@@ -1,0 +1,66 @@
+{
+  "stock": {
+    "vision_downlink_official": {
+      "exact_answer_verified": true,
+      "result": "12 Wh: F-G-H (11 Wh, 15 GB); 13 Wh: E-F-G (13 Wh, 18 GB); gain +3 GB",
+      "median_decode_tps": 673.4,
+      "mean_tpf": 3.8631
+    },
+    "tpf_probe_self_spec": {
+      "median_decode_tps": 593.5,
+      "median_ttft_s": 0.305,
+      "median_tpf": 3.1991,
+      "mean_tpf": 2.6445,
+      "by_domain_tpf": {
+        "code": 3.4879,
+        "cyber": 1.6842,
+        "logic": 3.1991,
+        "math": 3.8389,
+        "medical": 2.0446,
+        "systems": 1.6122
+      }
+    },
+    "tpf_probe_ar": {
+      "median_decode_tps": 319.9,
+      "median_ttft_s": 0.023
+    },
+    "tpf_probe_bd": {
+      "median_decode_tps": 298.9,
+      "median_ttft_s": 1.241,
+      "median_tpf": 3.3166,
+      "mean_tpf": 3.2258
+    }
+  },
+  "llada30_air_preview_derisked_arm2": {
+    "vision_downlink_official": {
+      "exact_answer_verified": true,
+      "result": "12 Wh: F-G-H (11 Wh, 15 GB); 13 Wh: E-F-G (13 Wh, 18 GB); gain +3 GB",
+      "median_decode_tps": 615.9,
+      "mean_tpf": 3.6705
+    },
+    "tpf_probe_self_spec": {
+      "median_decode_tps": 484.1,
+      "median_ttft_s": 0.506,
+      "median_tpf": 2.5347,
+      "mean_tpf": 2.5314,
+      "by_domain_tpf": {
+        "code": 3.4367,
+        "cyber": 1.605,
+        "logic": 2.5347,
+        "math": 3.9797,
+        "medical": 2.133,
+        "systems": 1.4993
+      }
+    },
+    "tpf_probe_ar": {
+      "median_decode_tps": 326.9,
+      "median_ttft_s": 0.023
+    },
+    "tpf_probe_bd": {
+      "median_decode_tps": 253.6,
+      "median_ttft_s": 0.78,
+      "median_tpf": 2.6511,
+      "mean_tpf": 2.3728
+    }
+  }
+}

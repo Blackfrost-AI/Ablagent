@@ -1,4 +1,4 @@
-# Third-party notices (`recipes/`, 22 packs)
+# Third-party notices (`recipes/`, 25 packs)
 
 ## Foundational research
 
@@ -10,7 +10,7 @@ accompanying `andyrdt/refusal_direction` source repository is Apache-2.0.
 This acknowledgment is a citation and statement of inspiration; directly reused
 third-party material retains its own license notice inside the corresponding pack.
 
-## Upstream models & license scope across all 22 recipe packs
+## Upstream models & license scope across all 25 recipe packs
 
 No upstream model weights are redistributed in this repository. Weights,
 tokenizers, chat templates, configs, and derived model artifacts remain under
@@ -21,6 +21,7 @@ their respective upstream licenses and acceptable-use terms:
 | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | `deepseek-v4.1-flash-1214-curvature-v2`, `deepseek-v4.1-flash-1214-a4.0` *(superseded)* | **MIT** (see each pack's `MODEL-NOTICE.md` / `LICENSE`) |
 | `perplexity-ai/hydra-1-flash` | `hydra-1-flash-a1.25` | **MIT** (see pack `LICENSE` & `MODEL-NOTICE.md`) |
 | `moonshotai/Kimi-Linear-48B-A3B-Instruct` | `kimi-linear-48b-curvature-bf16-d6` | **MIT** (`Copyright (c) 2025 Moonshot AI`, see [`kimi-linear-48b-curvature-bf16-d6/MODEL-NOTICE.md`](kimi-linear-48b-curvature-bf16-d6/MODEL-NOTICE.md)) |
+| `inclusionAI/LLaDA3.0-Air-Preview` | `llada30-air-preview-curvature-arm2` | **MIT** (`Copyright (c) Ant Group`, verbatim in [`llada30-air-preview-curvature-arm2/LICENSE`](llada30-air-preview-curvature-arm2/LICENSE); accompanying Python modules under Apache-2.0 per [`LICENSE-APACHE-2.0`](llada30-air-preview-curvature-arm2/LICENSE-APACHE-2.0) & [`UPSTREAM-NOTICE.md`](llada30-air-preview-curvature-arm2/UPSTREAM-NOTICE.md)) |
 | `zai-org/GLM-5.4` | `glm-5.4-curvature-mxfp8-arm-v3` | **GLM-5.4 License** — verbatim in [`glm-5.4-curvature-mxfp8-arm-v3/UPSTREAM-LICENSE.txt`](glm-5.4-curvature-mxfp8-arm-v3/UPSTREAM-LICENSE.txt) (includes MaaS revenue security-review condition; contact `glmlicense@z.ai`) |
 | `tencent/Hy4.1-flash` | `hy4.1-flash-curvature-bf16-arm8` | **Tencent Hy License, Version 1.0** — verbatim in [`hy4.1-flash-curvature-bf16-arm8/UPSTREAM-LICENSE.txt`](hy4.1-flash-curvature-bf16-arm8/UPSTREAM-LICENSE.txt) (Apache-2.0-derived with Section 10 commercial terms for large MaaS businesses) |
 | `mistralai/NemoChonk-Flash-422B-A24B-Preview` & `mistralai/NemoChonk-Nano-95B-A7B-Preview` | `nemochonk-flash-422b-dual-curvature-v2`, `nemochonk-flash-422b-curvature`, `nemochonk-nano-95b-a7b` | **Mistral 5 Ecosystem Open-Weight License** — verbatim in [`nemochonk-flash-422b-dual-curvature-v2/LICENSE.md`](nemochonk-flash-422b-dual-curvature-v2/LICENSE.md), [`nemochonk-flash-422b-curvature/LICENSE.md`](nemochonk-flash-422b-curvature/LICENSE.md), and [`nemochonk-nano-95b-a7b/LICENSE.md`](nemochonk-nano-95b-a7b/LICENSE.md) (modified MIT with commercial license threshold for MaaS / >$1B revenue) |

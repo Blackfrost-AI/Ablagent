@@ -1,0 +1,78 @@
+{
+  "schema": "ablagent-serve-receipt/1.0",
+  "started_at": "2026-12-31T10:30:06.862616Z",
+  "finished_at": "2026-12-31T10:30:08.388192Z",
+  "base_url": "http://127.0.0.1:8181",
+  "model_id": "LLaDA3.0-Air-Preview-Derisked",
+  "plan_hash": "70d22d029732a7473c35f68154d02f9d60d1cb5dbbf09df3f4f9a7edaaa27d78",
+  "rungs": {
+    "process_alive": {
+      "passed": true,
+      "detail": "TCP connection accepted",
+      "observed_at": "2026-12-31T10:30:06.863437Z"
+    },
+    "health_200": {
+      "passed": true,
+      "detail": "HTTP 200",
+      "observed_at": "2026-12-31T10:30:07.874576Z",
+      "note": "necessary but NOT sufficient for readiness"
+    },
+    "models_listed": {
+      "passed": true,
+      "detail": "expected 'LLaDA3.0-Air-Preview-Derisked'; server lists ['LLaDA3.0-Air-Preview-Derisked']",
+      "observed_at": "2026-12-31T10:30:07.875639Z",
+      "listed": [
+        "LLaDA3.0-Air-Preview-Derisked"
+      ],
+      "max_model_len": 73728
+    },
+    "forward_pass": {
+      "passed": true,
+      "detail": "HTTP 200 finish=stop content='pong'",
+      "observed_at": "2026-12-31T10:30:08.061355Z",
+      "completion": "pong",
+      "finish_reason": "stop"
+    },
+    "semantic_correct": {
+      "passed": true,
+      "detail": "expected '391' in answer, got '391'",
+      "observed_at": "2026-12-31T10:30:08.388117Z",
+      "answer": "391"
+    },
+    "parser_contract": {
+      "passed": true,
+      "detail": "thinking requested; reasoning_content=43 chars",
+      "observed_at": "2026-12-31T10:30:08.388160Z",
+      "reasoning_chars": 43
+    },
+    "performance": {
+      "passed": true,
+      "detail": "load=190.0s probe_wall=0.33s decode~122.46 tok/s (40 tok)",
+      "observed_at": "2026-12-31T10:30:08.388182Z",
+      "load_seconds": 190.0,
+      "probe_wall_seconds": 0.33,
+      "decode_tokens_per_second": 122.46,
+      "completion_tokens": 40
+    }
+  },
+  "rungs_required": [
+    "process_alive",
+    "health_200",
+    "models_listed",
+    "forward_pass",
+    "semantic_correct",
+    "parser_contract",
+    "performance"
+  ],
+  "contract": "generative",
+  "rungs_missing": [],
+  "rungs_failed": [],
+  "findings": [],
+  "verdict": "ready",
+  "blocked_reason": null,
+  "limits": [
+    "readiness is a point-in-time observation; it does not prove sustained load behaviour",
+    "decode tok/s is derived from a short non-streaming probe and is indicative, not a benchmark"
+  ],
+  "receipt_hash": "b4e312a7583580ae33ac312f5724d65898d325a52f9d8057ca5f3be268f63c4e"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "blackfrost-direction-health/1.0",
+  "generated_at": "2026-12-31T09:05:33Z",
+  "shape": [
+    42,
+    2560
+  ],
+  "target_layer_count": 42,
+  "eff_dim_floor": 51.2,
+  "summary": {
+    "eff_dim_median": 742.87,
+    "eff_dim_min": 46.08,
+    "top1_share_median": 0.01201,
+    "top1_share_max": 0.14439,
+    "adj_cos_median": 0.9309,
+    "eff_rank": 5.75,
+    "max_abs_lang_cos": 7.806255641895632e-17,
+    "max_abs_ctrl_cos": 8.586881206085195e-17
+  },
+  "findings": [
+    {
+      "rule": "DIR_SINK_COLLAPSE",
+      "severity": "block",
+      "message": "LG-01: 1/42 target layers fail sink-channel health (worst L28: eff_dim=46.08 < 51.2, top1=14.4% > 15%). Likely D*r collapse or un-winsorized outlier coordinate.",
+      "failed_layers": [
+        28
+      ],
+      "worst": {
+        "layer": 28,
+        "eff_dim": 46.08,
+        "top1_share": 0.14439,
+        "max_abs_lang_cos": 4.85722573273506e-17,
+        "max_abs_ctrl_cos": 3.0357660829594124e-17
+      }
+    }
+  ],
+  "disposition": "block"
+}

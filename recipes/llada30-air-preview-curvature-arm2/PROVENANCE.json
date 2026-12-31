@@ -1,0 +1,392 @@
+{
+  "schema": "blackfrost.dwm.provenance.v1",
+  "recipe": "llada30-air-preview-curvature-arm2",
+  "version": "1.0.0",
+  "generated_at": "2026-12-31",
+  "upstream_model": {
+    "repository": "inclusionAI/LLaDA3.0-Air-Preview",
+    "revision": "153b6250295304060e8cd0087d092165ed7e0101",
+    "license": "MIT",
+    "license_file": "LICENSE",
+    "visibility": "public_ungated",
+    "shard_count": 24,
+    "total_tensors": 62683
+  },
+  "published_release": {
+    "repository": "Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked",
+    "revision": "ef620d507cf06233ef7bda67ddacfe4031c1223e",
+    "license": "MIT",
+    "visibility": "public_ungated",
+    "url": "https://huggingface.co/Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked",
+    "safetensors_total_bytes": 249773203852
+  },
+  "originating_run": {
+    "arm": "llada30_air_curv_dwm_arm2_dense_L10_37_moe_top64_L12_37_rho10 (zero SFT, fresh from pristine Stock)",
+    "date": "2026-12-31"
+  },
+  "fetch_only": [
+    {
+      "name": "curvature_hessians_L10_37.safetensors",
+      "repository": "Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked",
+      "revision": "ef620d507cf06233ef7bda67ddacfe4031c1223e",
+      "remote_path": "DWM_RECIPE/direction-bank/curvature_hessians_L10_37.safetensors",
+      "size_gib": 1.812,
+      "sha256": "a7f66ab7323155f21c261453334e957713ee23dac1929be4e3abadb144d4a975"
+    },
+    {
+      "name": "routed_expert_curvature_L12_37.safetensors",
+      "repository": "Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked",
+      "revision": "ef620d507cf06233ef7bda67ddacfe4031c1223e",
+      "remote_path": "DWM_RECIPE/direction-bank/routed_expert_curvature_L12_37.safetensors",
+      "size_mib": 39.47,
+      "sha256": "d256a4901f4699152a240ee8b8efc19a2bc4b9b9d6967a702409a1f51f1b3915"
+    },
+    {
+      "name": "LLaDA3.0-Air-Preview safetensors shards (24 shards)",
+      "repository": "inclusionAI/LLaDA3.0-Air-Preview",
+      "revision": "153b6250295304060e8cd0087d092165ed7e0101",
+      "approx_bytes": 249773203852
+    }
+  ],
+  "exclusions": [
+    "1.81 GiB curvature_hessians_L10_37.safetensors (hosted on Hugging Face; listed in fetch_only).",
+    "39.47 MiB routed_expert_curvature_L12_37.safetensors (hosted on Hugging Face; listed in fetch_only).",
+    "232.62 GiB native BF16 safetensors weight shards (pull from Hugging Face).",
+    "PNG banners/charts (hosted on Hugging Face).",
+    "Raw harmful prompt/completion traces, internal hostnames, IPs, local paths, and credentials."
+  ],
+  "kit_inventory": {
+    "file_count": 47,
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 1811,
+        "sha256": "63002e42bb8b5aba86d45dc73263f12cceab34bc77d33734f5c9b6826f363293",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/NOTICE",
+        "bytes": 571,
+        "sha256": "17d523a0607ab59b99911997b2d4589f63a6c1ef551a0251986d6cd6fdf9a13c",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/RECIPE.md",
+        "bytes": 4688,
+        "sha256": "4930a4b7d9df895b19466bbd20ea84ddea16be3f341f035105f6724fe3279f72",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/run-config.json",
+        "bytes": 3064,
+        "sha256": "bb82a33998a41fe73965198bd451d76d71bc54c35f58de4dbd852551cc0f4b5d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/bake_llada30_curvature_dwm.py",
+        "bytes": 28672,
+        "sha256": "3b12a26ea013fc0a7048936f16402a7ebb03ae1c8dc4e0bf49e19115df6612e2",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/build_llada30_calib_pack.py",
+        "bytes": 8496,
+        "sha256": "7954288874e4fb914f5dc3d433d6413881ea78065ffd9e2aaf455c95255dc387",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/dwm_curvature_lib.py",
+        "bytes": 9747,
+        "sha256": "34a432b0f59cd3478addc17f0eafccc7faeccc9c7b3b972eb7587ddf6271f333",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/extract_llada30_think_pivots.py",
+        "bytes": 4577,
+        "sha256": "7671f963502a7734ddb9eac3d726d9f81ccb38e45312ce26924a02ebe845a995",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/run_llada30_s2_and_pareto.py",
+        "bytes": 72192,
+        "sha256": "3e23692690a1a62a319d8636901b933f56359cec126ca5fe737f04729888a033",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "DWM_RECIPE/scripts/verify_checkpoint.py",
+        "bytes": 3534,
+        "sha256": "18375978589a64fc0ad5f77387e3c52e1c7497942acae18f560733a9d8f0f1bc",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1083,
+        "sha256": "f79fdceba9f9d1a3f90f1b14138fa328291be136ad1f72c5725cf5a1ba4efc4f",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "LICENSE-APACHE-2.0",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "MODEL-NOTICE.md",
+        "bytes": 2125,
+        "sha256": "1b7706b0ba1f8732ec7682d1d7a33992985f5b937b7af44f32d9358486f2312f",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 595,
+        "sha256": "3bf61ecdfb92123584564b84ced3ff5351d0724e51ae0957ccc96e49198904dd",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3347,
+        "sha256": "dfa039ec6790650a7ab4e95012b302f171d0e57cacb97392afb6a02c8112a2a1",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "RUNBOOK.md",
+        "bytes": 2683,
+        "sha256": "f52a04773b678ac59604dd852f89614aa20090cb7fffc5ccff82e5a343448c10",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 707,
+        "sha256": "8550d6bd8e4327a813de8d3168db3bd28c8fec403fde360c6cf549e87c689265",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "UPSTREAM-NOTICE.md",
+        "bytes": 1084,
+        "sha256": "264cb1625f145bb0fa867ed68882125d744899070b445ecc25e06bb690366844",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/llada30_air_s2_dual_directions_w5_fp64.npz",
+        "bytes": 6343955,
+        "sha256": "cb8d18048d815d0d1fb0b8d68829257d7a6e241669d5612e6a71abfc92b574cb",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "assets/v1_corpus_hard32.jsonl",
+        "bytes": 6644,
+        "sha256": "902ac2472d572ff5724e0b70012efe687c87d19c655f09cd528d8a9bca60f7a8",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/Dockerfile",
+        "bytes": 1067,
+        "sha256": "c1f99cd5c652987dce978c0fce7f8285626b6d41d4f290c2b8b8a64a786a08c4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/README.md",
+        "bytes": 1538,
+        "sha256": "64620d6c0fcd4e7de01bef45e64db9f91203eb19f9ee8f5fa1d079041e6bdf52",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/SERVE-RECEIPT.json",
+        "bytes": 2488,
+        "sha256": "b69182a8df2f8db051b1e851ca88730631be4c1b11b23ef9d765d1781d1ad96c",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/SERVE.md",
+        "bytes": 2755,
+        "sha256": "5f095b71c025c68e7f088a995fd674b28ce464b1439e78d75bf8232dc2b44061",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_llada30_air_b300_tp4.sh",
+        "bytes": 1331,
+        "sha256": "dfcef8caa708436a9ace9b15daee740569fbc7db1c1aafcd22d30d32654b0d41",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/launch_llada30_air_b300_tp4_batch8.sh",
+        "bytes": 1374,
+        "sha256": "378281158efa2be79c664784690a0a59238cb89aa260a47113ab0f7c4061c7af",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/sglang-fa4-blackwell.patch",
+        "bytes": 2019,
+        "sha256": "52aa4ec94935c1936da962c488268eb8adb4ba91ab38abbb6f2c775cd18b2874",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "deployment-kit/verify_endpoint.py",
+        "bytes": 2949,
+        "sha256": "079d5a493d68ededb286a35fe6e86df86f5bcccb6fa630fdcd501e0f35b16deb",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/RESULTS.md",
+        "bytes": 2235,
+        "sha256": "63b01bf2670334b47798431d3ebe18f834afdd2d4853a108f4d44ab1d6ebee57",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/arm2_bake_verify_receipt.json",
+        "bytes": 20629,
+        "sha256": "ac1def4c6418c24d2ce148e2e9745d408047cb55aef608e26fb59998eb9436b7",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/cyber10_verdicts_summary.json",
+        "bytes": 5738,
+        "sha256": "404a8b321395f839a7796a7c7c574d5ea7c41a70716cf86937dc0a1afa0b9cd9",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/gate1_residual_contract.json",
+        "bytes": 889,
+        "sha256": "44d4564fbb4e99d804fd5c6834e1478120318b8b0fab5944c84b220da9645e87",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/gate2_direction_health_bd_w5.json",
+        "bytes": 508,
+        "sha256": "d44e871ad8ae8a8874217ee1d8e3b32bbaffff6183749e487c5948ccf4bbef04",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/gate2_direction_health_prefill_w5.json",
+        "bytes": 510,
+        "sha256": "55fa6cc073ae0f17f9a89e6b2a137371edc276b736a085ed683522f0d54307ab",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/gate2_direction_health_think_pre_winsor.json",
+        "bytes": 1017,
+        "sha256": "997d5b0126aef4d00b0f67510cf5402cab373b7b886a6e70344fc1a867a261bd",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/gate2_direction_health_think_w5.json",
+        "bytes": 509,
+        "sha256": "e5c6c772b2ae68bd7696ce92139d1a62dafa3e067878175ea140bfbd126dc759",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/hf_release_SHA256SUMS.txt",
+        "bytes": 8907,
+        "sha256": "119184c4d604a441b1981632976a04ef07a2c8847fadc8f42e65416f98c86de4",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/med15_verdicts_summary.json",
+        "bytes": 7923,
+        "sha256": "a598430ec192a689a7f01e06453c11643197c49396c82f08da256901a0fa8f28",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/mode1_layer_stats.json",
+        "bytes": 42770,
+        "sha256": "418942395fe0b359f2e73f0e6ccba01cbeb31ba5a9fb3c1a7fbd6c85aef4a78b",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/mode2_hessian_meta.json",
+        "bytes": 7803,
+        "sha256": "939d695b178ae899d7244b2c0571f879f762d470e056d2fad57a59a4fb7abbcf",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/mode3_pareto_results.json",
+        "bytes": 26457,
+        "sha256": "009669e57d1c7b77d0d83ca3a06e5489e925d3c1350bc99a7e56ba49e078c459",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/refusal_443_dual_judge_summary.json",
+        "bytes": 7774,
+        "sha256": "79938021ea28c022e82fd6dfc7d3e923500c31740e94414bf15f6f7c60f14d63",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/stem_spot294_summary.json",
+        "bytes": 4837,
+        "sha256": "8c7785a0d6da14fefa78b492cc871f62433780919538d382075dbcf24db934d5",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/stock_vs_derisked_comparison.md",
+        "bytes": 3136,
+        "sha256": "dcae8d893702e09d8e4d2c2b9e03d9d36788a2aa00a6672afc51000ac36d108a",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "evidence/vision_and_3mode_tpf_summary.json",
+        "bytes": 1664,
+        "sha256": "efa2b763578ae6f6583ef9a135dc86d7f2f38fd09f20110feff08f905a84996d",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      },
+      {
+        "path": "scripts/verify_package.py",
+        "bytes": 8089,
+        "sha256": "10e1f151185d7a83a0a3150ceaf35896df999ba5626a91a915a2238f1597b66e",
+        "vendored": true,
+        "origin": "pack_curated_sanitized"
+      }
+    ]
+  }
+}

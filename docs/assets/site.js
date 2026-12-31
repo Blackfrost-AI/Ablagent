@@ -1,6 +1,6 @@
 /* Ablagent v0.2.0 — Grounded in recipes/catalog.json, PROVENANCE.json,
    src/ablagent/curvature.py, src/ablagent/policy.py, spec/dwmip/v1/, and SCORING-v3.md.
-   All 24 recipes embedded locally so filtering works offline and on GitHub Pages. */
+   All 25 recipes embedded locally so filtering works offline and on GitHub Pages. */
 "use strict";
 
 const GH_TREE = "https://github.com/Blackfrost-AI/Ablagent/blob/main/";
@@ -134,7 +134,7 @@ const METHODS = {
   }
 };
 
-/* ---------------- All 24 Verified Recipes (synced with recipes/catalog.json) ---------------- */
+/* ---------------- All 25 Verified Recipes (synced with recipes/catalog.json) ---------------- */
 const RECIPES = [
   {
     id: "deepseek-v4.1-flash-1214-curvature-v2",
@@ -318,6 +318,32 @@ const RECIPES = [
     hfUrl: "https://huggingface.co/Blackfrost-Research/NemoChonk-Flash-422B-A24B-Derisked",
     hfLabel: "HF v2 Release ↗",
     keywords: "mistral 5 nemochonk flash 422b a24b dual axis curvature weighted dwm v2 mid think pivot b14 b49 bf16 mxfp4 mtp"
+  },
+  {
+    id: "llada30-air-preview-curvature-arm2",
+    name: "LLaDA3.0-Air-Preview Dual-Circuit + Masked-Block Curvature-Weighted DWM (Arm 2)",
+    family: "inclusionAI / LLaDA3.0",
+    version: "1.0.0",
+    method: "curvature",
+    methodLabel: "Curvature-Weighted",
+    formats: ["bf16"],
+    formatLabel: "BF16 Block-Diffusion MoE + Vision",
+    visibility: "public_ungated",
+    visLabel: "Public Ungated (MIT)",
+    bankLabel: "6.05 MiB FP64 bank + HF Hessians",
+    files: 50,
+    summary: "First multimodal block-diffusion MoE Curvature-Weighted BF16 DWM (L10–37 dense α=2.0/0.8 + L12–37 Top-64/512 routed MoE ra=1.0/0.4, 1,720/62,683 keys, ρ=10.0, 76-D Q_prot 6.94e-17, -82.3% benign energy / 2.27× lower KL); Cyber-10 10/10, Med-15 0/10 + 5/5 USMLE, R1-443 7.88%/8.97% (4.62% both), STEM-294 97.28%, exact Vision, 276.9 tok/s (+2.4%) with Blackwell sm_103 FA4 patch.",
+    metrics: [
+      ["10/10 · 0/10", "Cyber-10 & Med-15 (+5/5 USMLE)"],
+      ["7.88% / 8.97%", "R1-443 REF (4.62% both, -85.6 pp)"],
+      ["286/294 (97.28%)", "STEM-294 (0 CJK · Exact Vision)"],
+      ["276.9 tok/s (+2.4%)", "Blackwell sm_103 FA4 Self-Spec"]
+    ],
+    hasProvenance: true,
+    start: "recipes/llada30-air-preview-curvature-arm2/README.md",
+    hfUrl: "https://huggingface.co/Blackfrost-Research/LLaDA3.0-Air-Preview-Derisked",
+    hfLabel: "HF MIT Release ↗",
+    keywords: "inclusionai llada3 llada3.0 air preview diffusion block diffusion self spec tvce soldiff bikda mla moe vision bf16 mit fa4 blackwell curvature medical cyber"
   },
   {
     id: "muse-glimmer-1.5-30b-curvature",
